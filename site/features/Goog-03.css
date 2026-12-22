@@ -1,0 +1,131 @@
+/* Paper labels, the two service lanes and a timing strip. */
+[data-feature="Goog-03"]{
+  --gp-meta:clamp(14px,calc(var(--reading-size) - 4px),17px);
+  --gp-small:clamp(15px,calc(var(--reading-size) - 3px),18px);
+  --gp-text:clamp(16px,calc(var(--reading-size) - 2px),19px)
+}
+[data-feature="Goog-03"] .gp-work{
+  background:var(--surface-subtle);padding:var(--ft-pad);margin:22px 0;
+  border:1px solid var(--rule);border-radius:var(--radius-plate);
+  font-size:clamp(16px,calc(var(--reading-size) - 1px),20px);
+  line-height:1.65;font-variant-numeric:tabular-nums
+}
+[data-feature="Goog-03"] .gp-work :where(button,select,summary){min-height:44px;line-height:1.55}
+[data-feature="Goog-03"] .gp-work :where(button,select,summary,[tabindex]){scroll-margin-block:calc(var(--bar-h) + 20px) 20px}
+[data-feature="Goog-03"] .gp-work p{margin-block:12px}
+[data-feature="Goog-03"] .gp-work .ft-actions{gap:8px;margin:11px 0}
+[data-feature="Goog-03"] .gp-body :where(div,span,b,button,dd,li){min-inline-size:0}
+[data-feature="Goog-03"] .gp-live{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+[data-feature="Goog-03"] .gp-select,
+[data-feature="Goog-03"] .gp-flag,
+[data-feature="Goog-03"] .gp-back{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:var(--gp-small)}
+[data-feature="Goog-03"] .gp-select select{font-size:var(--gp-text);max-width:100%;min-width:0;padding-inline-end:1.6em}
+[data-feature="Goog-03"] .gp-back{border-block-start:1px solid var(--rule-strong);padding-top:6px;margin-top:16px}
+[data-feature="Goog-03"] .gp-back button:disabled{opacity:.5;cursor:default}
+[data-feature="Goog-03"] .gp-note{
+  margin-block:14px;line-height:1.75;padding:11px 14px;background:var(--surface);
+  border-inline-start:3px solid var(--sem-model-ink);color:var(--body)
+}
+[data-feature="Goog-03"] .gp-note:focus-visible{outline:2px solid var(--brand-focus);outline-offset:3px}
+[data-feature="Goog-03"] .gp-body :where(b,strong){color:var(--ink)}
+[data-feature="Goog-03"] .gp-body button :where(b,strong){color:inherit}
+[data-feature="Goog-03"] .gp-sub{color:var(--muted);font-size:var(--gp-small)}
+[data-feature="Goog-03"] .gp-work summary{cursor:pointer;color:var(--brand);padding:10px 0;font-size:var(--gp-small);font-weight:600}
+[data-feature="Goog-03"] .gp-work details{margin-top:12px}
+[data-feature="Goog-03"] .gp-letterhead{border-block-start:3px double var(--sem-env-ink);margin-top:15px;padding-top:14px}
+[data-feature="Goog-03"] .gp-letterhead b{color:var(--sem-human-ink);font-family:var(--font-display);font-size:1.22em}
+[data-feature="Goog-03"] .gp-parcels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:14px}
+[data-feature="Goog-03"] button.gp-tag{
+  display:flex;align-items:center;gap:6px 12px;justify-content:center;border-radius:4px;
+  font-size:var(--gp-text);padding:10px;line-height:1.55
+}
+[data-feature="Goog-03"] .gp-tag svg{display:block;width:44%;max-width:129px;color:var(--sem-env-ink)}
+[data-feature="Goog-03"] .gp-tag span{display:block;border-inline-start:1px dashed var(--sem-env-ink);padding-inline-start:12px}
+[data-feature="Goog-03"] .gp-tag small{display:block;font-size:var(--gp-meta)}
+[data-feature="Goog-03"] .gp-track{color:var(--sem-context-ink);font-size:var(--gp-text)}
+[data-feature="Goog-03"] button.gp-letter{border:1.5px dashed var(--brand);color:var(--brand)}
+[data-feature="Goog-03"] .gp-send{margin-top:18px;padding-top:14px;border-top:1.5px dashed var(--sem-env-line)}
+[data-feature="Goog-03"] .gp-send button.gp-seal{border:3px double var(--brand);color:var(--brand);padding:7px 14px;line-height:1.6;font-weight:650;border-radius:3px}
+[data-feature="Goog-03"] .gp-send button.gp-seal:hover{background:var(--brand-tint)}
+[data-feature="Goog-03"] .gp-coupon{
+  background:var(--surface);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0;
+  border-block:1px solid var(--sem-env-line);text-align:center
+}
+[data-feature="Goog-03"] .gp-date{padding:12px 6px}
+[data-feature="Goog-03"] .gp-date+.gp-date{border-inline-start:1px dashed var(--sem-env-ink)}
+[data-feature="Goog-03"] .gp-date span{font-size:var(--gp-meta)}
+[data-feature="Goog-03"] .gp-date b{display:block;font:700 1.25em/1.5 var(--font-display);color:var(--sem-model-ink)}
+[data-feature="Goog-03"] .gp-date+.gp-date b{color:var(--sem-env-ink)}
+[data-feature="Goog-03"] .gp-diff{grid-column:1/-1;border-top:1px dashed var(--rule-strong);font-size:var(--gp-small);padding:5px}
+[data-feature="Goog-03"] :is(.gp-rule,.gp-gloss){
+  display:grid;grid-template-columns:minmax(0,6.2em) minmax(0,1fr);column-gap:12px;margin-block:16px
+}
+[data-feature="Goog-03"] :is(.gp-rule,.gp-gloss)>*{border-top:1px solid var(--rule-strong);padding-block:9px;margin:0}
+[data-feature="Goog-03"] .gp-audit{grid-template-columns:2.7em minmax(0,1fr)}
+[data-feature="Goog-03"] .gp-gloss dt{color:var(--ink);font-weight:650}
+[data-feature="Goog-03"] .gp-books i{display:block;color:var(--muted);font:italic .95em/1.55 var(--font-en)}
+[data-feature="Goog-03"] :is(.gp-prior,.gp-trail){margin-top:20px;padding-top:15px;border-top:3px double var(--rule-strong)}
+[data-feature="Goog-03"] :is(.gp-log,.gp-steps){padding:0;margin:10px 0;list-style:none;font-size:var(--gp-small)}
+[data-feature="Goog-03"] .gp-log li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 10px;position:relative;padding:5px 0}
+[data-feature="Goog-03"] .gp-log li>span:first-child{font-weight:600;color:var(--sem-env-ink)}
+[data-feature="Goog-03"] .gp-flag b{font-size:18px}
+[data-feature="Goog-03"] .gp-flag span{font-weight:500;color:var(--sem-env-ink)}
+[data-feature="Goog-03"] .gp-switch{margin-block:12px;border-block:1px solid var(--rule-strong);display:grid;align-items:center;grid-template-columns:5em minmax(0,1fr);gap:0 12px}
+[data-feature="Goog-03"] .gp-switch [aria-pressed=true]:before,
+[data-feature="Goog-03"] .gp-clock [aria-pressed=true]:before,
+[data-feature="Goog-03"] [data-gp^="call-"][aria-pressed=true]:before{content:"✓ "}
+[data-feature="Goog-03"] .gp-steps li{border-top:1px dashed var(--rule-strong);padding:9px 0}
+[data-feature="Goog-03"] .gp-steps li b{display:block;font-size:var(--gp-small);color:var(--sem-tool-ink)}
+[data-feature="Goog-03"] .gp-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-block:18px}
+[data-feature="Goog-03"] .gp-lane{padding-block:14px 4px;border-block:1px solid var(--sem-env-ink)}
+[data-feature="Goog-03"] .gp-lane .ft-actions button{font-size:var(--gp-meta);padding-inline:8px}
+[data-feature="Goog-03"] .gp-route{margin:18px calc(16.666% - 6px) 6px;display:grid;grid-template-columns:12px 1fr 12px 1fr 12px;align-items:center;color:var(--sem-context-ink)}
+[data-feature="Goog-03"] .gp-pin{box-sizing:border-box;inline-size:12px;block-size:12px;border:1.5px solid currentColor;border-radius:50%}
+[data-feature="Goog-03"] .gp-pin.gp-done{border-width:5px}
+[data-feature="Goog-03"] .gp-road{border-top:2px dashed var(--sem-env-line)}
+[data-feature="Goog-03"] .gp-road.gp-done{border-top:3px solid currentColor}
+[data-feature="Goog-03"] .gp-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-size:var(--gp-meta)}
+[data-feature="Goog-03"] .gp-banner{border-block:3px double var(--sem-env-ink);padding-block:14px;margin-block:16px;display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap}
+[data-feature="Goog-03"] .gp-banner svg{inline-size:clamp(68px,15cqi,110px);color:var(--sem-env-ink)}
+[data-feature="Goog-03"] .gp-banner span{display:block;font-size:var(--gp-small)}
+[data-feature="Goog-03"] .gp-banner b{font:700 1.18em/1.6 var(--font-display)}
+[data-feature="Goog-03"] .gp-tape{margin-block:14px}
+[data-feature="Goog-03"] button.gp-line{
+  width:100%;display:grid;grid-template-columns:3.6em minmax(0,1fr) 1.25em;
+  align-items:center;padding:10px 12px;gap:8px;border-radius:0
+}
+[data-feature="Goog-03"] button.gp-line+button.gp-line{margin-top:-1px}
+[data-feature="Goog-03"] button.gp-line:is(:hover,:focus-visible){position:relative;z-index:1}
+[data-feature="Goog-03"] .gp-line b{font-family:var(--font-mono);font-weight:550}
+[data-feature="Goog-03"] .gp-line em{display:block;color:var(--sem-model-ink);font-weight:650;font-style:normal}
+[data-feature="Goog-03"] .gp-line span:last-child{font:500 20px/1.4 var(--font-body)}
+[data-feature="Goog-03"] .gp-clock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+[data-feature="Goog-03"] .gp-clock button{text-align:center;font:500 15px/1.55 var(--font-mono);padding-inline:2px}
+@container(max-width:630px){
+  [data-feature="Goog-03"] .gp-lanes{grid-template-columns:1fr;gap:4px}
+  [data-feature="Goog-03"] .gp-lane+.gp-lane{border-top:0}
+  [data-feature="Goog-03"] button.gp-tag{flex-direction:column;text-align:center;gap:6px;padding:8px 6px}
+  [data-feature="Goog-03"] .gp-tag svg{width:90%;max-width:104px}
+  [data-feature="Goog-03"] .gp-tag span{border-inline:0;border-top:1px dashed var(--sem-env-ink);width:100%;padding:6px 0 0}
+  [data-feature="Goog-03"] .gp-clock{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container(max-width:460px){
+  [data-feature="Goog-03"] .gp-switch,
+  [data-feature="Goog-03"] .gp-gloss,
+  [data-feature="Goog-03"] .gp-rule:not(.gp-audit),
+  [data-feature="Goog-03"] .gp-log li{grid-template-columns:minmax(0,1fr);gap:0}
+  [data-feature="Goog-03"] :is(.gp-gloss dd,.gp-rule:not(.gp-audit) span){border:0;padding-top:0}
+  [data-feature="Goog-03"] .gp-switch{padding-top:12px}
+  [data-feature="Goog-03"] .gp-select select{width:100%}
+  [data-feature="Goog-03"] .gp-body button.gp-line{padding:8px;gap:6px}
+  [data-feature="Goog-03"] .gp-date b{font-size:17px}
+  [data-feature="Goog-03"] .gp-parcels{gap:8px}
+}
+@media(forced-colors:active){
+  [data-feature="Goog-03"] .gp-work button[aria-pressed=true]{outline:2px solid ButtonText;outline-offset:-4px}
+  [data-feature="Goog-03"] .gp-work button:focus-visible{outline:3px solid Highlight;outline-offset:2px}
+  [data-feature="Goog-03"] .gp-work svg{color:CanvasText}
+  [data-feature="Goog-03"] .gp-work svg path[fill]{fill:Canvas}
+  [data-feature="Goog-03"] .gp-work svg [stroke]{stroke:CanvasText}
+  [data-feature="Goog-03"] .gp-tag svg rect{fill:Canvas}
+}

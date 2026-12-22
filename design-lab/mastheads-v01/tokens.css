@@ -1,0 +1,91 @@
+/* Agent Study v0.2 · 方案 B。见项目视觉设计规范 §2。 */
+:root{
+  /* 字体体系 */
+  --font-display: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+  --font-en: "New York", "Iowan Old Style", Charter, Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 1. 中性层（全站不变，占视觉面积 ~82%） */
+  --surface: oklch(1 0 0);
+  --surface-subtle: oklch(0.975 0.006 260);
+  --ink: oklch(0.22 0.02 260);
+  --body: oklch(0.32 0.02 260);
+  --muted: oklch(0.50 0.02 260);
+  --rule: oklch(0.91 0.01 260);
+  --rule-strong: oklch(0.82 0.015 260);
+
+  /* 2. 品牌主色（全站唯一“可操作”色，不随专题或方案变化，~3%） */
+  --brand: oklch(0.48 0.16 264);
+  --brand-hover: oklch(0.40 0.15 264);
+  --brand-focus: oklch(0.70 0.12 264);
+  --brand-tint: oklch(0.955 0.022 264);
+
+  /* 3. 专题色调见下。*/
+  --t-h: 264;
+  --t-c: 0.12;
+  /* 4. 概念语义色（全站含义固定，仅用于图表与互动，~5%）
+        注：上下文色相由 180° 微调 -15° 至 165°，以与方案 B 工程色调 (190°) 拉开 25° 间距 */
+  --sem-model-fill: oklch(0.92 0.045 295);
+  --sem-model-ink: oklch(0.45 0.12 295);
+  --sem-model-line: oklch(0.54 0.12 295);
+  --sem-model-dark-fill: oklch(0.30 0.05 295);
+  --sem-model-dark-ink: oklch(0.78 0.12 295);
+
+  --sem-tool-fill: oklch(0.92 0.045 75);
+  --sem-tool-ink: oklch(0.45 0.12 75);
+  --sem-tool-line: oklch(0.54 0.12 75);
+  --sem-tool-dark-fill: oklch(0.30 0.05 75);
+  --sem-tool-dark-ink: oklch(0.78 0.12 75);
+
+  --sem-human-fill: oklch(0.92 0.045 15);
+  --sem-human-ink: oklch(0.45 0.12 15);
+  --sem-human-line: oklch(0.54 0.12 15);
+  --sem-human-dark-fill: oklch(0.30 0.05 15);
+  --sem-human-dark-ink: oklch(0.78 0.12 15);
+
+  --sem-context-fill: oklch(0.92 0.045 165);
+  --sem-context-ink: oklch(0.45 0.11 165);
+  --sem-context-line: oklch(0.54 0.11 165);
+  --sem-context-dark-fill: oklch(0.30 0.05 165);
+  --sem-context-dark-ink: oklch(0.78 0.11 165);
+
+  --sem-env-fill: oklch(0.93 0.015 250);
+  --sem-env-ink: oklch(0.45 0.03 250);
+  --sem-env-line: oklch(0.54 0.03 250);
+  --sem-env-dark-fill: oklch(0.28 0.025 250);
+  --sem-env-dark-ink: oklch(0.78 0.03 250);
+
+  /* 深色画布 */
+  --dark-canvas: oklch(0.22 0.03 260);
+  --dark-muted: oklch(0.74 0.02 260);
+  --dark-rule: oklch(0.34 0.03 260);
+
+  /* 版面尺度 */
+  --bar-h: 58px;
+  --page-max: 1120px;
+  --measure: 720px;
+  --radius-ctl: 8px;
+  --radius-plate: 14px;
+  --bar: var(--bar-h);
+  --text: 18px;
+}
+[data-area="map"]         { --t-h: 264; --t-c: 0.12; }
+[data-area="product"]     { --t-h:  45; --t-c: 0.11; }
+[data-area="engineering"] { --t-h: 190; --t-c: 0.07; }
+
+/* Resolve derived colours locally so nested topic links can change temperature. */
+:root, [data-area] {
+  --tone-ink: oklch(0.42 var(--t-c) var(--t-h));
+  --tone-mid: oklch(0.62 calc(var(--t-c) * 1.1) var(--t-h));
+  --tone-wash: oklch(0.965 0.018 var(--t-h));
+  --tone-line: oklch(0.86 calc(var(--t-c) * 0.35) var(--t-h));
+
+  --sec-1: oklch(0.42 calc(var(--t-c) * 1.2) calc(var(--t-h) - 20));
+  --sec-2: oklch(0.49 calc(var(--t-c) * 1.2) calc(var(--t-h) - 7));
+  --sec-3: oklch(0.56 calc(var(--t-c) * 1.2) calc(var(--t-h) + 7));
+  --sec-4: oklch(0.63 calc(var(--t-c) * 1.2) calc(var(--t-h) + 20));
+}
+@media (max-width:760px) {
+  :root { --bar-h: 96px; }
+}

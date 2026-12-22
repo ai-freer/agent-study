@@ -1,0 +1,132 @@
+/* 印样与留样。用明暗反转表现两种印法，文字也标注印法。 */
+[data-feature="Goog-08"] .g8-unit{
+  --g8-ink:var(--sem-human-ink);--g8-paper:var(--surface);
+  --g8-gap:clamp(12px,2.8cqi,22px);
+  font-size:clamp(16px,calc(var(--reading-size) * .9),21px);
+  font-variant-numeric:tabular-nums
+}
+[data-feature="Goog-08"] .g8-impressions,
+[data-feature="Goog-08"] .g8-parcel{
+  display:flex;gap:var(--g8-gap);align-items:center;margin:0;
+  padding:12px 16px;border-block:1px solid var(--rule-strong);
+  background:var(--surface)
+}
+[data-feature="Goog-08"] .g8-imprint{flex:0 1 136px;min-width:0;text-align:center}
+[data-feature="Goog-08"] .g8-imprint span{font-size:14px;color:var(--muted)}
+[data-feature="Goog-08"] .g8-print{
+  display:block;width:100%;height:auto;aspect-ratio:1;
+  --g8-block:var(--g8-paper);--g8-mark:var(--g8-ink)
+}
+[data-feature="Goog-08"] .g8-negative{--g8-block:var(--g8-ink);--g8-mark:var(--g8-paper)}
+[data-feature="Goog-08"] .g8-print .g8-field{fill:var(--g8-block);stroke:var(--g8-ink);stroke-width:4}
+[data-feature="Goog-08"] .g8-rim{fill:none;stroke:var(--g8-mark);stroke-width:2.8}
+[data-feature="Goog-08"] .g8-print text{
+  font:750 55px/1 var(--font-display);fill:var(--g8-mark);letter-spacing:0
+}
+[data-feature="Goog-08"] .g8-gap{fill:none;stroke:var(--g8-mark);stroke-width:2.5;stroke-dasharray:6 4}
+[data-feature="Goog-08"] :is(.g8-impressions,.g8-parcel) figcaption{
+  flex:1 1 205px;font-size:1em;line-height:1.62;color:var(--body);margin:0;min-width:0
+}
+[data-feature="Goog-08"] :is(.g8-impressions,.g8-parcel) figcaption span{
+  display:block;font-size:max(14px,.87em);color:var(--muted)
+}
+[data-feature="Goog-08"] .g8-impressions figcaption b{
+  display:block;font:700 1.24em/1.55 var(--font-display);margin:5px 0
+}
+[data-feature="Goog-08"] .g8-parcel .g8-print{flex:0 0 86px;max-width:86px}
+[data-feature="Goog-08"] .g8-turn,
+[data-feature="Goog-08"] .g8-setup,
+[data-feature="Goog-08"] .g8-reset{
+  display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between
+}
+[data-feature="Goog-08"] .g8-turn{
+  font-size:max(.9em,14px);margin:12px 0;
+  border-left:3px solid var(--sem-model-line);padding-left:10px
+}
+[data-feature="Goog-08"] .g8-turn b{color:var(--sem-model-ink)}
+[data-feature="Goog-08"] .g8-setup{padding:12px 0;border-block:1px solid var(--rule-strong)}
+[data-feature="Goog-08"] .g8-setup>span{font-weight:600}
+[data-feature="Goog-08"] .g8-reset{border-top:1px solid var(--rule);margin:14px 0 0;padding-top:6px}
+[data-feature="Goog-08"] .g8-reset button{margin:0}
+[data-feature="Goog-08"] .g8-note{
+  border-inline-start:3px solid var(--sem-context-line);
+  background:var(--surface);padding:12px 15px;margin:16px 0
+}
+[data-feature="Goog-08"] .g8-note strong{display:block;margin-bottom:4px;color:var(--sem-context-ink)}
+[data-feature="Goog-08"] .g8-note strong:focus-visible{
+  outline:2px solid var(--brand-focus);outline-offset:3px
+}
+[data-feature="Goog-08"] .g8-actions{gap:9px;margin:12px 0;align-items:stretch}
+[data-feature="Goog-08"] .g8-command{font:600 15px/1.45 var(--font-mono);text-align:center}
+[data-feature="Goog-08"] .g8-prompt{font-weight:600;margin:15px 0 8px}
+[data-feature="Goog-08"] .g8-script{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+[data-feature="Goog-08"] .g8-script button{
+  display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 11px;align-items:baseline;
+  padding:11px 12px;line-height:1.62;font-size:max(.93em,15px);text-align:left
+}
+[data-feature="Goog-08"] .g8-script button span:first-child{font-weight:650}
+[data-feature="Goog-08"] .g8-mode-row{margin-block:18px 8px}
+[data-feature="Goog-08"] .g8-mode-row .g8-actions{margin-top:9px}
+[data-feature="Goog-08"] .g8-field-row{
+  display:grid;grid-template-columns:minmax(0,1fr);margin-top:15px;gap:6px
+}
+[data-feature="Goog-08"] .g8-field-row span{color:var(--ink);font-weight:600}
+[data-feature="Goog-08"] .g8-field-row select{width:100%;font-size:16px;padding-inline:9px}
+[data-feature="Goog-08"] .g8-change{margin:10px 0 15px;padding-inline-start:10px;border-left:2px solid var(--rule-strong)}
+[data-feature="Goog-08"] .g8-count,
+[data-feature="Goog-08"] .g8-log{
+  color:var(--muted);font-size:max(.9em,14px);line-height:1.65;margin-block:8px
+}
+[data-feature="Goog-08"] .g8-log li{padding:6px 0;border-bottom:1px solid var(--rule)}
+[data-feature="Goog-08"] .g8-log li:last-child{border-bottom:0}
+[data-feature="Goog-08"] .g8-unit summary{
+  min-height:42px;padding-block:9px;color:var(--brand);font-size:max(.95em,15px);font-weight:600
+}
+[data-feature="Goog-08"] .g8-arrivals{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g8-gap);margin-block:15px
+}
+[data-feature="Goog-08"] .g8-arrivals>div{
+  display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+  border-top:2px solid var(--sem-tool-line);padding-top:8px
+}
+[data-feature="Goog-08"] .g8-arrivals>div b{color:var(--sem-tool-ink)}
+[data-feature="Goog-08"] .g8-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[data-feature="Goog-08"] .g8-definitions{
+  display:grid;grid-template-columns:minmax(100px,26%) minmax(0,1fr);gap:0 var(--g8-gap,16px);
+  margin:23px 0;border-bottom:1px solid var(--rule)
+}
+[data-feature="Goog-08"] .g8-definitions :is(dt,dd){margin:0;padding:13px 0;border-top:1px solid var(--rule)}
+[data-feature="Goog-08"] .g8-definitions dt{
+  font:600 .94em/1.76 var(--font-mono);color:var(--ink);overflow-wrap:normal
+}
+[data-feature="Goog-08"] .g8-ways dt{font-family:var(--font-body);overflow-wrap:anywhere}
+[data-feature="Goog-08"] .g8-sources{display:flex;flex-wrap:wrap;gap:6px 18px}
+@container (max-width:575px){
+  [data-feature="Goog-08"] .g8-impressions{padding:11px 9px;flex-wrap:wrap;gap:8px 4%;justify-content:center}
+  [data-feature="Goog-08"] .g8-imprint{flex:0 1 min(47%,127px)}
+  [data-feature="Goog-08"] .g8-impressions figcaption{flex:1 1 145px}
+  [data-feature="Goog-08"] .g8-impressions:has(.g8-imprint + .g8-imprint) figcaption{flex:1 1 100%}
+  [data-feature="Goog-08"] .g8-definitions{display:block}
+  [data-feature="Goog-08"] .g8-definitions dt{padding:10px 0 0}
+  [data-feature="Goog-08"] .g8-definitions dd{border-top:0;padding:3px 0 12px}
+  [data-feature="Goog-08"] .g8-script button{grid-template-columns:minmax(0,1fr)}
+  [data-feature="Goog-08"] .g8-actions button{padding-inline:10px}
+}
+@container(max-width:365px){
+  [data-feature="Goog-08"] .g8-impressions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+  [data-feature="Goog-08"] .g8-impressions:has(.g8-imprint + .g8-imprint){grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-feature="Goog-08"] .g8-imprint + .g8-imprint + figcaption{grid-column:1/-1}
+  [data-feature="Goog-08"] .g8-impressions figcaption b{font-size:1.08em}
+  [data-feature="Goog-08"] .g8-parcel{padding:10px;gap:10px}
+  [data-feature="Goog-08"] .g8-parcel .g8-print{max-width:64px;flex-basis:64px}
+  [data-feature="Goog-08"] .g8-arrivals{grid-template-columns:minmax(0,1fr)}
+  [data-feature="Goog-08"] .g8-command{font-size:14px}
+  [data-feature="Goog-08"] .g8-actions{gap:7px}
+  [data-feature="Goog-08"] .g8-actions button{padding-inline:8px}
+}
+@media(forced-colors:active){
+  [data-feature="Goog-08"] .g8-print{forced-color-adjust:none;--g8-ink:CanvasText;--g8-paper:Canvas}
+  [data-feature="Goog-08"] .g8-unit [aria-pressed="true"]{outline:3px double Highlight;outline-offset:-5px}
+  [data-feature="Goog-08"] .g8-unit [aria-pressed="true"]:focus-visible{outline:3px solid Highlight;outline-offset:2px;border:3px double ButtonText}
+  [data-feature="Goog-08"] .g8-unit button:disabled{color:GrayText}
+}

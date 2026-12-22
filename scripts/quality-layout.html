@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>精读质量总表 · Agent Study</title>
+<link rel="icon" href="../site/mark.svg">
+<script src="../site/appearance.js"></script>
+<link rel="stylesheet" href="../site/tokens.css">
+<link rel="stylesheet" href="../site/appearance.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--body);font:15px/1.7 var(--font-body);overflow-wrap:anywhere}
+main{width:min(94%,1180px);margin:auto;padding-bottom:60px}
+header,footer,.summary,.controls{display:flex;gap:10px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer{padding:22px 0;font-size:14px;border-bottom:1px solid var(--rule)}
+header strong{font-size:19px;display:flex;align-items:center;gap:9px}
+header img{width:27px}
+header nav,.resources{display:flex;gap:10px 18px;flex-wrap:wrap}
+header nav{order:1;flex:1 1 535px}
+.mast .actions{order:2;margin-left:auto}
+.appearance button{display:flex;align-items:center;justify-content:center;border:0;padding:0}
+.appearance button svg{flex:none}
+@media(max-width:850px){header nav{order:3;flex-basis:100%}}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+h1,b,strong{color:var(--ink)}
+h1{margin:26px 0 8px;font:900 clamp(28px,3.4vw,40px)/1.35 var(--font-display)}
+p{margin:5px 0 12px}
+.summary{margin:18px 0;align-items:baseline;justify-content:flex-start;gap:10px 24px}
+.summary b{font:600 20px/1.4 var(--font-mono);margin-right:6px}
+small,.muted{color:var(--muted);font-size:14px}
+button,select,input{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--rule-strong);cursor:pointer;min-height:40px;border-radius:var(--radius-ctl);padding:6px 12px}
+input{cursor:text;flex:1;min-width:180px}
+button:hover,select:hover{color:var(--brand);border-color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand-focus);outline-offset:2px}
+button[aria-pressed=true]{background:var(--brand-tint);border-color:var(--brand);color:var(--brand);font-weight:600}
+.controls{justify-content:flex-start;gap:9px;margin:21px 0 12px}
+#list{margin-top:15px;border-top:1px solid var(--rule-strong)}
+.review-row{display:grid;grid-template-columns:minmax(0,1fr) 214px 155px 115px;align-items:center;gap:12px;border-bottom:1px solid var(--rule);padding:13px 2px 13px 8px}
+.review-row.expanded{background:var(--surface-subtle);border-bottom:none}
+.head{font-size:13px;color:var(--muted);background:var(--surface-subtle)}
+.name small{display:block;font-size:13px;color:var(--tone-ink);font-weight:550}
+.name a{color:var(--ink);font-size:16px;font-weight:600;line-height:1.6}
+.name a:hover{color:var(--brand)}
+.rating{display:flex;gap:5px}
+.rating span{font-size:13px;font-variant-numeric:tabular-nums;text-align:center;width:26px;display:inline-block;background:var(--surface-subtle);color:var(--muted);border-radius:4px;padding:2px 0}
+.head .rating span{padding:0;line-height:1.35}
+.rating .two{background:var(--sem-context-fill);color:var(--sem-context-ink);font-weight:600}
+.rating .one{background:var(--sem-tool-fill);color:var(--sem-tool-ink)}
+.rating .zero{background:var(--sem-human-fill);color:var(--sem-human-ink)}
+.status{font-size:14px}
+.old{text-align:left;line-height:1.45;font-size:13px}
+.record{padding:0 22px 20px;background:var(--surface-subtle);border-bottom:1px solid var(--rule)}
+.record p{max-width:56em}
+.record b{font-weight:600}
+.record .muted{font-size:13px;margin:5px 0}
+.record>div{padding-top:13px;max-width:67em}
+[hidden]{display:none!important}
+footer{border-bottom:0}
+@media(max-width:820px){
+ .head{display:none}
+ .review-row{grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:14px 4px}
+ .name{grid-column:1/-1}
+ .old{grid-column:2;grid-row:2/4}
+ .rating span{width:24px}
+ .status{grid-column:1;font-size:13px}
+ .record{padding:2px 8px 16px}
+ .controls>*{max-width:100%}
+}
+@media(max-width:450px){
+ .controls{font-size:14px}
+ .controls input{flex-basis:100%}
+ .rating{gap:3px}
+ .rating span{width:22px}
+ .old{font-size:12px;padding-inline:6px}
+ .status{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="mast"><strong class="brand"><img src="../site/mark.svg" alt=""> Agent Study</strong><nav><a href="../site/index.html#selection">打开试点六篇 ↗</a><a href="reviews/AGY-改动复审.md">试点改动复审</a><a href="reviews/README.md">整页内审与实测范围</a><a href="../Agent-Study-互动精读创作与验收规范.md">创作与验收规范</a></nav><div class="actions"></div></header>
+<h1>互动精读质量总表</h1>
+<p class="muted">七项分数来自整页 AI 内审，每项 2 分。横线表示尚未验收。AGY 改动复审、真人试读另列，展开可查版本与依据。</p>
+<div class="summary" id="totals"></div>
+<div class="controls">
+<button type="button" id="pilot" aria-pressed="false">首轮六篇</button>
+<select id="batch" aria-label="按创作批次"><option value="">全部批次</option></select>
+<select id="area" aria-label="按主线或厂商"><option value="">全部主线与厂商</option></select>
+<select id="state" aria-label="按验收状态"><option value="">全部状态</option></select>
+<select id="opinion" aria-label="按旧评审筛选"><option value="">全部旧评审</option><option value="template">两组都判套壳</option><option value="issue">两组都指出互动缺口</option><option value="split">互动达标意见相左</option><option value="strong">旧评审三项都达标</option></select>
+<input type="search" id="q" placeholder="编号、标题、学习问题" aria-label="搜索"><button type="button" id="clear">重置</button>
+</div>
+<small id="count" role="status"></small>
+<div id="list"></div>
+<footer><span>旧评分按内容、互动、粒度排列，仅对应 2026-12-21 的改版前快照。</span><a href="#">回到顶部 ↑</a></footer>
+</main>
+<script type="application/json" id="records">__LEDGER__</script>
+<script>
+const $=id=>document.getElementById(id)
+const labels=['内容','研究','教学','互动','粒度','视觉','迁移']
+const data=JSON.parse($('records').textContent)
+const make=(tag,txt='',cls='')=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}
+const link=(txt,url)=>{const a=make('a',txt);a.href=url;return a}
+const count=test=>data.filter(test).length
+const states=[...new Set(['内部通过','待盲审','待复评',...data.map(r=>r.state)])]
+for(const [name,n,state] of [['阅读页面',data.length],...states.map(s=>[s,count(r=>r.state===s),s]),['真人试读',count(r=>r.reader==='已试读')]]){
+ const el=make('span');if(state)el.dataset.state=state
+ el.append(make('b',n),name);$('totals').append(el)
+}
+for(const field of ['area','state'])for(const item of new Set(data.map(r=>r[field])))$(field).append(new Option(item,item))
+for(const [batch,label] of [...new Map(data.map(r=>[r.batch,r.batchLabel]))].sort(([a],[b])=>a-b))$('batch').append(new Option(batch+' · '+label,batch))
+function rating(scores,head=false){
+ const box=make('div','','rating')
+ labels.forEach((l,i)=>{
+  const v=scores?.[i],t=make('span',head?l:String(v??'—'),['zero','one','two'][v]||'')
+  if(!head){t.title=l+' '+(v??'未评分');t.setAttribute('aria-label',t.title)}
+  box.append(t)
+ })
+ return box
+}
+function build(r){
+ const box=make('div'),row=make('div','','review-row'),name=make('div','','name')
+ name.dataset.area=r.tone
+ name.append(make('small',r.id+'　'+r.area),link(r.title,'../site/index.html'+r.href))
+ const archivedGrade=r.batch===1&&r.changeReview
+ const separateChange=r.changeReview&&r.changeReview.report!==r.blindReview?.report
+ const vote=r.blindReview
+ const voteLabel=vote&&vote.revision!==r.revision?'上一版盲审':r.changeReview&&vote&&!separateChange?'AGY 整页复审':'AGY 盲审'
+ const status=make('div',r.state+(r.scores?'　'+(archivedGrade?'原内审 ':'')+r.scores.reduce((a,b)=>a+b,0)+'/14':''),'status')
+ if(separateChange)status.append(make('div','AGY 改动复审 · '+r.changeReview.decision,'muted'))
+ if(vote)status.append(make('div',voteLabel+' · '+vote.decision,'muted'))
+ const show=make('button','展开记录 ＋','old')
+ show.setAttribute('aria-expanded','false');show.setAttribute('aria-controls','review-'+r.id)
+ const content=make('div','','record');content.hidden=true;content.id='review-'+r.id
+ const copy=make('div');copy.append(make('b','学习目标'),make('p',r.objective))
+ if(r.followup)copy.append(make('p','下次复核　'+r.followup))
+ if(r.firstReview){
+  const {scores,veto,by}=r.firstReview
+  const reason=['原文事实','误导判断','可静态替代'].filter((_,i)=>veto[i]).join('、')
+  copy.append(make('p','初评 '+scores.reduce((a,b)=>a+b,0)+'/14　'+scores.map((n,i)=>labels[i]+' '+n).join('　')+(reason?'　否决原因 · '+reason:'')+'　·　'+by))
+ }
+ if(r.scores)copy.append(make('p','整页内审复评 '+r.scores.reduce((a,b)=>a+b,0)+'/14　'+r.scores.map((n,i)=>labels[i]+' '+n).join('　')+(archivedGrade?'　·　改前版本 '+r.changeReview.from:'')))
+ if(separateChange)copy.append(make('p','AGY 改动复审 · '+r.changeReview.decision+'　'+r.changeReview.date+'　'+r.changeReview.scope+(archivedGrade?'':'　·　改前版本 '+r.changeReview.from)))
+ else if(r.changeReview)copy.append(make('p','复核范围　'+r.changeReview.scope+'　·　改前版本 '+r.changeReview.from))
+ if(r.integration)copy.append(make('p','共享接入复检　'+r.integration.date+' · '+r.integration.revision,'muted'))
+ if(vote)copy.append(make('p',voteLabel+' · '+vote.decision+'　'+vote.date+'　送审版本 '+vote.revision+'　'+vote.note))
+ if(r.reviewers)copy.append(make('p','主创 '+r.author+'　·　交叉复核 '+r.reviewers.join('、')+'　·　AI 盲读 '+r.blindReader+'　·　整页内审 '+r.verified,'muted'))
+ copy.append(make('p','材料版本 '+r.version+(r.revision?'　·　验证版本 '+r.revision:''),'muted'))
+ copy.append(make('p','真人试读 '+r.reader+'　·　用户 '+r.ownerReview+'　·　计划复读 '+r.next,'muted'))
+ const resources=make('div','','resources')
+ resources.append(link('研究底本 ↗','../'+r.material))
+ if(r.brief)resources.append(link('教学分镜 ↗','briefs/'+r.id+'.md'))
+ if(r.review)resources.append(link('验收与返工 ↗','reviews/'+r.id+'.md'))
+ if(separateChange)resources.append(link('AGY 改动复审 ↗',r.changeReview.report))
+ if(vote)resources.append(link(voteLabel+'回执 ↗',vote.report))
+ if(r.integration)resources.append(link('共享接入复检 ↗',r.integration.report))
+ const history=make('div');history.append(make('b','改版前的 AGY 评审'))
+ for(const [idx,[scores,kind,reason]] of r.baseline.entries()){
+  history.append(make('p',(idx?'独立复核':'原生分审')+'　'+scores.join(' / ')+'　'+kind+'　'+reason))
+ }
+ if(r.check)history.append(make('p','当时复查　'+r.check,'muted'))
+ content.append(copy,resources,history)
+ show.addEventListener('click',()=>{
+  content.hidden=!content.hidden
+  row.classList.toggle('expanded',!content.hidden);show.textContent=content.hidden?'展开记录 ＋':'收起记录 −'
+  show.setAttribute('aria-expanded',String(!content.hidden))
+ })
+ row.append(name,rating(r.scores),status,show)
+ box.append(row,content)
+ return box
+}
+const nodes=data.map(build)
+const head=make('div','','review-row head')
+head.append(make('span','标题'),rating(null,true),make('span','验收状态'),make('span','依据与历史'))
+function render(){
+ const q=$('q').value.trim().toLowerCase(),pilot=$('pilot').getAttribute('aria-pressed')==='true'
+ const records=nodes.filter((_,i)=>{
+  const r=data[i]
+  if($('batch').value&&$('batch').value!==String(r.batch))return false
+  if(pilot&&r.batch!==1||$('area').value&&$('area').value!==r.area||$('state').value&&$('state').value!==r.state)return false
+  if(q&&![r.id,r.title,r.objective].join(' ').toLowerCase().includes(q))return false
+  const b=r.baseline
+  return !({template:!b.every(v=>v[1]==='套壳'),issue:!b.every(v=>v[0][1]<2),split:(b[0][0][1]===2)===(b[1][0][1]===2),strong:!b.every(v=>v[0].every(n=>n===2))})[$('opinion').value]
+ })
+ $('list').replaceChildren(head,...records)
+ $('count').textContent='显示 '+records.length+' / '+data.length+' 页　·　点标题试读，展开记录看分镜、评审和对应材料。'
+ if(!records.length)$('list').append(make('p','没有匹配的页面。重置后可重新筛选。'))
+}
+$('pilot').onclick=()=>{$('batch').value='';$('pilot').setAttribute('aria-pressed',String($('pilot').getAttribute('aria-pressed')!=='true'));render()}
+$('batch').onchange=()=>{$('pilot').setAttribute('aria-pressed','false');render()}
+$('q').oninput=render
+for(const id of ['area','state','opinion'])$(id).onchange=render
+$('clear').onclick=()=>{for(const id of ['q','area','state','opinion','batch'])$(id).value='';$('pilot').setAttribute('aria-pressed','false');render()}
+render()
+</script>
+</body></html>

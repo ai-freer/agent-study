@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Study · 品牌标识候选 v0.3</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:40px 24px 64px;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#2d333d;background:#ffffff}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font:900 32px/1.25 "Songti SC","Noto Serif SC",serif;color:#151b24;margin:0 0 8px}
+.sub{color:#5d646f;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid #dde1e8;border-radius:14px;padding:22px;background:#fff}
+.card.rec{border-color:#2d56b6;box-shadow:0 0 0 1px #2d56b6}
+.card h2{font:700 20px/1.35 "Songti SC","Noto Serif SC",serif;color:#151b24;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.tag{font:600 12px/1.4 sans-serif;color:#2d56b6;background:#e9f0ff;padding:2px 9px;border-radius:99px}
+.tag.old{color:#5d646f;background:#f4f7fb}
+.card p{color:#5d646f;font-size:14px;margin:6px 0 18px}
+.sizes{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:18px;background:#f4f7fb;border-radius:10px;margin-bottom:14px}
+.sz{display:flex;flex-direction:column;align-items:center;gap:8px;font:12px/1 ui-monospace,monospace;color:#5d646f}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tabbar{border-radius:8px;padding:9px 12px;display:flex;align-items:center;gap:8px;font-size:12.5px}
+.tabbar.light{background:#e8ecf2;color:#151b24}
+.tabbar.dark{background:#1c2128;color:#e6ebf2}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 8px;border-radius:7px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.light .pill{background:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.dark .pill{background:#2a313c}
+.brand-row{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 14px;border:1px solid #dde1e8;border-radius:8px;font:660 20px/1.15 sans-serif;letter-spacing:-.04em;color:#151b24}
+.brand-row.dark{background:#13171d;border-color:#2c3543;color:#edf2f8}
+.notes{margin-top:32px;padding:20px 24px;background:#f4f7fb;border-radius:12px;font-size:14px}
+.notes h3{margin:0 0 8px;color:#151b24;font-size:16px}
+.notes ul{margin:0;padding-left:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Agent Study · 品牌标识候选 v0.3</h1>
+<p class="sub">全部采用 hex 色值（不使用 oklch），对比现标与三款新方案在 16 / 32 / 64 / 180px 及浅深浏览器标签栏下的表现。</p>
+<div class="grid" id="grid"></div>
+<div class="notes">
+<h3>设计评估与推荐</h3>
+<ul>
+<li><strong>现标（三层菱形）</strong>：等同于通用 Layers 图标（Lucide / Feather / Buffer），与 Agent 循环或学习主题无语义关联；16px 下三条细层容易粘连；原 SVG 使用 <code>oklch()</code>，部分旧环境与图标转换器兼容性差。</li>
+<li><strong>候选 A「回环」（推荐）</strong>：圆角蓝底块 + 开口顺时针圆弧箭头 + 圆心实点，直接对应「读上下文 → 调工具 → 反馈修正」；16px 仍能辨认轮廓、方向与中心点，深色 favicon 切换为 <code>#789de9</code> 底与 <code>#13171d</code> 图形。</li>
+<li><strong>候选 B「三节点环」</strong>：去底块，表达「三环节」清楚，但 16px 在复杂网页标题栏或书签栏中对比面积偏弱。</li>
+<li><strong>候选 C「书页回环」</strong>：兼顾「杂志/学习」与「循环」语义，但 16px 下折线偏密，适合 32px 以上。</li>
+</ul>
+</div>
+</div>
+<script>
+const marks = [
+ {
+  name:'现标 · 三层菱形', tag:'v0.2 存档', old:true,
+  desc:'通用 layers 叠层图形，16px 下中层与底层间隙极窄，原文件使用 oklch 填色。',
+  light:`<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" fill="#2d56b6"><path d="M1 10 20 1 39 10 20 19Z"/><path d="M1 15 20 24 39 15V22L20 31 1 22Z"/><path d="M1 26 20 35 39 26V31L20 40 1 31Z"/></svg>`,
+  dark:`<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" fill="#789de9"><path d="M1 10 20 1 39 10 20 19Z"/><path d="M1 15 20 24 39 15V22L20 31 1 22Z"/><path d="M1 26 20 35 39 26V31L20 40 1 31Z"/></svg>`
+ },
+ {
+  name:'候选 A · 回环', tag:'推荐', rec:true,
+  desc:'32 网格品牌蓝圆角方块，白色开口圆弧配顺时针箭头与圆心点，呼应首页三条学习线索与闭环反馈。',
+  light:`<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="7.5" fill="#2d56b6"/><path d="M23.8 13.47A8.2 8.2 0 1 1 16.29 7.8" fill="none" stroke="#ffffff" stroke-width="2.65" stroke-linecap="round"/><path d="M20.39 7.94L15.9 10.8L16.1 4.8Z" fill="#ffffff" stroke="#ffffff" stroke-width=".9" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.7" fill="#ffffff"/></svg>`,
+  dark:`<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="7.5" fill="#789de9"/><path d="M23.8 13.47A8.2 8.2 0 1 1 16.29 7.8" fill="none" stroke="#13171d" stroke-width="2.65" stroke-linecap="round"/><path d="M20.39 7.94L15.9 10.8L16.1 4.8Z" fill="#13171d" stroke="#13171d" stroke-width=".9" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.7" fill="#13171d"/></svg>`
+ },
+ {
+  name:'候选 B · 三节点环', tag:'备选',
+  desc:'无底块圆环，12 / 4 / 8 点钟三枚节点（顶部实心），象征上下文、工具与反馈三站协同。',
+  light:`<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="10.5" fill="none" stroke="#2d56b6" stroke-width="2.5"/><circle cx="16" cy="5.5" r="3.4" fill="#2d56b6"/><circle cx="25.09" cy="21.25" r="3.2" fill="#ffffff" stroke="#2d56b6" stroke-width="2.3"/><circle cx="6.91" cy="21.25" r="3.2" fill="#ffffff" stroke="#2d56b6" stroke-width="2.3"/></svg>`,
+  dark:`<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="10.5" fill="none" stroke="#789de9" stroke-width="2.5"/><circle cx="16" cy="5.5" r="3.4" fill="#789de9"/><circle cx="25.09" cy="21.25" r="3.2" fill="#13171d" stroke="#789de9" stroke-width="2.3"/><circle cx="6.91" cy="21.25" r="3.2" fill="#13171d" stroke="#789de9" stroke-width="2.3"/></svg>`
+ },
+ {
+  name:'候选 C · 书页回环', tag:'备选',
+  desc:'打开的书本脊线与内页，右页向上卷折成回环箭头，兼顾研究杂志与循环修正。',
+  light:`<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M5 10.5C9 9.5 13 10.5 16 12.5V26C13 24 9 23 5 24Z" fill="none" stroke="#2d56b6" stroke-width="2.3" stroke-linejoin="round"/><path d="M16 12.5C19 10.5 23 9.5 27 10.5V24C23 23 19 24 16 26" fill="none" stroke="#2d56b6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.5 9.8C23.5 5.4 18.2 3.8 13.6 5.6C11.4 6.5 9.9 8.2 9.4 9.7" fill="none" stroke="#2d56b6" stroke-width="2.2" stroke-linecap="round"/><path d="M7.6 7.5L9.1 10.3L12.1 9.1" fill="none" stroke="#2d56b6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  dark:`<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M5 10.5C9 9.5 13 10.5 16 12.5V26C13 24 9 23 5 24Z" fill="none" stroke="#789de9" stroke-width="2.3" stroke-linejoin="round"/><path d="M16 12.5C19 10.5 23 9.5 27 10.5V24C23 23 19 24 16 26" fill="none" stroke="#789de9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.5 9.8C23.5 5.4 18.2 3.8 13.6 5.6C11.4 6.5 9.9 8.2 9.4 9.7" fill="none" stroke="#789de9" stroke-width="2.2" stroke-linecap="round"/><path d="M7.6 7.5L9.1 10.3L12.1 9.1" fill="none" stroke="#789de9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+ }
+];
+const sized=(svg,px)=>svg.replace('<svg ',`<svg width="${px}" height="${px}" `);
+document.getElementById('grid').innerHTML=marks.map(m=>`
+<div class="card ${m.rec?'rec':''}">
+  <h2>${m.name} <span class="tag ${m.old?'old':''}">${m.tag}</span></h2>
+  <p>${m.desc}</p>
+  <div class="sizes">${[16,32,64,180].map(s=>`<div class="sz">${sized(m.light,s)}<span>${s}px</span></div>`).join('')}</div>
+  <div class="tabs">
+    <div class="tabbar light"><div class="pill">${sized(m.light,16)}<span>Agent Study</span></div></div>
+    <div class="tabbar dark"><div class="pill">${sized(m.dark,16)}<span>Agent Study</span></div></div>
+  </div>
+  <div class="tabs" style="margin-top:10px">
+    <div class="brand-row">${sized(m.light,28)}<span>Agent Study</span></div>
+    <div class="brand-row dark">${sized(m.dark,28)}<span>Agent Study</span></div>
+  </div>
+</div>`).join('');
+</script>
+</body>
+</html>

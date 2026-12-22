@@ -1,0 +1,197 @@
+[
+  "[data-rl=\"say-in\"]",
+  "[data-rl=\"late-bin\"]",
+  "[data-rl=\"say-late\"]",
+  "[data-rl=\"say-open\"]",
+  "[data-rl=\"repair\"]",
+  "[data-rl=\"say-late\"]",
+  "[data-rl=\"desk-undo\"]",
+  "[data-rl=\"desk-undo\"]",
+  "[data-rl=\"desk-reset\"]",
+  "[data-rl=\"say-open\"]",
+  "[data-rl=\"repair\"]",
+  "[data-rl=\"say-late\"]",
+  [
+    "[name=\"rl-route\"]",
+    "after"
+  ],
+  "[data-rl=\"say-late\"]",
+  [
+    "[name=\"rl-clock-route\"]",
+    "all"
+  ],
+  "[data-rl=\"clk-say-in\"]",
+  "[data-rl=\"clk-say-late\"]",
+  "[data-rl=\"wait-0\"]",
+  "[data-rl=\"wait-1\"]",
+  "[data-rl=\"clk-say-late\"]",
+  "[data-rl=\"wait-0\"]",
+  "[data-rl=\"wait-1\"]",
+  "[data-rl=\"wait-3\"]",
+  "[data-rl=\"clk-say-late\"]",
+  "[data-rl=\"wait-3\"]",
+  [
+    "[name=\"rl-merge\"]",
+    "63"
+  ],
+  "[data-rl=\"clk-say-late\"]",
+  [
+    "[name=\"rl-merge\"]",
+    "90"
+  ],
+  "[data-rl=\"clk-say-late\"]",
+  [
+    "[name=\"rl-clock-route\"]",
+    "line"
+  ],
+  [
+    "[name=\"rl-merge\"]",
+    "0"
+  ],
+  "[data-rl=\"clk-say-late\"]",
+  "[data-rl=\"clk-desk-undo\"]",
+  "[data-rl=\"clk-desk-reset\"]",
+  "[data-rl-fold=\"batch\"] > summary",
+  "[data-rl-fold=\"batch\"] > summary",
+  "[data-rl-fold=\"quote\"] > summary",
+  "[data-rl-fold=\"quote\"] > summary",
+  "[data-rl-fold=\"source-slips\"] > summary",
+  "[data-rl-fold=\"source-slips\"] > summary",
+  "[data-rl=\"predict-clean\"]",
+  "[data-rl-fold=\"P18\"] > summary",
+  "[data-rl-fold=\"P20\"] > summary",
+  "[data-rl=\"choose-again\"]",
+  [
+    "[name=\"rl-plan0\"]",
+    "none"
+  ],
+  "[data-rl=\"predict-cost\"]",
+  "[data-rl-fold=\"P19\"] > summary",
+  "[data-rl-fold=\"P20\"] > summary",
+  [
+    "[name=\"rl-plan0\"]",
+    "each"
+  ],
+  [
+    "[name=\"rl-model0\"]",
+    "b"
+  ],
+  "[data-rl=\"predict-drop\"]",
+  [
+    "[name=\"rl-plan1\"]",
+    "flag"
+  ],
+  "[data-rl=\"predict-clean\"]",
+  "[data-rl-fold=\"P20\"] > summary",
+  "[data-rl=\"take\"]",
+  "[data-rl=\"verify\"]",
+  [
+    "[name=\"rl-source\"]",
+    "mixed"
+  ],
+  [
+    "[name=\"rl-start\"]",
+    "799"
+  ],
+  "[data-rl=\"verify\"]",
+  [
+    "[name=\"rl-source\"]",
+    "fixed"
+  ],
+  "[data-rl=\"verify\"]",
+  "[data-rl=\"re-undo\"]",
+  "[data-rl=\"verify\"]",
+  "[data-rl=\"return-pair\"]",
+  [
+    "[name=\"rl-plan1\"]",
+    "end"
+  ],
+  "[data-rl=\"predict-clean\"]",
+  "[data-rl-fold=\"P20\"] > summary",
+  "[data-rl=\"take\"]",
+  "[data-rl=\"verify\"]",
+  [
+    "[name=\"rl-long\"]",
+    "2001"
+  ],
+  "[data-rl=\"verify\"]",
+  [
+    "[name=\"rl-start\"]",
+    "800"
+  ],
+  [
+    "[name=\"rl-long\"]",
+    "2000"
+  ],
+  "[data-rl=\"verify\"]",
+  [
+    "[name=\"rl-start\"]",
+    "799"
+  ],
+  "[data-rl=\"verify\"]",
+  "[data-rl=\"re-reset\"]",
+  "[data-rl=\"re-undo\"]",
+  "[data-rl-fold=\"handover\"] > summary",
+  "[data-rl-fold=\"handover\"] > summary",
+  "[data-rl-fold=\"support\"] > summary",
+  "[data-rl-fold=\"support\"] > summary",
+  "[data-rl=\"lab-reset\"]",
+  "[data-rl=\"rain-grade\"]",
+  "[data-rl=\"keep-0\"]",
+  "[data-rl=\"keep-1\"]",
+  "[data-rl=\"keep-2\"]",
+  "[data-rl=\"keep-3\"]",
+  [
+    "[name=\"rl-verdict\"]",
+    "use"
+  ],
+  [
+    "[name=\"rl-switchAt\"]",
+    "16"
+  ],
+  "[data-rl=\"rain-grade\"]",
+  "[data-rl=\"keep-2\"]",
+  [
+    "[name=\"rl-verdict\"]",
+    "stay"
+  ],
+  "[data-rl=\"rain-grade\"]",
+  [
+    "[name=\"rl-verdict\"]",
+    "use"
+  ],
+  [
+    "[name=\"rl-switchAt\"]",
+    "15"
+  ],
+  "[data-rl=\"rain-grade\"]",
+  [
+    "[name=\"rl-switchAt\"]",
+    "16"
+  ],
+  "[data-rl=\"rain-grade\"]",
+  "[data-rl=\"correct-rain\"]",
+  "[data-rl=\"rain-undo\"]",
+  "[data-rl=\"correct-rain\"]",
+  [
+    "[name=\"rl-verdict\"]",
+    "use"
+  ],
+  [
+    "[name=\"rl-switchAt\"]",
+    "8"
+  ],
+  "[data-rl=\"rain-grade\"]",
+  "[data-rl=\"keep-3\"]",
+  [
+    "[name=\"rl-verdict\"]",
+    "stay"
+  ],
+  "[data-rl=\"rain-grade\"]",
+  [
+    "[name=\"rl-switchAt\"]",
+    "7"
+  ],
+  "[data-rl=\"rain-grade\"]",
+  "[data-rl=\"rain-reset\"]"
+]

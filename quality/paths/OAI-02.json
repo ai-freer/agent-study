@@ -1,0 +1,314 @@
+[
+  "[data-oe-part=\"reel\"] [data-oe=\"cut0\"]",
+  "[data-oe-part=\"reel\"] [data-oe=\"cut1\"]",
+  "[data-oe-part=\"reel\"] [data-oe=\"cut2\"]",
+  "[data-oe-part=\"reel\"] [data-oe=\"yes\"]",
+  "[data-oe-part=\"reel\"] [data-oe=\"cut2\"]",
+  "[data-oe-part=\"reel\"] [data-oe=\"cut3\"]",
+  [
+    "[data-oe-part=\"reel\"] [data-oe=\"patch\"]",
+    "B"
+  ],
+  "[data-oe-part=\"reel\"] [data-oe=\"yes\"]",
+  "[data-oe-part=\"reel\"] [data-oe=\"cut2\"]",
+  "[data-oe-part=\"reel\"] [data-oe=\"cut3\"]",
+  [
+    "[data-oe-part=\"reel\"] [data-oe=\"hit\"]",
+    "4"
+  ],
+  "[data-oe-part=\"reel\"] [data-oe=\"no\"]",
+  [
+    "[data-oe-part=\"reel\"] [data-oe=\"patch\"]",
+    "C"
+  ],
+  "[data-oe-part=\"reel\"] [data-oe=\"no\"]",
+  "[data-oe-part=\"reel\"] [data-oe=\"cut1\"]",
+  "[data-oe-part=\"reel\"] [data-oe=\"cut2\"]",
+  "[data-oe-part=\"reel\"] [data-oe=\"cut3\"]",
+  "[data-oe-part=\"reel\"] [data-oe=\"reel-undo\"]",
+  "[data-oe-part=\"reel\"] [data-oe=\"cut3\"]",
+  "[data-oe-part=\"proof\"] [data-oe=\"take\"]",
+  "[data-oe-part=\"proof\"] [data-oe=\"stamp\"]",
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"opinion\"]",
+    "allow"
+  ],
+  "[data-oe-part=\"proof\"] [data-oe=\"stamp\"]",
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"index\"]",
+    "broken"
+  ],
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"opinion\"]",
+    "wait"
+  ],
+  "[data-oe-part=\"proof\"] [data-oe=\"stamp\"]",
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"index\"]",
+    "current"
+  ],
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"opinion\"]",
+    "allow"
+  ],
+  "[data-oe-part=\"proof\"] [data-oe=\"stamp\"]",
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"bind\"]",
+    "one"
+  ],
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"opinion\"]",
+    "wait"
+  ],
+  "[data-oe-part=\"proof\"] [data-oe=\"stamp\"]",
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"intro\"]",
+    "fast"
+  ],
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"opinion\"]",
+    "allow"
+  ],
+  "[data-oe-part=\"proof\"] [data-oe=\"stamp\"]",
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"window\"]",
+    "late"
+  ],
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"opinion\"]",
+    "allow"
+  ],
+  "[data-oe-part=\"proof\"] [data-oe=\"stamp\"]",
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"window\"]",
+    "three"
+  ],
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"opinion\"]",
+    "change"
+  ],
+  "[data-oe-part=\"proof\"] [data-oe=\"stamp\"]",
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"opinion\"]",
+    "wait"
+  ],
+  "[data-oe-part=\"proof\"] [data-oe=\"stamp\"]",
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"window\"]",
+    "four"
+  ],
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"patch\"]",
+    "B"
+  ],
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"opinion\"]",
+    "allow"
+  ],
+  "[data-oe-part=\"proof\"] [data-oe=\"stamp\"]",
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"patch\"]",
+    "A"
+  ],
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"opinion\"]",
+    "change"
+  ],
+  "[data-oe-part=\"proof\"] [data-oe=\"stamp\"]",
+  "[data-oe-part=\"proof\"] [data-oe=\"proof-undo\"]",
+  "[data-oe-part=\"proof\"] [data-oe=\"stamp\"]",
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"patch\"]",
+    "C"
+  ],
+  [
+    "[data-oe-part=\"proof\"] [data-oe=\"opinion\"]",
+    "allow"
+  ],
+  "[data-oe-part=\"proof\"] [data-oe=\"stamp\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"one\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"build\"]",
+  [
+    "[data-oe-part=\"branch\"] [data-oe=\"copy\"]",
+    "0"
+  ],
+  "[data-oe-part=\"branch\"] [data-oe=\"build\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"branch-reset\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"scan\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"build\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"merge\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"lint\"]",
+  [
+    "[data-oe-part=\"branch\"] [data-oe=\"copy\"]",
+    "2"
+  ],
+  "[data-oe-part=\"branch\"] [data-oe=\"build\"]",
+  [
+    "[data-oe-part=\"branch\"] [data-oe=\"copy\"]",
+    "guide"
+  ],
+  "[data-oe-part=\"branch\"] [data-oe=\"build\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"guide\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"build\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"scan\"]",
+  [
+    "[data-oe-part=\"branch\"] [data-oe=\"fix\"]",
+    "2"
+  ],
+  "[data-oe-part=\"branch\"] [data-oe=\"one\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"merge\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"branch-undo\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"branch-undo\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"branch-reset\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"guide\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"build\"]",
+  [
+    "[data-oe-part=\"branch\"] [data-oe=\"copy\"]",
+    "0"
+  ],
+  "[data-oe-part=\"branch\"] [data-oe=\"build\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"scan\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"build\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"build\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"merge\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"scan\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"merge\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"scan\"]",
+  "[data-oe-part=\"print\"] [data-oe=\"first\"]",
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"choice\"]",
+    "press"
+  ],
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"doc\"]",
+    "sheet"
+  ],
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"flip\"]",
+    "rerun"
+  ],
+  "[data-oe-part=\"print\"] [data-oe=\"first\"]",
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"choice\"]",
+    "sample"
+  ],
+  "[data-oe-part=\"print\"] [data-oe=\"first\"]",
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"doc\"]",
+    "book"
+  ],
+  "[data-oe-part=\"print\"] [data-oe=\"first\"]",
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"flip\"]",
+    "match"
+  ],
+  "[data-oe-part=\"print\"] [data-oe=\"first\"]",
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"action\"]",
+    "press"
+  ],
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"cite\"]",
+    "signed"
+  ],
+  "[data-oe-part=\"print\"] [data-oe=\"again\"]",
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"action\"]",
+    "sample"
+  ],
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"cite\"]",
+    "mode"
+  ],
+  "[data-oe-part=\"print\"] [data-oe=\"again\"]",
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"cite\"]",
+    "role"
+  ],
+  "[data-oe-part=\"print\"] [data-oe=\"again\"]",
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"cite\"]",
+    "rev"
+  ],
+  "[data-oe-part=\"print\"] [data-oe=\"again\"]",
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"addition\"]",
+    "blank"
+  ],
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"action\"]",
+    "sample"
+  ],
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"cite\"]",
+    "gap"
+  ],
+  "[data-oe-part=\"print\"] [data-oe=\"again\"]",
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"action\"]",
+    "hold"
+  ],
+  "[data-oe-part=\"print\"] [data-oe=\"again\"]",
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"addition\"]",
+    "screen"
+  ],
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"action\"]",
+    "sample"
+  ],
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"cite\"]",
+    "role"
+  ],
+  "[data-oe-part=\"print\"] [data-oe=\"again\"]",
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"cite\"]",
+    "mode"
+  ],
+  "[data-oe-part=\"print\"] [data-oe=\"again\"]",
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"addition\"]",
+    "good"
+  ],
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"action\"]",
+    "press"
+  ],
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"cite\"]",
+    "signed"
+  ],
+  "[data-oe-part=\"print\"] [data-oe=\"again\"]",
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"addition\"]",
+    "unsigned"
+  ],
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"action\"]",
+    "press"
+  ],
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"cite\"]",
+    "signed"
+  ],
+  "[data-oe-part=\"print\"] [data-oe=\"again\"]",
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"action\"]",
+    "sample"
+  ],
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"cite\"]",
+    "role"
+  ],
+  "[data-oe-part=\"print\"] [data-oe=\"again\"]",
+  [
+    "[data-oe-part=\"print\"] [data-oe=\"doc\"]",
+    "sheet"
+  ],
+  "[data-oe-part=\"print\"] [data-oe=\"print-undo\"]",
+  "[data-oe-part=\"print\"] [data-oe=\"print-reset\"]",
+  "[data-oe-part=\"proof\"] [data-oe=\"proof-reset\"]",
+  "[data-oe-part=\"branch\"] [data-oe=\"branch-reset\"]",
+  "[data-oe-part=\"reel\"] [data-oe=\"reel-reset\"]"
+]

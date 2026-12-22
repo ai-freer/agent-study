@@ -1,0 +1,219 @@
+[
+  "[data-d32-lab=\"turns\"] [data-d32=\"guess-2\"]",
+  "[data-d32-lab=\"turns\"] [data-d32=\"follow\"]",
+  "[data-d32-lab=\"turns\"] [data-d32=\"again\"]",
+  [
+    "[data-d32-lab=\"turns\"] [data-d32=\"inn\"]",
+    "user"
+  ],
+  [
+    "[data-d32-lab=\"turns\"] [data-d32=\"ticket\"]",
+    "tool"
+  ],
+  "[data-d32-lab=\"turns\"] [data-d32=\"guess-0\"]",
+  "[data-d32-lab=\"turns\"] [data-d32=\"follow\"]",
+  "[data-d32-lab=\"turns\"] [data-d32=\"again\"]",
+  [
+    "[data-d32-lab=\"turns\"] [data-d32=\"inn\"]",
+    "tool"
+  ],
+  "[data-d32-lab=\"turns\"] [data-d32=\"guess-2\"]",
+  "[data-d32-lab=\"turns\"] [data-d32=\"follow\"]",
+  "[data-d32-lab=\"turns\"] [data-d32=\"swap\"]",
+  "[data-d32-lab=\"turns\"] [data-d32=\"undo\"]",
+  "[data-d32-lab=\"turns\"] [data-d32=\"swap\"]",
+  "[data-d32-lab=\"turns\"] [data-d32-fold=\"history\"] summary",
+  "[data-d32-lab=\"turns\"] [data-d32-fold=\"history\"] summary",
+  "[data-d32-fold=\"protocol\"] summary",
+  "[data-d32-fold=\"protocol\"] summary",
+  "[data-d32-lab=\"keys\"] [data-d32=\"miss\"]",
+  "[data-d32-lab=\"keys\"] [data-d32=\"same\"]",
+  [
+    "[data-d32-lab=\"keys\"] [data-d32=\"count\"]",
+    "3"
+  ],
+  "[data-d32-lab=\"keys\"] [data-d32=\"miss\"]",
+  "[data-d32-lab=\"keys\"] [data-d32=\"same\"]",
+  [
+    "[data-d32-lab=\"keys\"] [data-d32=\"count\"]",
+    "6"
+  ],
+  "[data-d32-lab=\"keys\"] [data-d32=\"miss\"]",
+  "[data-d32-lab=\"keys\"] [data-d32=\"undo\"]",
+  "[data-d32-lab=\"keys\"] [data-d32=\"undo\"]",
+  "[data-d32-lab=\"keys\"] [data-d32-fold=\"history\"] summary",
+  "[data-d32-lab=\"keys\"] [data-d32-fold=\"history\"] summary",
+  "[data-d32-fold=\"warm\"] summary",
+  "[data-d32-lab=\"trip\"] [data-d32=\"verify\"]",
+  [
+    "[data-d32-lab=\"trip\"] [data-d32=\"hotel\"]",
+    "1"
+  ],
+  "[data-d32-lab=\"trip\"] [data-d32=\"verify\"]",
+  [
+    "[data-d32-lab=\"trip\"] [data-d32=\"park\"]",
+    "2"
+  ],
+  "[data-d32-lab=\"trip\"] [data-d32=\"verify\"]",
+  [
+    "[data-d32-lab=\"trip\"] [data-d32=\"hotel\"]",
+    "2"
+  ],
+  [
+    "[data-d32-lab=\"trip\"] [data-d32=\"lunch\"]",
+    "1"
+  ],
+  [
+    "[data-d32-lab=\"trip\"] [data-d32=\"dinner\"]",
+    "2"
+  ],
+  "[data-d32-lab=\"trip\"] [data-d32=\"verify\"]",
+  [
+    "[data-d32-lab=\"trip\"] [data-d32=\"dinner\"]",
+    "1"
+  ],
+  "[data-d32-lab=\"trip\"] [data-d32=\"verify\"]",
+  [
+    "[data-d32-lab=\"trip\"] [data-d32=\"hotel\"]",
+    "0"
+  ],
+  [
+    "[data-d32-lab=\"trip\"] [data-d32=\"park\"]",
+    "1"
+  ],
+  [
+    "[data-d32-lab=\"trip\"] [data-d32=\"lunch\"]",
+    "2"
+  ],
+  [
+    "[data-d32-lab=\"trip\"] [data-d32=\"dinner\"]",
+    "3"
+  ],
+  "[data-d32-lab=\"trip\"] [data-d32=\"verify\"]",
+  [
+    "[data-d32-lab=\"trip\"] [data-d32=\"dinner\"]",
+    "0"
+  ],
+  "[data-d32-lab=\"trip\"] [data-d32=\"verify\"]",
+  "[data-d32-lab=\"trip\"] [data-d32=\"undo\"]",
+  "[data-d32-lab=\"trip\"] [data-d32=\"verify\"]",
+  "[data-d32-lab=\"trip\"] [data-d32-fold=\"history\"] summary",
+  "[data-d32-lab=\"trip\"] [data-d32-fold=\"history\"] summary",
+  "[data-d32-fold=\"grpo\"] summary",
+  "[data-d32-lab=\"plot\"] [data-d32=\"dot-many\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"check\"]",
+  "[data-d32-lab=\"plot\"] [data-d32-fold=\"dots\"] summary",
+  "[data-d32-lab=\"plot\"] [data-d32-fold=\"dots\"] summary",
+  "[data-d32-lab=\"plot\"] [data-d32=\"dot-all\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"check\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"dot-many\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"check\"]",
+  [
+    "[data-d32-lab=\"plot\"] [data-d32=\"cap\"]",
+    "900"
+  ],
+  "[data-d32-lab=\"plot\"] [data-d32=\"check\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"dot-many\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"check\"]",
+  [
+    "[data-d32-lab=\"plot\"] [data-d32=\"goal\"]",
+    "70"
+  ],
+  "[data-d32-lab=\"plot\"] [data-d32=\"dot-many\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"dot-all\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"check\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"undo\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"undo\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"undo\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"undo\"]",
+  [
+    "[data-d32-lab=\"plot\"] [data-d32=\"cap\"]",
+    "150"
+  ],
+  [
+    "[data-d32-lab=\"plot\"] [data-d32=\"goal\"]",
+    "56"
+  ],
+  "[data-d32-lab=\"plot\"] [data-d32=\"dot-many\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"dot-all\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"dot-part\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"check\"]",
+  [
+    "[data-d32-lab=\"plot\"] [data-d32=\"cap\"]",
+    "370"
+  ],
+  [
+    "[data-d32-lab=\"plot\"] [data-d32=\"goal\"]",
+    "60"
+  ],
+  "[data-d32-lab=\"plot\"] [data-d32=\"dot-part\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"dot-sum\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"dot-all\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"dot-many\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"check\"]",
+  "[data-d32-lab=\"plot\"] [data-d32-fold=\"history\"] summary",
+  "[data-d32-lab=\"plot\"] [data-d32-fold=\"history\"] summary",
+  "[data-d32-fold=\"counter\"] summary",
+  "[data-d32-fold=\"contest\"] summary",
+  "[data-d32-lab=\"print\"] [data-d32=\"count-4\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"yes\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"cite-slip-proof\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"no\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"cite-absent\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"unknown\"]",
+  [
+    "[data-d32-lab=\"print\"] [data-d32=\"query\"]",
+    "old"
+  ],
+  "[data-d32-lab=\"print\"] [data-d32=\"seek\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"cite-new-0\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"yes\"]",
+  [
+    "[data-d32-lab=\"print\"] [data-d32=\"query\"]",
+    "b8"
+  ],
+  "[data-d32-lab=\"print\"] [data-d32=\"seek\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"cite-new-1\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"unknown\"]",
+  [
+    "[data-d32-lab=\"print\"] [data-d32=\"query\"]",
+    "b6"
+  ],
+  "[data-d32-lab=\"print\"] [data-d32=\"seek\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"cite-new-2\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"yes\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"no\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"restart\"]",
+  [
+    "[data-d32-lab=\"print\"] [data-d32=\"trim\"]",
+    "all"
+  ],
+  "[data-d32-lab=\"print\"] [data-d32=\"count-1\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"cite-question\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"unknown\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"cite-absent\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"unknown\"]",
+  [
+    "[data-d32-lab=\"print\"] [data-d32=\"order\"]",
+    "early"
+  ],
+  "[data-d32-lab=\"print\"] [data-d32=\"count-0\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"cite-slip-old\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"yes\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"cite-slip-b6\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"no\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"other\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"count-4\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"cite-slip-b6\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"no\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"yes\"]",
+  "[data-d32-lab=\"print\"] [data-d32-fold=\"history\"] summary",
+  "[data-d32-lab=\"print\"] [data-d32-fold=\"history\"] summary",
+  "[data-d32-lab=\"print\"] [data-d32=\"undo\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"yes\"]",
+  "[data-d32-lab=\"print\"] [data-d32=\"reset\"]",
+  "[data-d32-lab=\"plot\"] [data-d32=\"reset\"]",
+  "[data-d32-lab=\"trip\"] [data-d32=\"reset\"]",
+  "[data-d32-lab=\"keys\"] [data-d32=\"reset\"]",
+  "[data-d32-lab=\"turns\"] [data-d32=\"reset\"]"
+]

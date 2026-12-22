@@ -1,0 +1,142 @@
+[
+  "[data-fd-zone=\"slip\"] [data-fd=\"hand\"]",
+  "[data-fd-zone=\"slip\"] [data-fd=\"bare\"]",
+  "[data-fd-zone=\"slip\"] [data-fd=\"tag\"]",
+  "[data-fd-zone=\"slip\"] [data-fd=\"read\"]",
+  "[data-fd-zone=\"slip\"] [data-fd=\"undo\"]",
+  "[data-fd-zone=\"slip\"] [data-fd=\"clip-0\"]",
+  "[data-fd-zone=\"slip\"] [data-fd=\"clip-1\"]",
+  "[data-fd-zone=\"slip\"] [data-fd=\"tag\"]",
+  "[data-fd-zone=\"slip\"] [data-fd=\"clip-2\"]",
+  "[data-fd-zone=\"slip\"] [data-fd=\"hand\"]",
+  "[data-fd-zone=\"slip\"] [data-fd=\"bare\"]",
+  "[data-fd-zone=\"slip\"] [data-fd=\"tag\"]",
+  "[data-fd-zone=\"slip\"] [data-fd=\"clip-1\"]",
+  "[data-fd-zone=\"slip\"] [data-fd=\"hand\"]",
+  "[data-fd-zone=\"slip\"] [data-fd-fold=\"book\"] summary",
+  "[data-fd-zone=\"slip\"] [data-fd-fold=\"book\"] summary",
+  "[data-fd-zone=\"slip\"] [data-fd=\"reset\"]",
+  "[data-fd-zone=\"lab\"] [data-fd=\"trial\"]",
+  "[data-fd-zone=\"lab\"] [data-fd=\"switch\"]",
+  [
+    "[data-fd-field=\"size\"]",
+    "5"
+  ],
+  "[data-fd-zone=\"lab\"] [data-fd-fold=\"list\"] summary",
+  "[data-fd-zone=\"lab\"] [data-fd-fold=\"list\"] summary",
+  "[data-fd-zone=\"lab\"] [data-fd=\"trial\"]",
+  "[data-fd-zone=\"lab\"] [data-fd=\"stay\"]",
+  [
+    "[data-fd-field=\"mode\"]",
+    "find"
+  ],
+  "[data-fd-zone=\"lab\"] [data-fd=\"trial\"]",
+  "[data-fd-zone=\"lab\"] [data-fd=\"stay\"]",
+  [
+    "[data-fd-field=\"order\"]",
+    "eta"
+  ],
+  "[data-fd-zone=\"lab\"] [data-fd=\"trial\"]",
+  "[data-fd-zone=\"lab\"] [data-fd=\"switch\"]",
+  [
+    "[data-fd-field=\"order\"]",
+    "wish"
+  ],
+  [
+    "[data-fd-field=\"gate\"]",
+    "strict"
+  ],
+  "[data-fd-zone=\"lab\"] [data-fd=\"trial\"]",
+  "[data-fd-zone=\"lab\"] [data-fd=\"switch\"]",
+  [
+    "[data-fd-field=\"name\"]",
+    "new"
+  ],
+  "[data-fd-zone=\"lab\"] [data-fd=\"trial\"]",
+  "[data-fd-zone=\"lab\"] [data-fd=\"switch\"]",
+  [
+    "[data-fd-field=\"access\"]",
+    "no"
+  ],
+  "[data-fd-zone=\"lab\"] [data-fd=\"trial\"]",
+  "[data-fd-zone=\"lab\"] [data-fd=\"stay\"]",
+  "[data-fd-zone=\"lab\"] [data-fd=\"undo\"]",
+  "[data-fd-zone=\"lab\"] [data-fd=\"undo\"]",
+  "[data-fd-zone=\"lab\"] [data-fd=\"undo\"]",
+  [
+    "[data-fd-field=\"size\"]",
+    "4"
+  ],
+  "[data-fd-zone=\"lab\"] [data-fd=\"trial\"]",
+  "[data-fd-zone=\"lab\"] [data-fd=\"switch\"]",
+  "[data-fd-zone=\"lab\"] [data-fd-fold=\"book\"] summary",
+  "[data-fd-zone=\"lab\"] [data-fd-fold=\"book\"] summary",
+  "[data-fd-zone=\"lab\"] [data-fd=\"reset\"]",
+  "[data-fd-fold=\"kit\"] summary",
+  "[data-fd-zone=\"score\"] [data-fd=\"fetch\"]",
+  [
+    "[data-fd-field=\"part0\"]",
+    "none"
+  ],
+  [
+    "[data-fd-field=\"part1\"]",
+    "count"
+  ],
+  "[data-fd-zone=\"score\"] [data-fd=\"fetch\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-0\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-1\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-3\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"judge\"]",
+  [
+    "[data-fd-field=\"part0\"]",
+    "count"
+  ],
+  "[data-fd-zone=\"score\"] [data-fd=\"fetch\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-0\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-2\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"judge\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-1\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-2\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-3\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"judge\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"next\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-0\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-2\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"judge\"]",
+  [
+    "[data-fd-field=\"part0\"]",
+    "start"
+  ],
+  [
+    "[data-fd-field=\"part1\"]",
+    "start"
+  ],
+  "[data-fd-zone=\"score\"] [data-fd=\"fetch\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-0\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-1\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"judge\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-1\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-2\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"judge\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"next\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-0\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-2\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"judge\"]",
+  [
+    "[data-fd-field=\"part0\"]",
+    "raw"
+  ],
+  [
+    "[data-fd-field=\"part1\"]",
+    "raw"
+  ],
+  "[data-fd-zone=\"score\"] [data-fd=\"fetch\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-0\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-2\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"judge\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"bar-3\"]",
+  "[data-fd-zone=\"score\"] [data-fd=\"undo\"]",
+  "[data-fd-zone=\"score\"] [data-fd-fold=\"book\"] summary",
+  "[data-fd-zone=\"score\"] [data-fd-fold=\"book\"] summary",
+  "[data-fd-zone=\"score\"] [data-fd=\"reset\"]"
+]

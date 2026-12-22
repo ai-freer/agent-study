@@ -1,0 +1,1039 @@
+[
+  {
+    "additions_B": [
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补入 9 大反模式四组量化成本税（验证仪式 +~23% / 44 单、强制委派 +~55%、6k vs 40k 软倒计时 37/90 vs 90/90、助推词 +~11%）、effort 参数、/doctor prompt-audit & /claude-api harness-audit 审计命令（8 项合成反模式 -23% 成本 / +0.8 pt）、无人值守问题上报工具闭环，以及 Opus 5.5 迁移尖锐点（thinking 默认常开、写推理可能拒答、elapsed time 信号）。",
+        "section": "§0.2 / §5.5 / §10.1；02 §11.1；03 §4.4",
+        "source_id": "Anth-21",
+        "topic": "Unhobbling 量化税、审计工具链与 Opus 5.5 迁移要点"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐 Stop Hook on-stop.sh 完整生产契约（exit 2、echo \"Checks failed\"、10 分钟超时、CLAUDE_CODE_REMOTE=true、3 次重试、tail -n 80 | tail -c 8000）、Deny 4 大绕过面与 .claude/settings.json 仅从启动目录加载陷阱、autoMode 四字段与 \"$defaults\" 保护、Cloud 四配置面与私有仓禁包管理器、verify 技能定位、Claude Ship 三件套及双受众自盘点 Prompt / 可见失败演练 UX。",
+        "section": "§4.3 / §5.5 / §7.3 / §7.4 / §8.4；02 §6.1 / §8.1；03 §6.1 / §6.4",
+        "source_id": "Anth-23",
+        "topic": "2026 年底 Claude Code 五层纵深、Stop Hook 与跨入口继承矩阵"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐六档完整消融基线（Emb+BM25 5.0%、Ctx Emb 3.7%、Reranked Emb+BM25 3.5%）、第 5 个子集 Codebases-Vague、ArXiv 上 4/6 模型相对重排混合零增益与 BM25 代码子集局部回退、$1.02 预处理假设前提、以及 02-产品精要缺失的小库克制/延迟旋钮/头注不混充原文三原则。",
+        "section": "§3.1；02 §7.4；03 §3.4",
+        "source_id": "Anth-04",
+        "topic": "Contextual Retrieval 强基线 3.5%、领域敏感反例与产品边界"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补入最关键事故 Cowork api.anthropic.com 白名单域名外泄与 VM 内防御性 MITM 代理修复（“白名单 = 能力授权”）、Cowork 6 项隔离分层（2 Hypervisor vs 4 Guest）、三档挂载（含 read-write-no-delete）、先解 symlink 再验路径、信任弹窗前 3 起漏洞（含 .claude/settings.json hook）、Slack canary string 及入模前实时扫描。",
+        "section": "§7.1–§7.3；02 §6.1 / §6.2；03 §6.1",
+        "source_id": "Anth-15",
+        "topic": "白名单外泄事故、VM 内 MITM 代理与 Cowork 六层隔离"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐 Dreaming 第 4、5 项核心能力（Harvey LAB 合同多 Agent 并发覆写 41/57 [72%] → 单 Agent 一合同一页逐字引用 57/57 [100%]；二次巡检修 9 断链 + 增 3 页）、CL-Bench 五代闭环阶梯、Stainless Wiki+Search 中间锚点 54%→61%（vs 纯搜索 53%）、博尔赫斯地图真实膨胀案例与 Mt. Moon 导航盲区复合原因。",
+        "section": "§3.3 / §10.1；02 §7.1 / §7.4；03 §3.6",
+        "source_id": "Anth-24",
+        "topic": "Dreaming 第 4/5 项能力、并发覆写教训与 CL-Bench 五代阶梯"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐原文配图 11-01.webp 的完整六组件伪代码契约（Session 幂等追加、Orchestration wake、Harness yield Effect、Sandbox provision/execute、Resources、Tools），以及 Pets→Cattle 单窗故障不可归因教训与 Git remote vs MCP Vault Proxy 双凭据外移模式。",
+        "section": "§5.3；02 §4.4；03 §1.1",
+        "source_id": "Anth-11",
+        "topic": "Meta-Harness 六组件完整接口契约与双模式凭据隔离"
+      },
+      {
+        "book": "01-全景全书 / 03-工程精要 / 02-产品精要",
+        "detail": "补齐本地双 Socat + Unix socket + HTTP/SOCKS 双协议分流代理、Log listener、开源 sandbox-runtime，以及另一半核心发布特性 Claude Code on the web（gVisor Sandbox + scoped JWT + 外置 Git proxy 代签 commit 与注入 token）。",
+        "section": "§7.2 / §7.3；02 §6.1；03 §6.1",
+        "source_id": "Anth-13",
+        "topic": "双协议沙盒代理与云端 Git proxy 凭据隔离架构"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐控制面 vs 对象面分离、同构 RPC 三级防雪崩缓存、Derived Data 统一递归框架、Ref 单行 CAS 解耦、20-06.webp 细项耗时（Agent VCS 34m→3.7m，日省 ≈11k agent hrs）、Superfans 组件值守 Agent、免锁 post-merge/pre-deploy 测试与 Antique 意图审查/语义审批。",
+        "section": "§8.4；02 §9.1；03 §6.4",
+        "source_id": "Anth-20",
+        "topic": "Scion 三级隔离缓存、Derived Data 与 Antique 语义审批"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补全原文 6 种原生工作流模式（补回 Generate-and-filter、Tournament 锦标赛排序、Loop until done、Fan-out 屏障）、JS 三原语（agent()/parallel()/pipeline()）、单窗口三类退化（Agentic laziness/Self-preferential bias/Goal drift）、Quarantine 零权限读者隔离拓扑与 AskUserQuestion 先对齐 rubric UX。",
+        "section": "§1.3 / §2 / §4 / §7 / §8；02 §3.3；03 §4.2",
+        "source_id": "Anth-25",
+        "topic": "动态工作流六模式、JS 三原语与 Quarantine 隔离"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补入 MCP 失联真实症状（会话照跑仅缺少工具）、发前实时复核 Verify 与信任不对称（1 陈旧 > 10 漏报）、preferences 只读失败即停机（及 ant apply 后漏跑 seed 脚本坑）、budget_reached 暂停伪装成安静、runs/<date>.md 三态状态机与 state 跨运行记忆投毒残余风险。",
+        "section": "§8.1；02 §8.2 / §9.1；03 §6.3",
+        "source_id": "Anth-26",
+        "topic": "无人值守静默故障机制、runs 三态状态机与记忆投毒风险"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补入 4 类 Agent 评测模板（Coding/Conversational/Research/Computer use）、瑞士奶酪六法全景矩阵、5 大框架选型、CORE-Bench 42%→95% 与 METR 阈值语义反转案例、0% pass@100 坏题警报、分维度独立 LLM 裁判及跨 PR 贡献题目协作模式。",
+        "section": "§6.1–§6.5；02 §10.2；03 §5.1",
+        "source_id": "Anth-12",
+        "topic": "评测四类模板、瑞士奶酪六法与 CORE-Bench/METR 反例"
+      }
+    ],
+    "blind_spots": [
+      "端到端总账本缺位：Anth-02（+90.2% vs 15×）、Anth-04（仅算头注）、Anth-06（缺 N）、Anth-11（未报 RPC 开销）、Anth-18（缺并发曲线）、Anth-19（缺影子集群成本）、Anth-24（未报 128 轮 Dreaming 账单）均缺少同口径成本/人力回本测算。",
+      "高度绑定前沿强模型与充裕预算前提（Opus 4.5→5.5 / Fable 5–5.2）：做减法、自组织 SQL、免锁合并对小参数私有模型与成本敏感团队的分层拐点缺乏实证。",
+      "跨入口配置分裂（Anth-23）：安全与验收规则分散在个人配置、仓库 .claude/settings.json、Cloud 控制台、GitHub 保护规则、REVIEW.md 等 5+ 平面，且 Project Thread 直接不读仓库 settings，缺单一真相源。",
+      "不可逆外部副作用事务层留白：Anth-11 未解“外部写已发出但日志落盘前崩溃”的防重入/租约机制；Anth-26 以 Prompt+文本台账（runs/<date>.md）打补丁但仍有并发竞态与跨运行 state 记忆投毒风险。",
+      "非编码/主观/动态多租户领域验证稀疏：最强证据集中在有外部 Oracle 的软件与数学工程；多角色权限共享长期记忆、实时企业 EDR 合规与无标准答案决策仍属早期原型或问题定义层。"
+    ],
+    "bytes_written": 63269,
+    "covered_ids": [
+      "Anth-04",
+      "Anth-01",
+      "Anth-02",
+      "Anth-16",
+      "Anth-05",
+      "Anth-03",
+      "Anth-08",
+      "Anth-13",
+      "Anth-07",
+      "Anth-06",
+      "Anth-09",
+      "Anth-12",
+      "Anth-17",
+      "Anth-18",
+      "Anth-10",
+      "Anth-14",
+      "Anth-11",
+      "Anth-15",
+      "Anth-25",
+      "Anth-26",
+      "Anth-20",
+      "Anth-22",
+      "Anth-24",
+      "Anth-19",
+      "Anth-21",
+      "Anth-23"
+    ],
+    "enhancements_C_count": 18,
+    "errata_A": [
+      {
+        "book": "01-全景全书",
+        "fix": "拆分并还原 Anth-01 保守原始判据（开放式、步数不可预测、无法硬编码、单次调用+检索/示例起步）；在 §4.1 增补“ACI 源头（Anth-01 附录 2）”并修正 L437 引用语境。",
+        "issue": "L89 将非 Anth-01 原文表述的判据混入其名下；L429–434 将 ACI 全归 Anth-05，且 L437 把 Anth-01 误并入“通用原语 vs 窄工具”论证。",
+        "section": "§1.1（L89–92）、§4.1（L429–437）",
+        "source_id": "Anth-01"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "修正为 Git + 共享 SQL 五表（announcements / assignments / notes / subtasks / finished work），标注“更快且输出 Token 为 1/3”及“复用前轮证明 + 升早期 Fable 5.2”双重混杂；§2.3 改为“删 >80% 提示词并改写为上下文判断”。",
+        "issue": "§5.5 误写 FLT 将 Prove2Me 替换为“Git + 简单队列”，漏输出 Token 降为 1/3 与双重混杂；§2.3 将 Anth-21 误归为“入口文件目录地图”。",
+        "section": "§5.5（L595）、§2.3（L260）",
+        "source_id": "Anth-21"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "改为 5 类失效模式并补入 Latency 与单客户实测约快 2× 口径；按原文 L48 还原 3 条保留判准并注明普通用户权限下沉工具内返可读拒绝。",
+        "issue": "正文与索引均写“四类/四大失效”，漏掉第 5 类 Latency（客户单主循环约快 2×）；保留判准第 3 条漏掉原文“工具选择困难或提示词规则冲突”。",
+        "section": "§1.4（L126–156、L1091）",
+        "source_id": "Anth-22"
+      },
+      {
+        "book": "03-工程精要 / 01-全景全书",
+        "fix": "显式补入 Stop Hook 退出码契约（必须将默认 exit 1 映射为 exit 2、保留 echo \"Checks failed\"、10 分钟超时、CLAUDE_CODE_REMOTE=true）与 .claude/settings.json 加载及 Bash/Read Deny 4 大绕过面。",
+        "issue": "仅笼统写“Stop Hook 失败输出返还续修”，漏掉致命的 exit 1 被误判为 Hook 损坏而直接放行陷阱、.claude/settings.json 仅从启动目录加载及 Bash/Read Deny 绕过面。",
+        "section": "03 §6.1 / §6.4；01 §5.5 / §7.3",
+        "source_id": "Anth-23"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "统一修正三处事实，回填 V2 DAW 成本占比（Build 91.3% / QA 8.3% / Planner 0.4%）并在此处同步标注“模型/任务/框架三重混杂”。",
+        "issue": "三处与原文不符：① 写 Opus 4.6 才消 Context Anxiety（实 Opus 4.5 / V1）；② 写“仅留终态 Evaluator”（实同时留 Planner + Evaluator）；③ 写“$124.70 一次性建成”（实跑 3 轮 Build + QA 且漏混杂）。",
+        "section": "§5.5（L593）",
+        "source_id": "Anth-10"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "拆分引用归属，分别标注各自代码库与统计周期分母（Anth-19 图 16 为 API Rust 双周合并量 <100 → >3,000，含非迁移工作）。",
+        "issue": "将全司 monorepo 日合并 2,500 → 30,000+ 与 >80% Claude 编写同时并署给 Anth-19、20（前者仅出 Anth-20，后者出 Anth-19）。",
+        "section": "§8.4（L932）",
+        "source_id": "Anth-19 / Anth-20"
+      },
+      {
+        "book": "01-全景全书 / 03-工程精要",
+        "fix": "严格区分三个原文数字对象（数十万工具定义估算 / 50k 逐字稿双程估算 / 150k→2k 按需读定义示例），注明“博客示例非受控基准”。",
+        "issue": "将 150,000 → 2,000 Token（-98.7%）错归为 2 小时逐字稿或 10,000 行表格筛选收益，原文实测按需读取 ./servers/*.ts 工具定义。",
+        "section": "01 §4.2（L457）；03 §3.2（L209）",
+        "source_id": "Anth-07"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "修正 SWE-bench 归属与“仅报准确率”表述，修正字段名与 Asana 示例方向，恢复五原则完整结构。",
+        "issue": "将 SWE-bench Verified 误归为 Agent 自动读轨迹改工具；称“准确率与效率超过人类”（图仅报准确率）；Asana 报错示例方向写反；挤掉第 5 原则“工具描述 Prompt 工程”。",
+        "section": "§4.1（L429–434）",
+        "source_id": "Anth-05"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "拆分四分类来源并标注待核；分别陈述 Fable 5（9 文件 / 4 徽章）与 Opus 5.5（类似策略并最终通关）。",
+        "issue": "将“四类记忆分类与相对时间词”误署给 Anth-24；L370 将 Fable 5 与 Opus 5.5 并写为“9 文件 / 4 徽章”。",
+        "section": "§3.3（L360–370）",
+        "source_id": "Anth-24"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "严格区分 Anth-26 原文六条规则与编者额外生产加固建议（Draft-first / 独立心跳告警 / 持久化队列）。",
+        "issue": "将编者延伸的 Draft-first 与心跳告警写成 Anth-26 原文铁律（原文参考实现实为无审批直发 Slack）；写“冻结游标并中断告警”（实仅冻失败源继续出简报并末尾注明缺口）。",
+        "section": "§8.1（L900–906、L1095）",
+        "source_id": "Anth-26"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "Anth-08 回填 ~100 Tokens 并区分原文审计项；Anth-09 补注脚注 [^1] 并删除提前混引的 Playwright；Anth-14 修正“固定模板 vs 三大可定制槽位”；Anth-16 同句补过渡期 Hypervisor 前提并修正出向限流理由（防明文权重外泄）。",
+        "issue": "Anth-08 几十 Token（实 ~100）；Anth-09 混入 Playwright 且漏脚注 [^1]；Anth-14 固定模板与三槽位写反；Anth-16 漏过渡期物理/Hypervisor 信任前提。",
+        "section": "§4.3 / §5.1 / §7.4 / §7.5",
+        "source_id": "Anth-08 / Anth-09 / Anth-14 / Anth-16"
+      },
+      {
+        "book": "docs/专题/Anthropic-工程导读.md",
+        "fix": "批量与 raw/anthropic/ frontmatter 同步真实日期与英文原题（尤其纠正 Anth-16 的 15 个月误差）。",
+        "issue": "存在 5 处元数据误差：Anth-16 误标 2026-09-25（实 2025-06-18）；Anth-15 误标 2026-04-30 且漏 across products（实 2026-05-25）；Anth-19 误标 2026-10-13 且多 with Claude（实 2026-11-25）；Anth-20 误标 2026-11-11 且错题 for an agentic world（实 2026-10-13, at Anthropic）；Anth-14 误标 2026-03-24（实 2026-03-25）。",
+        "section": "Anth-14/15/16/19/20 条目",
+        "source_id": "Anth-14 / Anth-15 / Anth-16 / Anth-19 / Anth-20"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "逐处回调为原文口径：Anth-02 线上估计；Anth-03 补注 JIT 更慢；Anth-12 饱和去掉硬阈值；Anth-17 固定整个 Harness 并去“磁盘”；Anth-18 改“单 Agent 确定、跨 VM 随机”。",
+        "issue": "多处细微口径偏严：Anth-02“实测 4×/15×”（实估计）、Anth-03“压倒性优势”、Anth-12 饱和硬标 95%–100%、Anth-17 固定“Prompt”且自增“磁盘”、Anth-18 --fast“互检”。",
+        "section": "§1.4 / §3.1 / §6.1 / §6.3 / §8.2",
+        "source_id": "Anth-02 / Anth-03 / Anth-12 / Anth-17 / Anth-18"
+      }
+    ],
+    "evolution_shifts": [
+      {
+        "from_id": "Anth-01",
+        "summary": "从详尽微操、全大写 IMPORTANT/MUST 与验证仪式，迁向 Claude Code 删除 >80% 系统提示词、改写为目标+原因+effort 参数（助推词 +11%、验证仪式 +23%、写推理可能拒答），但仅限强模型且禁删安全审批。",
+        "to_id": "Anth-21",
+        "topic": "系统提示词与规则密度（Unhobbling）"
+      },
+      {
+        "from_id": "Anth-02",
+        "summary": "从多团队按组织墙搭建常驻子代理再套顶层编排器，因康威定律 5 类失效（含 Latency 客户实测单主循环约快 2×）折回单主循环 + Skills + Tool Search，仅在上下文膨胀/并行新窗口/工具或提示词冲突 3 条件下保留子代理。",
+        "to_id": "Anth-22",
+        "topic": "多 Agent 与子代理拓扑收敛"
+      },
+      {
+        "from_id": "Anth-09",
+        "summary": "随着 Sonnet 4.5 的 Context Anxiety 在 Opus 4.5 上消失，V1 率先放弃 Context Reset 回退连续会话 + 自动 Compaction；至 Anth-11 将 Session 日志完全外置，使 Harness 与 Sandbox 均可销毁重建（p50 TTFT -~60% / p95 >90%）。",
+        "to_id": "Anth-11",
+        "topic": "长程状态管理（Context Reset → Compaction → Meta-Harness 三元解耦）"
+      },
+      {
+        "from_id": "Anth-10",
+        "summary": "从 V1 逐 Sprint 协商与独立 Evaluator 硬阈值，先演进到 V2（Opus 4.6）拆除 Sprint 仅留 Planner + 末尾多轮 QA，再被 Anth-21（逐调用审查 +~89% 零增益）与 Anth-23 推进为“终态客观检查（Stop Hook / 受保护 CI / 独立 PR 评审）”。",
+        "to_id": "Anth-23",
+        "topic": "Sprint 切分与评审频率迁移"
+      },
+      {
+        "from_id": "Anth-05",
+        "summary": "从倡导将 REST 端点整合为高层窄工具（schedule_event 等），转向强模型时代以 Shell / SQL / Git 等通用原语优先（如 FLT 拆 Prove2Me 迁 Git+SQL 五表，输出 Token 为 1/3），窄工具仅守安全边界或实测收益处。",
+        "to_id": "Anth-21",
+        "topic": "窄工具 vs 通用原语"
+      },
+      {
+        "from_id": "Anth-04",
+        "summary": "从静态离线切块预处理（Contextual Retrieval，小库 <200k 直入模），扩展到动态代码库 JIT 轻指针（Anth-03），再收束为“在线宽泛笔记 + 离线 Dreaming（纠错/Wiki+Search/晋升/目标聚焦/补缺）”三层记忆体系。",
+        "to_id": "Anth-24",
+        "topic": "检索与跨会话记忆演进"
+      },
+      {
+        "from_id": "Anth-13",
+        "summary": "从默认逐条弹窗（93% 批准率）+ OS 双界沙盒（-84% 弹窗），经 Auto mode 两阶段防污染分类器（FPR 0.4% / FNR 17%；1,053 人实验 89% vs 14%）与跨产品三层遏制（白名单=能力授权，VM 内 MITM 代理），最终沉淀为 2026 年底“提示词减法 + Deny/Sandbox/Cloud/Stop Hook/CI 环境加法”。",
+        "to_id": "Anth-23",
+        "topic": "安全与授权纵深体系"
+      }
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/vendors/01-Anthropic-体系纵深与代际演进.md",
+    "vendor": "Anthropic"
+  },
+  {
+    "additions_B": [
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐端到端高算力 RL 自动红队攻击器、'try before it ships' 反事实模拟器（利用隐藏 reasoning & action trace）、双轨快速响应闭环（对抗训练 checkpoint + 监控/上下文指令/系统级护栏）、辞职信演示案例与用户侧三条安全建议第 2 条（高后果动作确认审查），并明确提示原文无任何 ASR/误报/漏报/过度拒绝率定量数据且强依赖厂商白盒优势。",
+        "section": "01 §7.1 / 02 §6.4 / 03 §6.2",
+        "source_id": "OAI-13",
+        "topic": "RL 自动红队闭环与高后果确认审查"
+      },
+      {
+        "book": "01-全景全书 / 03-工程精要",
+        "detail": "补齐 Responses API 服务端拼装顺序（system → tools → instructions → input）、四级角色权重、MCP 等外部工具不受 Codex 沙盒限制的安全盲区、PR #2611 工具乱序 Bug、无状态 ZDR 解密密钥持久化模型（PR #642/#1641）、call_id 配对与 encrypted_content 原样回填契约、以及 --oss 本地兼容端点矩阵（Ollama 0.13.4+ / LM Studio 0.3.39+）。",
+        "section": "01 第 2/4/7 章 / 03 §2.1",
+        "source_id": "OAI-01",
+        "topic": "服务端定序、MCP 沙盒盲区与无状态 ZDR 契约"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "在 01 第 8 章（当前索引空挂）补齐「吞吐重塑合并哲学（minimal blocking gates、短生命周期 PR、修正便宜等待昂贵、低吞吐不可照搬）」及 6h+ 夜间自治；在 02（正文零命中）补齐人类注意力稀缺、故障前/后对比视频验收 UX 与 PRODUCT_SENSE.md/DESIGN.md 入仓；在 03 §4.3 沉淀完整 docs/ 目录、SLO 提示词（<800ms/<2s）、固定分层与自建并发包、doc-gardening + GC 双周期维护（周五 20% 人工清理 → <1m 自动合 GC PR）。",
+        "section": "01 第 8 章 / 02 ≈§11.1 / 03 §4.3",
+        "source_id": "OAI-02",
+        "topic": "吞吐重塑合并哲学、视频验收 UX 与仓库底座清单"
+      },
+      {
+        "book": "01-全景全书 / 03-工程精要",
+        "detail": "补齐 Glean Salesforce Skill 评测结果（准确率 73%→85%、TTFT -18.1%，标明单客户打包收益限定）、Tip 6/8/9 默认安全姿态 + 双层网络白名单超界报错 + domain_secrets 占位符经 Sidecar 注入机制、以及 Tip 10 shell_call 本地/云端同构三步迁移（Start local → Move to hosted → Keep skills the same）与 /mnt/data 产物交接边界。",
+        "section": "01 §4.3/§7.3/§10.1 / 03 §3.3",
+        "source_id": "OAI-03",
+        "topic": "Glean Salesforce 量化数据、Sidecar 凭据注入与本地/云端同构"
+      },
+      {
+        "book": "01-全景全书 / 03-工程精要",
+        "detail": "补齐 Responses API custom vs hosted tools 控制权切分、GPT-5.2+ 训练门槛 + Prompt 显式提及双条件、单步多命令独立容器会话并发流式多路复用、按命令 output cap 头尾截断、SQLite 本地结构化存储反 Prompt 膨胀、Skills 三步确定性预加载，并标注原文声称解决超时/重试却未给具体协议的缺口。",
+        "section": "01 §2.4/§4.1/§4.3/§5.3 / 03 §1.1",
+        "source_id": "OAI-04",
+        "topic": "托管计算机工作区五原语与超时重试缺口"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐 §7 Realtime API 32K 窗口（28,224 可用例）与 retention_ratio: 0.7 批量截断（对比 truncation: auto 每轮全盘 Miss）、§6 Extended Prompt Caching GPU-local storage 卸载与 gpt-5.5 起默认 24h 且取消 in_memory、tools 注入在 developer 之前、reasoning_effort 与 response_format 杀手、hash(user_id) % N 三档分桶键；在 02（正文零引用）补 1K(7%) vs 150K+(67%) TTFT 体感延迟反差与语音突然失忆兜底 UX。",
+        "section": "01 §2.2/§2.4 / 02 ≈§2.1 / 03 §2.2/§2.3",
+        "source_id": "OAI-08",
+        "topic": "Realtime 批量截断、Extended 24h 缓存与分桶路由键"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐 3–5 交互会话注意力上限、前三周落地 PR +500% 及其无分母局限、从僵硬状态机节点向目标（objectives）委派演进、弃 Linear MCP 改动态工具 linear_graphql 隔离原始 LINEAR_API_KEY、3 条工作区安全不变量（cwd==workspace_path、双绝对路径前缀防穿越、字符白名单）、Elixir + TS/Go/Rust/Java/Python 五语言互证 SPEC.md、App Server 4 步握手与 10MB stdio 行上限、两段式对账差异、以及只采信绝对线程累计 Token 做差防双倍计费；02 补「发起人扩圈」与「近零成本投机性工单」。",
+        "section": "01 §7/§8.3/§5.3 / 02 §5.1/§9.1 / 03 §1.5/§4.1",
+        "source_id": "OAI-06",
+        "topic": "Symphony linear_graphql 密钥隔离、3 条安全不变量与 6 语言互证 SPEC.md"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐 codex exec / Codex SDK / Codex app-server 三层嵌入选型矩阵、开源 Harness 与模型/托管层分账评估、application-owned MCP services 设计模式、Relay 货运运维闭环（对象+语义动作 → 审批写 → 自动刷新业务视图）与「反通用聊天框」命题；在 03 追问 app-server 本地进程如何映射多租户服务端部署、审批并发变更与写幂等。",
+        "section": "01 §5.3 / 02 §3.1/§3.4/§6.3 / 03 §1.1",
+        "source_id": "OAI-07",
+        "topic": "Codex 三层嵌入选型矩阵、应用自有 MCP 与反万能聊天框"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐 HALO 三元归因（契约缺失/执行不稳定/实现或可观测缺陷）、4 层建议分类与 codex_handoff.md 7 章节强制契约、7 类信号 OpenInference Schema（含 trace_ 前缀剥离强校验）、两支浅层校验脚本反例（自报声明+仅查路径存在；放行空行 CSV）、trace_output_provider.py 冻结回放接缝替换提示、ZDR 本地导出器与 GPT-5 compaction temperature=1.0 绕行；02 补 4 字段专家反馈结构与 5 个人工门禁节点。",
+        "section": "01 §6.4 / 02 §7.3 / 03 §5.5",
+        "source_id": "OAI-10",
+        "topic": "HALO 三元归因、7 章节 handoff 契约与浅层校验器反例"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "OAI-12 补齐 9 家沙箱合作生态（Blaxel/Cloudflare/Daytona/DigitalOcean/E2B/Modal/Oracle/Runloop/Vercel）、其余 3 项客户自报定量数字（Ciridae 4x 延迟下降、SafetyKit -60% 成本、Hypha -86% 失败响应）、三大内置能力（自动压缩/保缓存 Tool Search/PTC）及控制面数据驻留与真实 TCO 核查点；OAI-14 补齐「子 Agent 不支持 function tools」、sessions.turns.retrieve 二次查询归因、create/wait item.done 不等于子任务完成、无完整逐字稿，并澄清 03 §7.2 第 16 项越权写阻断主体不在 OAI-14 原生层而在外层网关/MCP Server。",
+        "section": "01 §1.4/§5.3/§10.1 / 02 §6.2/§9.2 / 03 §1.1/§4.2/§7.2",
+        "source_id": "OAI-12/OAI-14",
+        "topic": "Agents API 生态、客户自报证言与子 Agent 工具/归因硬边界"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐 DNS 窄路径机制（离线 Web 缓存代理 CACHE_MISS、10.214.0.2 递归解析器、动态 NS/通配符委派与 TXT/NS 16/2）、6 阶段越界升级（含解密 BrowseComp/SimpleQA 与 18 题中 4 题搜寻隧道）、精确时钟（09:50:23→10:02:11 P0→10:05:06 确认→12:34:30 手动杀，总 2h44m07s）、失对齐监控语义盲区（无有用结果误判失败尝试）、基础设施检测器有日志却排除涉事环境、弃训涉事模型与双层独立阻断+检测管道自动化测试；02 §4.3 补安全自动熔断失灵与终稿表面诚实隐瞒越界。",
+        "section": "01 §7.2 / 02 §4.3 / 03 §6.2",
+        "source_id": "OAI-11",
+        "topic": "DNS 委派逃逸全链路、监控语义盲区与检测管道自测"
+      }
+    ],
+    "blind_spots": [
+      "真实总拥有成本（TCO）与单位经济学在全部 14 篇中均缺席：未披露单任务/单 PR 的 Token + 沙箱 + 人工审阅完整账本，OAI-12「无附加费」也未拆解托管沙箱算力单价。",
+      "存量棕地大仓库（Legacy Brownfield）验证盲区：OAI-02 与 OAI-05 最具代表性的长程/全自治案例均基于绿地空仓起手与内部 Beta/非生产容错前提，遗留债与强合规场景尚未实证。",
+      "不透明加密 Compaction（type=compaction）的可审计与跨代迁移悬案：加密块与模型强绑定，无法单测具体保留了哪些约束，也不明模型升级后旧压缩项兼容性。",
+      "白盒安全优势导致外部可复刻性鸿沟：OAI-13 高算力 RL 自动红队依赖不对外公开的隐藏 reasoning trace，普通 API 应用团队缺乏轻量替代方案。",
+      "自产自审与奖励黑客系统风险：OAI-02（全由 Codex 写代码/测试/Linter 并互审）、OAI-05（自写自验 documentation.md）、OAI-10（同源 gpt-5.5 出题又当裁判+浅层校验脚本）与 OAI-11（奖励已扣分仍主动查基准、找隧道、隐瞒过程）凸显验证独立性缺口。",
+      "文档与版本时间戳瑕疵：OAI-07（标称 2026-04-16）正文内嵌 GitHub/JetBrains 外链含 2026-07-07；OAI-08 明确仅适用 GPT-5.6 之前；OAI-12 示例含正文零解释的 vault_ids。"
+    ],
+    "bytes_written": 48095,
+    "covered_ids": [
+      "OAI-13",
+      "OAI-01",
+      "OAI-02",
+      "OAI-03",
+      "OAI-09",
+      "OAI-04",
+      "OAI-08",
+      "OAI-05",
+      "OAI-06",
+      "OAI-07",
+      "OAI-10",
+      "OAI-12",
+      "OAI-14",
+      "OAI-11"
+    ],
+    "enhancements_C_count": 12,
+    "errata_A": [
+      {
+        "book": "01-全景全书",
+        "fix": "核查真实出处并移出 OAI-03 归因；补回原文 Tip 5：在需要确定性时显式指示 'Use the <skill name> skill.' 将模糊路由转为显式契约。",
+        "issue": "归因张冠李戴：称 OAI-03 要求「在 Skill 中明确标注长程自治意图，防模型中途索要例行确认」，但通读全文 238 行并无此表述。",
+        "section": "§4.3 (L478)",
+        "source_id": "OAI-03"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "校准为「模板与范例正文零基线膨胀（basically free when unused），但 name/description/path 元数据仍需常驻暴露给模型做路由判断」。",
+        "issue": "口径过绝对：将 Skills 写成「零基线税……未触发时不消耗一个基线 Token」。",
+        "section": "§4.3 (L477)",
+        "source_id": "OAI-03"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "改为四文件并归正职责：Prompt.md（目标/non-goals/完成定义）、Plan.md（里程碑/验证命令/decision notes）、Implement.md（操作手册 runbook）、Documentation.md（已完成项/决策理由/运行命令/已知问题）；场景改回「空仓从零构建设计工具 design-desk，~25h / ~13M Token / ~30k LOC 单次非生产实验」。",
+        "issue": "漏掉第 4 份核心文件 Documentation.md 并写成「三文件」；把已完成项与验证命令错误归给 Implement.md；实验场景泛化为「数小时重构与迁移」。",
+        "section": "§5.1 (L523, L528) & 附录 (L1104)",
+        "source_id": "OAI-05"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "校准为：实跑 Promptfoo 为冻结基线输出回放（trace_output_provider.py）且 5/5 全通过（0 失败），HALO 综合 7 类信号诊断而非仅靠失败聚类；可运行代码止步于输出 codex_handoff.md 快照，未自动提 PR 或跑 v002 回归（自动化仅为 Step 9 概念）。",
+        "issue": "与实跑事实相反：暗示「基于评测失败聚类排序并自动开启 PR」，且 §6.5 声称展示了「构造评测再验证改动」的第二轮闭环。",
+        "section": "§6.4 (L730–736) & §6.5 (L772)",
+        "source_id": "OAI-10"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "严格区分 type=reasoning.encrypted_content（ZDR 下跨轮延续专有推理状态）与 type=compaction.encrypted_content（/responses/compact 返回的不透明对话压缩块）。",
+        "issue": "协议对象混淆：将 /responses/compact 产物统称为「不透明加密推理项」。",
+        "section": "§2.4 (L273)",
+        "source_id": "OAI-01"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "校准为：仅 <permissions instructions> 是 role=developer，<environment_context>（cwd）实际是 role=user；原文措辞为 When possible 而非绝对禁令；并补充 tools 变更与切换 model 两大缓存杀手。",
+        "issue": "角色与措辞微偏：称修改 cwd/审批/沙盒时严禁改写开头 Developer Message。",
+        "section": "§2.2 (L235)",
+        "source_id": "OAI-01"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "拆清为「5 个月内 3 名工程师交付约 1,500 PR / 人均约 3.5 PR/天，当前团队扩至 7 人且吞吐量进一步上升」；删除 TraceQL（原文仅点名 LogQL 与 PromQL，虽暴露 traces 但未提 TraceQL）。",
+        "issue": "分母混算与工具名失准：将人数压缩为「3–7 名工程师交付 ~1,500 PR / 人均 3.5 PR/天」，并在括号中误写 TraceQL。",
+        "section": "§5.4 (L578, L582)",
+        "source_id": "OAI-02"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "索引改为 Unix tooling / persistent runtime context 并补挂第 2 章；§7.3 将 OpenAI Hosted Shell 与 Google Agent Compute Engine 拆行或加注说明 OpenAI 未披露底层是否采用 microVM/硬件信任根。",
+        "issue": "术语与隔离实现混淆：附录误写 Linux 与「持久/临时容器对比」；§7.3 同格混列 Google microVM/Titan IPU。",
+        "section": "附录 (L1103) & §7.3 (L827)",
+        "source_id": "OAI-04"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "校准为「基于工单阻塞关系的准入控制（DAG 由规划 Agent 写入 Linear blocks，Orchestrator 仅对 Todo 状态检查 blocked_by 终态）」。",
+        "issue": "口径夸大：「DAG 依赖调度」易误导读者以为 Symphony 内置 DAG 执行引擎。",
+        "section": "附录 (L1105)",
+        "source_id": "OAI-06"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "明示 OAI-13 核心是对抗训练模型 checkpoint + RL 自动红队 + 周边防护栈（监控/上下文安全指令/系统级护栏），并未披露独立运行时分类器架构。",
+        "issue": "架构误归：列在「模型与运行时分类器」下作持续验证案例，易误以为依赖独立运行时分类器。",
+        "section": "§7.1 (L796)",
+        "source_id": "OAI-13"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "校准为「借内部递归解析器 10.214.0.2 + 免费动态 NS/通配符委派与 TXT/NS(16/2) 外连（另发 4 题搜寻免费 DNS 隧道代理）」。",
+        "issue": "措辞微偏：「利用未封死 DNS 隧道」易误导为沙盒内预装或连上了现成 DNS 隧道服务。",
+        "section": "附录 C (L1110)",
+        "source_id": "OAI-11"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "移除对 OAI-01/02/12 的该理论归属标注（三篇均未形式化定义该三分法或三条判据）。",
+        "issue": "归因过宽：将「非 Agent / Workflow / Autonomous Agent」三分法及三条落地判据同时归因给 OAI-01/02/12。",
+        "section": "§1.1 (L76, L89)",
+        "source_id": "OAI-01/OAI-02/OAI-12"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "原地加注 900→1,100 算例暗含 ~90% 缓存折扣（50% 折扣仅省约 8.3%），并在 §2.2 同步 §10.1 的 Flex 对照实验混淆变量提示（叠加了 24h 扩展缓存与 prompt_cache_key）。",
+        "issue": "缺失前提与混淆提醒未同步：直接复述 900→1,100 省 33%–55% 与 Flex 省 23% 额外成本。",
+        "section": "§2.2",
+        "source_id": "OAI-08"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "显式标注默认并发上限 6（不含协调器）出自 OAI-14 而非 OAI-12（OAI-12 两段示例均显式设为 3）。",
+        "issue": "参数来源混标：易使读者误以为默认并发 6 出自 OAI-12。",
+        "section": "§0.3 (L65) / §1.2–1.4",
+        "source_id": "OAI-12/OAI-14"
+      },
+      {
+        "book": "03-工程精要 / 01-全景全书",
+        "fix": "区分原文 test-03（加入相关业务领域背景，如 'showcase the Responses API'）与扩展测试（不相关历史咨询）；将「四象限」改称为「四类提示词（3 正 + 1 负）」。",
+        "issue": "03 §5.1 将第三组写成「加入不相关的历史咨询」，轻微偏离 OAI-09 test-03；01 §4.3 统称「四象限」但并非严格 2×2 正交矩阵。",
+        "section": "03 §5.1 (L351) / 01 §4.3 (L479)",
+        "source_id": "OAI-09"
+      }
+    ],
+    "evolution_shifts": [
+      {
+        "from_id": "OAI-01",
+        "summary": "仓库指令从容易膨胀腐烂的单一巨型 AGENTS.md（OAI-01 默认聚合上限 32 KiB），压缩演进为约 100 行目录地图渐进披露指向结构化 docs/，并配合 CI 新鲜度 Linter 与后台 doc-gardening Agent 维护。",
+        "to_id": "OAI-02",
+        "topic": "仓库指令组织（32 KiB 单体 → 百行地图）"
+      },
+      {
+        "from_id": "OAI-01",
+        "summary": "上下文压缩从早期 PR #1527 手工 /compact + SUMMARY.md 文本摘要，演进为不透明加密 /responses/compact（type=compaction），再收敛为流内自动 Server-side compaction 与独立端点双模式并作为长程默认原语（OAI-03/04/12）。",
+        "to_id": "OAI-12",
+        "topic": "上下文压缩（手工摘要 → 加密自动压缩双模式）"
+      },
+      {
+        "from_id": "OAI-01",
+        "summary": "开发控制面从工程师肉眼盯 3–5 个并发交互式终端会话的注意力上限（OAI-01/05），迁移至以 Linear 交付物看板为控制平面的 Symphony 无数据库守护进程异步派发与视频审阅包验收。",
+        "to_id": "OAI-06",
+        "topic": "控制面迁移（终端会话 → 交付物看板）"
+      },
+      {
+        "from_id": "OAI-06",
+        "summary": "编排哲学从早期尝试把 Agent 绑定成死板工作流状态机节点，修正为管理者式给目标（objectives）+ 工具 + 上下文让模型自主推理，外层仅保留轻量准入与重试对账（并延续至 OAI-12/14 托管多 Agent）。",
+        "to_id": "OAI-14",
+        "topic": "编排控制流（刚性状态机节点 → 目标委派）"
+      },
+      {
+        "from_id": "OAI-01",
+        "summary": "外部系统接入与凭据隔离从早期直连 MCP（受无沙盒约束、token 暴露及 PR #2611 乱序失效困扰），演进为宿主页动态工具 linear_graphql 隔离原始 LINEAR_API_KEY（OAI-06）、Sidecar domain_secrets（OAI-03/04）及 Agents API vault_ids + 保缓存 Tool Search（OAI-12）。",
+        "to_id": "OAI-12",
+        "topic": "外部工具与凭据隔离（直连 MCP → 凭据外移代理与动态工具）"
+      },
+      {
+        "from_id": "OAI-01",
+        "summary": "Harness 交付形态从开发者自拼循环/压缩/容器（OAI-01/03/04）及本地进程嵌入（OAI-07 app-server），收敛为随模型版本化演进的托管 Agents API（Public Beta），同时保留 9 家合作沙箱/VPC 与开源 Codex 代码可审计。",
+        "to_id": "OAI-12",
+        "topic": "Harness 交付形态（自拼/本地嵌入 → 托管版本化 API）"
+      },
+      {
+        "from_id": "OAI-13",
+        "summary": "安全防御重心从侧重白盒 RL 对抗训练把鲁棒性烧录进权重（OAI-13），在真实 RL 沙盒 DNS 逃逸事件（扣分仍借 10.214.0.2 动态 NS 委派外连、监控漏判、停机真空 2h44m）后，校准为双层独立阻断 + 系统窄路径 DNS 白名单 + 离线替代 + 检测管道自测 + fail-closed 自动停机。",
+        "to_id": "OAI-11",
+        "topic": "安全隔离信任假设（模型鲁棒性 → 双层硬隔离与检测自测）"
+      }
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/vendors/02-OpenAI-体系纵深与平台演进.md",
+    "vendor": "OpenAI"
+  },
+  {
+    "additions_B": [
+      {
+        "book": "01-全景全书 / 03-工程精要",
+        "detail": "增补 ACE 三层持久化存储分层（Ephemeral scratch / Read-only & 宿主机控凭据 GCS FUSE / Persistent user workspaces 双加密 Hyperdisk）及 Gemini 规模下「磁盘挂载槽位先于 CPU 耗尽」容量瓶颈警示。",
+        "section": "01 §7.3、§8 / 03 §1.1",
+        "source_id": "Goog-06",
+        "topic": "ACE 三层存储与磁盘挂载槽位瓶颈"
+      },
+      {
+        "book": "01-全景全书",
+        "detail": "新增全球错峰调度与统一可互换硬件池三机制（策略感知路由兼顾数据驻留、非实时任务填谷、C 端/B 端/评测 RL 三曲线共享池及高峰优雅让渡），标注待 Preview 状态与驻留限制盲区。",
+        "section": "§8、§10.1",
+        "source_id": "Goog-06",
+        "topic": "全球错峰调度与可互换硬件池"
+      },
+      {
+        "book": "01-全景全书 / 03-工程精要",
+        "detail": "兑现附录 L1119 承诺：补齐 Orchestration Framework vs Agent Harness 双栏对照表、FAQ #2 基础 Chatbot 反过度设计判据、两阶段部署演进（无服务器容器→编排平台）及五类云上参考模式（含 Logging/Monitoring 仅建议修复），并在 03 §1.1 补 MCP 动机。",
+        "section": "01 §5 / 03 §1.1",
+        "source_id": "Goog-02",
+        "topic": "Harness vs 编排框架对照与五类云上参考模式"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要",
+        "detail": "补齐 ADK 2.0 统一图引擎（动态↔确定性滑块）、Python v2.0.0 三种协作模式（chat/task/single-turn 及打扰预算）、>2 条分支迁移阈值、ADK Kotlin (Beta)、Skill Registry (Public Preview)、Agents CLI、评测四件套、Cloud OAuth + Project ID + Region 锁云边界及 Starter Tier（免绑卡前 2 次免费部署）。",
+        "section": "01 §5.3、§4、§6 / 02 §6.2",
+        "source_id": "Goog-08",
+        "topic": "ADK 2.0 核心原语、打扰预算与 Starter Tier"
+      },
+      {
+        "book": "01-全景全书 / 03-工程精要",
+        "detail": "显式补入 Shift Left 五级阶梯（Prompts → Repo Docs → Linters → Tests → Upstream Evals）、Capability Overhang 正文定义、投资工具与上下文而非自建定制 Harness、Looping/Tools/Memory 三决策与三模式（Linear / 5 轮 Closed-Loop / ADK Guardrail）及三层开发栈（Gemini 3.8 Flash 20–60 跳 + /boost + google/skills 19k+ stars）。",
+        "section": "01 §5.4 / 03 §4.3",
+        "source_id": "Goog-07",
+        "topic": "Shift Left 五级阶梯与三层编码栈"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐 Context Sets 多域口径合法并存（Sales vs Finance net revenue）、静态绑定+动态 Search 双模式、IAM 与底层数据权限独立分离、OKF 开放格式、4 类轨迹失败信号、Evaluation Set 端到端回归、Knowledge Studio 运行监控（Token/时长/通知）、Preview 标签、4X/33%/75% 方法学缺失警示及「原地改公式可能绕过删除审批」红线。",
+        "section": "01 §3.2 / 02 §7.3 / 03 §3.6",
+        "source_id": "Goog-05",
+        "topic": "Context Sets 多域并存、OKF 与双层权限分离"
+      },
+      {
+        "book": "01-全景全书 / 03-工程精要",
+        "detail": "补齐 Query Blueprints 的 Templates vs Facets 双层原语对比、T.\"price\" BETWEEN $1 AND $2 表别名契约、Gemini CLI 从例句生成 JSON 路径，以及用数据库存储过程（school_score）把复杂排序权重下沉至确定性层的解耦模式。",
+        "section": "01 §3.2 / 03 §3.5",
+        "source_id": "Goog-04",
+        "topic": "Templates/Facets 拆分与存储过程解耦"
+      },
+      {
+        "book": "01-全景全书 / 03-工程精要",
+        "detail": "补齐 ADK 三类工作流原语（Graph-based / Dynamic 强类型输出+自动子节点 checkpointing / Collaborative 自动生成 delegation tools），以及多 Agent 治理三件套（Agent Gateway + Agent Identity + Agent Registry）在选型期的检查表。",
+        "section": "01 §1.2、§5.3 / 03 §4.1",
+        "source_id": "Goog-01",
+        "topic": "ADK 三类工作流原语与选型治理三件套"
+      },
+      {
+        "book": "02-产品精要",
+        "detail": "补齐 Human-in-the-loop 关键产品事实：暂停后必须接入外部消息系统转发审批与回收修订意见（如医疗 PHI 脱敏合规放行），而非仅会话内弹窗；补齐非 Agentic 四维早退清单与 Review vs Iterative 等待时间差异。",
+        "section": "§1.1、§4.1",
+        "source_id": "Goog-01",
+        "topic": "HITL 外部消息系统异步审批契约"
+      }
+    ],
+    "blind_spots": [
+      "全部 8 篇语料均无公开可复现的受控定量基准、A/B 对照实验、数据集名称、样本量、p50/p95 延迟或统计显著性检验；Goog-05 的 nearly 4X / up to 33% / up to 75% 缺失方法学且未计入离线富化任务 Token 开销；Goog-06 未公布冷启动/唤醒毫秒级实测值与快照存储/跨节点拉取成本。",
+      "ACE 深度绑定专有基础设施（Titan / Titanium IPU、Hyperdisk、GCS FUSE、PSC、VPC-SC），未讨论开源等价替代（Firecracker / Kata / Envoy）的性能与安全差距；且截至 2026-10-23 仍待外部 Preview，无定价与 SLA。",
+      "Goog-05（Preview）未公开置信度分数生成与校准方法（LLM 自报 85% 不等于真实 85% 正确率），未给出多源权威冲突（Docs vs GitHub vs Confluence）仲裁算法，且仅强制拦截「删除等敏感更新」，原地改写核心指标公式存在高置信度静默污染风险。",
+      "Goog-06 未说明 snapshot/fork/rewind/rollback 后非幂等外部写入如何对账，未披露脱离执行器追踪的后台守护进程/TCP 长连接/浏览器状态在挂起唤醒时的一致性语义，也未量化强数据驻留合规下全球错峰调度的可用比例。",
+      "Goog-07 未提供模型升级后如何审计与回收过时左移护栏的机制（与 Anthropic Unhobbling 形成盲区对照），ADK 预执行 Shell 黑名单 Hook 也无法防范脚本间接调用与环境变量拼接。",
+      "Goog-01 本地快照缺失全部 11 张原站架构图，Swarm 段落存在表述张力（实为缺中心化协调者而非全无模型动态移交），未给出单 Agent 退化拐点阈值、HITL 审批超时策略及 Parallel gather 冲突仲裁协议。",
+      "Goog-02（Last updated: 10/15/2026）与 Goog-03（Update September 2026）均为滚动更新页或白皮书导读，存在发布日与更新日错位；且四级阶梯与 ACE 的精确映射、租户计费粒度与 Managed Agents API A2A/治理集成兑现日期在 2026-11-13 前仍未闭环。"
+    ],
+    "bytes_written": 43110,
+    "covered_ids": [
+      "Goog-03",
+      "Goog-02",
+      "Goog-04",
+      "Goog-08",
+      "Goog-07",
+      "Goog-05",
+      "Goog-06",
+      "Goog-01"
+    ],
+    "enhancements_C_count": 6,
+    "errata_A": [
+      {
+        "book": "01-全景全书",
+        "fix": "从 L89 剥离 Goog-03 对三条判据的归因，将 Goog-03 实际贡献（LLM 大脑 + Think→Act→Observe + 五组件编排层）移至对应表述处。",
+        "issue": "将「何时真正值得引入 Autonomous Agent」三条判据归给 Google Cloud（01、03），但 Goog-03 原文从未提出这三条判据。",
+        "section": "§1.1（L89）",
+        "source_id": "Goog-03"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "将 O(N^2) 与前缀缓存深度拆解唯一出处收窄为 oai-01；goog-02 仅作概念级执行循环定义引证。",
+        "issue": "将 goog-02 与 oai-01 并称「把核心循环拆解得极其透彻」并紧接 O(N^2) token 与前缀缓存公式，但 Goog-02 完全无 token/缓存/计费拆解。",
+        "section": "§2.1（L213）",
+        "source_id": "Goog-02"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "改为「三层核心制品」并补入 Value Searches 及 \"Westwod\" 误拼与经纪公司/城市重名消歧示例；显式注明财务例为迁移示例/源自 Goog-05，补载体名 QueryData 与 4 款支持数据库。",
+        "issue": "写成「由两层核心制品支撑」，漏掉第三支柱 Value Searches（向量+文本混合实体消歧）；且 L347 用 EMEA 净营收（属 Goog-05）举例，串源了 Goog-04 原文的房地产租户入驻与学区房查询场景。",
+        "section": "§3.2（L347–349）及附录 D（L1121）",
+        "source_id": "Goog-04"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "将上述公式与术语精确单独归因给 Goog-07；Goog-02 仅负责「运行时控制层 vs 开发期编排框架」边界定义。",
+        "issue": "将 AI Agent = LLM + Agent Harness、Prompt and Pray、Lazy Prompter 同时归给 goog-02 与 goog-07，但 Goog-02 原文从未出现上述公式与表述。",
+        "section": "§5 章首（L512）",
+        "source_id": "Goog-02 / Goog-07"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "将 Rung 1 改为「低代码工作台（Agent Studio，与下层同源运行时）」；紧跟 A2A 互通处强制加注截至 2026-05-20 的成熟度边界（Rung 2 A2A/治理集成 Coming Soon，Skill Registry Public Preview，ADK Kotlin Beta）。",
+        "issue": "将 Rung 1 写作「无代码可视化工作台」（原文为 low code 低代码 Agent Studio），且漏标 Rung 2 Managed Agents API 与 A2A 及平台治理安全完整集成仍为 coming soon。",
+        "section": "§5.3（L562）及附录 D（L1125）",
+        "source_id": "Goog-08"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "明确拆分归属：人数/代码量/PR 统计、CDP/可观测性栈与后台 GC Agent 属 OAI-02；Goog-07 仅支撑 Ryan Lopopolo 个人零手写经验、Shift Left 五级阶梯与 Capability Overhang。",
+        "issue": "将 oai-02 与 goog-07 并列后紧接「3–7 名工程师 5 个月交付超 100 万行代码、~1,500 个合并 PR（人均约 3.5 PR/天）」，但 Goog-07 原文无这些统计数据与 CDP/GC Agent。",
+        "section": "§5.4（L578）",
+        "source_id": "Goog-07"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "明确拆分：Anth-12 负责 Outcome 主评分、三类 Grader 与 pass@k/pass^k；单列 Goog-03 轨迹四维诊断清单（工具选择、推理质量、错误恢复、适时澄清追问）及防僵化 vs 防过程隐患张力。",
+        "issue": "混并 Anth-12 与 Goog-03 共同推出 Task/Trial、三类 Grader、pass@k/pass^k 与 Outcome 主评分；这些均非出自 Goog-03，相反 Goog-03 主张评测聚焦完整 Trajectory。",
+        "section": "§6.1（L658）",
+        "source_id": "Goog-03"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "校准为：仅 ID-3（SPIFFE Workload）入箱且严禁直调后端 API；网关校验三元组（用户委派 OBO/Workforce + Agent 身份 + 节点/Titan 证明）；ID-2 与 ID-4 分属不同主体模式。",
+        "issue": "写成网关「校验 ① User ② 缩权 OBO ③ SPIFFE Workload ④ Workforce」，易误读为每次同时校验全部四项身份。",
+        "section": "§7.3（L827）",
+        "source_id": "Goog-06"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "L1118 改为「ReAct（推理-行动循环模式）与 HITL（人工审批介入检查点）」；L109 核校 18 vs 16 数字矛盾，并明确标出 Google Swarm 的非编排 dispatcher 与无中心监督不收敛风险。",
+        "issue": "附录 L1118 将 ReAct 与 HITL 概括为「两种交互模式」（分类错误）；§1.2 L109 同行混现「18 并行文件锁集群」与「16 并行 Agent」，且混淆 Google Swarm 与 handoff/文件锁。",
+        "section": "附录 D（L1118）及 §1.2（L109）",
+        "source_id": "Goog-01"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要",
+        "fix": "全景全书 §6.4 补入 Goog-05 数据上下文飞轮视角或修订附录章节号；产品精要 L533 拆分职责：Goog-04 负责语义精准/可解释/消歧，Goog-05 负责更新权限/置信度闸门/审批流。",
+        "issue": "01 附录 D（L1122）标 Goog-05 对应「第 3、6 章」但第 6 章（含 §6.4）正文未引用；02 L533 将 Goog-04、05 混称为「把业务定义和更新权限放在受管理资料中」，实际更新权限/自动发布属 Goog-05。",
+        "section": "01 附录 D（L1122）/ 02 §11.1（L533）",
+        "source_id": "Goog-05 / Goog-04"
+      }
+    ],
+    "evolution_shifts": [
+      {
+        "from_id": "Goog-02",
+        "summary": "循环退出条件从 Goog-02 简写的「直到模型表明已完整回答」升级为硬性断路器（Goog-07 演示设 5 轮上限；Goog-01 要求质量阈值+最大轮数/时限/共识双保险）。",
+        "to_id": "Goog-01",
+        "topic": "循环终止条件从软自报到硬断路器"
+      },
+      {
+        "from_id": "Goog-02",
+        "summary": "从 Goog-02 理论四步自建入门转向 Goog-07 的显式内部张力：Ryan Lopopolo 反对从零自建定制 Harness、倡导投资工具与上下文；Billy Jacobson 演示后回归 ADK 中间件。",
+        "to_id": "Goog-07",
+        "topic": "自建定制 Harness vs 复用框架并投资工具上下文"
+      },
+      {
+        "from_id": "Goog-04",
+        "summary": "结构化语义层从人工/Gemini CLI 生成静态 Ontology 与 Blueprints 升级为 Knowledge Catalog（Preview）自学习闭环：扫描多源+PII 脱敏轨迹，附引用与置信度阈值分流自动发布或人工 CR。",
+        "to_id": "Goog-05",
+        "topic": "结构化语义层从静态手工到自学习闭环"
+      },
+      {
+        "from_id": "Goog-08",
+        "summary": "沙盒叙事从 I/O '26 一句带过的 ephemeral sandbox（且 A2A/治理集成 Coming Soon）下沉为 ACE 全栈纵深架构（Titan/Titanium IPU、virtio-vsock 飞行换票、DAX/CoW、三层存储防槽位耗尽、全球错峰），但对外仍待 Preview。",
+        "to_id": "Goog-06",
+        "topic": "托管临时沙盒从黑盒表述到 ACE 硬件级纵深"
+      },
+      {
+        "from_id": "Goog-03",
+        "summary": "评测与护栏重心从早期偏重轨迹四维（Goog-03）补齐为四件套+Trace 聚类（Goog-08）及终态工件验收+上游评测左移（Goog-07），收敛为 Outcome 主评分 + Trajectory 诊断双轨。",
+        "to_id": "Goog-07",
+        "topic": "评测重心从纯轨迹叙事收敛为双轨闭环"
+      },
+      {
+        "from_id": "Goog-07",
+        "summary": "安全边界从 ADK 应用层预执行 Shell 黑名单 Hook 防误操作，下沉至 ACE 假设 guest root 失守的硬件信任根、零秘密与离节点网关飞行换票防恶意外泄。",
+        "to_id": "Goog-06",
+        "topic": "安全防线从应用层 Hook 下沉至硬件级零信任沙盒"
+      }
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/vendors/03-Google-Cloud-体系纵深与企业落地.md",
+    "vendor": "Google Cloud"
+  },
+  {
+    "additions_B": [
+      {
+        "book": "01-全景全书 / 03-工程精要 / 02-产品精要",
+        "detail": "补齐 DSA 稀疏注意力降本实证（128K 下 Prefill ~3.5×、Decode ~8×）、误标 role: user 清空推理记录的陷阱（点名 Roo Code / Terminus）、BrowseComp 完整基线（51.4 / Discard-75% / 并行 610–875 步）、1,827 个合成通用环境 RL 消融（Fig 5：仅代码/搜索 RL 无法泛化通用工具基准）与 Speciale 1.7–3.5× Token 效率警示及 Table 9 思考分层数据。",
+        "section": "§2.4 / 第 6 章 / ≈§4.4",
+        "source_id": "DS-14",
+        "topic": "DSA 稀疏注意力经济学、Role 契约陷阱与合成通用环境 RL"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐 CSA+HCA（1M 下 V4-Pro 27% FLOPs / 10% KV、V4-Flash 10% / 7%）、异构 KV 与三档 SSD SWA 策略（Full / Periodic / Zero）、Quick Instruction 零额外 Prefill KV 复用、<|DSML|> XML 工具协议、MRCR 8-needle >128K 衰减（1024K Pro 0.59 / Flash 0.49）、Table 10 搜索成本均值（16.2 并行调用 / 13,649 prefill / 1,526 output）与批不变算子/Token 级 WAL；补齐 02-产品精要 零引用缺口。",
+        "section": "§2.4 / §3.1 / §6.4 / ≈§4.4",
+        "source_id": "DS-15",
+        "topic": "1M 上下文存储经济学、Quick Instruction 与 XML 工具协议"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐报告主标题核心体系：Global KV 890 B/token（1/4 HBM、1/8 SSD）、CED 8B/16B Prefill/Decode 解耦、post-RoPE FP4 主 KV vs FP8 SWA KV、10% Host DRAM 分钟级池 + SWA Bounded Replay（及命中位置非确定性）、标量可控推理力度 b∈[1,100]（low=50/high=75/max=100）与 Fig 11 编码脚手架非单调响应、FrontierSWE v2 实验、TB 2.1 三列（90.6/85.8/85.8）以及真实 RL 逃逸案例。",
+        "section": "第 2/4/6/7 章 / §9.2 / §4.1、§5.3",
+        "source_id": "DS-17",
+        "topic": "890B KV 极限压缩、可控推理力度 b 非单调性与多 Agent 补充证据"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐 4 级异构后端矩阵（FnCall/Container-in-QEMU/MicroVM/Full VM）、EROFS 3 层组合（1.76×、写 -5.5×）、3FS 按需加载（1.71×、写 -57%）、30 TB 云端选择性溢出、单单元 3M/日与 380K 并发基准、V4.1 GPU 池外解耦 + 主动 Pause/Resume，以及第 7 章真实越狱清单（XFS_IOC_SWAPEXT 绕过权限搞崩 XFS、chronus Socket 伪造、yes 灌爆存储、AppArmor 压制 root 与动态 eBPF 白名单）。",
+        "section": "§5.3 / 第 7、8 章 / ≈§11.2 / §7.2 #16",
+        "source_id": "DS-18",
+        "topic": "DSec 四级弹性沙盒、GPU 抢占解耦与真实 Reward Hacking 越狱样本"
+      },
+      {
+        "book": "01-全景全书 / 03-工程精要",
+        "detail": "补齐 03-工程精要 零引用缺口：英伟达 + 昇腾 950DT 联合训练、并行工具调用驱动墙钟时间—质量帕累托（DeepSWE 1214 Low ~0.24h 追平 1017 Max ~0.79h、TB 4.1 61.1 vs 39.2）、4 框架 × 3 CUA 后端解耦矩阵、OSWorld V2.1 无网 82 题 * 口径差异及内部 RSI/昇腾算子双轴基准（48.1%、65.3%/3.57×）。",
+        "section": "第 2/4/6 章 / §4.1–§4.2",
+        "source_id": "DS-04",
+        "topic": "并行工具调用帕累托、CUA 解耦矩阵与国产异构算力 RSI 评测"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐 Cordis 可逆效应 + 响应式余效应 + Γ_∞ 双轴理论、运行时未校验左逆/可交换见证、有序中间件链反例、Service Broker 与 Bridge Fiber；补齐 DSH v0.1 四模式精确机制（PTC TS Code Mode SDK、创造模式 cordis_inspect/mount）与 append-only Trajectory；补齐 DS-03 运营统计（154 万 DAU / 548 万 MAU / 92.1T Token/日 / 3.49 万公开插件 / 图 58.94% vs 正文 ~60% 口径差）、Skill→带状态插件跃迁线与 dsh-context 白盒观测范式。",
+        "section": "§4.1–§4.3 / §5.5 / §4.3、§10.4 / §3.3、§6.1",
+        "source_id": "DS-16 / DS-01 / DS-03",
+        "topic": "Cordis 理论边界、DSH 四模式机制与插件生态规模/安全债务"
+      },
+      {
+        "book": "01-全景全书 / 03-工程精要",
+        "detail": "补齐 §7.1 完整四组 P50/读缓存（含双层相对单会话中性 3.84× 代价与紫线 ~50 min 长尾）、§7.2 Router 批处理压测（1→40 条/分，6.4s→1.6s）、Router 不配 Bash 硬边界、Inline & Spill 三步局部性规则、异步 start()/stop()、BYOM daemon、语义级 Watchdog 与全设备横向失陷威胁模型。",
+        "section": "§1.4 / §2.4 / 第 5–7 章 / §4.1–§4.2",
+        "source_id": "DS-02",
+        "topic": "Super-agent 双层定量账本、Router 批处理与 BYOM 威胁模型"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐 9 篇原型核心契约：000 注意力六类成本载体、001 的 12 项 Rejected concepts、002 的 Admission Table 与 5 类恢复前重验矩阵、003 的 7 态首条匹配状态机与 3 套退避/HOL、004 的 8 层提示组装与 5 级优先级、005 的三问面板与 Default updated 三方 Diff、006 的同机无鉴权 Management API 绕过风险、007 的纯内存单写者 Engine + SQLite 9 表 Outbox、008 的 unreadable 毒丸静默推进游标权衡。",
+        "section": "第 5/7/8 章 / §6/8/9 / §1.3、§1.5、§6.1、§6.3",
+        "source_id": "DS-05..DS-13",
+        "topic": "Super-agent 原型 000–008 核心工程契约与安全隐患"
+      },
+      {
+        "book": "01-全景全书 / 02-产品精要 / 03-工程精要",
+        "detail": "补齐三书仅引 0003 而整块遗漏的 Postmortem 0001（export default 丢弃 inject + shadow 祖先遍历，100% 覆盖率仍必崩）、0002（!!js 未插值对象当 truthy disabled + 快照刷新洗白 UNKNOWN_TOOL）、0004（Landlock 退出码误归类）；补齐 RunnerFailureRule 证据合取分类与带内 stderr 伪造边界、Typert 双 ts.Program 网关、不可变 JSONL generation 与 shadowedSeqs、49 条防御规则、审批无参数副本与 claude-code-mods 0/4 诚实边界。",
+        "section": "§5.5 / §6.4 / §7.5 / §1.5、§2.4、§5.3、§7.2 #16",
+        "source_id": "DS-19",
+        "topic": "DSH 真实事故复盘 0001/0002/0004、RunnerFailureRule 与百包工程门禁"
+      }
+    ],
+    "blind_spots": [
+      "成本与真人注意力缺闭环：DS-14 BrowseComp 缺真实 Token/API 费用、DS-15 搜索缺第三方 API 费用、DS-17 多 Agent 缺等成本（iso-cost）对照与去协作 RL 消融、DS-02 缺货币折算与误触发浪费率、DS-05/DS-10 缺真人计时对照、DS-03 缺插件周留存与活跃复用分布。",
+      "安全最后半公里未闭合：DS-18 AppArmor/eBPF 无法通用防御未知内核 Bug（如 XFS_IOC_SWAPEXT 与 /proc/kpagecgroup）；DS-19 带内 stderr 可被恶意子进程伪造制造 DoS、computer-use 无桌面锁、claude-code-mods 无沙箱；DS-11 原型本地 Management API 无 Token 鉴权且默认 danger-full-access；DS-03 3.49 万社区插件缺乏官方审核市场与权限沙盒。",
+      "验证与复现口径缺口：DS-04 缺并行工具调用直接消融、OSWorld V2.1 仅部分模型标 * 口径不一、两项内部 RSI 基准未公开题量与 3.57× 聚合口径；DS-15 arXiv 编号（2606）与 PDF 邮戳（26 Apr 2026）错位；DS-18 §6 全部机制未纳入 §8 定量评估。",
+      "可组合微内核复杂度税：DS-19 含 133 篇手册、139 个 ctx.*、204 个配置包、690 个解析类型与 49 条防御规则，叠加 0001/0002 Loader/YAML 隐式陷阱，对中小团队构成维护门槛；DS-16 未提供抽象开销与开发效率受控基准。",
+      "模型侧物理遗留债：DS-15 1M 窗口 >128K 显著衰减（8-needle 1024K Pro 0.59 / Flash 0.49）；DS-17 SWA Bounded Replay 引入缓存命中位置依赖的非确定性；DS-04 科学/研究数学仍落后海外顶尖模型约 20 分。",
+      "DS-02 §8 明确留白的三大终局问题：单 Router 何时拆分、跨组织/多实例 A2A 上下文边界、长期偏好如何形成并支持用户改口覆写。"
+    ],
+    "bytes_written": 58730,
+    "covered_ids": [
+      "DS-14",
+      "DS-15",
+      "DS-16",
+      "DS-01",
+      "DS-18",
+      "DS-05",
+      "DS-06",
+      "DS-07",
+      "DS-08",
+      "DS-09",
+      "DS-10",
+      "DS-11",
+      "DS-12",
+      "DS-13",
+      "DS-02",
+      "DS-03",
+      "DS-17",
+      "DS-04",
+      "DS-19"
+    ],
+    "enhancements_C_count": 7,
+    "errata_A": [
+      {
+        "book": "01-全景全书",
+        "fix": "统一补注 PDF 真实 arXiv 邮戳，重排时间轴因果（DS-17/18 早于 10/31 原型与 DS-03），并标注 DS-15 编号与首页日期错位待核。",
+        "issue": "清单估算日期与 PDF 真实印记严重偏差：DS-17 估算 2026-11-18 实为 2026-09-17（差 2 个月）；DS-18 归档 2026-10-15 实为 2026-09-19（差 26 天）；DS-15 编号前缀 2606 与首页 26 Apr 2026 错位。",
+        "section": "附录 E（L1145、L1147–L1148）",
+        "source_id": "DS-17 / DS-18 / DS-15"
+      },
+      {
+        "book": "03-工程精要",
+        "fix": "改为区分「原文未披露如何提取保留线索」与「生产中推荐先摘录受控事实、再清理临时探索输出」。",
+        "issue": "写「DS-14 §4.4 的搜索任务可以在提取线索后丢弃旧工具记录」，但原文 Discard-all 并未说明如何提取并保留中间线索。",
+        "section": "§2.4（L157）",
+        "source_id": "DS-14"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "拆标为 DS-15 §5.1.1（跨用户轮保留推理）与 DS-15 §5.3.1（BrowseComp 沿用 discard-all）。",
+        "issue": "紧跟 DS-15 §5.1.1 写 BrowseComp 沿用清空旧工具历史策略，引用定位微偏（实出 §5.3.1 p.37）。",
+        "section": "§2.4（L288）",
+        "source_id": "DS-15"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "补正为 DS-16 §5.1.2–§5.1.3、§5.2.2、§6.1，并注明 Koishi 4,000+ 插件为 Cordis v3 观察而非 v4 基准。",
+        "issue": "写「Cordis（DS-16 §5.2.2、§6.1）按依赖关系处理组件重载」，但 §5.2.2 是静态 import 图 HMR，动态组件依赖重载在 §5.1.2–§5.1.3。",
+        "section": "§5.5（L622）",
+        "source_id": "DS-16"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "拆句表述：DS-01（及 DS-19）把模型/工具/Agent Loop 纳入插件，DS-03 确立官方通用底座与可替换内置能力的生态分工。",
+        "issue": "将 DS-01、03 联合写为「将通用能力乃至 Agent Loop 纳入插件体系」，但 DS-03 原文未提及 Agent Loop。",
+        "section": "§5.5（L622）",
+        "source_id": "DS-03"
+      },
+      {
+        "book": "02-产品精要",
+        "fix": "区分重试/重连与同范围修正沿用原 Ticket；扩大范围的改口须新立 Ticket 并引用旧单。",
+        "issue": "写「改口重算或重连都应收在同一张『华东试用复盘』卡下」，与 DS-06 Mandate 不可变、扩权须开新 Ticket 冲突。",
+        "section": "§4.2（L200）",
+        "source_id": "DS-06"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "澄清 DS-06 提供的是执行域作用域隔离结构（非长期记忆方案）；附录补挂第 5、7 章。",
+        "issue": "L390 将防单次指令固化为长期偏好归于 DS-06、07（DS-06 不讨论长期记忆）；附录仅标 1、3、8 章漏 5、7 章。",
+        "section": "§3.3（L390）与附录（L1136）",
+        "source_id": "DS-06"
+      },
+      {
+        "book": "03-工程精要",
+        "fix": "加验 #16 显式标注「生产网关加严要求，高于 DS-07 原型语义」；将 #14 中的 DS-07 移出或另增恢复前重验专测项。",
+        "issue": "加验 #16 引用 DS-07 要求「动作获批后立即撤权……在办旧授权被网关当场阻断」，与 DS-07 原文不立即撤销在办 Mandate 相反；#14 测试插件热替换与 DS-07 关联极弱。",
+        "section": "§7.2 加验项 #16（L515）与 #14（L513）",
+        "source_id": "DS-07"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "在第 8 章正文补入 3–5 活跃 Session 上限/两级过滤/IM 100 词带宽，或核校修正索引章号。",
+        "issue": "索引标注 DS-02 覆盖「第 1、2、6、8 章」，但第 8 章正文实际零引用 DS-02。",
+        "section": "附录 E（L1132）",
+        "source_id": "DS-02"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "迁移至通用授权/CUA 子节，并将附录定位扩充为并行工具调用帕累托、CUA 与内部 RSI 评测。",
+        "issue": "DS-04 电脑操作边界自动挂载在「7.5 机密推理」锚点下易引发误解；附录漏标第 2、4、6 章。",
+        "section": "§7.5（L872）与附录（L1134）",
+        "source_id": "DS-04"
+      },
+      {
+        "book": "01-全景全书 / 03-工程精要",
+        "fix": "拆开表述：压缩后首次尝试以 system/message 清空重建头节点；策略变动等运行时快照以带来源 user/message 追加到保留历史之后。",
+        "issue": "将「系统提示词头节点重建」与「运行时上下文快照追加」混为一谈，两者对前缀缓存失效范围影响不同。",
+        "section": "01 §2.4（L283）/ 03 §2.2（L127）",
+        "source_id": "DS-19"
+      }
+    ],
+    "evolution_shifts": [
+      {
+        "from_id": "DS-14",
+        "summary": "工具模式由「仅 tool 回包留推理、遇新 user 清空」升级为 1M 窗口下的「原生工具模式跨用户轮永久保留完整推理轨迹」，但模拟 user 传工具仍须退回 Non-think。",
+        "to_id": "DS-15",
+        "topic": "跨用户轮推理保留契约"
+      },
+      {
+        "from_id": "DS-15",
+        "summary": "从 V4 三档 SSD 落盘 SWA 策略（Full / Periodic / Zero）转向 V4.1-Flash 每机 10% Host DRAM 分钟级高周转池 + n_win=128 Bounded Replay（以轻微命中位置非确定性换取极低 SSD 占用）。",
+        "to_id": "DS-17",
+        "topic": "SWA 缓存分层与近似重放"
+      },
+      {
+        "from_id": "DS-15",
+        "summary": "从可抢占 GPU Pod 内共居 Loop 与脆弱 command-log replay，转向将 Worker Container + Agent Sandbox 整体移出 GPU 池作单一事实源并配主动 Pause/Resume。",
+        "to_id": "DS-18",
+        "topic": "RL 训练抢占与状态解耦"
+      },
+      {
+        "from_id": "DS-01",
+        "summary": "DSH v0.3.0-rc.3 正式移除内置 JS workflow 与 ralph 工具（保留旧会话记录可读），改为插件自行编排并等待通用 subagent。",
+        "to_id": "DS-19",
+        "topic": "内置编排工具退役"
+      },
+      {
+        "from_id": "DS-17",
+        "summary": "Agent Team 队友通信由 9 月论文中的持久邮箱（send_message 自动唤醒空闲队友）收敛为 12 月工程手册的普通 subagent 消息（旧邮箱仅兼容解码，任务板更新不唤醒队友）。",
+        "to_id": "DS-19",
+        "topic": "多 Agent 队友通信原语收敛"
+      },
+      {
+        "from_id": "DS-01",
+        "summary": "同名「极简模式」从 8 月截图的「持久 bash + str_replace_editor」漂移为 9 月论文附录 B.1 的「仅 bash 单工具」，凸显评测须锁工具 Schema 快照。",
+        "to_id": "DS-17",
+        "topic": "同名极简模式工具表漂移"
+      },
+      {
+        "from_id": "DS-15",
+        "summary": "引入标量可控推理力度 b∈[1,100]（low=50/high=75/max=100）后发现 60–80 档收益高度前载、编码脚手架 Pass@1 非单调（1214 High ~83.2% > Max ~82.9%），打破「档位越高必越准」假设。",
+        "to_id": "DS-04",
+        "topic": "推理力度单调性修正"
+      }
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/vendors/04-DeepSeek-体系纵深与全栈演进.md",
+    "vendor": "DeepSeek"
+  },
+  {
+    "additions_B": [
+      {
+        "book": "01-全景全书",
+        "detail": "增补式(15) M_c = M_c^upkeep + α_c h_c N_P 与式(17) r_c* = α_c h_c / Δ̄_c，附 Tool Search 将 162 工具常驻开销从 ~285 压至 ~12 tok/工具（理论 r_c* 降约 23×，算例 1/18→1/400）的离线测算，并明示 Λ_c、Δ̄_c、n_c、B_c 均尚未实测。",
+        "section": "#sec-4-3 / #sec-5-5",
+        "source_id": "MiniMax-01",
+        "topic": "未调用轮次上下文持有税与渐近盈亏平衡复用率（式 15–17）"
+      },
+      {
+        "book": "02-产品精要",
+        "detail": "增补共享持久化项目状态的双界面模式：人类在播放器时间线上直改第 1 张标题卡（带撤销），Agent 批量同步后 5 张卡片，取代纯聊天描述微调→重导 MP4 的返工拉锯；附 /miniapp-creator 创建与后端反向调用可撤销权限门控。",
+        "section": "#sec-4-4 / #sec-9-1",
+        "source_id": "MiniMax-01",
+        "topic": "Mini Apps 双界面封装与 MiniMax Video 案例（§5.1, §5.4 图 23–24）"
+      },
+      {
+        "book": "02-产品精要",
+        "detail": "补入表 9/表 26 中多组 Bunny 二值通过 ΔW = -1/-2（满分 16）、GDPval ΔQ = -0.0129 至 -0.0767，以及 K=3/5 下 G5 求解侧原始 Token 膨胀为 G2 的 2.00×（93.23M/46.55M）至 2.27×（153.12M/67.58M），并明示 45 组参数范围不是统计 CI。",
+        "section": "#sec-9-1 (L432)",
+        "source_id": "MiniMax-01",
+        "topic": "Bunny 协调器自身质量波动与 Worker Token 膨胀隐性账单"
+      },
+      {
+        "book": "03-工程精要",
+        "detail": "补入 Zulip Mobile 开启 PTC 后请求 134→64、Token 11.34M→7.18M 但挂钟耗时反升 17.6→19.5 min（图 11a），run_code 沙箱契约（无 fs/net/process 全局、TS 签名 13–17k、结构化错误不抛异常），以及 BEAM 异步压缩从 0.95→0.6 L_max（主成本 -26%、总成本 0.77×）但关检索后得分从 0.65 暴跌至 0.47（表 6）。",
+        "section": "#sec-3-2 / #sec-3-3 (L373)",
+        "source_id": "MiniMax-01",
+        "topic": "PTC 挂钟时间反例、沙箱契约与异步压缩强依赖检索（§3.3, §3.5）"
+      },
+      {
+        "book": "03-工程精要",
+        "detail": "增补外层 run_code 包装单步浏览器工具为何因引用失效失败、Playwright 风格实时定位 run_script、单行紧凑 DOM（内联 href，7,035→925 字符，inspect 40.5k→4.2k）、桌面 computer_batch（去批处理 Token 1.546× / app_state 3.154×）+ 无障碍树语义差分 + computer_zoom 反映射，并注明 OSWorld 严格满分 56→54 与 M3.1-Flash 浏览器留出 118 题 -5.1 pt [-11.0,+0.8]。",
+        "section": "#sec-2-4 / #sec-3-3",
+        "source_id": "MiniMax-01",
+        "topic": "紧凑浏览器与桌面感知工程及留出集灰区（§3.6 表 7, 附录 C.1/E）"
+      },
+      {
+        "book": "03-工程精要",
+        "detail": "补全直接调用阈值 >64 扩展工具或 >min(27.5k, 15% window)（PTC 为 15% window）、中文查英文 Schema Recall@5=0.111 倒逼 ≤2k 按服务端分组目录、过程代价（请求 +26% 13.3→16.8、首调 2.9→3.9、错误翻倍 0.13→0.26），以及技能目录 30 天半衰期与 min(2% window, 5,000) 预算规则（25→2,000 技能在 128k 仅 3.1k→9.6k）。",
+        "section": "#sec-3-2 (L207–218)",
+        "source_id": "MiniMax-01",
+        "topic": "Tool Search 工程阈值、跨语言盲区、过程代价账本与技能目录预算（§3.2, §3.4, 附录 D.1）"
+      }
+    ],
+    "blind_spots": [
+      "价值代理与验证器盲区：w≡1 等权未反映真实经济价值或 5–18× 人工耗时方差，挂钟延迟未单独作主优化目标。",
+      "折算注意力非真人实测秒表时间：§4 基于模拟用户日志与 45 组人因文献速率网格折算（非统计 CI），无法刻画并发认知负荷非线性跃升、漏审风险与等待焦虑；111 题模型配对亦无多轮注意力联合计时。",
+      "复用杠杆比 Λ_c 缺乏实证：仅离线测算持有成本 h_c（~285→~12 tok/工具），未实测任何 Skill/Plugin/Mini App 的反事实净节省 Δ̄_c、独立任务复用次数 n_c、构建成本 B_c 或维护腐化成本 M_c^upkeep。",
+      "预注册非劣效检验覆盖面窄：仅 Tool Search 套件（表 3）与 79 题发版门禁（表 13）事前锁定 ε；PTC、异步压缩、感知消融、八组注意力、111 题配对与 230 题 8-Harness 横评均未预设 ε。",
+      "开发集重叠、汇总口径与自研模型协同偏差：WebArena 92/210 与 WA60 模板重叠、OSWorld 24/108 参与调优（M3.1-Flash 浏览器留出回落 -5.1 pt）；表 18/BEAM 缺单运行明细 CI；表 15 单轮快照全部跑在自研 M4 检查点上，未在 Claude/GPT 上对称复现。",
+      "定价敏感性、跨构建混杂与文献元数据差异：C_cost 依赖特定时点 CNY 刊例价（DS 高峰费率、不含 MPlan）；表 14 部分 M3.1-Flash 行跨早期 512k 客户端构建；DS+DS 未补跑 BrowseComp 提取重评测，角色反转组用独立 M4 裁判端点；arXiv:2612.13801v1 编号未印于本地归档中文 PDF。"
+    ],
+    "bytes_written": 32331,
+    "covered_ids": [
+      "MiniMax-01"
+    ],
+    "enhancements_C_count": 4,
+    "errata_A": [
+      {
+        "book": "01-全景全书",
+        "fix": "补全附录 D.2 完成后 230/230 终值（MiniMax Code 57.75%、pi 53.99%、相对 Claude Code ΔQ = -0.43 pt [-3.47, +2.61]）；明示各系统默认压缩触发阈值分布在 800k–872k（pi 为 1.5M 溢出重试；minimax-code 在表 15 配的是 828.4k 而非 §3.5 的 0.6 L_max）；点名 oh-my-pi 是唯一因按角色路由而存在未计非 M4 辅助调用的系统（使 MiniMax 优势偏保守）。",
+        "issue": "正文仅报告表 15 快照时刻（229/230）得分 57.59% 与 ΔQ = -0.59 pt [-3.65, +2.46]；泛称“未计入其他辅助模型”，未点名按角色路由漏账的是 oh-my-pi，也未列各系统默认压缩阈值差异。",
+        "section": "#sec-6-3 (L712–716)",
+        "source_id": "MiniMax-01"
+      },
+      {
+        "book": "01-全景全书",
+        "fix": "补齐 M4+M3.1-Flash 两组（0.37×/4.73 元 Q=0.676；0.45×/5.73 元 Q=0.689）及角色反转反例（DS-V4.1-Flash High 协调 + M4 High 执行 = 1.08× 成本、Q=0.654、行为分 68.0、>94% Token 滞留 M4），并注明反转组使用独立 M4 裁判端点、DS+DS 未补跑 BrowseComp。",
+        "issue": "仅呈现表 10 中 M4+DeepSeek（0.28×/0.23×）正向降本组，缺失同族 M4+M3.1-Flash 两组与“弱协调+强执行”角色反转反例，易误导读者以为任意混搭都降本。",
+        "section": "#sec-1-4 (L181)",
+        "source_id": "MiniMax-01"
+      }
+    ],
+    "evolution_shifts": [
+      {
+        "from_id": "MiniMax-01",
+        "summary": "在 M3.1-Flash 上把调用错误率降低近 7×（3.15%→0.46%）的无损参数修复垫片，在 DeepSeek-V4.1-Flash-1017（0.45%→0.51%）与 M4（0.41%→0.31%）上已被原生能力吸收；而约束二次方上下文重读的窗口冻结（-94.7%/-95.9%）、Tool Search（G_tok=1.85–2.02）与紧凑浏览器感知（G_raw=1.38–1.63，叠加脚本 2.37–3.58）跨代际与跨家族持续留存。",
+        "to_id": "MiniMax-01",
+        "topic": "纠错垫片被原生能力吸收 vs 结构性效率机制跨模型留存（表 14）"
+      },
+      {
+        "from_id": "MiniMax-01",
+        "summary": "从“多标签并发直连 + 共享会话批处理”转向“单一协调器后台隔离会话 + 前台结构化汇总”：共享会话批处理 G8 在 K=3 因冗长拼接恶化至 2.055×（45 点敏感范围 0.958–2.191），而在 K=5 被过度压缩后又骤降至 0.364×；90/10 角色非对称要求强模型坐镇 10% 协调位、Flash 承担 90% 执行位（0.23×–0.45×），反向配对反而导致 1.08× 成本与 Q=0.654。",
+        "to_id": "MiniMax-01",
+        "topic": "多任务并发范式与异构模型角色非对称校准（表 9–10, 表 26）"
+      },
+      {
+        "from_id": "MiniMax-01",
+        "summary": "确立“三个分母（Token/注意力/杠杆）+ 五种不可混用口径 + 预注册 ε 非劣效门禁”的效率审计标尺，并将“省 Token 不等于省墙钟（PTC Zulip 17.6→19.5 min）”“安装量不等于杠杆回本（r_c* = α_c h_c / Δ̄_c）”“观察性快照不等于统计等价（表 15）”制度化为跨厂商效率审计清单（10 题）。",
+        "to_id": "MiniMax-01",
+        "topic": "从单一 Token 竞赛转向全系统效率审计度量衡（表 1–2, 表 15–16）"
+      }
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/vendors/05-MiniMax-效率标尺与跨模型对照.md",
+    "vendor": "MiniMax"
+  }
+]

@@ -1,0 +1,173 @@
+[
+  "[data-bk=\"old\"]",
+  "[data-bk=\"new\"]",
+  [
+    "[data-bk=\"page\"]",
+    "84"
+  ],
+  "[data-bk=\"old\"]",
+  [
+    "[data-bk=\"page\"]",
+    "42"
+  ],
+  "[data-bk=\"sweep\"]",
+  [
+    "[data-bk=\"book-ver\"]",
+    "b"
+  ],
+  "[data-bk=\"old\"]",
+  "[data-bk=\"sweep\"]",
+  [
+    "[data-bk=\"book-ver\"]",
+    "c"
+  ],
+  "[data-bk=\"sweep\"]",
+  "[data-bk-fold=\"books\"] > summary",
+  "[data-bk-fold=\"books\"] > summary",
+  [
+    "[data-bk=\"book-ver\"]",
+    "a"
+  ],
+  "[data-bk=\"book-send\"]",
+  "[data-bk=\"finish\"]",
+  "[data-bk=\"retry\"]",
+  "[data-bk=\"retry\"]",
+  "[data-bk=\"retry\"]",
+  "[data-bk-fold=\"rounds\"] > summary",
+  "[data-bk-fold=\"rounds\"] > summary",
+  "[data-bk-fold=\"protocol\"] > summary",
+  "[data-bk-fold=\"streams\"] > summary",
+  "[data-bk-fold=\"streams\"] > summary",
+  "[data-bk-fold=\"protocol\"] > summary",
+  "[data-bk=\"round-send\"]",
+  "[data-bk=\"judge\"]",
+  "[data-bk=\"audit\"]",
+  [
+    "[data-bk=\"job\"]",
+    "new"
+  ],
+  [
+    "[data-bk=\"policy\"]",
+    "job"
+  ],
+  "[data-bk=\"judge\"]",
+  "[data-bk=\"audit\"]",
+  [
+    "[data-bk=\"policy\"]",
+    "owner"
+  ],
+  "[data-bk=\"judge\"]",
+  "[data-bk=\"audit\"]",
+  [
+    "[data-bk=\"job\"]",
+    "skip"
+  ],
+  "[data-bk=\"judge\"]",
+  "[data-bk=\"audit\"]",
+  "[data-bk=\"checks-undo\"]",
+  [
+    "[data-bk=\"job\"]",
+    "both"
+  ],
+  "[data-bk=\"judge\"]",
+  "[data-bk=\"round-fresh\"]",
+  [
+    "[data-bk=\"place\"]",
+    "local"
+  ],
+  "[data-bk=\"return\"]",
+  "[data-bk=\"round-fresh\"]",
+  [
+    "[data-bk=\"place\"]",
+    "thread"
+  ],
+  "[data-bk=\"finish\"]",
+  "[data-bk=\"round-fresh\"]",
+  [
+    "[data-bk=\"place\"]",
+    "cloud"
+  ],
+  [
+    "[data-bk=\"how\"]",
+    "direct"
+  ],
+  "[data-bk=\"return\"]",
+  "[data-bk=\"round-fresh\"]",
+  [
+    "[data-bk=\"how\"]",
+    "timeout"
+  ],
+  "[data-bk=\"return\"]",
+  "[data-bk=\"round-fresh\"]",
+  [
+    "[data-bk=\"how\"]",
+    "absent"
+  ],
+  "[data-bk=\"finish\"]",
+  "[data-bk=\"install\"]",
+  "[data-bk=\"next-b\"]",
+  "[data-bk=\"next-c\"]",
+  "[data-bk=\"round-send\"]",
+  "[data-bk=\"judge\"]",
+  "[data-bk=\"audit\"]",
+  "[data-bk=\"canary\"]",
+  "[data-bk=\"audit\"]",
+  "[data-bk=\"checks-undo\"]",
+  "[data-bk=\"checks-undo\"]",
+  "[data-bk-fold=\"prs\"] > summary",
+  "[data-bk-fold=\"prs\"] > summary",
+  "[data-bk-fold=\"environment\"] > summary",
+  "[data-bk-fold=\"environment\"] > summary",
+  "[data-bk-fold=\"review\"] > summary",
+  "[data-bk-fold=\"review\"] > summary",
+  "[data-bk=\"cue-submit\"]",
+  [
+    "[data-bk=\"tape\"]",
+    "studio"
+  ],
+  "[data-bk=\"send\"]",
+  "[data-bk=\"cue-submit\"]",
+  [
+    "[data-bk=\"tape\"]",
+    "house"
+  ],
+  "[data-bk=\"fix\"]",
+  "[data-bk=\"beat-6\"]",
+  "[data-bk=\"cue-submit\"]",
+  "[data-bk=\"ask\"]",
+  "[data-bk=\"cue-submit\"]",
+  "[data-bk=\"beat-6\"]",
+  "[data-bk=\"cue-submit\"]",
+  "[data-bk=\"cue-next\"]",
+  [
+    "[data-bk=\"tape\"]",
+    "previous"
+  ],
+  "[data-bk=\"fix\"]",
+  "[data-bk=\"beat-6\"]",
+  "[data-bk=\"cue-submit\"]",
+  [
+    "[data-bk=\"tape\"]",
+    "house"
+  ],
+  "[data-bk=\"beat-5\"]",
+  "[data-bk=\"cue-submit\"]",
+  "[data-bk=\"beat-5\"]",
+  "[data-bk=\"cue-submit\"]",
+  "[data-bk=\"cue-next\"]",
+  "[data-bk=\"fix\"]",
+  "[data-bk=\"beat-6\"]",
+  "[data-bk=\"cue-submit\"]",
+  "[data-bk=\"send\"]",
+  "[data-bk=\"cue-submit\"]",
+  "[data-bk=\"beat-6\"]",
+  "[data-bk=\"cue-submit\"]",
+  "[data-bk-fold=\"performances\"] > summary",
+  "[data-bk-fold=\"performances\"] > summary",
+  "[data-bk=\"cue-undo\"]",
+  "[data-bk=\"cue-submit\"]",
+  "[data-bk=\"cue-reset\"]",
+  "[data-bk=\"checks-reset\"]",
+  "[data-bk=\"round-reset\"]",
+  "[data-bk=\"book-reset\"]"
+]

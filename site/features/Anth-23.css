@@ -1,0 +1,155 @@
+[data-feature="Anth-23"]{
+  --bk-copy:clamp(16px,calc(var(--reading-size) - 1px),21px);
+  --bk-small:clamp(14px,calc(var(--reading-size) - 3px),18px);
+  --bk-hair:1px solid var(--rule-strong);
+  --bk-line:1px solid var(--sem-env-line)
+}
+[data-feature="Anth-23"] :is(.bk-area,figure,.bk-facts,details) *{min-inline-size:0;box-sizing:border-box}
+[data-feature="Anth-23"] .bk-area{
+  margin-block:22px;padding-block:18px 6px;border-block:var(--bk-hair);
+  font-size:var(--bk-copy);line-height:1.7;font-variant-numeric:tabular-nums
+}
+[data-feature="Anth-23"] :is(button,select,summary,[tabindex]){scroll-margin-block:118px 36px}
+[data-feature="Anth-23"] :is(button,select,summary){min-height:44px}
+[data-feature="Anth-23"] button{font-size:var(--bk-small)}
+[data-feature="Anth-23"] button:disabled{opacity:.42;cursor:not-allowed}
+[data-feature="Anth-23"] :is(.bk-small,.bk-field,.bk-copy,.bk-log,.bk-stale,details,.bk-docket,figcaption,.bk-key){font-size:var(--bk-small);line-height:1.68}
+[data-feature="Anth-23"] :is(.bk-small,.bk-field,.bk-log,.bk-docket,.bk-key small,.bk-count){color:var(--muted)}
+[data-feature="Anth-23"] .bk-live{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+[data-feature="Anth-23"] :is([data-bk-result],[data-bk-scene]):focus-visible{outline:3px solid var(--brand-focus);outline-offset:3px}
+[data-feature="Anth-23"] :is(.bk-prompt,.bk-docket,.bk-copy,.bk-scene){margin:12px 0 8px}
+[data-feature="Anth-23"] .bk-prompt{font-weight:630;color:var(--ink)}
+[data-feature="Anth-23"] :is(.bk-copy,.bk-scene){border-left:3px double var(--sem-env-line);padding-left:14px}
+[data-feature="Anth-23"] :is(.bk-actions,.bk-footer){display:flex;align-items:center;gap:9px 10px;flex-wrap:wrap;margin-block:12px}
+[data-feature="Anth-23"] .bk-actions:empty{display:none}
+[data-feature="Anth-23"] .bk-actions [aria-pressed=true]::before{content:'✓ ';font-weight:700}
+[data-feature="Anth-23"] .bk-footer{justify-content:space-between;border-top:1px solid var(--rule);margin:16px 0 0;padding-top:4px}
+[data-feature="Anth-23"] .bk-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+[data-feature="Anth-23"] .bk-field{display:block;margin:5px 0}
+[data-feature="Anth-23"] .bk-field select{
+  display:block;width:100%;font-size:max(16px,var(--bk-small));margin-top:4px;
+  background:var(--surface);color:var(--body);border:var(--bk-hair);padding:7px 9px
+}
+[data-feature="Anth-23"] details{margin-block:10px}
+[data-feature="Anth-23"] summary{color:var(--brand);padding:10px 0;font-weight:600}
+[data-feature="Anth-23"] .bk-log{margin:6px 0;padding-left:1.8em}
+[data-feature="Anth-23"] .bk-log li{padding:9px 0;border-top:var(--bk-hair);margin:0}
+[data-feature="Anth-23"] .bk-note{margin-block:15px;padding:12px 16px;border-left:3px solid var(--sem-env-line);background:var(--surface-subtle)}
+[data-feature="Anth-23"] .bk-note>strong{display:block;color:var(--ink);font-size:1.08em;line-height:1.5;margin-bottom:6px}
+[data-feature="Anth-23"] :is(.bk-note,.bk-reading,details) p{margin-block:9px}
+[data-feature="Anth-23"] .bk-reading{border-top:var(--bk-hair);margin-top:12px;padding-bottom:8px}
+[data-feature="Anth-23"] .bk-reading h3{margin-top:16px}
+[data-feature="Anth-23"] .bk-facts{display:grid;grid-template-columns:minmax(0,6em) minmax(0,1fr);gap:0 1em;margin:14px 0;font-size:var(--bk-copy);line-height:1.75}
+[data-feature="Anth-23"] .bk-facts :is(dt,dd){border-top:var(--bk-hair);padding:8px 0;margin:0}
+[data-feature="Anth-23"] .bk-facts dt{font-weight:650;color:var(--ink)}
+[data-feature="Anth-23"] .bk-note .bk-facts{margin-bottom:0;font-size:var(--bk-small)}
+
+/* A two-page spread. The cloth marker sits above the page that really opened. */
+[data-feature="Anth-23"] .bk-volume{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:center;gap:12px 24px;margin:0 0 12px}
+[data-feature="Anth-23"] .bk-volume figcaption{margin:0;border-left:var(--bk-hair);padding-left:20px}
+[data-feature="Anth-23"] .bk-volume figcaption strong{display:block;font:700 clamp(25px,4.7cqi,38px)/1.25 var(--font-display);color:var(--ink);margin:5px 0}
+[data-feature="Anth-23"] .bk-paperwrap{max-width:466px;width:100%;margin:auto}
+[data-feature="Anth-23"] .bk-volume svg{display:block;width:100%;height:auto;stroke:var(--sem-env-ink);fill:none;stroke-width:1.2;stroke-linejoin:round}
+[data-feature="Anth-23"] .bk-cover{fill:var(--sem-env-fill);stroke-width:2}
+[data-feature="Anth-23"] .bk-paper{fill:var(--surface)}
+[data-feature="Anth-23"] .bk-edge{stroke-width:.8}
+[data-feature="Anth-23"] .bk-type{stroke:var(--rule-strong);stroke-width:1.6}
+[data-feature="Anth-23"] .bk-type path:first-child{stroke:var(--sem-env-line);stroke-width:2}
+[data-feature="Anth-23"] .bk-ribbon{stroke:var(--sem-human-ink);fill:var(--sem-human-fill);stroke-width:1.8}
+[data-feature="Anth-23"] .bk-stitch{stroke:var(--sem-human-ink);stroke-width:1;stroke-dasharray:2 2}
+[data-feature="Anth-23"] .bk-seam{stroke-width:2.5}
+[data-feature="Anth-23"] .bk-volume text{font:600 13px var(--font-display);fill:var(--ink);stroke:none;text-anchor:middle}
+[data-feature="Anth-23"] .bk-volume .bk-num{font:650 17px var(--font-body)}
+[data-feature="Anth-23"] .bk-trays{max-width:440px;margin:16px auto 4px}
+[data-feature="Anth-23"] .bk-trays svg{width:100%;display:block;fill:none;stroke-width:2;stroke-linecap:round}
+[data-feature="Anth-23"] .bk-trays text{font:600 13px var(--font-body);fill:var(--body)}
+[data-feature="Anth-23"] .bk-trays circle{stroke:var(--sem-context-ink)}
+[data-feature="Anth-23"] .bk-trays path{stroke:var(--sem-tool-ink)}
+[data-feature="Anth-23"] .bk-trays figcaption{margin:8px 0 0}
+
+/* Process, hook and acceptance are independent readings of the same round. */
+[data-feature="Anth-23"] .bk-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 4px;border-block:var(--bk-line)}
+[data-feature="Anth-23"] .bk-strip>div{padding:9px 12px;border-right:var(--bk-hair)}
+[data-feature="Anth-23"] .bk-strip>div:last-child{border:0}
+[data-feature="Anth-23"] .bk-strip dt{font-size:var(--bk-small);color:var(--muted)}
+[data-feature="Anth-23"] .bk-strip dd{font-size:var(--bk-copy);margin:3px 0 0;font-weight:650;color:var(--ink)}
+[data-feature="Anth-23"] .bk-stale{border:1.5px dashed var(--sem-env-line);padding:10px 15px;margin-top:15px}
+[data-feature="Anth-23"] .bk-stale p{margin-bottom:0}
+[data-feature="Anth-23"] .bk-key{
+  display:grid;grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr));gap:6px 10px;
+  align-items:center;padding-block:10px;border-bottom:var(--bk-hair)
+}
+[data-feature="Anth-23"] .bk-key:first-child{border-bottom:var(--bk-line);font-weight:620;color:var(--ink)}
+[data-feature="Anth-23"] .bk-key small{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+[data-feature="Anth-23"] .bk-study{margin-block:20px}
+[data-feature="Anth-23"] .bk-bars{font-size:var(--bk-small);font-variant-numeric:tabular-nums}
+[data-feature="Anth-23"] .bk-bars>div{display:flex;justify-content:space-between;align-items:center}
+[data-feature="Anth-23"] .bk-bars .bk-meter{height:16px;margin:5px 0 11px;outline:1px solid var(--sem-env-line);outline-offset:-1px}
+[data-feature="Anth-23"] .bk-meter i{height:100%;border:1px solid var(--sem-human-ink);border-block-width:4px;background:var(--sem-human-fill)}
+[data-feature="Anth-23"] .bk-meter:nth-child(4) i{border:1px solid var(--sem-model-ink);background:repeating-linear-gradient(112deg,var(--sem-model-fill) 0 5px,var(--sem-model-line) 5px 7px)}
+[data-feature="Anth-23"] .bk-axis{color:var(--muted);margin-top:-7px}
+
+/* The same eight columns align the score, the recording and the beat selectors. */
+[data-feature="Anth-23"] .bk-stage{margin:18px 0 12px}
+[data-feature="Anth-23"] .bk-track{display:grid;grid-template-columns:6em minmax(0,1fr);align-items:center;border-top:var(--bk-hair);padding:6px 0;font-size:var(--bk-small)}
+[data-feature="Anth-23"] .bk-track:first-child{border:0;padding-top:0}
+[data-feature="Anth-23"] .bk-beats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));text-align:center}
+[data-feature="Anth-23"] .bk-beats span{display:block}
+[data-feature="Anth-23"] .bk-beats span:nth-child(5){border-left:var(--bk-line)}
+[data-feature="Anth-23"] .bk-beats :is(.bk-na,.bk-lit,.bk-unlit){font-size:clamp(20px,3.1cqi,25px);line-height:1.5}
+[data-feature="Anth-23"] .bk-lit{color:var(--sem-tool-ink);background:var(--sem-tool-fill)}
+[data-feature="Anth-23"] :is(.bk-na,.bk-unlit){color:var(--sem-env-ink)}
+[data-feature="Anth-23"] .bk-stage figcaption{padding-top:9px;border-top:var(--bk-hair);margin-top:0}
+[data-feature="Anth-23"] .bk-markers{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+[data-feature="Anth-23"] .bk-markers .bk-beat{display:grid;place-items:center;padding:4px;font-size:16px;min-height:46px}
+[data-feature="Anth-23"] .bk-markers .bk-beat[aria-pressed=true]{outline:2px solid var(--brand);outline-offset:-6px;border-radius:24px;box-shadow:none;font-weight:700}
+[data-feature="Anth-23"] .bk-markers .bk-beat[aria-pressed=true]:focus-visible{outline:3px solid var(--brand-focus);outline-offset:3px;border:3px double var(--brand)}
+@container(max-width:600px){
+  [data-feature="Anth-23"] .bk-volume{grid-template-columns:minmax(0,1fr);gap:6px}
+  [data-feature="Anth-23"] .bk-paperwrap{max-width:350px}
+  [data-feature="Anth-23"] .bk-volume figcaption{padding:0;border:0;display:flex;gap:3px 12px;flex-wrap:wrap;align-items:baseline}
+  [data-feature="Anth-23"] .bk-volume figcaption strong{font-size:21px}
+  [data-feature="Anth-23"] .bk-key:first-child{display:none}
+  [data-feature="Anth-23"] .bk-key{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}
+  [data-feature="Anth-23"] .bk-key>b{grid-column:1/-1}
+  [data-feature="Anth-23"] .bk-key small{position:static;clip-path:none;width:auto;height:auto;overflow:visible;font-size:14px}
+  [data-feature="Anth-23"] .bk-fields{grid-template-columns:minmax(0,1fr)}
+  [data-feature="Anth-23"] .bk-strip>div{padding:8px}
+}
+@container(max-width:495px){
+  [data-feature="Anth-23"] .bk-area{padding-block:12px 4px}
+  [data-feature="Anth-23"] .bk-note{padding:10px}
+  [data-feature="Anth-23"] .bk-facts{grid-template-columns:minmax(0,1fr)}
+  [data-feature="Anth-23"] .bk-facts dt{padding-bottom:0}
+  [data-feature="Anth-23"] .bk-facts dd{border:0;padding-top:1px}
+  [data-feature="Anth-23"] .bk-strip{grid-template-columns:minmax(0,1fr)}
+  [data-feature="Anth-23"] .bk-strip>div{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;justify-content:space-between;padding:5px 0;border:0;border-bottom:var(--bk-hair)}
+  [data-feature="Anth-23"] .bk-strip dd{margin:0}
+  [data-feature="Anth-23"] .bk-track{grid-template-columns:minmax(0,1fr)}
+  [data-feature="Anth-23"] .bk-count b{display:none}
+  [data-feature="Anth-23"] .bk-markers{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@container(max-width:365px){
+  [data-feature="Anth-23"] .bk-key{grid-template-columns:minmax(0,1fr)}
+  [data-feature="Anth-23"] .bk-key span{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:baseline}
+  [data-feature="Anth-23"] .bk-key small{font-size:var(--bk-small)}
+  [data-feature="Anth-23"] .bk-field select{font-size:16px;padding-inline:7px}
+  [data-feature="Anth-23"] .bk-actions button{padding-inline:8px}
+}
+@media(forced-colors:active){
+  [data-feature="Anth-23"] .bk-volume svg,
+  [data-feature="Anth-23"] .bk-trays svg{forced-color-adjust:none;stroke:CanvasText;fill:none}
+  [data-feature="Anth-23"] :is(.bk-paper,.bk-cover){fill:Canvas;stroke:CanvasText}
+  [data-feature="Anth-23"] :is(.bk-type,.bk-type path,.bk-stitch,.bk-trays circle,.bk-trays path){stroke:CanvasText}
+  [data-feature="Anth-23"] .bk-type path:first-child{stroke:CanvasText}
+  [data-feature="Anth-23"] .bk-ribbon{fill:CanvasText;stroke:CanvasText}
+  [data-feature="Anth-23"] .bk-stitch{stroke:Canvas}
+  [data-feature="Anth-23"] :is(.bk-volume,.bk-trays) text{stroke:none;fill:CanvasText}
+  [data-feature="Anth-23"] .bk-meter i{border:5px solid CanvasText}
+  [data-feature="Anth-23"] .bk-meter:nth-child(4) i{border:6px double CanvasText}
+  [data-feature="Anth-23"] .bk-lit{border-bottom:3px double CanvasText}
+  [data-feature="Anth-23"] button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}
+  [data-feature="Anth-23"] .bk-markers .bk-beat[aria-pressed=true]{outline:2px solid Highlight;border:3px double ButtonText}
+  [data-feature="Anth-23"] :is(button[aria-pressed=true],[tabindex]):focus-visible,
+  [data-feature="Anth-23"] .bk-markers .bk-beat[aria-pressed=true]:focus-visible{outline:3px double Highlight;outline-offset:3px}
+}

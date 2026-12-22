@@ -1,0 +1,2140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Study · 视觉样张 v0.2</title>
+<style>
+/* ==========================================================================
+   Agent Study · 视觉样张 v0.2
+   四层色彩体系（OKLCH）× 研究杂志版式 × 统一双墨插图语言
+   ========================================================================== */
+:root{
+  /* 字体体系 */
+  --font-display: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+  --font-en: "New York", "Iowan Old Style", Charter, Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 1. 中性层（全站不变，占视觉面积 ~82%） */
+  --surface: #ffffff;
+  --surface-subtle: oklch(0.975 0.006 260);
+  --ink: oklch(0.22 0.02 260);
+  --body: oklch(0.32 0.02 260);
+  --muted: oklch(0.50 0.02 260);
+  --rule: oklch(0.91 0.01 260);
+  --rule-strong: oklch(0.82 0.015 260);
+
+  /* 2. 品牌主色（全站唯一“可操作”色，不随专题或方案变化，~3%） */
+  --brand: oklch(0.48 0.16 264);
+  --brand-hover: oklch(0.40 0.15 264);
+  --brand-focus: oklch(0.70 0.12 264);
+  --brand-tint: oklch(0.955 0.022 264);
+
+  /* 3. 专题色调默认参数（JS 按 scheme & topic 覆盖 --t-h / --t-c，~10%） */
+  --t-h: 264;
+  --t-c: 0.12;
+  --tone-ink: oklch(0.42 var(--t-c) var(--t-h));
+  --tone-mid: oklch(0.62 calc(var(--t-c) * 1.1) var(--t-h));
+  --tone-wash: oklch(0.965 0.018 var(--t-h));
+  --tone-line: oklch(0.86 calc(var(--t-c) * 0.35) var(--t-h));
+
+  /* 4. 概念语义色（全站含义固定，仅用于图表与互动，~5%）
+        注：上下文色相由 180° 微调 -15° 至 165°，以与方案 B 工程色调 (190°) 拉开 25° 间距 */
+  --sem-model-fill: oklch(0.92 0.045 295);
+  --sem-model-ink: oklch(0.45 0.12 295);
+  --sem-model-line: oklch(0.54 0.12 295);
+  --sem-model-dark-fill: oklch(0.30 0.05 295);
+  --sem-model-dark-ink: oklch(0.78 0.12 295);
+
+  --sem-tool-fill: oklch(0.92 0.045 75);
+  --sem-tool-ink: oklch(0.45 0.12 75);
+  --sem-tool-line: oklch(0.54 0.12 75);
+  --sem-tool-dark-fill: oklch(0.30 0.05 75);
+  --sem-tool-dark-ink: oklch(0.78 0.12 75);
+
+  --sem-human-fill: oklch(0.92 0.045 15);
+  --sem-human-ink: oklch(0.45 0.12 15);
+  --sem-human-line: oklch(0.54 0.12 15);
+  --sem-human-dark-fill: oklch(0.30 0.05 15);
+  --sem-human-dark-ink: oklch(0.78 0.12 15);
+
+  --sem-context-fill: oklch(0.92 0.045 165);
+  --sem-context-ink: oklch(0.45 0.11 165);
+  --sem-context-line: oklch(0.54 0.11 165);
+  --sem-context-dark-fill: oklch(0.30 0.05 165);
+  --sem-context-dark-ink: oklch(0.78 0.11 165);
+
+  --sem-env-fill: oklch(0.93 0.015 250);
+  --sem-env-ink: oklch(0.45 0.03 250);
+  --sem-env-line: oklch(0.54 0.03 250);
+  --sem-env-dark-fill: oklch(0.28 0.025 250);
+  --sem-env-dark-ink: oklch(0.78 0.03 250);
+
+  /* 深色画布 */
+  --dark-canvas: oklch(0.22 0.03 260);
+  --dark-muted: oklch(0.74 0.02 260);
+  --dark-rule: oklch(0.34 0.03 260);
+
+  /* 版面尺度 */
+  --bar-h: 58px;
+  --page-max: 1120px;
+  --measure: 720px;
+  --radius-ctl: 8px;
+  --radius-plate: 14px;
+}
+
+/* 方案与专题色相映射 */
+:root[data-topic="all"]{ --t-h: 264; --t-c: 0.12; }
+:root[data-scheme="a"][data-topic="product"]{ --t-h: 325; --t-c: 0.11; }
+:root[data-scheme="a"][data-topic="engineering"]{ --t-h: 215; --t-c: 0.09; }
+:root[data-scheme="b"][data-topic="product"]{ --t-h: 45; --t-c: 0.11; }
+:root[data-scheme="b"][data-topic="engineering"]{ --t-h: 190; --t-c: 0.07; }
+
+/* Section 色阶 v2：明度 [0.42, 0.49, 0.56, 0.63]，纯度专题 c×1.2，色相偏移 [-20, -7, +7, +20]
+   仅用于非文字图形（实心节点、分段脊线、4px 细竖线），白底对比度 ≥ 3.39∶1 */
+:root{
+  --sec-1: oklch(0.42 calc(var(--t-c) * 1.2) calc(var(--t-h) - 20));
+  --sec-2: oklch(0.49 calc(var(--t-c) * 1.2) calc(var(--t-h) - 7));
+  --sec-3: oklch(0.56 calc(var(--t-c) * 1.2) calc(var(--t-h) + 7));
+  --sec-4: oklch(0.63 calc(var(--t-c) * 1.2) calc(var(--t-h) + 20));
+}
+
+*, *::before, *::after{ box-sizing: border-box; }
+html{ scroll-padding-top: calc(var(--bar-h) + 20px); background: var(--surface); }
+body{
+  margin: 0;
+  background: var(--surface);
+  color: var(--body);
+  font: 16px/1.75 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, p, figure, blockquote, ul, ol{ margin: 0; }
+a{ color: var(--brand); text-decoration: none; }
+a:hover{ color: var(--brand-hover); }
+button{
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+button:disabled{ opacity: 0.42; cursor: not-allowed; }
+:focus-visible{
+  outline: 2px solid var(--brand-focus);
+  outline-offset: 3px;
+}
+.mono{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.serif{ font-family: var(--font-display); }
+.en-serif{ font-family: var(--font-en); }
+
+/* 错误提示条（仅 JS 报错时可见） */
+#err-banner{
+  display: none;
+  background: oklch(0.94 0.05 20);
+  color: oklch(0.38 0.14 20);
+  padding: 10px 18px;
+  font: 13px/1.5 var(--font-mono);
+  border-bottom: 1px solid oklch(0.75 0.10 20);
+}
+
+/* ==========================================================================
+   1. 样张控制条（明确标注为评审工具，不属于网站设计）
+   ========================================================================== */
+.specimen-bar{
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--brand);
+  color: #ffffff;
+  border-bottom: 1px solid oklch(0.40 0.15 264);
+}
+.specimen-bar-inner{
+  width: min(var(--page-max), 92%);
+  margin: 0 auto;
+  min-height: var(--bar-h);
+  padding: 8px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+.bar-id{
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bar-id strong{
+  font: 600 14px/1.2 var(--font-body);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.bar-id span{
+  font-size: 12px;
+  color: oklch(0.90 0.03 264);
+}
+.bar-controls{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.seg{
+  display: inline-flex;
+  align-items: center;
+  background: oklch(0.40 0.14 264);
+  padding: 3px;
+  border-radius: 7px;
+  gap: 2px;
+}
+.seg button{
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: oklch(0.93 0.02 264);
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+.seg button[aria-pressed="true"]{
+  background: #ffffff;
+  color: var(--brand);
+  font-weight: 600;
+}
+.seg button:hover:not([aria-pressed="true"]){
+  background: oklch(0.45 0.13 264);
+}
+.toggle-chip{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid oklch(0.70 0.09 264);
+  color: #ffffff;
+  font-size: 12.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.toggle-chip input{ accent-color: #ffffff; margin: 0; cursor: pointer; }
+.toggle-chip.active{
+  background: #ffffff;
+  color: var(--brand);
+  border-color: #ffffff;
+  font-weight: 600;
+}
+
+/* 灰度模式 */
+:root[data-gray="1"] main{ filter: grayscale(1); }
+/* 减少动效 */
+:root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after{
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 通用容器与章节间隔 */
+.wrap{
+  width: min(var(--page-max), 92%);
+  margin: 0 auto;
+}
+.block{
+  padding: 58px 0;
+  border-top: 1px solid var(--rule);
+}
+.block-head{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.block-title{
+  font: 700 clamp(22px, 2.2vw, 28px)/1.3 var(--font-display);
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.block-note{
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 54ch;
+}
+.section-idx{
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  margin-right: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   2. 四层色彩总览
+   ========================================================================== */
+.palette-intro{
+  padding: 44px 0 52px;
+}
+.area-bar-wrap{
+  margin-bottom: 32px;
+}
+.area-bar{
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+}
+.area-bar > span{ display: block; height: 100%; }
+.area-legend{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.area-legend b{ color: var(--ink); font-weight: 600; font-family: var(--font-mono); }
+
+.layer-rows{
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--rule);
+}
+.layer-row{
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: 16px 28px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+.layer-meta h3{
+  font: 700 15px/1.4 var(--font-display);
+  color: var(--ink);
+}
+.layer-meta .rule-flag{
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--rule);
+}
+.layer-meta p{
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.swatches{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 10px 10px;
+}
+.swatch{
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.swatch-chip{
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid oklch(0 0 0 / 0.08);
+  position: relative;
+}
+.swatch-name{
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.swatch-token{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.swatch-use{
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.adj-note{
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   3. 专题刊头（杂志封面感，整宽专题浅底）
+   ========================================================================== */
+.masthead{
+  background: var(--tone-wash);
+  border-top: 1px solid var(--tone-line);
+  border-bottom: 1px solid var(--tone-line);
+  padding: clamp(44px, 5.5vw, 76px) 0;
+  transition: background 260ms ease, border-color 260ms ease;
+}
+.masthead-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: center;
+}
+.issue-line{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--tone-ink);
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+.issue-line::before{
+  content: "";
+  width: 24px;
+  height: 1.5px;
+  background: var(--tone-ink);
+  flex: none;
+}
+.masthead-title{
+  font: 900 clamp(34px, 4.2vw, 56px)/1.18 var(--font-display);
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.masthead-en{
+  margin-top: 12px;
+  font: italic 400 clamp(17px, 1.6vw, 21px)/1.4 var(--font-en);
+  color: var(--tone-ink);
+}
+.masthead-lead{
+  margin-top: 22px;
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--body);
+  max-width: 34em;
+  text-wrap: pretty;
+}
+.masthead-meta{
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--tone-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.masthead-meta a.cta-link{
+  color: var(--brand);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.masthead-meta a.cta-link:hover{ color: var(--brand-hover); }
+
+.cover-plate{
+  position: relative;
+  border-radius: var(--radius-plate);
+  background: var(--surface);
+  border: 1px solid var(--tone-line);
+  padding: 16px;
+  overflow: hidden;
+}
+.cover-plate svg{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.cover-caption{
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 刊头轻量入场动效：线条描画 + 淡入（<= 580ms） */
+@keyframes drawIn{
+  from{ stroke-dashoffset: var(--len, 600); opacity: 0.2; }
+  to{ stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes plateFade{
+  from{ opacity: 0.3; transform: translateY(6px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+.cover-plate.animate .draw{
+  animation: drawIn 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.cover-plate.animate .fade-in{
+  animation: plateFade 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ==========================================================================
+   4. 学习地图片段（分段着色路线脊线 + 实心节点 + 无填色 section 色阶 v2）
+   ========================================================================== */
+.atlas-layout{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 32px 56px;
+  align-items: start;
+}
+.route{
+  position: relative;
+  padding-left: 34px;
+}
+.map-sec{
+  position: relative;
+  padding-bottom: 34px;
+}
+.map-sec:last-child{ padding-bottom: 4px; }
+/* 分段着色路线脊线：每段使用当前 section 色阶，2px 宽 */
+.map-sec::before{
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 14px;
+  bottom: -14px;
+  width: 2px;
+  background: var(--sec-color, var(--tone-mid));
+}
+.map-sec:last-child::before{
+  bottom: 10px;
+}
+.sec-head{
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 0 12px 15px;
+  margin-bottom: 4px;
+}
+/* 4px 细竖线：section 色阶非文字图形标识，无背景色带 */
+.sec-head::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--sec-color, var(--tone-mid));
+}
+/* 路线脊线实心节点圆点，直径 14px */
+.sec-node{
+  position: absolute;
+  left: -34px;
+  top: 7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sec-color, var(--tone-mid));
+  box-shadow: 0 0 0 3px var(--surface);
+  z-index: 1;
+}
+.sec-num{
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tone-ink);
+  font-variant-numeric: tabular-nums;
+}
+.sec-title{
+  font: 700 22px/1.3 var(--font-display);
+  color: var(--ink);
+}
+.sec-count{
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chap-list{
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 14px;
+}
+.chap-item{
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 10px;
+  padding: 11px 0;
+  border-top: 1px solid var(--rule);
+  align-items: baseline;
+}
+.chap-item:last-child{ border-bottom: 1px solid var(--rule); }
+.chap-no{
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.chap-title{
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.atlas-aside{
+  padding-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  border-top: 1.5px solid var(--ink);
+}
+.atlas-aside h4{
+  font: 700 14px/1.4 var(--font-display);
+  color: var(--ink);
+  margin: 12px 0 8px;
+}
+.ramp-demo{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0 16px;
+}
+.ramp-item{
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--body);
+}
+.ramp-dot{
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* ==========================================================================
+   5. 精读页片段（宋体题头 + 引文 + 页边旁注）
+   ========================================================================== */
+.article-grid{
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure)) minmax(200px, 240px);
+  gap: 28px 56px;
+  align-items: start;
+}
+.article-head{
+  grid-column: 1 / -1;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: 8px;
+}
+.article-source-meta{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.article-source-meta strong{ color: var(--ink); font-weight: 600; }
+.article-title{
+  font: 900 clamp(30px, 3.6vw, 44px)/1.24 var(--font-display);
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+.article-subrow{
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.article-en{
+  font: italic 400 clamp(17px, 1.5vw, 20px)/1.4 var(--font-en);
+  color: var(--muted);
+}
+.research-date{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.article-body{
+  max-width: var(--measure);
+}
+.article-body p{
+  font-size: 18px;
+  line-height: 1.85;
+  color: var(--body);
+  margin-bottom: 20px;
+}
+.article-body p strong{ color: var(--ink); font-weight: 650; }
+.article-body code{
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-subtle);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--ink);
+}
+.pull-quote{
+  margin: 28px 0;
+  padding: 20px 24px 20px 24px;
+  background: var(--tone-wash);
+  border-left: 3px solid var(--tone-mid);
+  border-radius: 0 8px 8px 0;
+}
+.pull-quote p{
+  font: 600 18.5px/1.62 var(--font-display);
+  color: var(--ink);
+  margin: 0;
+  text-wrap: pretty;
+}
+.pull-quote cite{
+  display: block;
+  margin-top: 10px;
+  font: normal 13px/1.5 var(--font-body);
+  color: var(--tone-ink);
+}
+.article-outlink{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brand);
+  border-bottom: 1.5px solid oklch(0.78 0.08 264);
+  padding-bottom: 2px;
+}
+.article-outlink:hover{
+  color: var(--brand-hover);
+  border-color: var(--brand-hover);
+}
+.margin-note{
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--tone-line);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.margin-note-head{
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--tone-ink);
+  margin-bottom: 6px;
+  display: block;
+}
+.margin-note strong{ color: var(--ink); font-weight: 600; }
+
+/* ==========================================================================
+   6. 互动图示（概念语义色 · 浅色主图 + 深色对照图）
+   ========================================================================== */
+.loop-legend{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.legend-item{
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  color: var(--body);
+}
+.legend-chip{
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1.5px solid currentColor;
+  flex: none;
+}
+.legend-item .mono{ font-size: 11.5px; color: var(--muted); }
+
+.loop-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr);
+  gap: 24px;
+  align-items: start;
+}
+.diagram-card{
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-plate);
+  padding: 20px;
+  background: var(--surface);
+}
+.diagram-card.dark{
+  background: var(--dark-canvas);
+  border-color: oklch(0.30 0.03 260);
+  color: #ffffff;
+}
+.diagram-card-head{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.diagram-card.dark .diagram-card-head{ color: var(--dark-muted); }
+.diagram-card-head strong{ color: var(--ink); font-weight: 600; font-size: 14px; }
+.diagram-card.dark .diagram-card-head strong{ color: #ffffff; }
+
+.loop-svg{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+/* 节点与连线状态：静止可读，激活突出 */
+.l-node, .l-edge{
+  transition: opacity 220ms ease;
+}
+.l-node{ cursor: pointer; }
+.loop-svg.stepping .l-node{ opacity: 0.36; }
+.loop-svg.stepping .l-edge{ opacity: 0.22; }
+.loop-svg.stepping .l-node.active,
+.loop-svg.stepping .l-edge.active{ opacity: 1; }
+.loop-svg.stepping .l-node.visited{ opacity: 0.72; }
+.loop-svg.stepping .l-node.active rect.node-box{ stroke-width: 2.5; }
+.loop-svg.stepping .l-edge.active path{ stroke-width: 2.4; }
+
+.step-controls{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.step-btns{ display: flex; flex-wrap: wrap; gap: 8px; }
+.step-dots{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.step-dots button{
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.step-dots button::before{
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rule-strong);
+  transition: transform 160ms ease, background 160ms ease;
+}
+.step-dots button[aria-current="step"]::before{
+  background: var(--brand);
+  transform: scale(1.4);
+}
+.step-caption{
+  margin-top: 14px;
+  padding: 13px 16px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--rule);
+  min-height: 72px;
+}
+.step-caption-top{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  margin-bottom: 4px;
+}
+.step-caption-top .step-badge{
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+}
+.step-caption-top strong{ color: var(--ink); font-weight: 650; }
+.step-caption p{
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--body);
+}
+.dark-note{
+  margin-top: 12px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--dark-muted);
+}
+
+/* ==========================================================================
+   7. 组件与状态（证明品牌蓝不随专题变化）
+   ========================================================================== */
+.components-grid{
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+.components-grid .comp-cell:nth-child(-n+3){ grid-column: span 2; }
+.components-grid .comp-cell:nth-child(n+4){ grid-column: span 3; }
+.comp-cell{
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 18px 18px 16px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+.comp-label{
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.comp-label .mono{ display: block; font-size: 11px; margin-top: 2px; }
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-ctl);
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  white-space: nowrap;
+}
+.btn-sm{ height: 34px; padding: 0 12px; font-size: 13.5px; }
+.btn-primary{
+  background: var(--brand);
+  color: #ffffff;
+}
+.btn-primary:hover:not(:disabled){ background: var(--brand-hover); color: #ffffff; }
+.btn-secondary{
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+}
+.btn-secondary:hover:not(:disabled){
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.btn-focus-demo{
+  outline: 3px solid var(--brand-focus);
+  outline-offset: 3px;
+}
+.inline-link-demo{
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--body);
+}
+.inline-link-demo a{
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+.tabs-demo{
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.tabs-demo span{
+  padding: 6px 0 9px;
+  font-size: 14px;
+  color: var(--muted);
+  position: relative;
+}
+.tabs-demo span.is-selected{
+  color: var(--brand);
+  font-weight: 600;
+}
+.tabs-demo span.is-selected::after{
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2.5px;
+  background: var(--brand);
+}
+.pill-row{ display: flex; flex-wrap: wrap; gap: 8px; }
+.pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface-subtle);
+  color: var(--body);
+}
+.pill.tone{
+  background: var(--tone-wash);
+  border-color: var(--tone-line);
+  color: var(--tone-ink);
+}
+.pill.brand{
+  background: var(--brand-tint);
+  border-color: oklch(0.80 0.08 264);
+  color: var(--brand);
+}
+
+/* ==========================================================================
+   8. 评审清单
+   ========================================================================== */
+.checklist{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-strong);
+  max-width: 820px;
+}
+.checklist li{
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+.checklist .q-no{
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+.checklist p{
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.checklist small{
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.specimen-foot{
+  border-top: 1px solid var(--rule);
+  padding: 28px 0 44px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.specimen-foot .wrap{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+/* ==========================================================================
+   响应式（桌面 1280 · 手机 375 · 极窄 320）
+   ========================================================================== */
+@media (max-width: 960px){
+  .masthead-grid{ grid-template-columns: minmax(0, 1fr); }
+  .atlas-layout{ grid-template-columns: minmax(0, 1fr); }
+  .article-grid{ grid-template-columns: minmax(0, 1fr); }
+  .margin-note{ margin-top: 4px; }
+  .loop-grid{ grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px){
+  .block{ padding: 48px 0; }
+  .palette-intro{ padding: 30px 0 38px; }
+  .layer-row{ grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .swatches{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .masthead{ padding: 34px 0 40px; }
+  .masthead-lead{ font-size: 16px; }
+  .cover-plate{ padding: 12px; }
+  .route{ padding-left: 26px; }
+  .map-sec::before{ left: -21px; top: 13px; bottom: -13px; width: 2px; }
+  .sec-node{ left: -26px; width: 12px; height: 12px; box-shadow: 0 0 0 2.5px var(--surface); }
+  .sec-head{ flex-wrap: wrap; padding-left: 12px; gap: 6px 10px; }
+  .sec-title{ font-size: 19px; }
+  .sec-count{ margin-left: 0; }
+  .chap-list{ padding-left: 11px; }
+  .chap-item{ grid-template-columns: 30px minmax(0, 1fr); gap: 8px; }
+  .chap-title{ font-size: 15px; }
+  .article-body p{ font-size: 16.5px; line-height: 1.82; }
+  .pull-quote{ padding: 16px 16px 16px 18px; }
+  .pull-quote p{ font-size: 17.5px; }
+  .diagram-card{ padding: 14px; }
+  .step-controls{ flex-direction: column; align-items: stretch; }
+  .step-dots{ justify-content: center; }
+  .components-grid{ grid-template-columns: minmax(0, 1fr); }
+  .components-grid .comp-cell:nth-child(-n+3),
+  .components-grid .comp-cell:nth-child(n+4){ grid-column: auto; }
+  .specimen-bar-inner{ gap: 8px; }
+}
+@media (max-width: 360px){
+  .wrap{ width: 92%; }
+  .bar-controls{ gap: 6px; }
+  .seg button{ padding: 0 7px; font-size: 12px; }
+  .masthead-title{ font-size: 28px; }
+  .article-title{ font-size: 26px; }
+  .swatches{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .btn{ height: 38px; padding: 0 12px; font-size: 13.5px; }
+  .step-btns .btn-sm{ flex: 1 1 auto; }
+}
+</style>
+</head>
+<body>
+<div id="err-banner" role="alert"></div>
+
+<!-- 1. 样张控制条（不属于网站设计） -->
+<header class="specimen-bar" aria-label="样张切换工具">
+  <div class="specimen-bar-inner">
+    <div class="bar-id">
+      <strong>视觉样张 v0.2</strong>
+      <span>控件是本样张的评审工具，不属于最终设计</span>
+    </div>
+    <div class="bar-controls">
+      <div class="seg" role="group" aria-label="配色方案">
+        <button type="button" data-scheme-btn="b" aria-pressed="true">方案 B · 冷暖（已定）</button>
+        <button type="button" data-scheme-btn="a" aria-pressed="false">方案 A（未采纳，存档）</button>
+      </div>
+      <div class="seg" role="group" aria-label="专题">
+        <button type="button" data-topic-btn="all" aria-pressed="false">全集</button>
+        <button type="button" data-topic-btn="product" aria-pressed="true">产品</button>
+        <button type="button" data-topic-btn="engineering" aria-pressed="false">工程</button>
+      </div>
+      <label class="toggle-chip" id="gray-wrap">
+        <input type="checkbox" id="gray-toggle">灰度检查
+      </label>
+      <label class="toggle-chip" id="motion-wrap">
+        <input type="checkbox" id="motion-toggle">减少动效
+      </label>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 2. 四层色彩总览 -->
+  <section class="palette-intro wrap" aria-labelledby="palette-heading">
+    <div class="block-head" style="margin-bottom:20px">
+      <h2 class="block-title" id="palette-heading"><span class="section-idx">01</span>四层色彩总览</h2>
+      <p class="block-note" id="palette-status">当前：方案 B（冷暖对比） · 产品专题（陶土杏，h=45° c=0.11）。品牌主色在所有方案与专题下保持不变。</p>
+    </div>
+
+    <div class="area-bar-wrap" aria-label="页面色彩面积建议比例">
+      <div class="area-bar">
+        <span style="width:82%; background:var(--surface-subtle); border-right:1px solid var(--rule)" title="中性层 82%"></span>
+        <span style="width:3%; background:var(--brand)" title="品牌主色 3%"></span>
+        <span style="width:10%; background:var(--tone-mid)" title="专题色调 10%"></span>
+        <span style="width:5%; background:var(--sem-context-line)" title="概念语义色 5%"></span>
+      </div>
+      <div class="area-legend">
+        <span><b>82%</b> 中性层（纸面、墨色、留白）</span>
+        <span><b>3%</b> 品牌主色（可操作元素）</span>
+        <span><b>10%</b> 专题色调（刊头、引文、路线节点）</span>
+        <span><b>5%</b> 概念语义色（仅图表与互动）</span>
+      </div>
+    </div>
+
+    <div class="layer-rows" id="layer-rows"></div>
+    <p class="adj-note">
+      <strong>色相微调说明：</strong>概念语义色中「上下文」原拟定 h=180°，但在方案 B 工程专题（h=190°）下仅相差 10°。本样张将其在允许的 ±15° 内微调至 <span class="mono">h=165°</span>，使两者间隔 25°，并在白底（4.78∶1）与深色画布（3.62∶1）上均无需裁剪色域。
+    </p>
+  </section>
+
+  <!-- 3. 专题刊头 -->
+  <section class="masthead" id="masthead" aria-labelledby="cover-title">
+    <div class="wrap masthead-grid">
+      <div>
+        <div class="issue-line" id="cover-issue">产品专题 · 第 1 卷</div>
+        <h1 class="masthead-title" id="cover-title">把 Agent 的不确定性<br>变成可委托的体验</h1>
+        <p class="masthead-en" id="cover-en">Designing trust, interruption, and review for long-running work.</p>
+        <p class="masthead-lead" id="cover-lead">从立项时的一个动作，到审批疲劳、长期记忆与模型升级后的步骤删减，用真实产品问题读懂 67 份核心资料。</p>
+        <div class="masthead-meta">
+          <a class="cta-link" href="#learning-map">浏览本卷地图 <span aria-hidden="true">↓</span></a>
+          <span id="cover-meta-count" class="mono">4 组 · 11 章</span>
+          <span class="mono" id="cover-meta-date">2026.12</span>
+        </div>
+      </div>
+      <figure class="cover-plate" id="cover-plate" aria-label="专题封面插图">
+        <div id="cover-svg-host"></div>
+        <figcaption class="cover-caption">
+          <span id="cover-cap-left">占位示意 · 非风格标准</span>
+          <span class="mono" id="cover-cap-right">见规范第 5 节</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. 学习地图片段 -->
+  <section class="block" id="learning-map" aria-labelledby="map-heading">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 class="block-title" id="map-heading"><span class="section-idx">02</span>学习地图</h2>
+        <p class="block-note">section 色阶 v2 用明度（0.42–0.63）、纯度（专题 c×1.2）与色相（±20° / ±7°）拉开梯度，仅用于实心节点、分段脊线和 4px 细竖线等非文字图形；编号文字统一用色调深字（tone-ink），不铺底色带。</p>
+      </div>
+      <div class="atlas-layout">
+        <div class="route" id="map-route"></div>
+        <aside class="atlas-aside" aria-label="section 色阶说明">
+          <h4>同一专题内的加强色阶 v2</h4>
+          <p>明度依次取 <span class="mono">[0.42, 0.49, 0.56, 0.63]</span>，纯度为专题 <span class="mono">c × 1.2</span>，色相偏移 <span class="mono">[-20°, -7°, +7°, +20°]</span>。<strong>只用于非文字图形</strong>（白底对比度 3.39–9.05∶1）；编号文字改用 <span class="mono">--tone-ink</span>（≥ 8.0∶1）。</p>
+          <div class="ramp-demo" id="ramp-demo"></div>
+          <p>切换上方「灰度检查」验证：靠明度阶梯与编号留白，不靠颜色也能一眼区分各组。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 精读页片段 -->
+  <section class="block" id="reading-excerpt" aria-labelledby="article-heading">
+    <div class="wrap">
+      <div class="block-head" style="margin-bottom:26px">
+        <h2 class="block-title"><span class="section-idx">03</span>精读页片段</h2>
+        <p class="block-note">跨专题共用的长文阅读面：白底、墨色、无衬线正文 18px / 1.85 行高；专题色调只退到引文左线、浅底与页边旁注标题。</p>
+      </div>
+
+      <article class="article-grid">
+        <header class="article-head">
+          <div class="article-source-meta">
+            <strong>OpenAI</strong>
+            <span aria-hidden="true">·</span>
+            <span class="mono">OAI-01</span>
+            <span aria-hidden="true">·</span>
+            <span>原文 <time class="mono" datetime="2026-01-23">2026-01-23</time></span>
+          </div>
+          <h3 class="article-title" id="article-heading">拆解 Codex 的 Agent 循环</h3>
+          <div class="article-subrow">
+            <p class="article-en">Unrolling the Codex agent loop</p>
+            <span class="research-date">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+              </svg>
+              研究更新 <time class="mono" datetime="2026-12-21">2026-12-21</time>
+            </span>
+          </div>
+        </header>
+
+        <div class="article-body">
+          <p>给 README 加一张架构图，用户只说了一句话，Codex 却可以多次调用模型。跟着一次任务，看<strong>模型、工具和文件</strong>分别在什么时候发生变化。</p>
+          <p>从用户提问到控制权交还用户，叫一个 <strong>turn</strong>。模型请求调用工具，Codex 检查条件、执行并回传结果。返回线把「工具结果追加到输入、再次请求模型」合并成一步。用户不需要为每次工具调用再发一条消息。</p>
+
+          <blockquote class="pull-quote">
+            <p>「收到一次 <code>response.completed</code> 只结束了这一条响应，文件还没有被读取。」</p>
+            <cite>精读批注 · 区分「一次推理结束」与「一次真实交付」</cite>
+          </blockquote>
+
+          <p>原文描述了当时的 Codex：它选择不传 <code>previous_response_id</code>，以支持无状态请求和零数据保留配置。换一种客户端或传输机制，实际发送的历史量可以不同。看性能时，分别量一次请求有多长、累计发了多少、服务端复用了多少。</p>
+
+          <a class="article-outlink" href="https://openai.com/index/unrolling-the-codex-agent-loop/" target="_blank" rel="noopener noreferrer">
+            原文 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <aside class="margin-note" aria-label="页边旁注">
+          <span class="margin-note-head">旁注 · 版本边界</span>
+          <p>本文按 Michael Bolin 在 <strong>2026 年 1 月</strong>对 Codex CLI 的说明重绘。具体请求方式、配置和缓存条件存在版本差异。</p>
+          <p style="margin-top:10px">在研究回溯中，继续对照 <code>OAI-08</code>（提示词缓存进阶）和 <code>Anth-09</code>（跨会话接力），区分模型能看到的内容与工作区里真正留下的结果。</p>
+        </aside>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. 互动图示 -->
+  <section class="block" id="agent-loop" aria-labelledby="loop-heading">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 class="block-title" id="loop-heading"><span class="section-idx">04</span>互动图示 · Agent 循环</h2>
+        <p class="block-note">概念语义色在全站保持同一含义：不管你在哪篇文章、哪套专题、浅底还是深底，模型始终是紫，工具始终是琥珀，人始终是珊瑚。</p>
+      </div>
+
+      <div class="loop-legend" aria-label="概念语义色图例">
+        <span class="legend-item"><span class="legend-chip" style="background:var(--sem-human-fill); color:var(--sem-human-ink)"></span>人 <span class="mono">h=15</span></span>
+        <span class="legend-item"><span class="legend-chip" style="background:var(--sem-model-fill); color:var(--sem-model-ink)"></span>模型 <span class="mono">h=295</span></span>
+        <span class="legend-item"><span class="legend-chip" style="background:var(--sem-tool-fill); color:var(--sem-tool-ink)"></span>工具 <span class="mono">h=75</span></span>
+        <span class="legend-item"><span class="legend-chip" style="background:var(--sem-context-fill); color:var(--sem-context-ink)"></span>上下文 <span class="mono">h=165*</span></span>
+        <span class="legend-item"><span class="legend-chip" style="background:var(--sem-env-fill); color:var(--sem-env-ink)"></span>外部环境 <span class="mono">h=250 c=0.03</span></span>
+      </div>
+
+      <div class="loop-grid">
+        <!-- 浅色主画布 -->
+        <figure class="diagram-card">
+          <div class="diagram-card-head">
+            <strong>浅色主画布（正文默认）</strong>
+            <span class="mono" id="step-counter">总览 · 5 步可回放</span>
+          </div>
+          <div id="light-svg-host"></div>
+
+          <div class="step-controls">
+            <div class="step-btns">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-prev">← 上一步</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-play">自动播放</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-next">下一步 →</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-reset">总览</button>
+            </div>
+            <div class="step-dots" id="step-dots" role="group" aria-label="选择步骤"></div>
+          </div>
+
+          <div class="step-caption" id="step-caption" aria-live="polite"></div>
+        </figure>
+
+        <!-- 深色画布对照 -->
+        <figure class="diagram-card dark">
+          <div class="diagram-card-head">
+            <strong>深色画布对照</strong>
+            <span class="mono">oklch(0.22 0.03 260)</span>
+          </div>
+          <div id="dark-svg-host"></div>
+          <p class="dark-note">同一套语义色相，深底下节点底色压至 <span class="mono">L=0.30</span>，文字与高亮线提至 <span class="mono">L=0.78</span>（对比度 6.6–7.0∶1），共享线色 <span class="mono">L=0.54</span> 在深底上仍 ≥ 3.2∶1。步骤与左图实时同步。</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 组件与状态 -->
+  <section class="block" id="components" aria-labelledby="comp-heading">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 class="block-title" id="comp-heading"><span class="section-idx">05</span>组件与状态</h2>
+        <p class="block-note">请切换上方「产品 / 工程 / 全集」观察：下面所有可操作控件、链接、选中指示和焦点外框始终锚定同一品牌蓝。</p>
+      </div>
+
+      <div class="components-grid">
+        <div class="comp-cell">
+          <div class="inline-link-demo">
+            正文里的可点击引用（例如 <a href="#reading-excerpt">拆解 Codex 的 Agent 循环</a> 或 <a href="#agent-loop">回放图解</a>）保留品牌蓝与下划线。
+          </div>
+          <div class="comp-label">正文链接<span class="mono">--brand · underline</span></div>
+        </div>
+
+        <div class="comp-cell">
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center">
+            <button type="button" class="btn btn-primary">体验专题</button>
+            <button type="button" class="btn btn-secondary">核心资料</button>
+          </div>
+          <div class="comp-label">主 / 次按钮<span class="mono">--brand / --rule-strong</span></div>
+        </div>
+
+        <div class="comp-cell">
+          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center">
+            <button type="button" class="btn btn-secondary btn-focus-demo">焦点态示例</button>
+            <button type="button" class="btn btn-primary" disabled>已禁用</button>
+          </div>
+          <div class="comp-label">焦点外框与禁用态<span class="mono">outline: --brand-focus</span></div>
+        </div>
+
+        <div class="comp-cell">
+          <div class="tabs-demo" role="presentation">
+            <span class="is-selected">单轮循环</span>
+            <span>多轮接续</span>
+            <span>验收</span>
+          </div>
+          <div class="comp-label">选中标签<span class="mono">--brand 底线 2.5px</span></div>
+        </div>
+
+        <div class="comp-cell">
+          <div class="pill-row">
+            <span class="pill">核心资料</span>
+            <span class="pill tone" id="tone-pill">产品专题</span>
+            <span class="pill brand">互动精读</span>
+          </div>
+          <div class="comp-label">标签胶囊（中性 / 专题 / 品牌）<span class="mono">专题胶囊随顶栏切换</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 评审清单 -->
+  <section class="block" id="checklist" aria-labelledby="check-heading">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 class="block-title" id="check-heading"><span class="section-idx">06</span>评审清单</h2>
+        <p class="block-note">对照方案 A（类似色）与方案 B（冷暖），结合灰度检查和手机宽度逐条判断。</p>
+      </div>
+      <ol class="checklist">
+        <li>
+          <span class="q-no">01</span>
+          <div>
+            <p>隐去字标，只看首页、产品专题和工程图表，能否认出是同一站点？</p>
+            <small>检验三张插图的统一线宽、双墨手法、字体与品牌蓝是否稳住识别。</small>
+          </div>
+        </li>
+        <li>
+          <span class="q-no">02</span>
+          <div>
+            <p>把画面切成灰度，能否区分原文与本站日期、章节组与章、工具请求与结果？</p>
+            <small>点击顶栏「灰度检查」，重点看学习地图与精读题头。</small>
+          </div>
+        </li>
+        <li>
+          <span class="q-no">03</span>
+          <div>
+            <p>辅助色是否抢走正文注意力，或被误认成错误、成功等状态？主操作是否仍容易找到？</p>
+            <small>尤其检查方案 B 的陶土杏（h=45°）和语义色人（h=15°）、工具（h=75°）。</small>
+          </div>
+        </li>
+        <li>
+          <span class="q-no">04</span>
+          <div>
+            <p>视线从图表回到长文时，标题、正文和证据说明是否有明确主次？</p>
+            <small>检查从深色对照图和彩色流程图回到白底正文段落时的眼部切换。</small>
+          </div>
+        </li>
+        <li>
+          <span class="q-no">05</span>
+          <div>
+            <p>若同色系分组不能改善扫描速度，优先保留组名、编号与间距，减少颜色。</p>
+            <small>比较学习地图中的 4 个 section 节点与细竖线：足够克制，还是可以更淡？</small>
+          </div>
+        </li>
+        <li>
+          <span class="q-no">06</span>
+          <div>
+            <p>它给你的第一眼感受，更像一本引人入胜的专业杂志，还是一个工程控制台？</p>
+            <small>新增加的定调校验：宋体刊头、留白、双墨插图与页边旁注是否拿捏到位。</small>
+          </div>
+        </li>
+        <li>
+          <span class="q-no">07</span>
+          <div>
+            <p>通篇看下来，有没有哪一处显得「吵闹」或像多余装饰？</p>
+            <small>找出可以拿掉的一样东西，让其余视觉决策更锋利。</small>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="specimen-foot">
+  <div class="wrap">
+    <span>Agent Study · 视觉样张 v0.2（仅作方向评审，未修改 POC 或规范文档）</span>
+    <span class="mono">OKLCH · Songti SC · Zero External Requests</span>
+  </div>
+</footer>
+
+<script>
+// 可见报错兜底
+window.addEventListener('error', function(e){
+  var b = document.getElementById('err-banner');
+  b.style.display = 'block';
+  b.textContent = 'JS Error: ' + e.message + ' (line ' + e.lineno + ')';
+});
+window.addEventListener('unhandledrejection', function(e){
+  var b = document.getElementById('err-banner');
+  b.style.display = 'block';
+  b.textContent = 'Unhandled Rejection: ' + e.reason;
+});
+
+(function(){
+  'use strict';
+
+  var SCHEMES = {
+    a: {
+      label: '方案 A（类似色）',
+      note: '从品牌蓝向两侧延展：梅紫 × 钢青，气质更克制统一',
+      tones: {
+        all:         { h: 264, c: 0.12, name: '品牌蓝族' },
+        product:     { h: 325, c: 0.11, name: '梅紫' },
+        engineering: { h: 215, c: 0.09, name: '钢青' }
+      }
+    },
+    b: {
+      label: '方案 B（冷暖对比）',
+      note: '产品偏暖、工程偏冷：陶土杏 × 灰青，性格对比更鲜明',
+      tones: {
+        all:         { h: 264, c: 0.12, name: '品牌蓝族' },
+        product:     { h: 45,  c: 0.11, name: '陶土杏' },
+        engineering: { h: 190, c: 0.07, name: '灰青' }
+      }
+    }
+  };
+
+  var TOPICS = {
+    all: {
+      name: '全集',
+      issue: '学习全集 · 第 1 卷',
+      pill: '学习全集',
+      title: 'AI Agent<br>设计与工程实践',
+      en: 'A field study across 67 core papers and production guides.',
+      lead: '从 Agent 的工作原理到产品决策与工程实现，循着一个个实际问题，读懂四家厂商的 67 份核心资料。',
+      plateLeft: '占位示意 · 非风格标准',
+      plateRight: '见规范第 5 节',
+      metaCount: '4 组 · 导言 + 10 章',
+      groups: [
+        { num: '01', title: '起点与分工', count: '导言 + 1 章', chapters: [
+          ['序', '从一次中断认识 Agent'],
+          ['01', '工作流与多 Agent 分工']
+        ]},
+        { num: '02', title: '上下文与工具', count: '3 章', chapters: [
+          ['02', 'Agent 循环与上下文管理'],
+          ['03', '知识检索与长期记忆'],
+          ['04', '工具、MCP 与 Skills']
+        ]},
+        { num: '03', title: '可靠性与安全', count: '3 章', chapters: [
+          ['05', '长任务与 Harness 设计'],
+          ['06', '评测与持续改进'],
+          ['07', '权限、安全与人工审批']
+        ]},
+        { num: '04', title: '规模与演进', count: '3 章', chapters: [
+          ['08', '无人值守与规模化协作'],
+          ['09', '系统演进与常见误区'],
+          ['10', '研究证据与适用范围']
+        ]}
+      ]
+    },
+    product: {
+      name: '产品专题',
+      issue: '产品专题 · 第 1 卷',
+      pill: '产品专题',
+      title: '把 Agent 的不确定性<br>变成可委托的体验',
+      en: 'Designing trust, interruption, and review for long-running work.',
+      lead: '如果 93% 的权限提示都会被批准，哪些决定还值得打断用户？从立项、过程控制到长期协作与验收，拆解真实产品取舍。',
+      plateLeft: '占位示意 · 非风格标准',
+      plateRight: '见规范第 5 节',
+      metaCount: '4 组 · 11 章',
+      groups: [
+        { num: '01', title: '价值与委托', count: '3 章', chapters: [
+          ['01', '把立项问题缩到一个动作'],
+          ['02', '算清一份可以拿去用的结果值多少钱'],
+          ['03', '第一轮交互，先消除会改写结论的歧义']
+        ]},
+        { num: '02', title: '过程与控制', count: '3 章', chapters: [
+          ['04', '让人敢于离开，也能回来接着做'],
+          ['05', '让证据跟着结论走'],
+          ['06', '把有限的注意力留给真正需要授权的决定']
+        ]},
+        { num: '03', title: '长期协作', count: '3 章', chapters: [
+          ['07', '记忆的第一项产品能力是允许改口'],
+          ['08', '从一次好结果到每周都能交差'],
+          ['09', '当 Agent 做得更快，人的审核会成为新瓶颈']
+        ]},
+        { num: '04', title: '验收与迭代', count: '2 章', chapters: [
+          ['10', '用失败样本写出可以验收的需求'],
+          ['11', '模型升级以后，重新决定哪些步骤值得保留']
+        ]}
+      ]
+    },
+    engineering: {
+      name: '工程专题',
+      issue: '工程专题 · 第 1 卷',
+      pill: '工程专题',
+      title: '拆开运行时的黑盒<br>让每步都可验证',
+      en: 'Loops, context budgets, evaluations, and safe recovery.',
+      lead: '从上下文预算与缓存经济学，到模型升级后的判断边界与无人值守系统的安全停机，建立可验证的工程直觉。',
+      plateLeft: '占位示意 · 非风格标准',
+      plateRight: '见规范第 5 节',
+      metaCount: '3 组 · 7 章',
+      groups: [
+        { num: '01', title: '运行基础', count: '3 章', chapters: [
+          ['01', '运行时如何知道工作做到了哪里'],
+          ['02', '上下文预算、缓存和延迟该一起算'],
+          ['03', '工具、检索和记忆分别替模型解决什么问题']
+        ]},
+        { num: '02', title: '架构与评测', count: '2 章', chapters: [
+          ['04', '在模型升级时重新决定该由谁做判断'],
+          ['05', '评测什么，才能判断一次改动值不值得上线']
+        ]},
+        { num: '03', title: '上线与恢复', count: '2 章', chapters: [
+          ['06', '让无人值守的系统能够安全停下来'],
+          ['07', '售后工单助手的上线演练']
+        ]}
+      ]
+    }
+  };
+
+  // 三套统一画法的双墨 SVG 插图（viewBox 440×340，线宽统一 1.5，最多两种墨色：ink + tone-mid）
+  function renderCoverSVG(topic){
+    if(topic === 'all'){
+      // 平面连续三叶环线描（重画替代 3D 蓝色网格扭结）
+      return `<svg viewBox="0 0 440 340" role="img" aria-label="全集平面连续环线插图">
+        <defs>
+          <pattern id="cv-dots-all" width="16" height="16" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="0.9" fill="var(--tone-line)"/>
+          </pattern>
+        </defs>
+        <rect width="440" height="340" fill="url(#cv-dots-all)" opacity="0.8"/>
+        <!-- 辅助同心细轨 -->
+        <g class="fade-in" stroke="var(--tone-line)" stroke-width="0.9" fill="none" stroke-dasharray="3 4">
+          <circle cx="220" cy="170" r="134"/>
+          <circle cx="220" cy="170" r="96"/>
+        </g>
+        <!-- 主双墨连续环：外轮廓 tone-mid + 内芯 ink -->
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse class="draw" style="--len:640; stroke-dasharray:640" cx="220" cy="144" rx="112" ry="62" stroke="var(--tone-mid)" stroke-width="1.5"/>
+          <ellipse class="draw" style="--len:640; stroke-dasharray:640" cx="192" cy="192" rx="112" ry="62" transform="rotate(-60 192 192)" stroke="var(--ink)" stroke-width="1.5"/>
+          <ellipse class="draw" style="--len:640; stroke-dasharray:640" cx="248" cy="192" rx="112" ry="62" transform="rotate(60 248 192)" stroke="var(--tone-mid)" stroke-width="1.5"/>
+          <!-- 内圈精细双线 -->
+          <ellipse class="fade-in" cx="220" cy="144" rx="94" ry="44" stroke="var(--tone-mid)" stroke-width="1.0" opacity="0.55"/>
+          <ellipse class="fade-in" cx="192" cy="192" rx="94" ry="44" transform="rotate(-60 192 192)" stroke="var(--ink)" stroke-width="1.0" opacity="0.45"/>
+          <ellipse class="fade-in" cx="248" cy="192" rx="94" ry="44" transform="rotate(60 248 192)" stroke="var(--tone-mid)" stroke-width="1.0" opacity="0.55"/>
+        </g>
+        <!-- 三个锚点：上下文 / 工具 / 评测 -->
+        <g class="fade-in" font-family="var(--font-body)" font-size="12" fill="var(--ink)">
+          <circle cx="220" cy="82" r="5" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/>
+          <line x1="220" y1="77" x2="220" y2="54" stroke="var(--ink)" stroke-width="1"/>
+          <text x="220" y="45" text-anchor="middle">上下文</text>
+
+          <circle cx="113" cy="236" r="5" fill="#fff" stroke="var(--tone-mid)" stroke-width="1.5"/>
+          <line x1="108" y1="239" x2="72" y2="258" stroke="var(--tone-mid)" stroke-width="1"/>
+          <text x="66" y="264" text-anchor="end">工具调用</text>
+
+          <circle cx="327" cy="236" r="5" fill="#fff" stroke="var(--tone-mid)" stroke-width="1.5"/>
+          <line x1="332" y1="239" x2="368" y2="258" stroke="var(--tone-mid)" stroke-width="1"/>
+          <text x="374" y="264" text-anchor="start">评测反馈</text>
+        </g>
+        <!-- 中心交汇圆点 -->
+        <circle cx="220" cy="176" r="14" fill="var(--tone-wash)" stroke="var(--ink)" stroke-width="1.5"/>
+        <circle cx="220" cy="176" r="3.5" fill="var(--tone-mid)"/>
+      </svg>`;
+    }
+
+    if(topic === 'product'){
+      // 有机曲线、人与决策的意象 · 点阵底纹
+      return `<svg viewBox="0 0 440 340" role="img" aria-label="产品专题人与决策弧线插图">
+        <defs>
+          <pattern id="cv-dots-prod" width="16" height="16" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="0.9" fill="var(--tone-line)"/>
+          </pattern>
+        </defs>
+        <rect width="440" height="340" fill="url(#cv-dots-prod)" opacity="0.85"/>
+        <!-- 柔和背景圆盘 -->
+        <circle cx="240" cy="170" r="122" fill="var(--tone-wash)" opacity="0.85"/>
+        <!-- 同心决策弧线（虚线表示可略过路径，实线 tone-mid 表示需要授权的关键决定） -->
+        <g fill="none" stroke-linecap="round">
+          <path class="fade-in" d="M 140 264 A 145 145 0 0 1 358 106" stroke="var(--tone-line)" stroke-width="1.5" stroke-dasharray="4 6"/>
+          <path class="fade-in" d="M 155 244 A 118 118 0 0 1 334 128" stroke="var(--tone-line)" stroke-width="1.5" stroke-dasharray="4 6"/>
+          <path class="draw" style="--len:320; stroke-dasharray:320" d="M 176 232 A 92 92 0 0 1 312 152" stroke="var(--tone-mid)" stroke-width="1.5"/>
+          <path class="draw" style="--len:240; stroke-dasharray:240" d="M 196 226 A 66 66 0 0 1 290 174" stroke="var(--tone-mid)" stroke-width="1.5"/>
+        </g>
+        <!-- 人的极简线描剪影（ink 1.5px） -->
+        <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle class="fade-in" cx="156" cy="166" r="24"/>
+          <path class="draw" style="--len:260; stroke-dasharray:260" d="M 110 264 C 110 222, 130 202, 156 202 C 182 202, 202 222, 202 264"/>
+          <line x1="88" y1="264" x2="366" y2="264" stroke="var(--ink)" stroke-width="1.5"/>
+        </g>
+        <!-- 决策交点与注记 -->
+        <g class="fade-in" font-family="var(--font-body)" font-size="12" fill="var(--ink)">
+          <circle cx="312" cy="152" r="9" fill="var(--tone-wash)" stroke="var(--tone-mid)" stroke-width="1.5"/>
+          <circle cx="312" cy="152" r="3" fill="var(--tone-mid)"/>
+          <line x1="320" y1="146" x2="346" y2="122" stroke="var(--ink)" stroke-width="1"/>
+          <text x="348" y="114" text-anchor="end">关键授权点</text>
+
+          <circle cx="290" cy="174" r="4" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/>
+          <line x1="294" y1="176" x2="328" y2="198" stroke="var(--tone-mid)" stroke-width="1"/>
+          <text x="333" y="202" text-anchor="start">可逆动作</text>
+          <text x="156" y="286" text-anchor="middle" fill="var(--muted)" font-size="11.5">委托人</text>
+          <text x="312" y="286" text-anchor="middle" fill="var(--muted)" font-size="11.5">结果与证据</text>
+        </g>
+      </svg>`;
+    }
+
+    // engineering: 正交网格、层叠模块、连线 · 网格底纹
+    return `<svg viewBox="0 0 440 340" role="img" aria-label="工程专题层叠模块与正交连线插图">
+      <defs>
+        <pattern id="cv-grid-eng" width="22" height="22" patternUnits="userSpaceOnUse">
+          <path d="M 22 0 L 0 0 0 22" fill="none" stroke="var(--tone-line)" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+      <rect width="440" height="340" fill="url(#cv-grid-eng)" opacity="0.75"/>
+      <!-- 底部校验平面 -->
+      <polygon class="fade-in" points="220,278 332,232 220,186 108,232" fill="var(--tone-wash)" stroke="var(--tone-mid)" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- 中间工具与上下文层 -->
+      <polygon class="fade-in" points="220,224 332,178 220,132 108,178" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- 顶部控制循环层 -->
+      <polygon class="draw" style="--len:560; stroke-dasharray:560" points="220,168 332,122 220,76 108,122" fill="var(--surface)" stroke="var(--tone-mid)" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- 顶部内部模块刻度 -->
+      <g class="fade-in" stroke="var(--ink)" stroke-width="1.5" fill="none" stroke-linejoin="round">
+        <path d="M 184 122 L 220 107 L 256 122 L 220 137 Z"/>
+        <circle cx="220" cy="122" r="3" fill="var(--tone-mid)" stroke="none"/>
+      </g>
+      <!-- 正交垂直连接柱（1.5px 虚线 + 实线） -->
+      <g stroke-width="1.5" fill="none">
+        <line x1="108" y1="122" x2="108" y2="232" stroke="var(--tone-mid)" stroke-dasharray="3 4"/>
+        <line x1="332" y1="122" x2="332" y2="232" stroke="var(--tone-mid)" stroke-dasharray="3 4"/>
+        <line class="draw" style="--len:140; stroke-dasharray:140" x1="220" y1="168" x2="220" y2="278" stroke="var(--ink)"/>
+      </g>
+      <!-- 侧边标注（等宽索引） -->
+      <g class="fade-in" font-family="var(--font-mono)" font-size="11" fill="var(--ink)">
+        <line x1="338" y1="122" x2="364" y2="122" stroke="var(--ink)" stroke-width="1"/>
+        <text x="370" y="126" font-family="var(--font-body)">01 循环</text>
+        <line x1="338" y1="178" x2="364" y2="178" stroke="var(--ink)" stroke-width="1"/>
+        <text x="370" y="182" font-family="var(--font-body)">02 工具</text>
+        <line x1="338" y1="232" x2="364" y2="232" stroke="var(--tone-mid)" stroke-width="1"/>
+        <text x="370" y="236" fill="var(--tone-ink)" font-family="var(--font-body)">03 评测</text>
+
+        <circle cx="332" cy="122" r="3.5" fill="var(--surface)" stroke="var(--tone-mid)" stroke-width="1.5"/>
+        <circle cx="332" cy="178" r="3.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+        <circle cx="332" cy="232" r="3.5" fill="var(--surface)" stroke="var(--tone-mid)" stroke-width="1.5"/>
+      </g>
+      <!-- 底部比例尺 -->
+      <g class="fade-in" stroke="var(--muted)" stroke-width="1">
+        <line x1="108" y1="306" x2="332" y2="306"/>
+        <line x1="108" y1="301" x2="108" y2="311"/>
+        <line x1="220" y1="302" x2="220" y2="310"/>
+        <line x1="332" y1="301" x2="332" y2="311"/>
+      </g>
+    </svg>`;
+  }
+
+  // 渲染四层色彩总览色票
+  function renderPaletteRows(schemeKey, topicKey){
+    var sc = SCHEMES[schemeKey];
+    var t = sc.tones[topicKey];
+    var rows = [
+      {
+        title: '中性层',
+        flag: '全站不变 · ~82%',
+        desc: '阅读基底与信息主次，决定能否连续读半小时不累。',
+        chips: [
+          { bg: '#ffffff', name: '纸面白', tok: '#fff', use: '正文与列表背景' },
+          { bg: 'var(--surface-subtle)', name: '微灰底', tok: '0.975 0.006 260', use: '说明框、表头' },
+          { bg: 'var(--ink)', name: '墨色', tok: '0.22 0.02 260', use: '标题、强强调' },
+          { bg: 'var(--body)', name: '正文灰', tok: '0.32 0.02 260', use: '长段中文正文' },
+          { bg: 'var(--muted)', name: '辅助灰', tok: '0.50 0.02 260', use: '元数据、图注' },
+          { bg: 'var(--rule)', name: '分隔线', tok: '0.91 0.01 260', use: '章节与列表界线' }
+        ]
+      },
+      {
+        title: '品牌主色',
+        flag: '全站不变 · ~3%',
+        desc: '唯一的「可操作」信号，跨专题切页不改变交互习惯。',
+        chips: [
+          { bg: 'var(--brand)', name: '品牌蓝', tok: '0.48 0.16 264', use: '按钮、链接、选中' },
+          { bg: 'var(--brand-hover)', name: '悬停蓝', tok: '0.40 0.15 264', use: '按压与悬停' },
+          { bg: 'var(--brand-focus)', name: '焦点外框', tok: '0.70 0.12 264', use: '键盘 focus 环' },
+          { bg: 'var(--brand-tint)', name: '极浅蓝底', tok: '0.955 0.022 264', use: '互动标签底' }
+        ]
+      },
+      {
+        title: '专题色调 · ' + t.name,
+        flag: '随专题变 · ~10%',
+        desc: sc.label + '：--t-h=' + t.h + '° / --t-c=' + t.c + '。只做氛围与章节轻阶。',
+        chips: [
+          { bg: 'var(--tone-ink)', name: '色调深字', tok: 'L=0.42 c=' + t.c + ' h=' + t.h, use: '题记、引文署名' },
+          { bg: 'var(--tone-mid)', name: '色调主线', tok: 'L=0.62 h=' + t.h, use: '插图主线、引文竖线' },
+          { bg: 'var(--tone-wash)', name: '色调浅洗', tok: 'L=0.965 c=0.018', use: '刊头大底、引文底' },
+          { bg: 'var(--sec-1)', name: '组 01', tok: 'L=0.42 h=' + (t.h - 20), use: '仅非文字图形' },
+          { bg: 'var(--sec-2)', name: '组 02', tok: 'L=0.49 h=' + (t.h - 7), use: '仅非文字图形' },
+          { bg: 'var(--sec-3)', name: '组 03', tok: 'L=0.56 h=' + (t.h + 7), use: '仅非文字图形' },
+          { bg: 'var(--sec-4)', name: '组 04', tok: 'L=0.63 h=' + (t.h + 20), use: '仅非文字图形' }
+        ]
+      },
+      {
+        title: '概念语义色',
+        flag: '全站含义固定 · ~5%',
+        desc: '仅用于图表与互动。换文章、换浅深画布，对象颜色不变。',
+        chips: [
+          { bg: 'var(--sem-human-fill)', name: '人 · 珊瑚', tok: 'h=15 · 线 L=0.54', use: '委托、授权、答复' },
+          { bg: 'var(--sem-model-fill)', name: '模型 · 紫', tok: 'h=295 · 线 L=0.54', use: '推理与工具提案' },
+          { bg: 'var(--sem-tool-fill)', name: '工具 · 琥珀', tok: 'h=75 · 线 L=0.54', use: '读取、写入、检查' },
+          { bg: 'var(--sem-context-fill)', name: '上下文 · 青绿*', tok: 'h=165* · 线 L=0.54', use: '输入追加、历史组装' },
+          { bg: 'var(--sem-env-fill)', name: '外部环境 · 石板', tok: 'h=250 c=0.03', use: '文件、仓库、外部 API' }
+        ]
+      }
+    ];
+
+    document.getElementById('layer-rows').innerHTML = rows.map(function(r){
+      return `<div class="layer-row">
+        <div class="layer-meta">
+          <h3>${r.title}</h3>
+          <span class="rule-flag">${r.flag}</span>
+          <p>${r.desc}</p>
+        </div>
+        <div class="swatches">
+          ${r.chips.map(function(ch){
+            return `<div class="swatch">
+              <div class="swatch-chip" style="background:${ch.bg}"></div>
+              <div class="swatch-name">${ch.name}</div>
+              <div class="swatch-token">${ch.tok}</div>
+              <div class="swatch-use">${ch.use}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // 渲染学习地图
+  function renderMap(schemeKey, topicKey){
+    var data = TOPICS[topicKey];
+    var t = SCHEMES[schemeKey].tones[topicKey];
+    var colors = ['var(--sec-1)', 'var(--sec-2)', 'var(--sec-3)', 'var(--sec-4)'];
+    var offsets = [-20, -7, 7, 20];
+    var lights = ['0.42', '0.49', '0.56', '0.63'];
+
+    document.getElementById('map-route').innerHTML = data.groups.map(function(g, idx){
+      var col = colors[idx];
+      return `<section class="map-sec" style="--sec-color:${col}">
+        <span class="sec-node" aria-hidden="true"></span>
+        <div class="sec-head">
+          <span class="sec-num">${g.num}</span>
+          <h3 class="sec-title">${g.title}</h3>
+          <span class="sec-count">${g.count}</span>
+        </div>
+        <ul class="chap-list">
+          ${g.chapters.map(function(ch){
+            return `<li class="chap-item"><span class="chap-no">${ch[0]}</span><span class="chap-title">${ch[1]}</span></li>`;
+          }).join('')}
+        </ul>
+      </section>`;
+    }).join('');
+
+    document.getElementById('ramp-demo').innerHTML = data.groups.map(function(g, idx){
+      var hue = t.h + offsets[idx];
+      return `<div class="ramp-item">
+        <span class="ramp-dot" style="background:${colors[idx]}"></span>
+        <span>${g.num} ${g.title}</span>
+        <span style="margin-left:auto; color:var(--muted)">L=${lights[idx]} h=${hue}°</span>
+      </div>`;
+    }).join('');
+  }
+
+  // 互动图示：Agent 循环（支持浅色主图 + 深色对照图同步）
+  var LOOP_STEPS = [
+    {
+      role: '人', sem: 'human',
+      title: '发起任务委托',
+      desc: '用户提出目标：「把客户端和服务端的架构图补到 README.md 里。」此刻外部文件尚未修改，模型也未收到请求。',
+      nodes: ['human'], edges: []
+    },
+    {
+      role: '模型', sem: 'model',
+      title: '首次推理并提出读取',
+      desc: 'Harness 将指令、工具定义与输入送入模型；模型判断需要先了解原文件，返回读取 README.md 的工具调用请求。',
+      nodes: ['model'], edges: ['e-hm']
+    },
+    {
+      role: '工具', sem: 'tool',
+      title: '执行读取并访问外部文件',
+      desc: 'Codex 检查权限条件后调用工具，从外部环境（工作区文件）读取 README.md 正文，返回结果等待下一轮回填。',
+      nodes: ['tool', 'env'], edges: ['e-mt', 'e-te']
+    },
+    {
+      role: '上下文', sem: 'context',
+      title: '追加结果、组装下一轮输入',
+      desc: '工具结果通过 call_id 配对追加到上下文列表，带着完整历史重新请求模型，用户无需再次发消息。',
+      nodes: ['context'], edges: ['e-tc', 'e-cm']
+    },
+    {
+      role: '模型 → 人', sem: 'human',
+      title: '核对无误后交还控制权',
+      desc: '完成写入与回读复核后，模型给出最终答复且无待执行工具调用，本轮（turn）结束并交还控制权给用户。',
+      nodes: ['model', 'human'], edges: ['e-mh']
+    }
+  ];
+
+  function buildLoopSVG(mode){
+    var isDark = mode === 'dark';
+    var suf = isDark ? 'dk' : 'lt';
+    var p = function(sem, kind){
+      if(isDark){
+        return kind === 'fill' ? 'var(--sem-' + sem + '-dark-fill)'
+             : kind === 'ink'  ? 'var(--sem-' + sem + '-dark-ink)'
+             : 'var(--sem-' + sem + '-dark-ink)';
+      }
+      return kind === 'fill' ? 'var(--sem-' + sem + '-fill)'
+           : kind === 'ink'  ? 'var(--sem-' + sem + '-ink)'
+           : 'var(--sem-' + sem + '-line)';
+    };
+    var edgeMuted = isDark ? 'oklch(0.62 0.03 260)' : 'oklch(0.55 0.02 260)';
+    var subText = isDark ? 'var(--dark-muted)' : 'var(--muted)';
+    var bgDot = isDark ? 'oklch(0.32 0.03 260)' : 'var(--rule)';
+
+    var markerDefs = ['human','model','tool','context','env'].map(function(s){
+      return `<marker id="arr-${s}-${suf}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 1 L9 5 L0 9 z" fill="${p(s,'line')}"/>
+      </marker>`;
+    }).join('') + `<marker id="arr-muted-${suf}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="${edgeMuted}"/>
+    </marker>`;
+
+    var vb = isDark ? '0 0 540 278' : '0 0 540 278';
+    return `<svg class="loop-svg" id="svg-${mode}" viewBox="${vb}" role="img" aria-label="Agent 循环：人、模型、工具、外部环境与上下文的交互回路">
+      <defs>
+        ${markerDefs}
+        <pattern id="lp-dots-${suf}" width="18" height="18" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="0.85" fill="${bgDot}"/>
+        </pattern>
+      </defs>
+      <rect width="540" height="278" rx="8" fill="url(#lp-dots-${suf})" opacity="0.65"/>
+
+      <!-- 连线 -->
+      <g fill="none" stroke-width="1.6" stroke-linecap="round">
+        <!-- 人 → 模型 -->
+        <g class="l-edge" data-edge="e-hm">
+          <path d="M 134 70 L 204 70" stroke="${p('human','line')}" marker-end="url(#arr-human-${suf})"/>
+          <text x="169" y="61" text-anchor="middle" font-size="11" fill="${subText}">委托</text>
+        </g>
+        <!-- 模型 → 人（返回答复） -->
+        <g class="l-edge" data-edge="e-mh">
+          <path d="M 204 88 L 134 88" stroke="${p('model','line')}" stroke-dasharray="4 3" marker-end="url(#arr-model-${suf})"/>
+          <text x="169" y="103" text-anchor="middle" font-size="11" fill="${subText}">答复</text>
+        </g>
+        <!-- 模型 → 工具 -->
+        <g class="l-edge" data-edge="e-mt">
+          <path d="M 336 78 L 406 78" stroke="${p('model','line')}" marker-end="url(#arr-model-${suf})"/>
+          <text x="371" y="68" text-anchor="middle" font-size="11" fill="${subText}">调用请求</text>
+        </g>
+        <!-- 工具 ↔ 外部环境 -->
+        <g class="l-edge" data-edge="e-te">
+          <path d="M 465 110 L 465 170" stroke="${p('tool','line')}" marker-end="url(#arr-tool-${suf})"/>
+          <path d="M 449 170 L 449 110" stroke="${p('env','line')}" stroke-dasharray="3 3" marker-end="url(#arr-env-${suf})"/>
+          <text x="480" y="144" font-size="11" fill="${subText}" text-anchor="start">读 / 写</text>
+        </g>
+        <!-- 工具 → 上下文 -->
+        <g class="l-edge" data-edge="e-tc">
+          <path d="M 406 96 L 372 96 Q 360 96 360 108 L 360 198 Q 360 210 348 210 L 336 210" stroke="${p('tool','line')}" marker-end="url(#arr-tool-${suf})"/>
+          <text x="369" y="162" font-size="11" fill="${subText}" text-anchor="start">回执</text>
+        </g>
+        <!-- 上下文 → 模型 -->
+        <g class="l-edge" data-edge="e-cm">
+          <path d="M 270 176 L 270 112" stroke="${p('context','line')}" marker-end="url(#arr-context-${suf})"/>
+          <text x="260" y="148" text-anchor="end" font-size="11" fill="${subText}">追加输入</text>
+        </g>
+      </g>
+
+      <!-- 节点 -->
+      ${loopNode(24,  48, 108, 60, 'human',   '人',       '委托 · 审批', p, 0)}
+      ${loopNode(208, 48, 124, 60, 'model',   '模型',     '推理 · 提案', p, 1)}
+      ${loopNode(408, 48, 108, 60, 'tool',    '工具',     '读取 · 写入', p, 2)}
+      ${loopNode(208, 178, 124, 60, 'context','上下文',   '历史 · call_id', p, 3)}
+      ${loopNode(408, 178, 108, 60, 'env',    '外部环境', 'README.md', p, 2)}
+
+      <!-- 循环说明 -->
+      <text x="24" y="254" font-family="var(--font-mono)" font-size="10.5" fill="${subText}">1 turn = 1 次委托至最终答复，中间可多次循环</text>
+    </svg>`;
+  }
+
+  function loopNode(x, y, w, h, sem, label, sub, p, stepIdx){
+    return `<g class="l-node" data-node="${sem}" data-step="${stepIdx}">
+      <rect class="node-box" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${p(sem,'fill')}" stroke="${p(sem,'line')}" stroke-width="1.5"/>
+      <text x="${x + w/2}" y="${y + 26}" text-anchor="middle" font-family="var(--font-display)" font-size="15.5" font-weight="700" fill="${p(sem,'ink')}">${label}</text>
+      <text x="${x + w/2}" y="${y + 45}" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="${p(sem,'ink')}" opacity="0.86">${sub}</text>
+    </g>`;
+  }
+
+  // 全局状态
+  var params = new URLSearchParams(location.search);
+  var state = {
+    scheme: params.get('scheme') === 'a' ? 'a' : 'b',
+    topic: ['all','product','engineering'].indexOf(params.get('topic')) >= 0 ? params.get('topic') : 'product',
+    gray: params.get('gray') === '1',
+    motionOff: params.get('motion') === '0',
+    step: -1, // -1 表示总览
+    playing: false
+  };
+  var playTimer = null;
+
+  function syncURL(){
+    var q = new URLSearchParams();
+    q.set('scheme', state.scheme);
+    q.set('topic', state.topic);
+    if(state.gray) q.set('gray', '1');
+    if(state.motionOff) q.set('motion', '0');
+    try { history.replaceState(null, '', '?' + q.toString()); } catch(err){}
+  }
+
+  function applyState(triggerAnim){
+    var root = document.documentElement;
+    root.setAttribute('data-scheme', state.scheme);
+    root.setAttribute('data-topic', state.topic);
+    root.setAttribute('data-gray', state.gray ? '1' : '0');
+    root.setAttribute('data-motion', state.motionOff ? 'off' : 'on');
+
+    document.querySelectorAll('[data-scheme-btn]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.schemeBtn === state.scheme));
+    });
+    document.querySelectorAll('[data-topic-btn]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.topicBtn === state.topic));
+    });
+    document.getElementById('gray-toggle').checked = state.gray;
+    document.getElementById('gray-wrap').classList.toggle('active', state.gray);
+    document.getElementById('motion-toggle').checked = state.motionOff;
+    document.getElementById('motion-wrap').classList.toggle('active', state.motionOff);
+
+    var sc = SCHEMES[state.scheme];
+    var tp = TOPICS[state.topic];
+    var tone = sc.tones[state.topic];
+
+    document.getElementById('palette-status').textContent =
+      '当前：' + sc.label + ' · ' + tp.name + '（' + tone.name + '，h=' + tone.h + '° c=' + tone.c + '）。' + sc.note + '。';
+
+    document.getElementById('cover-issue').textContent = tp.issue;
+    document.getElementById('cover-title').innerHTML = tp.title;
+    document.getElementById('cover-en').textContent = tp.en;
+    document.getElementById('cover-lead').textContent = tp.lead;
+    document.getElementById('cover-meta-count').textContent = tp.metaCount;
+    document.getElementById('cover-cap-left').textContent = tp.plateLeft;
+    document.getElementById('cover-cap-right').textContent = tp.plateRight;
+    document.getElementById('tone-pill').textContent = tp.pill;
+
+    var host = document.getElementById('cover-svg-host');
+    host.innerHTML = renderCoverSVG(state.topic);
+    var plate = document.getElementById('cover-plate');
+    if(triggerAnim && !state.motionOff){
+      plate.classList.remove('animate');
+      void plate.offsetWidth;
+      plate.classList.add('animate');
+    } else {
+      plate.classList.remove('animate');
+    }
+
+    renderPaletteRows(state.scheme, state.topic);
+    renderMap(state.scheme, state.topic);
+    syncURL();
+  }
+
+  function applyStep(){
+    var s = state.step;
+    var activeObj = s >= 0 ? LOOP_STEPS[s] : null;
+    ['svg-light', 'svg-dark'].forEach(function(id){
+      var svg = document.getElementById(id);
+      if(!svg) return;
+      svg.classList.toggle('stepping', s >= 0);
+      svg.querySelectorAll('.l-node').forEach(function(el){
+        var idn = el.dataset.node;
+        el.classList.toggle('active', activeObj ? activeObj.nodes.indexOf(idn) >= 0 : false);
+      });
+      svg.querySelectorAll('.l-edge').forEach(function(el){
+        var ide = el.dataset.edge;
+        el.classList.toggle('active', activeObj ? activeObj.edges.indexOf(ide) >= 0 : false);
+      });
+    });
+
+    document.getElementById('step-counter').textContent =
+      s < 0 ? '总览 · 5 步可回放' : '步骤 ' + (s + 1) + ' / ' + LOOP_STEPS.length;
+
+    document.querySelectorAll('#step-dots button').forEach(function(b, i){
+      if(i === s) b.setAttribute('aria-current', 'step');
+      else b.removeAttribute('aria-current');
+    });
+
+    var cap = document.getElementById('step-caption');
+    if(s < 0){
+      cap.innerHTML = `<div class="step-caption-top">
+        <span class="step-badge" style="color:var(--brand)">总览</span>
+        <strong>静止状态即可读懂完整回路</strong>
+      </div>
+      <p>点击「下一步」「自动播放」或图内任意节点，观察单轮 Agent 循环里控制权如何在人、模型、工具、外部环境与上下文之间流转。</p>`;
+    } else {
+      var st = LOOP_STEPS[s];
+      var badgeCol = 'var(--sem-' + st.sem + '-ink)';
+      cap.innerHTML = `<div class="step-caption-top">
+        <span class="step-badge" style="color:${badgeCol}">${st.role}</span>
+        <strong>${s + 1}. ${st.title}</strong>
+      </div>
+      <p>${st.desc}</p>`;
+    }
+  }
+
+  function stopPlay(){
+    state.playing = false;
+    clearInterval(playTimer);
+    playTimer = null;
+    document.getElementById('btn-play').textContent = '自动播放';
+  }
+
+  function togglePlay(){
+    if(state.playing){ stopPlay(); return; }
+    state.playing = true;
+    document.getElementById('btn-play').textContent = '暂停';
+    if(state.step < 0 || state.step >= LOOP_STEPS.length - 1){
+      state.step = 0;
+      applyStep();
+    }
+    playTimer = setInterval(function(){
+      if(state.step >= LOOP_STEPS.length - 1){
+        stopPlay();
+      } else {
+        state.step += 1;
+        applyStep();
+      }
+    }, 1700);
+  }
+
+  // 初始化流程图
+  document.getElementById('light-svg-host').innerHTML = buildLoopSVG('light');
+  document.getElementById('dark-svg-host').innerHTML = buildLoopSVG('dark');
+  document.getElementById('step-dots').innerHTML = LOOP_STEPS.map(function(st, i){
+    return `<button type="button" data-goto="${i}" aria-label="跳到第 ${i+1} 步：${st.title}" title="${i+1}. ${st.title}"></button>`;
+  }).join('');
+
+  // 绑定事件
+  document.querySelectorAll('[data-scheme-btn]').forEach(function(b){
+    b.addEventListener('click', function(){ state.scheme = b.dataset.schemeBtn; applyState(false); });
+  });
+  document.querySelectorAll('[data-topic-btn]').forEach(function(b){
+    b.addEventListener('click', function(){ state.topic = b.dataset.topicBtn; applyState(true); });
+  });
+  document.getElementById('gray-toggle').addEventListener('change', function(e){
+    state.gray = e.target.checked; applyState(false);
+  });
+  document.getElementById('motion-toggle').addEventListener('change', function(e){
+    state.motionOff = e.target.checked;
+    if(state.motionOff) stopPlay();
+    applyState(false);
+  });
+  document.getElementById('btn-prev').addEventListener('click', function(){
+    stopPlay();
+    state.step = state.step <= 0 ? LOOP_STEPS.length - 1 : state.step - 1;
+    applyStep();
+  });
+  document.getElementById('btn-next').addEventListener('click', function(){
+    stopPlay();
+    state.step = state.step >= LOOP_STEPS.length - 1 ? 0 : state.step + 1;
+    applyStep();
+  });
+  document.getElementById('btn-reset').addEventListener('click', function(){
+    stopPlay();
+    state.step = -1;
+    applyStep();
+  });
+  document.getElementById('btn-play').addEventListener('click', togglePlay);
+  document.querySelectorAll('#step-dots button').forEach(function(b){
+    b.addEventListener('click', function(){
+      stopPlay();
+      state.step = Number(b.dataset.goto);
+      applyStep();
+    });
+  });
+  document.querySelectorAll('.loop-svg .l-node').forEach(function(n){
+    n.addEventListener('click', function(){
+      stopPlay();
+      state.step = Number(n.dataset.step);
+      applyStep();
+    });
+  });
+
+  // 首次渲染
+  applyState(true);
+  applyStep();
+})();
+</script>
+</body>
+</html>

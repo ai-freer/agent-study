@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刊头插图对比 · Agent Study</title>
+<link rel="icon" href="images/mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="comparison.css">
+<script src="comparison.js" defer></script>
+</head>
+<body>
+<header>
+ <div class="frame toolbar">
+  <a class="name" href="#home"><img src="images/mark.svg" alt="">Agent Study</a>
+  <h1>刊头插图对比</h1>
+  <nav aria-label="跳转至刊头">
+   <a href="#home">首页</a><a href="#product">产品专题</a><a href="#engineering">工程专题</a>
+  </nav>
+  <div class="actions">
+   <button class="grey" id="grey" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>灰度</button>
+   <div class="segments" role="group" aria-label="比较方式">
+    <button data-mode="pair" aria-pressed="true">并排看图</button>
+    <button data-mode="cover" aria-pressed="false">放入刊头</button>
+   </div>
+  </div>
+ </div>
+</header>
+<main id="gallery"></main>
+<noscript><p>可直接打开<a href="overview.png">三组刊头对照图</a>。</p></noscript>
+<footer class="frame"><span>Agent Study　·　视觉规范 v0.2　 /　独立试稿</span>
+ <div><a href="overview.png" target="_blank" rel="noopener">对照长图 ↗</a><a href="生成记录.md" target="_blank" rel="noopener">生成记录与提示词 ↗</a></div>
+</footer>
+<dialog aria-labelledby="large-heading">
+ <div class="dialog-head">
+  <h2 id="large-heading"></h2>
+  <div class="segments" id="large-switch" role="group" aria-label="切换放大插图">
+   <button data-version="0">现有 SVG</button><button data-version="1">GPT Image 2</button>
+  </div>
+  <button id="close" aria-label="关闭大图" autofocus><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ </div>
+ <div class="large-art"></div>
+ <div class="dialog-foot">
+  <button data-shift="-1" aria-label="上一组">←</button>
+  <span role="status"></span>
+  <button data-shift="1" aria-label="下一组">→</button>
+  <span class="shortcuts">键盘 ← → 切换版本　↑ ↓ 切换专题</span>
+  <a id="original" target="_blank" rel="noopener">查看原图 ↗</a>
+ </div>
+</dialog>
+</body>
+</html>

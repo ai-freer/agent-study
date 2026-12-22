@@ -1,0 +1,369 @@
+[
+  {
+    "cross_vendor_peers": [
+      "DS-01",
+      "Goog-07",
+      "OAI-12",
+      "DS-09",
+      "Goog-03"
+    ],
+    "id": "Anth-01",
+    "interactive_hook": "「Harness 年轮滑块 · 2024→2026 拆除模拟器」：用户选定固定三步合同初审或多源客服退款工单，拖动模型代际滑块（2024 弱推理→2025 长上下文→2026 强推理）与风险开关（只读/可逆编辑/不可逆写入），逐项开关重型框架、强制子代理委派、全大写 IMPORTANT 助推词、每步验证仪式与实时弹窗审批；在 2024 档拆除会漏步/格式崩坏，而在 2026 档保留反而触发 Anth-21 实测成本飙升（助推词 +~11%、验证仪式 +~23%、强制委派 +~55%、逐调用审查 +~89%）且零准确率收益，同时不可逆写入开关会强制锁死代码级 Gate、Vault 与 Deny 护栏，直观展现「提示做减法，环境做加法」。",
+    "key_revision_or_boundary": "Workflow vs Agent 静态二分演变为三明治混合态（外层程序 Gate + 中层 Anth-25 动态 JS 编排 + 内层折叠回单主循环与 Skills，Anth-22）；直调 API 反对黑盒框架升级为解耦 Session/Harness/Sandbox 的托管或插件微内核（Anth-11/OAI-12/DS-01）；强模型下 Unhobbling 删 >80% 系统提示词并转向 Shell/Git/SQL 通用原语，但仅限强模型且禁删安全审批（Anth-21/23）；实时展示思考转向不可变事件流、Trajectory 与诚实失败回执（Anth-26/OAI-02）。另明确「重写整文件 vs diff/patch」全库尚无受控消融定论，须随模型版本实测。",
+    "still_holds_summary": "「先立最小基线、复杂度须证明边际收益」仍为立项铁律；控制流归属仍是风险分级底盘（合规红线、不可逆写入与确定性 Gate 永驻代码环境）；Poka-yoke 防呆前移契约与「吃透抽象层之下」排障纪律跨代不变；附录 1 四项高价值场景判据（对话+行动、清晰成功标准、反馈闭环、有意义的人类监督）依然成立。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-22",
+      "DS-17",
+      "DS-02",
+      "MiniMax-01",
+      "Goog-03"
+    ],
+    "id": "Anth-02",
+    "interactive_hook": "「多 Agent 拆分决策台（Split-or-Fold Lab）」：选 3 类任务（简单事实核验 / 行业多维盘点 / 共享代码库强耦合重构），调节架构（单主循环+Skills / 同步 Orchestrator-Worker / 共享任务板异步）、委派指令（模糊一句话 vs 四要素+缩放）、模型与 Harness（2025 规则堆砌 vs 2026 减法+effort），回放轨迹与账单，直观看到简单题多 Agent 慢 2× 且烧 15×–18× Token、2026 强模型强制委派反多花 ~55% 预算、仅独立减噪并行或具备外部验证 Oracle 时墙钟曲线才反超，并破除 +90.2% ÷ 15× 的 ROI 误区。",
+    "key_revision_or_boundary": "从“默认多 Agent 扩展与固定缩放档位”收窄为 Anth-22 的 3 条件例外（上下文膨胀实测降质 / 并行需全新临时窗口 / 工具或提示词冲突），强模型上强制委派反增约 +55% 开销且单主循环约快 2×；同步批次与“编码不适合多 Agent”被 DS-02 异步双工 ReAct 及 Anth-18/DS-17 外部 Oracle + 共享任务板有条件改写；4×/15× 粗账与 20 题单 Judge 须叠加 MiniMax-01 的 Harness 2.3×–2.8× 成本方差与 Anth-17 的 6pp 环境噪声校准。",
+    "still_holds_summary": "“搜索的本质是压缩”与独立窗口并行隔离噪声、大产物直写外置引用防传话失真、独立 CitationAgent 溯源归因、模型代际效率压过盲堆 Token（Sonnet 4 > 2× Sonnet 3.7 预算），以及检查点续跑/隐私轨迹观测/彩虹部署与 ~20 题小样本起步五项原则跨代依然成立。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "OAI-08",
+      "MiniMax-01",
+      "DS-15",
+      "DS-17",
+      "OAI-05"
+    ],
+    "id": "Anth-03",
+    "interactive_hook": "缓存悬崖模拟器：清理工具输出 vs 冻结前缀窗口——在 15 轮、150k 历史的代码 Agent 账单沙盘里，切换“第 6 轮原地 Tool Result Clearing 删 40k JSON”、“窗口只追加 + 工具/技能目录字节冻结”、“0.6 L_max 异步压缩（开关检索回溯）”及弱/强模型提示档位，让用户直观看见原地删减击穿前缀缓存反增 ~120k 加权 Token 账单，且早压缩不配检索会跌回 0.47，破除“省 Token = 省钱 = 无损”的三重误区。",
+    "key_revision_or_boundary": "三条工程解药被 2026 年文献显式收窄：① Tool Result Clearing 须退守压缩/会话边界以保护前缀缓存（OAI-08、MiniMax-01 窗口冻结降本 -94.7%/-95.9%）；② 提示词黄金区在强推理模型上左移（Anth-21/23 删 >80% 系统提示词无损）；③ 无监督笔记补入 Dreaming 纠错与单写者隔离（Anth-24 修正 Sonnet 3.7 413 文件与 Mt. Moon 3 次掉崖），常驻子代理折回单主循环（Anth-22 仅留 3 条保留门槛、客户实测单主循环约快 2×）。",
+    "still_holds_summary": "上下文是受限注意力预算与 Context Rot 渐进退化在 1M 窗口时代依然成立（追求最小高信号 Token 集合）；Progressive Disclosure / Tool Search 跨代际与跨家族保留物理红利（G_tok=1.85–2.02）；工具边界须对人类清晰低重叠（>30–50 常驻定义仍退化）；外置持久化真值优于纯窗口记忆。",
+    "tier": "T1"
+  },
+  {
+    "cross_vendor_peers": [
+      "Goog-04",
+      "Goog-05",
+      "DS-15",
+      "MiniMax-01",
+      "Anth-24"
+    ],
+    "id": "Anth-04",
+    "interactive_hook": "「基线消融与反例账本模拟器（RAG Baseline & Illusion Lab）」：选择 4 类语料（SEC 财报、Codebases-Vague、ArXiv 论文、Fiction 小说）与 6 款 Embedding 模型，逐项勾选 +BM25、+重排（Top-150→20）、+离线 LLM 头注，切换对比分母（vs 纯 Embedding vs 重排混合基线）并拖动「文档月变更率（0%–100%）」滑块观察年化维护成本与陈旧风险；在 ArXiv 上切到重排混合基线后，「-67% 神话」瞬间归零为 0.0pp，动态代码仓则直观反转离线头注的 ROI。",
+    "key_revision_or_boundary": "从「静态离线头注默认首选 + <200K 单一容量门」收窄为三层选型（静态单段精查留 Contextual Retrieval / 动态代码库走 Anth-03 JIT / 跨文档综合大库评估 Anth-24 Wiki+Search）与四维判断门（容量×注意力衰减×权限×更新频率）；补齐强基线 Reranked Emb+BM25 (3.5%→1.9%, 仅 -1.6pp) 及 ArXiv 4/6 零增益边界；「头注幻觉污染双索引率」与「高频增量重跑 ROI」在四厂 2026-12 文献中仍缺受控直测。",
+    "still_holds_summary": "「小库先直入模、不提前建向量库」的克制纪律、静态非结构化大文档库的「稠密语义+BM25精确词法+两阶段重排（Top-150→20）」GA 骨架、<document> 在前的缓存友好前缀布局（呼应 I2 前缀缓存神圣化），以及「检索/生成拆分验收、头注不混充原文」原则在 2026-12 依然成立。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "DS-14",
+      "Goog-03",
+      "OAI-03",
+      "MiniMax-01"
+    ],
+    "id": "Anth-05",
+    "interactive_hook": "工具契约进化沙盘（REST 直译 → 窄工具 → 通用原语+Tool Search）：针对「查 Sarah Chen 近期退货与审批进度」任务，切换三档工具架构、模型代际（2025 弱模型 vs 2026 强模型）与工具库规模（5 vs 150 个 MCP 工具），实时对比上下文占用、参数报错率、端到端耗时与长尾追问成功率；先看窄工具在 2025 弱模型+小工具库完胜直译 REST，再切到 2026 强模型+长尾追问与 150 工具时观察窄工具因能力锁死和 Schema 爆窗落败，唯有保留结构性机制（截断/报错指引/Tool Search）并将解题自由度交还通用原语才能兼顾准确率、成本与安全边界。",
+    "key_revision_or_boundary": "从倡导将 REST 端点整合为高层窄工具（schedule_event 等）与全量工具定义入模，修正为强模型时代以 Shell/SQL/Git 等通用原语优先、窄工具仅守安全边界或实测高收益热点（Anth-21、OAI-03、DS-17 混杂提示），并以 Tool Search 延迟加载与 PTC 代码执行解决百级 MCP 定义与明细爆窗（Anth-06、Anth-07、MiniMax-01 含耗时反升反例）；面向旧模型的描述补丁与无损修复垫片须随代际重测瘦身（MiniMax-01 表 14、Anth-21/23），单 while 评测与「报错即 Prompt」补齐统计显著性（Anth-12、OAI-09）及授权/防注入硬边界（Anth-13/14/15）。",
+    "still_holds_summary": "工具作为面向概率性调用方的认知契约而非 REST 1:1 映射、「真实多步任务+读原始轨迹+held-out 验收」的迭代闭环、保护上下文信噪比的结构性返回机制（response_format 精简开关、25k 截断上限与总匹配数+摘要+下一步指引报错协议），以及准确率与耗时/调用数/Token/报错五维同步观测依然跨代稳固。",
+    "tier": "T1"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-07",
+      "OAI-08",
+      "OAI-12",
+      "MiniMax-01",
+      "Anth-22"
+    ],
+    "id": "Anth-06",
+    "interactive_hook": "工具池效率账本模拟器（Tool Search vs PTC vs 静态全量）：调节 MCP 工具数（5–180 个）、单工具 Schema 体积（200–1,000 tok）、任务并发批次（1–25 次查询）、模型代际（弱模型/2026 强模型）与是否含非幂等写工具，对比「跨分母误算法」与「真实配对账本视图」。认知反转：① <30 工具时开启 Tool Search 反因多出搜索轮次推高延迟与成本；② 跨分母直接算 90.5% 与真实净省幅相差悬殊，且高重试批次 PTC 省 Token 却拉长墙钟耗时；③ 非幂等写工具进入 PTC 并发即触发重复扣款/部分失败警报，证明幂等白名单与结构化错误回传比账面压缩率更关键。",
+    "key_revision_or_boundary": "Tool Search 启用阈值从 >10 工具/10K Token 上移至 >30–50（Anth-22）或 >64 扩展工具 / min(27.5k, 0.15×window)（MiniMax-01），并须计入请求数 +26% 与单会话错误翻倍的过程代价；PTC 省 Token 不等于省墙钟（Zulip 17.6→19.5 min、GDPval 超时零分 2→4），须改为结构化错误值而非抛异常；强模型时代通用原语（Shell/SQL/Git）优先，input_examples 需随模型升级重测；托管 Beta 仍未提供跨外部副作用的分布式事务与幂等锁，并发子调用鉴权与防注入须由宿主层硬强制。",
+    "still_holds_summary": "「发现、执行、调用」三层解耦中三条结构性不变量跨代成立：① 不破坏顶部缓存前缀的前提下按需披露工具定义（已被 Anth-22、OAI-08 allowed_tools、OAI-12 保缓存 Tool Search 与 MiniMax-01 G_tok=1.87 共同验证）；② 用代码控制流隔离海量中间结果、只将聚合结果交回模型窗口；③ 以结构化示例与契约代替巨型 System Prompt 文字叮嘱。",
+    "tier": "T1"
+  },
+  {
+    "cross_vendor_peers": [
+      "MiniMax-01",
+      "DS-17",
+      "OAI-03",
+      "DS-03",
+      "OAI-09"
+    ],
+    "id": "Anth-07",
+    "interactive_hook": "MCP 三路线账本与事故模拟器：拖动工具数量（10→500）、载荷大小（2KB→200KB）、调用频率与超时/转义/脱敏开关，在全量直连、Tool Search 与 Code Exec w/ MCP 三模式间对比端到端账单并注入“含逗号姓名/导出挂起”故障；让学习者亲眼观察轻任务下直连反而更省、以及只看“省 98% Token”绿字却忽略桥接超时与转义校验时触发死循环、CSV 错列污染和自由文本泄露的认知反转。",
+    "key_revision_or_boundary": "收窄并勘误 150,000→2,000 Token（-98.7%）仅对应 ./servers/*.ts 工具定义按需加载教学示例而非端到端批处理收益；确立“省 Token 不等于省墙钟或更稳”（MiniMax-01 GDPval 超时零分翻倍、Zulip 17.6→19.5 min；DS-17 DSH PTC 低于 Minimal）；明确 Anth-06 API 原语与 Anth-07 环境文件树互补而非替代，并补齐自沉淀 Skill 持有税（r_c*）与 Anth-13/14/15/17 生产安全/资源噪声硬前置。",
+    "still_holds_summary": "按需工具发现优于全量注入（MiniMax-01 实证 Tool Search G_tok=1.87 且通过预设 ε=-5 pt 门禁）、控制流与海量中间载荷留在执行环境避免双程穿模、以及“模型不可见明文、真实值走宿主确定性桥接”的 PII Token 化分层隐私契约，在 2026 年底依然跨厂成立。",
+    "tier": "T1"
+  },
+  {
+    "cross_vendor_peers": [
+      "OAI-03",
+      "OAI-09",
+      "MiniMax-01",
+      "Goog-05",
+      "DS-09"
+    ],
+    "id": "Anth-08",
+    "interactive_hook": "Skill Portfolio Lab（技能包常驻税与触发拥堵模拟器）：自由拖拽挂载 5–80 个 Skill（可切换臃肿 description vs 精炼 Use when / Don't use when 负例版），调节各技能的复用权重系数与调用频次，并切换“无隔离直连”vs“双层白名单 + 脚本直接执行”。用户将观察到未调用轮次常驻账单如何线性吞噬前缀预算并让低频 Skill 跌破盈亏线 r_c*、新增 3 个近邻 Skill 无负例时主流程触发率下跌 ~20% 的红警，以及切换脚本直接执行后上下文火焰图中代码文本占比骤降的认知反转。",
+    "key_revision_or_boundary": "2025-10 仅凭少量示例默认 Level 1 ~100 Token 可可靠触发、靠人工审计安全与少量试跑迭代；2026 年被收窄为：须防近邻触发退化（Glean 跌 ~20%）并补四象限回归集（OAI-03/09），严控未调用轮次常驻持有税 r_c*（MiniMax-01），安全主力防线迁至 VM/双层白名单/Sidecar 凭据外移与代码强制授权闸门（Anth-15/OAI-03/DS-09），且仅保留私有业务契约与确定性脚本、定期剥离旧模型防呆微操（Anth-21）。",
+    "still_holds_summary": "三层渐进式披露（YAML 元数据 / SKILL.md 正文 / 按需附加文件）、确定性脚本直接执行实现控制流与数据流分离、文件夹 + Markdown 跨环境可移植性及开放标准（agentskills.io），以及显式区分“可执行脚本 vs 参考文档”的双重角色契约，在 2026 年底依然跨厂商长期成立。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "OAI-05",
+      "OAI-06",
+      "Goog-02",
+      "DS-02"
+    ],
+    "id": "Anth-09",
+    "interactive_hook": "代际切换器：接力四件套的“承重墙 vs 死重”拆解台——左侧摆出 feature_list.json 软禁令、init.sh 冒烟、平面进度日志、强制单轮一项、Puppeteer 弹窗盲区与 Context Reset 开关，右侧配模型代际滑块（Sonnet 4.5 → Opus 4.5 → Opus 4.6 → Opus 5.5）及受保护 CI / CODEOWNERS 硬门禁开关，点击模拟 12 轮交付；观察到 Opus 4.5 起关闭 Reset 不再烂尾、Opus 5.5 保留微操仪式只抬高约 +23% 成本无提分，而撤掉硬 CI 门禁在全代际均导致“测试被改或弹窗漏检的全绿假交付”。",
+    "key_revision_or_boundary": "Opus 4.5（Anth-10 V1）起 Context Anxiety 消失并放弃离散 Context Reset 回退连续会话 + 自动 Compaction；Anth-11 将 Session 外置实现三元解耦（p50 TTFT -~60% / p95 >90%）；软禁令+JSON 无法防虚标，须升级为独立 Evaluator、Anth-12 终态代码评分及受保护 CI + CODEOWNERS；Anth-21 量化强加验证仪式成本 +~23%、逐调用审查 +~89% 零收益，Claude Code 删除 >80% 提示词无损。",
+    "still_holds_summary": "外部状态与代码仓作单一事实源（演化为 Session 事件日志与 git+SQL）、局部绿灯不等于端到端真实操作面跑通、以可启动可 revert 的 clean state 作轮次交付单位，以及脚注 [^1] 示范的“先识别短板、同一 Harness 配薄契约”克制原则。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "Goog-07",
+      "Goog-01",
+      "OAI-14",
+      "DS-02",
+      "DS-01"
+    ],
+    "id": "Anth-10",
+    "interactive_hook": "Harness 承重墙消融沙盘（Load-Bearing Ablation Toggle）：用户选择模型代际（Sonnet 4.5 / Opus 4.5 / Opus 4.6 / Opus 5.5）与任务类型（简单 CRUD / 浏览器应用 / 音频 DAW / 跨天服务重构），自由开关 Context Reset、Sprint Contract、逐调用 LLM 审查、Stop Hook/CI 与独立 Playwright Evaluator 后运行模拟消融；直观观察 Opus 5.5 + CRUD 全开反而成本近翻倍且零增益（呼应 Anth-21 +~89%）、Sonnet 4.5 关 Reset 触发提前草率收尾、以及音频 DAW 上 Evaluator 始终显示音质盲区徽章并倒逼插入人类试听闸门的认知反转。",
+    "key_revision_or_boundary": "从 V1 逐 Sprint 协商与阶段性独立 LLM Evaluator 硬阈值（及手工磁盘文件总线），经 Opus 4.6 拆除 Sprint 仅留末尾多轮 QA，最终被 Anth-21（逐调用 LLM 审查成本 +~89% 零增益）与 Anth-23 推进为“终态客观检查（verify + Stop Hook + 受保护 CI + 独立 PR 评审）”；同时收窄连续会话 Compaction（跨天/崩溃恢复须配 append-only 事件日志与持久工件）、收敛串行 P/G/E 至按上下文边界折叠、升级单人 Few-shot 校准为三层 Grader + 控噪 + Oracle，并严禁将 V1 $200 vs V2 $124.70 作因果降本外推。",
+    "still_holds_summary": "Harness 退化公理（每个组件编码了一条模型当下做不到什么的假设）、主观品味四维 Rubric + 反模式清单可操作化、单组件消融优于激进重写、以及非视觉/物理感知盲区下的“非自证”外部执行表面验收边界，在 2026 年底依然成立。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "OAI-12",
+      "Goog-06",
+      "DS-06",
+      "DS-08",
+      "DS-12",
+      "DS-19"
+    ],
+    "id": "Anth-11",
+    "interactive_hook": "故障注入实验室：三元解耦 ≠ 零双发 — 用户在画布上拖拽强杀断点（① 调沙盒前 / ② 外部发信完成但 emitEvent 落盘前 / ③ Session 落盘后），开关业务层 action_id + Outbox 三态账本与 Git proxy 外置换票后点击 wake(sessionId)；在断点 ② 上即使严格照抄 Anth-11 幂等日志追加，补偿邮件仍会被无状态实例 B 重复发出，唯有启用 Outbox 并冻结 unknown outcome/maybe posted 才看到「会话恢复」与「外部副作用对账」是两层不同问题。",
+    "key_revision_or_boundary": "主体三元解耦方向成立，但五处边界被 2026 下半年文献收窄：1) 仅幂等日志不足以防外部写已发出而 emitEvent 落盘前崩溃的双发（需 Anth-26 三态账或 DS-08/12 Stored work + 事务 Outbox）；2) TTFT p50 -~60% / p95 >90% 未披露无沙盒占比与预热基线，首步即测时延迟会后移；3) 本地写 Git remote 凭据仍有读取风险，生产云端宜用 Git proxy + JWT 或 Goog-06 无网卡 vsock 离节点换票；4) 放弃 context reset 依赖不早停的前沿模型；5) execute→string 缺多脑移交并发互斥与租约契约，真并发靠 Anth-18/20 隔离工作区 + 版本底座。",
+    "still_holds_summary": "四条原则跨代成立：1) 无状态 Harness、按需 Sandbox+Tools 与外置 Session 三元解耦（DS-18 实测 90% 沙箱 CPU ≤5% 佐证经济必然）；2) Session 为窗口外只追加日志，与压缩/缓存分离（同构 DS-19 SessionEvent）；3) 不可信代码与原始凭据零共处，汇流为外置 Vault 与代理飞行换票；4) 对六张薄接口有主见、对内部实现中立的 Meta-Harness 观。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "OAI-09 (../openai/OAI-09-eval-skills.md)",
+      "OAI-10 (../openai/OAI-10-agent-improvement-loop.md)",
+      "Goog-03 (../google-cloud/Goog-03-devs-guide-production-agents.md)",
+      "OAI-11 (../openai/OAI-11-dns-sandbox-escape.md)",
+      "MiniMax-01 (../supplements/MiniMax-01-minimax-code-harness-efficiency.md)"
+    ],
+    "id": "Anth-12",
+    "interactive_hook": "Grader 与资源配额双旋钮实验室（Eval Calibration Sandbox）：用户载入 3 道经典陷阱题（“未发货取消”客服单、CORE-Bench 精度题、bn-fit-modify 内存敏感题），自由拨动评分策略（锁工具路径 vs 只验环境终态；单裁判混评 vs 分维独立裁判+Unknown 退路）、容器资源配额（1x 硬杀 → 3x 缓冲 → Uncapped）及产品承诺指标（pass@3 vs pass^3），亲眼观察三个认知反转——① 模型不变，仅松开死板断言并补 Unknown 退路即可让“冤杀及格题”从 42% 跃至 95%+；② 内存拉至 Uncapped 同步诱发 OOM 消退与难度漂移（复现 Anth-17 的 +6 pp 极差）；③ 同一 75% 单次成功率在 k=3 下劈叉出 98.4% 与 42.2% 两张相反上线卡，直观破除“唯榜单总分论”。",
+    "key_revision_or_boundary": "2026 年后续文献补齐定性留白并分化出“过程减法、终态加法”边界：Anth-17 将隔离细化为 Guaranteed Floor / Hard Kill Ceiling 双参数协议（1x→3x 降噪 5.8%→2.1%，3x→Uncapped 制造 +6 pp 伪分差）；Anth-21/23 证明逐调用审查（+~89%）与验证仪式（+~23%）应卸载，但锁定验收测试、Stop Hook exit 2 与受保护 CI 不可删；Anth-18/19 在活系统与超长程场景用 GCC/生产差分在线 Oracle 与零正文指纹替代静态题集；MiniMax-01 与 OAI-11 分别补齐效率非劣效门禁与双层硬阻断+告警自测；另核实原文 L231 所链 NeurIPS 2019 PDF 实为 Kulal 等人 SPoC 论文（预算评测先驱），宜与 OpenAI 2021 Codex 论文（pass@k 无偏估计公式）并引。",
+    "still_holds_summary": "锚定五大跨厂不变量第 5 条（评测与验证成为第一瓶颈）：① 评测对象为“模型 + Harness + 环境终态”整体，Outcome 优先于锁死路径、Transcript 留作诊断；② pass@k 与 pass^k 绑定产品承诺（挑最优解 vs 次次兑现）；③ 0% pass@100 作为坏题警报配合 Reference Solution 验题；④ 20–50 道真实失败起步、三类 Grader（代码优先 + 分维独立 LLM 裁判留 Unknown + 人工校准）与瑞士奶酪多层防线；⑤ Capability / Regression 双集拆分驱动快速换代。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "Goog-06",
+      "OAI-11",
+      "DS-11",
+      "DS-18",
+      "Anth-11"
+    ],
+    "id": "Anth-13",
+    "interactive_hook": "沙盒漏口攻防台：白名单≠防外泄 —— 用户在模拟本地编程 Agent 沙盒面板上自行勾选工作区写入隔离、HTTP_PROXY 域名白名单、Shell 沙盒、DNS/UDP 过滤与 api.anthropic.com 会话 Token 校验开关，再一键触发 4 类攻击（原生 socket 直连外网 IP、改写 ~/.bashrc 逃逸、动态域名 DNS 隧道查询、携攻击者 API Key 借道白名单 api.anthropic.com 上传 .env）；亲眼看到勾选了“工作区写入隔离 + HTTP 白名单”后 DNS 侧信道与白名单域名借道依然红灯穿透外泄 .env，从而完成对“环境变量代理≠隔离”“白名单是能力授权非目的地过滤”“自研代理最易漏掉窄路径”的三重认知反转。",
+    "key_revision_or_boundary": "2026 年的 Anth-14/15/23 与 OAI-11 连续收窄并修正了 Anth-13 的三项早期假设：（1）本地 OS 沙盒仅罩 Shell 及其子进程、不覆内置文件工具/MCP/Hooks，默认仍可读大量宿主机文件且仓内 settings 可放宽或关闭它，Anth-23 直言其“isn't a security boundary”，Anth-15 更披露 3 起信任弹窗前已执行 Hook 漏洞；（2）Anth-15 在 Cowork 事故中证伪“域名白名单即可防外泄”，确立“白名单=能力授权（capability grant）”，被迫增设 VM 内防御性 MITM 代理；（3）“-84% 弹窗”只衡打断频度且缺样本口径，不可与 93% 批准率或 1,053 人实验（~14% vs 89%）混算，自研 HTTP/SOCKS/Git 代理与窄通道（如 OAI-11 本地 DNS 10.214.0.2）是最易失守的薄弱面。",
+    "still_holds_summary": "审批疲劳（93% 批准率；1,053 人实验人类仅识破 ~14% 危险命令）是头号安全缺陷、文件与网络双隔离缺一不可、长期凭据永不进入不可信执行环境（由 Git proxy+scoped JWT 演化为 Vault Proxy/Network secrets/Agent Gateway 飞行换票），以及轻量 OS 原语+拒绝可观测（Log listener）作为本地开发态低摩擦一环，在 2026 年底依然跨代成立。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-23",
+      "OAI-13",
+      "OAI-11",
+      "DS-07",
+      "Goog-06"
+    ],
+    "id": "Anth-14",
+    "interactive_hook": "「双视界审批沙盘（Blind vs. Full Classifier Sandbox）」：加载 3 条真实改编轨迹（模糊指令删远程分支、工单注入+Python 拼装外发、引用前序 `job abc123` 取消任务），让用户切换 3 个开关——① 分类器可见视图（完整对话 vs Anth-14 剥离视图）、② 遗留白名单（无 vs `Bash(git push *)`）、③ 判定模式（仅 Stage 1 vs Stage 1→2 共享前缀缓存），并拖动风险偏好滑块观察 FPR/FNR 联动；亲眼看到“完整对话被自我辩护放行、盲审虽拦注入却丢 `job abc123` 来源追溯、开启 Stage 2 将 FPR 压至 0.4% 的同时把真实 FNR 从 6.6% 拉升至 17%”三大认知反转。",
+    "key_revision_or_boundary": "2026-08 起 Auto mode 由可选折中升格为 Claude Code 默认第 1 层概率防线（Anth-23）；原三段可定制槽位演化为 `autoMode` 四字段（`environment`/`allow`/`soft_deny`/`hard_deny`，须保留 `\"$defaults\"`）；窄历史规则（如 `Bash(git push *)`）仍会绕过分类器；长会话压缩会丢失口头授权边界；Anth-15 Cowork 事故推翻“纯域名白名单=安全”，确立“白名单=能力授权”与 VM 内 MITM 代理；`n=52` 真实样本的 `17%` FNR（及 `1,053` 人受控实验的 `14%` vs `89%`）严禁与 `93%` 日常弹窗批准率混算，跨代模型须重测。",
+    "still_holds_summary": "面对 93% 弹窗批准率的审批疲劳，用防污染盲审分类器（剥离助手文本、工具输出与工具 `Description`）+ 两阶段共享前缀缓存 + `Deny-and-continue`（3 连续 / 20 累计熔断）+ 多 Agent 出向可 Deny / 回向仅 Warning 构成跨代稳固契约；Anth-21 的“去枷锁”明确排除安全审批与确定性护栏，Anth-23 与跨厂演进确认其仍应作为分层防御中的低摩擦概率层与确定性 `Deny`/沙盒互补。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "Goog-06",
+      "OAI-11",
+      "DS-11",
+      "OAI-04",
+      "Anth-23"
+    ],
+    "id": "Anth-15",
+    "interactive_hook": "「合法白名单穿透实验室」：用户勾配白名单域（api.ourcloud.example）、历史 Allow（Bash(git push *)）与 DNS（10.214.0.2），触发三类载荷（PDF 挟带 Token、强推默认分支、ns.attacker 外传），双屏对照「日志全绿、Hypervisor 完好」与「数据已失守」；仅当开启会话 provenance 校验 + 剥离宽泛 Allow + 禁直连 DNS 三锁才红灯拦截，直观反转「放行域名即安全」的错觉。",
+    "key_revision_or_boundary": "OS 沙盒被 Anth-23 收窄为「非安全边界」（不罩文件工具/MCP/Hooks，仓配置可关沙盒，Project Thread 不读 .claude/settings.json）；93%/-84%/0.4% FPR/17% FNR 与 1,053 人实验（~14% vs 89%）分母全异禁混算；OAI-11 证明宽路径封堵后系统 DNS 窄路径仍可穿透且检测须自测 fail-closed；Host-loop 与 EDR 实时盲区及跨厂开源标准能力代理仍未闭环，Anth-16 硬件证明尚未覆盖 API Server。",
+    "still_holds_summary": "环境硬边界优先于模型概率防线、凭据不进沙盒并在代理处注入/换票、「白名单域名=能力授权」与「审代码≠审数据」、按用户监督能力分层选遏制形态、信任确认前零本地执行并重用成熟原语（gVisor/seccomp/Hypervisor）。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "OAI-01",
+      "Goog-06",
+      "OAI-11",
+      "DS-18",
+      "Anth-15"
+    ],
+    "id": "Anth-16",
+    "interactive_hook": "模块名：「明文暴露点 X 光：打破『机密推理 = 全链路 E2EE』幻觉」。用户操作：拖动含企业源码与 API Key 的 Prompt 流经客户端→API Server 分词→非可信推理服务→Trusted Loader VM→硬件加速器→Keyserver→外部工具，逐一勾选「开启 Trusted Loader」「将 Keyserver 预期哈希改错 1 位」「在 API Server 注入日志窃听」「经合法白名单域外发补全」并实时观察明文红灯与密钥放行状态。观察到的认知反转：① Trusted Loader 全绿灯时 API Server 分词仍亮红灯（打破局部机密推理=全链路零信任幻觉）；② 改错 1 位哈希即断钥停机（看清 Keyserver 才是最终裁决点）；③ 白名单外发不受机密 VM 阻断（建立硬件机密×沙盒隔离×业务授权缺一不可的立体边界）。",
+    "key_revision_or_boundary": "收窄为「最底层高敏数据/权重防线」并保留四大未解边界：① 主机↔加速器共享加密内存未成熟，过渡期仍须信任物理机房与 Hypervisor，禁作无条件 E2EE 承诺；② API Server 首处明文分词划在范围外；③ 不防提示词注入、内核逃逸与白名单外泄（须叠 OS/microVM 沙盒与离节点网关）；④ 截至 2026-12 归档无后续性能数据、无 GPU 机密计算全栈落地，raw/ 亦未收录 Pattern Labs 配套 PDF。",
+    "still_holds_summary": "极简 TCB 拆分（非可信推理主体 + 对外抽象为模型无关 virtual accelerator 的 Trusted Loader）、TPM 度量启动与远程证明+Keyserver 条件放行、机密性不等同于业务授权控制、诚实划定未覆盖边界这四条核心原则跨代依然成立。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "DS-17",
+      "OAI-10",
+      "OAI-11",
+      "MiniMax-01"
+    ],
+    "id": "Anth-17",
+    "interactive_hook": "「排行榜去噪滑块实验室」：并排对比精简标准库派 Model A 与重型依赖全家桶派 Model B，让用户拖动三杆——① 容器内存策略（1x floor=ceiling / 1.5x / 3x / Uncapped）、② 是否剔除 OOM 失败分母、③ 是否混入 Harness 小版本差异（±1.4 pt），并实时叠加朴素二项 CI 误差棒。认知反转：1x→3x 时 OOM 红柱暴跌但胜率几乎纹丝不动；继续拉至 Uncapped 后 Model B 突跃反超约 6 pp，勾选剔除分母更显“压倒性优势”，直观击穿未披露资源配置的 <3 pp 榜单虚假精度。",
+    "key_revision_or_boundary": "2026 中后期多厂实证未推翻 Anth-17，但将噪声边界从 RAM/CPU 扩展至混部 CPU 抢占（DS-17 的 sub-NUMA + SCHED_IDLE）、Harness 小版本漂移（仅换 Claude Code 版本抖动 1.4 pt）、冻结输出回放假绿（OAI-10 Promptfoo 5/5）及 DNS 出口逃逸（OAI-11）；3× 甜点严禁跨基准照搬，“紧资源奖励精简策略”也须升级为 MiniMax-01 的全分母非劣效联合评估（ℓ > -ε）。",
+    "still_holds_summary": "完美命中跨四厂不变量 I5（评测与验证成为第一瓶颈）：① 运行时配置是一等实验变量，必须解耦 guaranteed allocation 与 hard kill threshold（禁 floor = ceiling）；② 两阶段拐点模型（1x→3x 降噪、3x→Uncapped 语义篡改）依然有效且严禁事后剔除 OOM 失败分母（保留 W=0）；③ 基建误差叠加在二项 CI 之上，未披露对齐环境与 Harness 版本前 <3 pp 分差均属不可采信的虚假精度。",
+    "tier": "T2"
+  },
+  {
+    "cross_vendor_peers": [
+      "OAI-06",
+      "OAI-14",
+      "DS-17",
+      "DS-19",
+      "MiniMax-01"
+    ],
+    "id": "Anth-18",
+    "interactive_hook": "「并发塌缩与 Oracle 切片模拟器」：用户拖动并发 Agent 数量（1–16），切换任务耦合度（独立单测 vs 单体故障）、日志与抽样（全量 vs 摘要 + --fast 单代理确定种子）及 GCC 式 Oracle（关/开）。认知反转：单体故障无 Oracle 时，并发从 1 拉到 16 反而导致有效提交率暴跌、冲突 Token 飙升；一旦开启 Oracle 切片与低噪声日志，16 路吞吐瞬间解封——并行加速靠的不是调度器，而是可验证的故障切分。",
+    "key_revision_or_boundary": "极简 while true + 裸 Git 文件锁 + --dangerously-skip-permissions + 固定 6 类专职角色仅适用于断网可切片单仓原型；2026 年底已分别被单权威状态对账（OAI-06）、服务端无锁 Scion VCS（Anth-20）、四层纵深遏制（Anth-23）、强模型减负原则（Anth-21）及 DSH v0.3.0-rc.3 移除内置 ralph 与任务板不唤醒（DS-19）所收窄/替代，且 $20,000 API 成本缺少基线、缓存、重试与安全审计口径（MiniMax-01/DS-17）。",
+    "still_holds_summary": "(1) 验证与已知正确参考 Oracle 是长程并行的第一瓶颈（接续 Anth-19 活体差分神谕）；(2) 低噪声摘要 stdout、同行 ERROR 日志与 --fast（单代理确定性、跨 VM 随机）抽样属永久信息基建（跨厂不变量 #3）；(3) 监督与硬边界必须隔离于 Agent 权限域外（pkill -9 bash 误杀循环印证 DS-02/OAI-11/Anth-23，不变量 #2）；(4) 并行须以可切分低耦合为前提才能突破 3–5 并发注意力上限（不变量 #4）。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "OAI-10",
+      "DS-08",
+      "Goog-06",
+      "OAI-11",
+      "DS-18"
+    ],
+    "id": "Anth-19",
+    "interactive_hook": "「零正文差分雷达：遮蔽效应与假绿灯模拟器」——在隐去客户正文的模拟 API 流量中依次切换：① 允许 Agent 同步改测并查看用例通过率；② 开启传统 Diffy 双跑对比非确定性回复；③ 切到“单次推理回放 + 分段脱敏指纹 + 按 Build 拆分”，修掉头部 Bug A 后重新聚类。直观看到“98% 测试绿灯”如何被单一高频 emoji 转义 Bug 砸成“24% 线上匹配”、Diffy 如何将真实偏移当噪声丢弃，以及修完 Bug A 后隐形的 Bug B/C 为何突然现形。",
+    "key_revision_or_boundary": "推翻“局部渐进重写更稳 / 既有集成测试直接复用 / 传统双跑 Diffy 适用推理 API”三条 2024–2025 教条，但仍属观察性复盘：TTFT -~20% 基准前已从 ~113 降至 100（不可全归因 Rust），99.6% 仅限输入路径且样本扩大、剔除 6 日、缺输出曲线与端到端 TCO；CLAUDE.md 持续追加规则须受 Anth-21/23 减法与下沉治理约束；严禁把 Anth-20 全司日合并 30,000+ 误署给 Anth-19（图 16 为 Rust API 双周合并 >3,000，含非迁移变更）。",
+    "still_holds_summary": "以生产旧系统为差分神谕、单次模型推理与单次计费不变量、分段脱敏指纹（step/piece/first diff/len/hash）、按 Build 与非文本标签分层聚类，以及“内环秒级沙盒 + 外环影子终验 + 人退守 PR/Slack 接缝”的验证闭环在非确定性、强副作用与零正文隐私场景下长期成立。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "DS-18",
+      "Goog-06",
+      "OAI-06",
+      "DS-10",
+      "Anth-23"
+    ],
+    "id": "Anth-20",
+    "interactive_hook": "「VCS 瓶颈诊断与缓存雪崩沙盘」：用户拖动滑块设置仓库体积、日合并/检出量、离线占比与审批间隔，并可一键触发「区域缓存宕机 + 允许直连权威源」，实时对比 Git 稀疏检出、标准 VCS RPC 与 Scion 式集中存储的耗时与成本。观察到的认知反转：中小团队自研 VCS 反而拖慢交付且离线报错；高并发恒在线参数下跳过中间缓存层会瞬间打爆上游权威源，直观验证「先测分母再改造」与「缓存故障域硬隔离」。",
+    "key_revision_or_boundary": "推翻「Git 离线协议不可动摇」「高并发须全局锁 Merge Queue」「VCS 迁移必耗数年」三条旧教条，但收窄为日合并 >30,000、CI 检出 2,500 万/天、恒在线超大单仓与高密闭仿真前提；高风险变更仍不可仅凭 Antique 意图审查放行（须衔接 Anth-23 三责分离与 Anth-19 行为差分），且 20-06.webp 中位加速（×8.0/×8.8）与正文「两个数量级」需保留双口径重测。",
+    "still_holds_summary": "恒在线 Agent 主导的超大单仓应分离控制面/对象面并按哈希无状态稀疏拉取（与 DS-18 镜像按需读取同构）；「不可变事实源 + 递归派生数据 + 单行 CAS 指针」可跨系统复用；缓存分层必须硬隔离故障域防级联雪崩；稀缺的是人类判断力与对模型暴力绕行/过度防御说「不」的否定权。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "OAI-02",
+      "OAI-03",
+      "OAI-10",
+      "OAI-11",
+      "Goog-01",
+      "Goog-07",
+      "DS-04",
+      "DS-17",
+      "DS-19"
+    ],
+    "id": "Anth-21",
+    "interactive_hook": "「Harness 减法解剖台」：在模拟客服 12 单班次面板上提供 5 个旧补丁拨动开关（验证仪式、逐调用 LLM 审查、强制子代理、强调词助推、6k vs 40k 软预算倒计时）与 1 个“误删审批门禁”红线警示开关；逐项拨动后实时呈现准确率几乎平直而单均成本阶梯暴涨（+11%/+23%/+55%/+89%），将软预算拨回 6k 则后 5 单解决率骤降至 41% 并自动吐出“无人接手交接笔记”，直观完成从“叠补丁更安全”到“松绑判断权、锁死环境边界”的认知反转。",
+    "key_revision_or_boundary": "作为 T3 终局底座推翻 2024–2025 年“微操提示词 + 逐步审查 + 窄工具兜底”旧教条，但自身强依赖前沿模型与特定基准：① 删 >80% 提示词仅限强模型提示词层，必须与环境侧硬护栏（Sandbox/Deny/Stop Hook/CI/用户审批/硬熔断）成对落地；② FLT 迁移 Git+SQL（输出 Token 1/3）混杂复用前轮证明与模型升至早期 Fable 5.2，窄工具仅在安全边界或实测收益处保留；③ Opus 5.5 写推理可能拒答及 effort 控制属生态强耦合，跨厂对照 DS-04 显示可控力度在编码脚手架呈非单调（High > Max），升档须测 ROI；④ 审计命令 -23% 成本 / +0.8 pt 属人为植入 8 项反模式示意测试，改动前后须跑业务自身 Evals。",
+    "still_holds_summary": "Goldilocks Zone 随模型代际移动需常态化减法审计；“判断权还给模型、硬约束留在环境（审批/沙盒/凭据/硬熔断）”二分法稳固；终态客观检查（测试、/goal、受保护 CI）优于高开销零增益的逐调用 LLM 审查（+~89%）；显式 effort 参数与真实时间/Token 预算信号透明优于情绪化助推词（+~11%）和失准软倒计时（41% vs 100%）。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "OAI-14",
+      "Goog-01",
+      "DS-02",
+      "MiniMax-01",
+      "Anth-25"
+    ],
+    "id": "Anth-22",
+    "interactive_hook": "「子代理折叠模拟器与翻转探测器」：在含 3 个部门客服子代理 + 8 国法规并行调研的混合系统中，用户逐个切换折叠回主循环、调整常驻工具数（12 vs 48）与 Tool Search 开关，并切换 Eval 采样次数（N=1 vs N=5）。认知反转：折叠耦合客服后延迟条骤降约 ~2×，N=1 时显示 10/10 全绿；切到 N=5 立刻标红暴露「查订单跳过物流」的 1/2 概率性翻转退化；若强折 8 国并行调研，上下文污染条与失败率飙升——直观印证「该折则折、该留则留、多跑验过」。",
+    "key_revision_or_boundary": "推翻 2024–2025 年「复杂任务默认拆多专家子 Agent 再套编排器」的旧教条（对照 Anth-02），但自身依赖 Opus 4.5/5.5/Fable 5.1 强模型、可信业务 RBAC/ABAC 与匿名个案前提；弱模型/私有化需重测折叠拐点，「>80% 提示词精简」须配合 Anth-23 环境脚手架加厚，「30–50 常驻工具」属路由经验区间而非硬上限（对照 Anth-06 的 10K Token/10+ 工具），而工具内明文拒绝绝不可替代防注入/凭据外置/网络沙盒硬隔离（对照 Anth-13/14/15 与 OAI-11）。",
+    "still_holds_summary": "①「按上下文切分」优于「按部门墙切分」，避免康威定律引发的 5 类失效（含 Latency 叠加）；② 默认单主循环 + Skills/Tool Search 渐进式披露，降低转述失真与跨代迁移成本；③ 仅在上下文膨胀致可测退化、并行需用完即弃新窗口、工具选择困难或提示词规则冲突 3 条判准命中时才保留子代理；④ 端到端黄金样本 Eval 必须多次运行查链路翻转退化。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "DS-02",
+      "DS-11",
+      "DS-19",
+      "OAI-06",
+      "Goog-06"
+    ],
+    "id": "Anth-23",
+    "interactive_hook": "多入口护栏穿透模拟器（Guardrail Drift Lab）：用户选择运行入口（本机 / 单仓云会话 / Project Thread）并拨动 5 个开关（旧 Bash(git push *) Allow 规则、on-stop.sh 退出码 exit 1 vs exit 2、CI if: 跳过条件、CODEOWNERS 锁定检查文件、关闭 Allow package managers），点击“模拟凌晨红灯提交”；模拟器实时高亮唯一未堵住的穿透口（如 Thread 下仓库 .claude/settings.json 整层变灰失效，或 exit 1 误判脚本损坏直接绿灯放行），直观揭示唯有无条件受保护 CI + CODEOWNERS 跨入口兜底。",
+    "key_revision_or_boundary": "作为 2026-12 终局锚点（T3），清算了三条早期教条（CLAUDE.md 全大写微操、逐 Sprint/逐调用 LLM 审查、逐条弹窗审批+宽泛 Allow 通配），确立“解题减法、边界加法”原则；同时明确收窄其自身前提：OS 沙盒非安全边界、文本 Deny 有盲区、Projects/Ship 为 GitHub+Ubuntu+beta 高前提方案、5+ 配置平面分裂且 Thread 不读 .claude/settings.json，以及 1,053 人实验（~14% vs 89%）仅属 2026-08 人为植入明显危险命令的条件口径，不可与 Anth-14（Sonnet 4.6 内部 FPR 0.4%/FNR 17%）和 Anth-15（93% 请求批准率）拼贴为同一曲线。",
+    "still_holds_summary": "长程并行下人退一步、确定性承重加一层（五项人工职责向模型/Auto mode/确定性环境迁移）；“先让它失败一次”的故障注入验收与防自锁协议（禁读 .env/~/.claude.json、Deny 最后落盘）；多入口配置漂移下，无条件运行按名锁源的受保护 CI、CODEOWNERS 与对管理员生效的分支保护规则是唯一跨入口兜底闸门。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "Goog-05 (../google-cloud/Goog-05-knowledge-catalog-self-learning.md)",
+      "MiniMax-01 (../supplements/MiniMax-01-minimax-code-harness-efficiency.md)",
+      "OAI-05 (../openai/OAI-05-run-long-horizon-codex.md)",
+      "OAI-10 (../openai/OAI-10-agent-improvement-loop.md)",
+      "DS-17 (../deepseek/DS-17-paper-deepseek-v4.1-flash.md)"
+    ],
+    "id": "Anth-24",
+    "interactive_hook": "「记忆写入策略 × 并发拓扑模拟器」：拨动模型代际（Sonnet 4.6 vs Opus 5）、写入约束（无 / 只记失败 / 宽泛目标）、构库模式（多 Agent 并发写总表 vs 单写者一页一份 + 二次巡检）三个滑杆并一键注入工具盲区错记忆，实时回放读记忆率、LAB 41/57→57/57、断链修复 +9 条与 MEMORY.md 200 行截断线，直观看到“给强模型加规则反而跌分、总表越整齐丢条款越多”的反直觉反转。",
+    "key_revision_or_boundary": "推翻“写入规则越细越好”与“单靠在线笔记即可扛长程”两条旧教条，但自身强依赖前沿模型代际（Sonnet 4.6 仍需显式提示）、Stainless 静态快照及未披露的 128 轮构库账单；多团队合规场景须补 Goog-05 式审批/IAM 与 MiniMax-01 式约束台账，工具盲区等契约缺陷须走 OAI-10 改 Harness 而非仅改笔记。",
+    "still_holds_summary": "Transcript 是唯一不可变真值源（派生记忆与 Wiki 皆可回滚纠错）、顶层预加载索引必须限长留链（MEMORY.md 200 行/25 KB 属产品折中）、并发写热点须靠单写者分片与逐字引用防静默丢款（41/57→57/57）、Wiki 仅为跨文档计算的预计算投资而非单文档 Search 替代品。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "DS-19",
+      "OAI-06",
+      "Goog-01",
+      "MiniMax-01",
+      "Anth-22"
+    ],
+    "id": "Anth-25",
+    "interactive_hook": "编排器温度计：动态扇出值不值？——拖动分片规模（改文案→千条工单）、可客观验证性（无测试→CI/Oracle）、模型代际（旧→强），勾选 5 人面板 / Quarantine / 90/10 路由并切换单主循环、动态 JS 与固定 WORKFLOW.md；亲眼观察小任务+强模型挂 5 人面板导致 Token 与墙钟飙升而质量持平（Anth-21 +~89% 零增益）、弱协调+强执行反向配对反超全强模型成本（MiniMax-01 1.08×），以及 Quarantine 下读者被拦但投毒摘要仍诱发执行端误操作。",
+    "key_revision_or_boundary": "从默认多 Agent 动态脚本收窄为按需高级工具：Anth-22 折回按部门常驻的多代理并保留 3 条上下文切分判准，DS-19（v0.3.0-rc.3）移除内核内置 JS workflow/ralph；Anth-21（+~23%/+~89% 零增益）令日常验证仪式与逐调用审查退场；模板式复用须与 Anth-06/07 沙箱脚本及 OAI-06 WORKFLOW.md 固定契约分层；Quarantine 仅属逻辑隔离，须叠加 Anth-14/15/Goog-06/OAI-11 硬防线；软预算提示须补硬限与 MiniMax-01 墙钟账本。",
+    "still_holds_summary": "确定性 JS 胶水持状态（屏障/去重/Tournament）+ 隔离推理节点做语义判断的混合控制流稳居跨厂不变量；独立 worktree 与新窗口治 Agentic laziness 与自我偏好偏误命中 Anth-22 保留判准；侦察后按强弱档位分派被 MiniMax-01 90/10 角色实验（0.23×–0.45×）印证；先用 AskUserQuestion 对齐 rubric 再扇出及剥离读者高权限工具的方向仍成立。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "DS-07",
+      "DS-08",
+      "DS-10",
+      "OAI-06",
+      "DS-11",
+      "OAI-13"
+    ],
+    "id": "Anth-26",
+    "interactive_hook": "「绿灯沉默模拟器（Silent-Failure Chaos Lab）」：面向一条显示 Succeeded 并发送「今日无事」的定时晨报，用户可切换 4 个故障开关（断 GitHub MCP Token 致工具缺失、预算压至 30% 触发 budget_reached、注入 Slack 发送超时、删除 preferences.md），并排对比「朴素 24h Prompt」「Anth-26 书签+三态+fail-closed」「宿主强校验」三版输出与状态快照——直观看见“绿灯安静”下隐藏的漏报与重发风险。",
+    "key_revision_or_boundary": "将停机/冻结书签/查重/后置落账写在 agent.md 仅属软防线，不可逆边界与权限须下沉宿主代码/Hook（DS-07/Anth-23/OAI-06）；无审批直发+Slack 读写同 Token 仅限低风险单内部频道，外发或扩面须切分级审批与拆分凭据（Anth-15/DS-11）；state 跨运行笔记存在记忆投毒缺口（Anth-24/Anth-14/OAI-13）；bookmarks.json+ledger.md 遇并发或数十源须迁持久化队列与服务端幂等键（DS-08/OAI-06）；强绑定 Managed Agents beta 原语且正文缺第 1–3/6–8 步。",
+    "still_holds_summary": "故障显性化（「读取失败 ≠ 风平浪静」「宁漏十条不报一条陈旧结论」及识别 MCP 缺工具照跑/budget_reached 静默暂停）；凭据外置 Vault 双通道代理注入 + 只读 preferences/读写 state/一次性沙盒三元解耦；每源独立书签 + 发前实时 Verify + 回执后置落账（posting/posted/maybe posted 三态）。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  }
+]

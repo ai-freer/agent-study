@@ -1,0 +1,186 @@
+{
+  "created_at": "2026-12-21T16:41:12+08:00",
+  "wiki_root": "/Users/danielpan/Library/Mobile Documents/iCloud~md~obsidian/Documents/Wiki",
+  "project_root": "/Users/danielpan/Documents/AI_Workspace/Agent study",
+  "wiki_files": {
+    "02-knowledge/syntheses/agent-design-and-engineering-panoramic-treatise-2026.md": {
+      "bytes": 194120,
+      "lines": 1226,
+      "sha256": "d4c49b1a36dab194c2fed8bb1f542d9bc64cbf9918fe111768cb8c9f1d1620f9",
+      "mtime": 1797829756.470468
+    },
+    "02-knowledge/syntheses/agent-product-and-ux-design-playbook-2026.md": {
+      "bytes": 75164,
+      "lines": 595,
+      "sha256": "fce8de911909c6d50563ea84d5baad935259efff4945150091a13ae70b39ae38",
+      "mtime": 1797829761.5898345
+    },
+    "02-knowledge/syntheses/agent-engineering-and-production-playbook-2026.md": {
+      "bytes": 80256,
+      "lines": 597,
+      "sha256": "c84a202e1615257445cca617f5b7abb95d2a204990dd560ffba5e3ef072493bc",
+      "mtime": 1797829766.1820803
+    },
+    "03-index/Agent 设计与工程核心资料池.md": {
+      "bytes": 24908,
+      "lines": 147,
+      "sha256": "bbfecb9281fe3b2d0e892e4dae172ecb76cd36a7505d94632440c58f4a419d47",
+      "mtime": 1797763146.7120132
+    },
+    "03-index/Anthropic Agent 工程 26 篇.md": {
+      "bytes": 17432,
+      "lines": 235,
+      "sha256": "32274d0751642fcf7e0502ac50e8a43699a6f005ac44ada2df835ddb2496d209",
+      "mtime": 1797829691.0230634
+    }
+  },
+  "project_files": {
+    "docs/01-全景全书.md": {
+      "bytes": 187632,
+      "lines": 1151,
+      "sha256": "8e95822948a0d653acdb52233d478fca98d4ec61b3d901d4a0ec9f3c0f506ea1"
+    },
+    "docs/02-产品精要.md": {
+      "bytes": 71744,
+      "lines": 561,
+      "sha256": "51b7cffea6e6cd671d629eb3b9887857f13fb8b27a3ca5280806e4fbe11f24c5"
+    },
+    "docs/03-工程精要.md": {
+      "bytes": 75181,
+      "lines": 528,
+      "sha256": "6c8e89ecb17f93251fec976ee0dc5c7dee838be19afc4ef4f4e31a5f90495522"
+    },
+    "docs/00-核心资料索引.md": {
+      "bytes": 59612,
+      "lines": 108,
+      "sha256": "6871c5be2a0b0cf17cfe9ba570eef65b0d09b60e7ab15b596ce06dfa2a5a7ed0"
+    },
+    "docs/专题/Anthropic-工程导读.md": {
+      "bytes": 13568,
+      "lines": 185,
+      "sha256": "28e5eff4aa7520923e13eadd431956bef0a570888ef7f6d4e52f079cdcc62949"
+    },
+    "scripts/source_sections.tsv": {
+      "bytes": 3264,
+      "lines": 69,
+      "sha256": "e4c8664481cf9288e5114ac2a8cfcfda3fad9491a0e9064ce76c2f64b125b752"
+    },
+    "raw/MANIFEST_67.json": {
+      "bytes": 123258,
+      "lines": 1326,
+      "sha256": "1bce1c64dd9c8581ad14bcbf95f77ec68667712025fbc9c5f61c548b5044c609"
+    }
+  },
+  "anchors": {
+    "docs/01-全景全书.md": [
+      "sec-0",
+      "sec-0-2",
+      "sec-1-1",
+      "sec-1-2",
+      "sec-1-3",
+      "sec-1-4",
+      "sec-1-5",
+      "sec-2-1",
+      "sec-2-2",
+      "sec-2-3",
+      "sec-2-4",
+      "sec-2-5",
+      "sec-3-1",
+      "sec-3-2",
+      "sec-3-3",
+      "sec-3-4",
+      "sec-4-1",
+      "sec-4-2",
+      "sec-4-3",
+      "sec-4-4",
+      "sec-5",
+      "sec-5-1",
+      "sec-5-2",
+      "sec-5-3",
+      "sec-5-4",
+      "sec-5-5",
+      "sec-5-6",
+      "sec-6-1",
+      "sec-6-2",
+      "sec-6-3",
+      "sec-6-4",
+      "sec-6-5",
+      "sec-7-1",
+      "sec-7-2",
+      "sec-7-3",
+      "sec-7-4",
+      "sec-7-5",
+      "sec-7-6",
+      "sec-8",
+      "sec-8-1",
+      "sec-8-2",
+      "sec-8-3",
+      "sec-8-4",
+      "sec-8-5",
+      "sec-10-1"
+    ],
+    "docs/02-产品精要.md": [
+      "sec-1-1",
+      "sec-2-1",
+      "sec-2-2",
+      "sec-2-3",
+      "sec-3-3",
+      "sec-3-4",
+      "sec-4-1",
+      "sec-4-2",
+      "sec-4-3",
+      "sec-4-4",
+      "sec-5-1",
+      "sec-5-3",
+      "sec-6-1",
+      "sec-6-2",
+      "sec-6-3",
+      "sec-6-4",
+      "sec-6-5",
+      "sec-7-1",
+      "sec-7-2",
+      "sec-7-3",
+      "sec-7-4",
+      "sec-8-1",
+      "sec-8-2",
+      "sec-8-3",
+      "sec-9-1",
+      "sec-9-2",
+      "sec-10-1",
+      "sec-10-2",
+      "sec-10-4",
+      "sec-10-5",
+      "sec-11-1",
+      "sec-11-2"
+    ],
+    "docs/03-工程精要.md": [
+      "sec-1-1",
+      "sec-1-5",
+      "sec-2-1",
+      "sec-2-2",
+      "sec-2-4",
+      "sec-3-1",
+      "sec-3-2",
+      "sec-3-3",
+      "sec-3-4",
+      "sec-3-5",
+      "sec-3-6",
+      "sec-4-1",
+      "sec-4-2",
+      "sec-4-3",
+      "sec-4-4",
+      "sec-5-1",
+      "sec-5-2",
+      "sec-5-3",
+      "sec-5-4",
+      "sec-5-5",
+      "sec-6-1",
+      "sec-6-2",
+      "sec-6-3",
+      "sec-6-4",
+      "sec-7-2",
+      "sec-7-3"
+    ]
+  },
+  "wiki_git_head": "dad3524ce7e80113d8f73e18a2d64a99e44f8cf1"
+}

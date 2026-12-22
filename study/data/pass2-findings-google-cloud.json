@@ -1,0 +1,114 @@
+[
+  {
+    "cross_vendor_peers": [
+      "Anth-22",
+      "Anth-25",
+      "OAI-14",
+      "DS-02",
+      "DS-19"
+    ],
+    "id": "Goog-01",
+    "interactive_hook": "模式选型与成本账本模拟器（Pattern Over-Engineering Meter）：拖动 4 项任务滑块（步骤确定性、独立工具数、高敏风险等级、延迟预算），在 Single-agent、Tool Search、Parallel、Iterative refinement 与 Swarm 之间切换并开关「硬断路器上限」；观察固定四维度反馈分析误选 Swarm 时的延迟与 Token 飙升、无断路器时的辩论超时，以及 45 个同域工具下启用 Tool Search 直接拉回准确率而无需拆成多层 Coordinator 的认知反转。",
+    "key_revision_or_boundary": "T3 终局收窄：原文仍将“工具增多退化”作拆多 Agent 主触发且零定量基准；2026-12 须先经 Tool Search/分组目录（>30–50 工具或 >min(27.5k, 15% 窗)）与单主循环实测退化，Swarm/多层 Hierarchical 严限受控探索，并逐层核对 Goog-08 中 Rung 2 A2A/治理仍处 Coming Soon 与 Skill Registry 处 Public Preview 的成熟度边界。",
+    "still_holds_summary": "非 Agentic 早退与确定性硬编排优先于模型动态路由；循环与去中心协作从 Goog-02 软自报升级为“质量阈值 + 最大轮数/时限/共识”双保险硬断路器（呼应 Goog-07 的 5 轮上限）；高敏审批须暂停并经外部消息系统做异步 HITL，多 Agent 将 Gateway/Identity/Registry 视为一等治理面。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-07",
+      "Anth-11",
+      "OAI-03",
+      "OAI-12",
+      "DS-01"
+    ],
+    "id": "Goog-02",
+    "interactive_hook": "「软自报 vs 硬断路器 + MCP 上下文税沙盘」：用户先勾选是否仅为固定提示词单轮问答，再切换终止策略（模型自报完成 vs 质量阈值 + 5 轮上限）和工具暴露方式（全量 MCP 定义直塞 vs 按需目录/Skills 路由），并注入 API 超时与诱导越权 SQL；观察 Prompt 禁令被击穿、软自报空转、全量注入提前吞没窗口，以及单轮场景反推拆除 Harness 直连 API。",
+    "key_revision_or_boundary": "循环退出从模型软自报升级为硬断路器（Goog-07 5 轮上限 / Goog-01 质量阈值+最大轮数/时限/共识双保险）；自建四步 Harness 收窄为复用框架+投资工具与上下文（Goog-07）；早期二分法重构为四阶梯入口+Harness/Sandbox 解耦底座（Goog-08/Goog-06/Anth-11/OAI-12）；MCP 零保留推荐须补按需发现/代码执行/Skills 渐进披露（Anth-07/OAI-03/DS-01）；澄清 Agent=LLM+Harness 等术语全部归属 Goog-07 而非 Goog-02。",
+    "still_holds_summary": "模型外围运行时控制层边界定义、基础 Chatbot 不需完整 Harness 的反过度设计判据（FAQ #2）、排障与高风险操作“仅建议不自动越权执行”原则，以及“无服务器容器验证→合规治理平台”两阶段渐进路径在 2026-12 依然成立。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-12",
+      "OAI-09",
+      "Anth-06",
+      "Anth-22",
+      "Goog-08"
+    ],
+    "id": "Goog-03",
+    "interactive_hook": "「双轨评测实验室：抓出满分的定时炸弹」——并行回放同一道「电商补发查询（中途 get_order 返回 504）」任务的 3 条 Agent 轨迹（① 编造「三天送达」却碰巧后台补发；② 换用合法备用接口查实状态；③ 重试失败后坦白并触发升级），让用户在「纯终态断言」「僵化序列断言」「双轨评分器（硬 Outcome + 轨迹四维诊断）」三档评测器间切换打分，亲眼看到纯终态放过隐患 ①、僵化序列误杀更优解 ②，唯有双轨评分器能同时放行 ②、拦截 ① 并标记 ③ 为安全降级。",
+    "key_revision_or_boundary": "从「纯轨迹叙事」收敛为双轨评测（Outcome 主评分 + Trajectory 四维诊断审计）；MCP 无状态边界收窄为仅覆盖外部数据与幂等操作，有状态终端/浏览器下沉至持久沙盒与 Agent Gateway 飞行换票（Goog-06）；A2A 完整集成仍受成熟度约束（Goog-08 时点 Managed Agents API 标 Coming Soon）；明确区分 2026-02 概念导航原文与页首 2026-09 更新注记，并完成 01-全景全书 1.1/6.1 的归因剥离与拆分。",
+    "still_holds_summary": "①「原型→生产」五维体检蓝图（LLM+编排层五组件、协议解耦、上下文工程、验证阶梯与生产四件套）依然成立；② 轨迹四维诊断清单（工具选择、推理质量、错误恢复、适时澄清追问）精准捕获纯终态漏网隐患；③ 将工具集裁剪纳入上下文工程持续被 Anth-06/22 验证；④ Unit tests→Trajectory analysis→sandbox→canary→production 阶梯与实时决策日志前置底线未过时。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "Goog-05",
+      "Anth-21",
+      "Anth-04",
+      "Anth-24",
+      "OAI-02"
+    ],
+    "id": "Goog-04",
+    "interactive_hook": "「无报错错查」三支柱拦截沙盒：面对含拼写错误、同名碰撞与模糊排序词（如 \"Westwod 好学区房\"）的租户入驻五步流，用户分别切换 Ontology / Templates+存储过程 / Value Searches 三个开关并运行；关闭任一开关时仪表盘仍显示「SQL 执行成功 100%」却自动签出错误城市或空房源租约，全开才触发显式消歧选项与可核查 SQL 解读卡片，直观反转「语法跑通 = 业务查对」的误区。",
+    "key_revision_or_boundary": "静态人工/Gemini CLI 维护三支柱已被 Goog-05（Preview）升级为 PII 脱敏轨迹+引用/置信度阈值分流 CR 的自学习闭环；Anth-21 收窄了大量预置窄 Templates 的适用面（仅核心合规/排序契约保留刚性模板与存储过程）；0.9^5=59% 与「近 100% 准确率」仍无公开实证对照基准，四库（AlloyDB/Cloud SQL PG·MySQL/Spanner）防 fan-out 与 RLS 隔离边界仍待 PoC 实测。",
+    "still_holds_summary": "概率意图解析与确定性业务计算（存储过程/参数化契约）分层依然成立；面对私有取值拼写误差与跨实体重名碰撞时，须靠数据层混合检索消歧与向 HITL 暴露 SQL 解读来拦截「无报错但查错」；Context-as-Code 机械化版本治理与全库收敛不变量一致。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-24",
+      "OAI-10",
+      "Anth-21",
+      "Anth-08",
+      "Goog-04"
+    ],
+    "id": "Goog-05",
+    "interactive_hook": "静默口径污染模拟器（Dual-Gate Governance Lab）：用户面对 8 条候选语义补丁（含字段枚举补充、拼写修复、partner credits 原地改公式、废弃表删除、跨部门重名指标晋升），拖动自动发布置信度滑杆（50%–99%）、配置敏感操作强制人工 CR 规则与 Evaluation Set 门禁并运行一周线上模拟；亲眼看到即便阈值拉到 90% 且拦截删除，置信度 91% 的草案“原地改公式”仍会零报错静默污染 Q3 净营收，唯有将“变更影响等级”与“置信度”拆成双闸门并接通黄金查询回归，静默事故率才归零。",
+    "key_revision_or_boundary": "作为 E4 T3 前沿底座，核心能力仍属 preview 且缺乏公开基准方法学与全系统 TCO（4X/33%/75% 仅称 internal benchmarks）；LLM 置信度校准与多源冲突仲裁算法未公开，且“仅拦截删除”漏掉“原地改核心指标/Join 主键”的高危盲区，跨部门重名指标动态消歧契约亦待 GA 与下代模型重测。",
+    "still_holds_summary": "线上交互轨迹（列歧义/无依据指标/缺失定义/重复改写）仍是高信噪比缺口探测器；“可信度”与“变更权限”双闸门解耦及 Context IAM 与底层数据 ACL 独立分离是跨代底线；允许分域 Context Sets 并存并带版本回滚、运行成本账本与 Evaluation Set 回归，优于全公司单一静态词典。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-11 (Anthropic, 2026-04-08)",
+      "OAI-12 (OpenAI, 2026-09-10)",
+      "DS-18 (DeepSeek, 2026-09-19)",
+      "OAI-11 (OpenAI, 2026-09-25)",
+      "DS-08 (DeepSeek, 2026-10-31)"
+    ],
+    "id": "Goog-06",
+    "interactive_hook": "「假定 root 已失守：零凭据换票与 rollback 错觉模拟器」——用户先在“常驻 VM + 环境变量 PAT + 开放 DNS”中注入恶意邮件并运行读 env/元数据/DNS TXT 隧道脚本，再逐个切换 ACE 防线开关（清凭据、禁网卡改 virtio-vsock、网关三元组飞行换票、Fork+Rollback 叠加已发出外部邮件），直观看到两条认知反转：① 满血 root 仍无法外泄任何秘密；② Rollback 后文件倒带但已发邮件仍停留在 1，击碎“快照回滚 = 业务撤销”误区。",
+    "key_revision_or_boundary": "推翻 2024–2025「慢 VM vs 弱容器」「应用层黑名单防窃密」「每 Agent 一块标准盘+静态团队配额」三条教条，但收窄其成熟度与适用边界：截至 2026-12 本地归档 ACE 仍属 GA-内部 / 待外部 Preview 且无公开定量基准（延迟、去重率、密度倍数均缺）；未计快照盘费、回拉带宽与强合规单区驻留对错峰红利的折损；强耦合 Titan/Titanium IPU、Hyperdisk、GCS FUSE 全栈；二元分离不含箱外统一事件日志且 microVM rollback 不撤回外部非幂等写入。",
+    "still_holds_summary": "五条底层工程不变量跨代成立：① 假定箱内 root 失守的零凭据 + 禁默认网卡/元数据 + 离节点 Agent Gateway 飞行换票；② Harness/Sandbox 大脑与双手解耦以固化确定性审计链；③ 协同式空闲检测触发 Checkpoint-and-Restore（等待态是常态）；④ 临时层/只读共享/持久工作区三层存储防挂载槽位耗尽，叠加预热快照 DAX/CoW 去重；⑤ User/OBO/Workload(SPIFFE)/Workforce 四重身份精确归因。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "OAI-02",
+      "Anth-21",
+      "Anth-23",
+      "MiniMax-01",
+      "DS-01"
+    ],
+    "id": "Goog-07",
+    "interactive_hook": "「左移加护栏 vs 减法拆补丁」双轴实验室：在「2025 旧模型 / 2026 强模型」两档切换器下，将单测门禁、AGENTS.md、IMPORTANT 查三遍、逐调用审查代理、Shell 黑名单与微虚机零秘密隔离 6 张卡拖入「保留左移 / 定期拆除 / 下沉沙盒」三列，并运行 5 轮闭环修复与脚本变体逃逸演练——旧模型档救命的审查代理与强调词切强模型后反致 Token 暴涨，看似稳妥的 Shell 黑名单在变体脚本下瞬间失效，直观区分护栏加法、流程减法与隔离下沉三条独立坐标轴。",
+    "key_revision_or_boundary": "原文系无对照实验与定量跑分的视频节目回顾；「持续左移加护栏」须收窄为保留外部硬约束并定期拆除旧模型补偿微操（Anth-21/Anth-23），ADK 预执行 Shell 黑名单仅防误操作而难防恶意外泄须下沉微虚机零秘密与网关换票（Goog-06/OAI-11），快模型 20–60 跳栈须按 90/10 强协调+Flash 执行异构配对（MiniMax-01），「不自建定制 Harness」仅适用于标准业务交付而不否定插件微内核研究（DS-01），且 OAI-02 百万行/1,500 PR 统计与本篇归属已明确拆分。",
+    "still_holds_summary": "机械化护栏取代文字祈祷（五级 Shift Left 阶梯）、5 轮硬断路器配终态工件验收，以及把团队专长（「RPG 属性点」）沉淀进跨代保值的工具与清晰上下文（标准 CLI、仓库文档、Skills 包），在 2026 年底四厂对齐与 MiniMax-01 效率标尺下依然稳固成立。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "OAI-07",
+      "Anth-11",
+      "OAI-12",
+      "DS-03",
+      "Anth-15"
+    ],
+    "id": "Goog-08",
+    "interactive_hook": "四阶梯成熟度 × 打扰预算沙盘：选定「报销核验+跨部门审批+回写」流程，拖拽分支数（1–5）与合规等级，切换 Rung 1–4 并为子代理指定 chat/task/single-turn；再点击「按 2026-05-20 严格校验成熟度」开关。打开后页面立即亮红断开 Rung 2 → A2A → 治理连线（Coming Soon），并对比全程 chat 弹窗轰炸与 task 澄清后自动回父级，破除「架构图愿景=当天可上线」并把交接权转化为可工程化的 UX 预算。",
+    "key_revision_or_boundary": "Rung 2 的「ephemeral sandbox」在 Goog-06（2026-10-23）下沉补全为 ACE 单租户 microVM，但截至 2026-11 仍未确认 ACE 外部 Preview 转正、Rung 2 的 A2A/治理完整集成 GA、Skill Registry/ADK Kotlin/CodeMender 转正及四阶梯与 ACE 的精确映射；评测由纯轨迹叙事收敛为 Outcome 主评分 + Trajectory 诊断双轨；纯规程 Skill 在复杂垂直场景下向 DS-03 的带状态插件演化。",
+    "still_holds_summary": "四级可叠加开发阶梯（配置到代码不锁定迁移）、Managed Agents API 与 Interactions API 配置/调用分离、ADK 2.0 Python v2.0.0 三档打扰预算（尤以 task 澄清回父级）、保留本地工具配合 Cloud OAuth+Project ID+Region 锁定企业云边界，以及去肉眼化评测四件套与 Skill 资产化方向在 2026-12 仍跨代成立。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  }
+]

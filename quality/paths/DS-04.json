@@ -1,0 +1,117 @@
+[
+  "[data-f4=\"try\"]",
+  "[data-f4=\"job-0\"]",
+  "[data-f4=\"try\"]",
+  "[data-f4=\"job-1\"]",
+  "[data-f4=\"try\"]",
+  "[data-f4=\"job-2\"]",
+  "[data-f4=\"try\"]",
+  [
+    "[data-f4=\"rule\"]",
+    "four"
+  ],
+  "[data-f4=\"job-2\"]",
+  "[data-f4=\"job-1\"]",
+  "[data-f4=\"try\"]",
+  "[data-f4-fold=\"formula\"] > summary",
+  "[data-f4-fold=\"formula\"] > summary",
+  "[data-f4-lab=\"mix\"] [data-f4-fold=\"past\"] > summary",
+  "[data-f4-lab=\"mix\"] [data-f4-fold=\"past\"] > summary",
+  [
+    "[data-f4=\"rule\"]",
+    "fast"
+  ],
+  [
+    "[data-f4=\"base\"]",
+    "1017 Max"
+  ],
+  [
+    "[data-f4=\"trial\"]",
+    "1214 Low"
+  ],
+  "[data-f4=\"job-0\"]",
+  "[data-f4=\"job-8\"]",
+  "[data-f4=\"job-9\"]",
+  "[data-f4=\"hold\"]",
+  [
+    "[data-f4=\"base\"]",
+    "1214 Low"
+  ],
+  "[data-f4=\"try\"]",
+  "[data-f4=\"undo-mix\"]",
+  "[data-f4=\"undo-mix\"]",
+  "[data-f4-fold=\"bench\"] > summary",
+  "[data-f4-fold=\"bench\"] > summary",
+  "[data-f4=\"run\"]",
+  "[data-f4=\"recut\"]",
+  "[data-f4=\"undo-shop\"]",
+  [
+    "[data-f4=\"slots\"]",
+    "2"
+  ],
+  "[data-f4=\"run\"]",
+  "[data-f4=\"recut\"]",
+  [
+    "[data-f4=\"batch\"]",
+    "front"
+  ],
+  "[data-f4=\"run\"]",
+  [
+    "[data-f4=\"batch\"]",
+    "back"
+  ],
+  "[data-f4=\"run\"]",
+  [
+    "[data-f4=\"slots\"]",
+    "1"
+  ],
+  "[data-f4=\"run\"]",
+  [
+    "[data-f4=\"batch\"]",
+    "split"
+  ],
+  "[data-f4=\"run\"]",
+  [
+    "[data-f4=\"batch\"]",
+    "all"
+  ],
+  [
+    "[data-f4=\"paper\"]",
+    "same"
+  ],
+  "[data-f4=\"run\"]",
+  "[data-f4-lab=\"shop\"] [data-f4-fold=\"past\"] > summary",
+  "[data-f4-lab=\"shop\"] [data-f4-fold=\"past\"] > summary",
+  "[data-f4=\"use-1\"]",
+  "[data-f4=\"high\"]",
+  "[data-f4=\"stop-1\"]",
+  "[data-f4=\"stop-2\"]",
+  "[data-f4=\"use-0\"]",
+  "[data-f4=\"stop-2\"]",
+  "[data-f4=\"next\"]",
+  "[data-f4=\"stop-2\"]",
+  "[data-f4=\"use-1\"]",
+  "[data-f4=\"stop-0\"]",
+  "[data-f4=\"max\"]",
+  "[data-f4=\"stop-0\"]",
+  "[data-f4=\"next\"]",
+  "[data-f4=\"stop-0\"]",
+  "[data-f4=\"use-2\"]",
+  "[data-f4=\"stop-1\"]",
+  "[data-f4=\"wait\"]",
+  "[data-f4=\"stop-1\"]",
+  "[data-f4=\"found\"]",
+  "[data-f4=\"stop-1\"]",
+  "[data-f4=\"max\"]",
+  "[data-f4=\"stop-3\"]",
+  "[data-f4=\"stop-1\"]",
+  "[data-f4-lab=\"room\"] [data-f4-fold=\"past\"] > summary",
+  "[data-f4-lab=\"room\"] [data-f4-fold=\"past\"] > summary",
+  "[data-f4=\"undo-room\"]",
+  "[data-f4=\"stop-1\"]",
+  "[data-f4=\"next\"]",
+  "[data-f4=\"stop-2\"]",
+  "[data-f4=\"reset-room\"]",
+  "[data-f4=\"reset-shop\"]",
+  "[data-f4=\"reset-mix\"]"
+]

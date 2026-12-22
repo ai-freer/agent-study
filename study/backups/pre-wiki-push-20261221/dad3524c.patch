@@ -1,0 +1,38 @@
+commit dad3524ce7e80113d8f73e18a2d64a99e44f8cf1
+Author: Daniel <fancyfreer@hotmail.com>
+Date:   Mon Dec 21 02:12:55 2026 +0800
+
+    assistant(wiki): 忽略 Obsidian 本机外观设置并停止跟踪 appearance.json
+
+diff --git a/.gitignore b/.gitignore
+index e5e3d771..51bcde3c 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -16,6 +16,7 @@ Desktop.ini
+ .obsidian/workspace-mobile.json
+ .obsidian/workspace-web.json
+ .obsidian/graph.json
++/.obsidian/appearance.json
+ 
+ # Large files and logs
+ *.log
+diff --git a/.obsidian/appearance.json b/.obsidian/appearance.json
+deleted file mode 100644
+index 9e26dfee..00000000
+--- a/.obsidian/appearance.json
++++ /dev/null
+@@ -1 +0,0 @@
+-{}
+\ No newline at end of file
+diff --git a/04-logs/assistant-runs/2026-12-21.md b/04-logs/assistant-runs/2026-12-21.md
+index 94dded47..0afac40b 100644
+--- a/04-logs/assistant-runs/2026-12-21.md
++++ b/04-logs/assistant-runs/2026-12-21.md
+@@ -12,3 +12,7 @@ tags: [assistant-runs, wiki]
+ ## 02:02 · Codex CLI · 合并 Wiki 主分支与 CPA 教材
+ 
+ Daniel 要求保留本地与 GitHub 两侧修改，将教材合入 main 并推送。以本地 10f54c94 为第一父提交，合入含远端 ffa05079 的教材提交 990227ae。[[03-index/source-map]]、[[04-logs/ingest-log]] 均为末尾追加，按日期保留双方新增条目。主目录已有的外观设置及三份运行日志留在本机。合并提交编号见本节 Git 历史。
++
++## 02:12 · Codex CLI · 保留本机 Obsidian 外观设置
++
++按 Daniel 要求将 `/.obsidian/appearance.json` 加入根目录 `.gitignore`，仅从 Git 索引移除此文件，保留本机内容。提交编号见本节 Git 历史。

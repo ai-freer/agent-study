@@ -1,0 +1,106 @@
+/* This comparison encodes context reuse with fill, recomputation with hatching and room with an outline. */
+.cx-lesson .lc-board{
+  background:var(--surface);border:1px solid var(--rule);
+  padding:20px;border-radius:var(--radius-plate);margin:20px 0;
+  font:16px/1.65 var(--font-body);color:var(--body);font-variant-numeric:tabular-nums
+}
+.cx-lesson .lc-board figcaption,.lc-board small{margin:0;font-size:13px;color:var(--muted);line-height:1.65}
+.lc-options{display:flex;gap:8px;margin:12px 0 20px;border-bottom:1px solid var(--rule)}
+.lc-options button{
+  padding:6px 12px;font-size:14px;font-family:var(--font-body);font-weight:500;min-height:40px;
+  line-height:1.5;color:var(--body);border-radius:0;border-bottom:2.5px solid transparent;
+  white-space:nowrap;background:transparent
+}
+.lc-options button[aria-pressed=true]{color:var(--brand);font-weight:650;border-bottom-color:var(--brand)}
+.lc-options button:not(:disabled):hover,.lc-sum summary:hover{color:var(--brand-hover)}
+.lc-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:16px 0 8px}
+.lc-line span{font:14px/1.4 var(--font-mono);color:var(--muted)}
+.lc-track{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));position:relative;overflow:hidden;background:var(--surface)}
+.lc-track span{
+  border-right:1px solid var(--surface);display:grid;place-content:center;text-align:center;
+  white-space:nowrap;min-height:46px;font-size:14px;font-weight:550
+}
+.lc-track::after{
+  content:"";position:absolute;inset:auto 0 0;height:6px;
+  background:linear-gradient(to right,transparent calc(100% - 1px),var(--muted) 0) 0 0 / 6.25% 100%;
+  opacity:.56
+}
+.lc-board .lc-before{background:var(--surface-subtle);color:var(--body)}
+.lc-board .lc-same{background:var(--sem-context-fill);color:var(--sem-context-ink);border-bottom:2px solid var(--sem-context-line)}
+.lc-board .lc-fresh{
+  background:repeating-linear-gradient(120deg,var(--surface) 0 4px,var(--rule) 4px 5px);
+  color:var(--ink);border-bottom:2px dashed var(--muted)
+}
+.lc-board .lc-room{background:var(--surface);border:1px solid var(--rule-strong);color:var(--muted)}
+.lc-legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;margin:18px 0}
+.lc-legend span{display:flex;align-items:center;gap:7px}
+.lc-legend i{display:block;width:15px;height:15px;border-radius:3px}
+.lc-legend b{font:600 13px/1.6 var(--font-mono);color:var(--ink)}
+.lc-reading{border-top:1px solid var(--rule);padding-top:14px}
+.lc-reading b{color:var(--ink);font-weight:600}
+.cx-lesson .lc-reading p{margin:6px 0 12px;line-height:1.8}
+.lc-sum{padding:14px 16px;background:var(--surface-subtle);border-radius:var(--radius-ctl);font-size:16px}
+.lc-sum summary{color:var(--brand);cursor:pointer;font-size:14px;font-weight:550}
+.lc-sum label{display:flex;gap:12px;align-items:center;font-size:15px}
+.lc-sum input{min-width:0;flex:1;accent-color:var(--brand);min-height:36px;cursor:pointer}
+.lc-sum output,.lc-sum strong{font:600 14px/1.6 var(--font-mono);font-variant-numeric:tabular-nums}
+.lc-sum output{color:var(--brand);min-width:2em}
+.lc-sum p:last-child{margin-bottom:0}
+@media(max-width:760px){
+  .cx-lesson .lc-board{padding:12px;font-size:15px}
+  .cx-lesson .lc-board figcaption,.lc-board small{font-size:12.5px}
+  .lc-options{margin:12px 0}
+  .lc-options button{flex:1;padding:7px 2px;font-size:13px}
+  .lc-track span{font-size:12px;min-height:42px}
+  .lc-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:14px 0}
+  .lc-legend span{display:grid;grid-template-columns:auto 1fr;gap:2px 5px;font-size:12.5px}
+  .lc-legend i{width:12px;height:12px}
+  .lc-legend b{grid-column:1 / -1;font-size:14px}
+  .lc-sum{padding:12px;font-size:15px}
+}
+
+/* Four options, two independent quantities: window use and new computation. */
+.cx-lesson .lc-board{container-type:inline-size;font-size:clamp(16px,calc(var(--reading-size)*.9),21px)}
+.cx-lesson .lc-board .lc-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px;gap:6px}
+.cx-lesson .lc-options button{white-space:normal;min-height:44px;padding:6px 3px;font-size:max(14px,.86em)}
+.cx-lesson .lc-settings,.cx-lesson .lc-actions{display:flex;align-items:end;flex-wrap:wrap;gap:8px 16px}
+.cx-lesson .lc-settings label{display:flex;align-items:center;gap:7px;min-width:0;min-height:44px;cursor:pointer;font-size:max(14px,.87em)}
+.cx-lesson .lc-settings label:first-child{flex:1 1 235px;align-items:start;flex-direction:column}
+.cx-lesson .lc-settings select{max-width:100%;width:100%}
+.cx-lesson .lc-board .lc-actions{margin-top:10px}
+.cx-lesson .lc-actions button{font-size:max(14px,.87em);min-height:44px}
+.cx-lesson .lc-actions button:last-child{color:var(--brand)}
+.lc-hold{margin-top:10px;border-inline-start:3px solid var(--sem-context-line);padding:9px 12px;background:var(--surface-subtle);font-size:max(15px,.91em)}
+.cx-lesson .lc-hold p{margin:.3em 0 0}
+.cx-lesson .lc-reading p{font-size:max(15px,.93em)}
+.cx-lesson .lc-board .lc-track{grid-template-columns:repeat(16,minmax(0,1fr))}
+.cx-lesson .lc-board .lc-track span{min-width:0;padding:0}
+.cx-lesson .lc-board .lc-room{border-color:var(--muted)}
+.cx-lesson .lc-sum{font-size:max(16px,calc(var(--reading-size)*.90))}
+.cx-lesson .lc-sum summary{font-size:max(14px,.90em)}
+.cx-lesson .lc-sum label{margin-top:6px;gap:8px}
+.cx-lesson .lc-sum input{width:8em;min-height:44px}
+@container (max-width:480px){
+  .cx-lesson .lc-board .lc-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cx-lesson .lc-settings{gap:3px}
+  .cx-lesson .lc-settings label:first-child{flex-basis:100%}
+  .cx-lesson .lc-board .lc-track span{font-size:12px;min-height:43px}
+  .cx-lesson .lc-line{flex-wrap:wrap;gap:3px 8px}
+  .cx-lesson .lc-board .lc-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .cx-lesson .lc-board .lc-legend span{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 4px;font-size:13px}
+  .cx-lesson .lc-legend i{width:12px;height:12px}
+  .cx-lesson .lc-legend b{grid-column:1/-1;font-size:14px}
+}
+@container (max-width:250px){
+  .cx-lesson .lc-board .lc-track span{white-space:normal;word-break:break-all;padding-inline:5px;line-height:1.25}
+  .cx-lesson .lc-board .lc-legend span{font-size:12px}
+}
+@media (forced-colors:active){
+  .cx-lesson .lc-board .lc-track span{border-right:1px solid CanvasText}
+  .cx-lesson .lc-board .lc-track{border-inline-start:1px solid CanvasText}
+  .cx-lesson .lc-track:after{display:none}
+  .cx-lesson .lc-board .lc-same{border-bottom:4px solid CanvasText}
+  .cx-lesson .lc-board .lc-fresh{border-bottom:4px dashed CanvasText}
+  .cx-lesson .lc-board .lc-room{border:1px solid CanvasText}
+  .cx-lesson .lc-options button[aria-pressed=true]{border-bottom:4px double Highlight}
+}

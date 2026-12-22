@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>首页刊头 · 三个方向 — Agent Study</title>
+<link rel="icon" href="images/mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="review.css">
+<script defer src="review.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#start"><img alt="" src="images/mark.svg">Agent Study</a>
+  <div class="legend">首页刊头<span>试稿 02</span></div>
+  <div class="options">
+   <button aria-pressed="false" id="descriptions" aria-controls="choices">创意说明</button>
+   <button aria-pressed="false" id="gray"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle fill="none" stroke="currentColor" stroke-width="1.5" cx="10" cy="10" r="8"/><path fill="currentColor" d="M10 2a8 8 0 0 1 0 16Z"/></svg>灰度</button>
+  </div>
+</div></header>
+<main id="start">
+ <section class="wrap wall">
+  <div class="head"><h1>首页刊头的三种方向</h1><p>选一张试排，点放大图标看细节。</p></div>
+  <div id="choices" aria-label="三张首页候选"></div>
+ </section>
+ <section class="masthead" id="preview" aria-label="首页刊头试排">
+  <div class="wrap hero">
+   <div class="intro">
+    <div class="issue">学习全集 <span>2026.12</span></div>
+    <h2>AI Agent<br>设计与工程实践</h2>
+    <p class="sub" lang="en">A field guide to agent design and engineering.</p>
+    <p class="lead">从 Agent 的工作原理到产品决策与工程实现，循着一个个实际问题，读懂四家厂商的 67 份核心资料。</p>
+    <div class="controls"><div role="group" aria-label="切换试排插图" id="switch"></div><a id="original" target="_blank" rel="noopener">查看原图 ↗</a></div>
+   </div>
+   <figure class="stage">
+    <button class="photo" id="hero-image" aria-label="放大当前试排"></button>
+    <div class="focus"><button type="button">上下文</button><button type="button">工具调用</button><button type="button">评测反馈</button></div>
+    <figcaption id="question" aria-live="polite">读上下文，调工具，再用反馈修正下一步。</figcaption>
+   </figure>
+  </div>
+ </section>
+</main>
+<noscript><a href="overview.png">三张图的对照长图</a></noscript>
+<footer class="wrap"><span>GPT Image 2　·　2026.12.21　·　独立比稿</span><div><a href="overview.png" target="_blank" rel="noopener">三图对照 ↗</a><a href="生成记录.md" target="_blank" rel="noopener">生成记录与提示词 ↗</a></div></footer>
+<dialog aria-labelledby="dialog-name">
+ <div class="dialog-top"><h2 id="dialog-name">首页刊头</h2><button aria-label="关闭大图" id="close" autofocus>×</button></div>
+ <div id="large"></div>
+ <div class="dialog-base">
+  <button aria-label="上一张" id="prev">←</button><span role="status" id="count"></span><button aria-label="下一张" id="next">→</button>
+  <span class="keys">可用键盘左右键切换</span>
+  <a href="" id="full" target="_blank" rel="noopener">PNG 原图 ↗</a>
+ </div>
+</dialog>
+</body></html>

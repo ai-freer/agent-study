@@ -1,0 +1,267 @@
+[
+  {
+    "cross_vendor_peers": [
+      "Anth-11 (Anthropic, 2026-04-08): ../anthropic/Anth-11-managed-agents.md",
+      "OAI-12 (OpenAI, 2026-09-10): ../openai/OAI-12-introducing-agents-api.md",
+      "Anth-21 (Anthropic, 2026-12-08): ../anthropic/Anth-21-unhobbling-agent-harnesses.md",
+      "Goog-07 (Google Cloud, 2026-09-25): ../google-cloud/Goog-07-agent-factory-harnesses.md",
+      "DS-03 (DeepSeek, 2026-11-05): ../deepseek/DS-03-dsh-plugin-community.md"
+    ],
+    "id": "DS-01",
+    "interactive_hook": "同名预设漂移与轨迹快照对比实验室（Plugin Drift & Trajectory Diff Lab）：用户选定同一道代码编辑题，左右两栏分别挂载 DS-01 极简模式（bash + str_replace_editor）与 DS-17 极简模式（仅 bash），另可切 PTC run_code 或触发只读 cordis_inspect；点击「隐藏工具表仅看模式名」与「展开 Append-only CONTEXT/Tools 快照」切换重放失败轨迹。观察到的认知反转：隐藏快照时学习者普遍误判「新模型变笨了」，展开真实 TOOL 声明与 This snapshot supersedes... 注入行后才意识到同一 mode: minimal 标签背后已换工具表与协议——锁模式名不锁 Schema 才是回归测试最隐蔽的假阳性源头。",
+    "key_revision_or_boundary": "四大修正与收窄：（1）v0.3.0-rc.3 正式移除内置 JS workflow 与 ralph 工具及引擎（旧日志可读），改为插件编排等待通用 subagent（DS-19）；（2）同名「极简模式」从 2026-08 的「持久 bash + str_replace_editor」漂移为 2026-09 附录 B.1 的「仅 bash 单工具」，评测禁只记模式名（DS-17）；（3）PTC run_code 收束进 ctx.tools.execute() 七段守卫流水线并省略 additionalContexts，且在 DS-17 基准落后于 Minimal（DS-17/19）；（4）DS-16 明确运行时不自动校验逆操作可逆性与同键可交换性、越界外发不可回滚，DS-03 暴露 3.49 万插件后的 API 稳定与安全治理债务，DS-19 postmortem/0001–0002 证伪 100% 单测可替代真实入口 e2e，cordis_mount 也未作为核心生产契约延续。",
+    "still_holds_summary": "三项跨代不变量依然成立：（1）「协议微内核 + 可替换策略层」解耦从 v0.1 的 132 插件扩展到 204 配置包、139 ctx.* 入口与 3.49 万公开插件（DS-03/19）；（2）单一 Append-only 会话事件流消灭 UI 与模型上下文双账本，CONTEXT 快照替代机制演化为带 SHA-256 指纹的 65 种持久化事件，并与 Anth-11 会话日志解耦同构；（3）默认停用 hmr 热重载及「只读自省 cordis_inspect vs 可变挂载 cordis_mount」职责分离，被年底 Loader/HMR 真实事故反向印证为稳妥默认值。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-11",
+      "Goog-06",
+      "OAI-06",
+      "OAI-14",
+      "MiniMax-01"
+    ],
+    "id": "DS-02",
+    "interactive_hook": "模块名：Router 权限与直通消融模拟器（The No-Bash Router Lab）。用户操作：在 300 条混合群聊/CI 消息流中切换三组开关——Router 禁/开 Bash、订阅直通开/关、窄路由 vs 验收协调器的强弱模型配对，并拖拽触发速率（1→40 条/分）。认知反转：① 开放 Bash 加优先委派提示仍会随机触发 1/5 的 ~50 分钟长尾阻塞；② 关闭订阅直通后完成延迟 P95（15.7→15.5）几乎不变，但读缓存飙升 +36.8%，破除“直通提速 37%”误读；③ 角色切到需负责意图验收的协调器后，降级协调器反转为 1.08× 成本且得分跌至 0.654 的反向陷阱。",
+    "key_revision_or_boundary": "推翻了“单会话叠 MCP 即可全能”与“强委派提示可管住分工”两项旧教条，但收窄了四条边界：订阅直通省约 27% 读缓存而非提速 37%（双层总缓存为中性单会话 3.84×）；BYOM 云端与端侧互信假设在不可信 Trigger 下存在全端横向失陷风险（原型 DS-11 仍默认 danger-full-access，禁裸奔公网）；“轻 Router + 强 Worker”仅限窄路由无验收场景，否则撞上 MiniMax-01 反向配对陷阱；DS-02 多事并发吞吐与 DS-17 单题协作须分轨评估。",
+    "still_holds_summary": "突破“人盯 3–5 活跃 Session”的注意力上限并把 Session 降格为后端实现细节；用硬剥夺 Router 的 Bash 执行权加 Fast/Slow Path 订阅直通替代提示词祈祷；以及计算/状态/环境三元解耦配外挂语义级 Watchdog Control Loop，这三条均在 2026 年底跨四厂独立收敛成立。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-08",
+      "Anth-13",
+      "OAI-12",
+      "Goog-08",
+      "MiniMax-01"
+    ],
+    "id": "DS-03",
+    "interactive_hook": "「插件平台健康度体检仪」：拖动常驻元数据体积（12–285 tok/工具）、周均独立任务复用与前缀缓存命中率（60%–99%）滑块并切换「无沙盒直装 / fail-closed 审批」，实时重算 3.5 万包模拟生态的净账单与排障风险，直观破除「60% 安装率 + 高总 Token = 生态成功」错觉。",
+    "key_revision_or_boundary": "收窄「一切皆插件、内置可替换即稳固平台」并修正「3.49 万包 / ~60% 渗透率 / 92.1T Token」口径：DS-16 确认运行时不自动校验可逆/可交换性且越界难回滚，DS-19 证实 claude-code-mods 桥接仍无沙箱且官方审核市场未上线；92.1T 与 261 请求/人·日混杂高频前缀缓存重读与 Subagent 并发且均值受放量稀释；V4.1-Flash-1017 仅时间虚线标记无消融归因。",
+    "still_holds_summary": "无特权内核+可替换默认层化解通用与垂类矛盾；Skill（无状态流程）向带状态插件（持久化资产/自定义渲染器/双栏共创）的升级边界；白盒可观测性（并显估算与服务端实测及多 Agent 泳道）为一等契约；高前缀缓存命中率（96%–99.93%）是高频代理生态的经济前提。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "MiniMax-01",
+      "Anth-06",
+      "Anth-13",
+      "Anth-14",
+      "OAI-13"
+    ],
+    "id": "DS-04",
+    "interactive_hook": "「并行执行器 × 推理档位 × 外流闸门」三开关模拟器：把 5 步跨应用 CUA 任务（搜索→问客服→注册→传简历→付款）放入模拟器，让用户拨动 ① 宿主执行器（串行 for await vs 真并发扇出）、② 推理档位（Low/High/Max）、③ 人工确认落点（仅付款前 vs 第一次外流前），实时对比墙钟耗时、准确率与隐私外泄风险条，击碎“开 Max 必更强”“模型支持并行就能提速”“拦住付款就等于安全”三个直觉误区。",
+    "key_revision_or_boundary": "打破“推理档位越高必越准”（DeepSWE v1.1 上 High ~83.2% > Max ~82.9%）、“靠模型端并行即可自动提速”（需宿主真并发 + 消融验证，MiniMax-01 Zulip 反例显示少请求反增耗时）与“仅拦付款即安全”（简历上传/注册已外流隐私且 DSH computer-use 不锁桌面、取消无法撤回键鼠）；另澄清 DS-04 与 DS-17 口径不可拼接，且英伟达+昇腾 950DT 联训与 3.57× RSI 基准在 DS-15/17/18 中均为 0 命中、分母待交叉验证。",
+    "still_holds_summary": "端到端墙钟耗时（Low 0.24h 追平 1017 Max 0.79h）是 Agent 一等体验指标且需宿主真并发配合；授权拦截必须锚定数据第一次外流而非最终付款；4 框架 × 3 CUA 后端解耦架构与 OSWorld 无网 82 题/算子双轴评测口径跨代依然成立。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-26",
+      "Anth-14",
+      "OAI-06",
+      "MiniMax-01",
+      "DS-19"
+    ],
+    "id": "DS-05",
+    "interactive_hook": "「静音盲区与注意力预算体检台」：在含闲聊、缺陷、权限拦截与凌晨「采集静默挂死」的 24h 事件流上，切换通知策略（每步播报 / 三态回执 / 补发道歉元通知）与健康显示（常驻绿灯 / 彻底隐藏 / 仅心跳超 1h 或 unreadable > 0 红灯显形），实时对比打扰次数、绕过风险与宕机发现延迟——直观反转「删空健康灯=优雅降噪」的误区。",
+    "key_revision_or_boundary": "「健康态不占位」被收窄为仅折叠已确认健康而非隐藏未知/失败态（补最后检查时间与四态退出码，防静默故障）；「少概念/行为进 Prompt」在生产与插件生态下须下沉为宿主强执行与校验门禁（DS-06/07/09/19）；「禁为避免提问绕过限制」仅作规范不可靠（Auto Mode 17% FNR、Anth-15/OAI-11 侧信道），须由沙盒/微虚拟机/fail-closed 硬阻断；record-only 放权阈值缺量化样本与真人计时实证（DS-02 仅合成 3.84×、MiniMax-01 为参数化模型）。另核查出 03-工程精要 L103 将六载体误改写为「收件箱/待决/变更/阻塞/异常/背景」。",
+    "still_holds_summary": "多任务上限受人类注意力而非模型智商制约；六类载体（消息/通知/提问/配置项/面板元素/文档段落）价值准入公理、异步三态契约（单次 ack → 静默 → 原会话结果/单问决策/失败）、按影响而非工作量停机、以及禁补丁式元通知四条原则已跨厂沉淀为不变量（对应选型矩阵 I5）。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-11",
+      "OAI-06",
+      "Anth-26",
+      "Goog-01",
+      "DS-12"
+    ],
+    "id": "DS-06",
+    "interactive_hook": "DS-06 领域路由与越权沙盘：在包含值班群、PR 线程与 CI 机器人的模拟画布上，为工单 #42 勾选背景订阅与 Correlation 关联，依次注入同线程跟进、PR 合并后 CI 通知、策略收紧热更新、执行器伪造 stop 以及值班群顺便要求改网关超时五类事件，并切换严守 DS-06 不变量与允许混用路由两种模式；混用时一条告警关联即唤醒已结束旧单并沿旧 Mandate 越权改配置，切回后直观看到最小概念集与 12 项否决实为低成本失控防火墙。",
+    "key_revision_or_boundary": "单操作者可信仓库原型的两处极简边界在 2026 年底企业审计语境下收窄：① 拒建跨端 Principal、将身份映射放入 Prompt text，DS-07 已暴露普通账号评审员与名单外 explicit 覆盖摩擦，多租户需在宿主层补回确定性身份绑定；② Policy 变更只发通知不撤销在办 Mandate、缺飞行中硬拦截，需在下层叠加离节点换票、单调守卫或审批 fail-closed。另 DS-02 消融提示双层架构总读缓存约为单 Session 中性提示的 3.84 倍，下代强模型下需重测直通与单主循环扇出拐点。",
+    "still_holds_summary": "Ticket/Assignment/Mandate 三元寿命解耦（对齐不变量 I1）、入域前过滤+订阅直通+Correlation 不路由（DS-02 §7.1 省约 27% 读缓存）、结构化 Attention 与区分 ended/stop 保护人类注意力（I5），以及 Eval 永不等待+Trigger 幂等去重跨代依然成立。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-14",
+      "Anth-15",
+      "Anth-26",
+      "Goog-06",
+      "OAI-11"
+    ],
+    "id": "DS-07",
+    "interactive_hook": "「策略刹车沙盘：取消订阅 ≠ 立刻停权」——用户在模拟控制台依次切换 auto → observe → off、移除 Ticket 订阅、在群聊发 \"stop\" 或点击面板 Stop，再向线程投递名单外 @ 访客评论与普通账号自动评审员消息；界面左右双栏实时对照 DS-07 原型状态机（存活 Mandate 不立即撤销、退订不解除所有权、off 下 explicit 仍放行）与 DS-19/Goog-06 加严生产网关（即时阻断出站）的差异，打破“一个总开关能管住入站、授权与执行”的直觉误区。",
+    "key_revision_or_boundary": "T2 原型契约（无定量压测、DS-11 默认 danger-full-access）被 2026 生产安全水位收窄：DS-07“Policy 收紧不立即撤销在办 Mandate”仅适用于单租户可信原型，高危生产场景须叠加 DS-19 审批后单调守卫 / Goog-06 离节点网关实时截断（03-工程精要 §7.2 #16 已显式标为加严要求）；“普通账号自动化评审员”在 DS-09/10/11/19 中仍无结构化字段，且 observe → auto 切换缺量化阈值，换模型/扩面必重测。",
+    "still_holds_summary": "宿主硬执行名单/Admission 表/Mandate/Policy version（消息与提示词仅作输入不扩权）、订阅关系与消息所有权及执行权限三层分离（Context-only 不扩权、退订不解所有权、多单共享全员交回才重评）、observe 渐进放权与确定性面板 manual stop 配合 Eval never waits / 送达计时 / 1h 与 24h 双窗漏斗，至 2026 年底跨代依然成立。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-11",
+      "OAI-06",
+      "Goog-06",
+      "Anth-26",
+      "DS-12"
+    ],
+    "id": "DS-08",
+    "interactive_hook": "Ticket 故障注入与队头放行沙盘：在 2+1 并发看板中切换注入「Input 投递失败」「飞书撤回」「第 1 条消息连挂 3 次」「GitHub 404 推进/保留游标」「Retry 前切全局模型」，观察 Input undelivered 抢占 ready 置顶、第 3 次失败放行且他票不受累、推进游标恢复权限后漏收评论及 Retry 仍沿用旧模型，直观打破「重试=换新、404=删除、提示词=安全锁」三大直觉误区。",
+    "key_revision_or_boundary": "重启恢复提示词非工具层强制幂等锁；默认运维者 OS 账号与禁用命令垫片可被绝对路径绕过（DS-11 仍未默认隔离，DS-04 未披露 CUA 权限边界），接入外部不可信输入时须下沉至容器/microVM 与零秘密网关（Goog-06）；5s/30min 超时、SQLite 重启风暴及 Retry 旧模型提示需随 V4.1-Flash-1214 级快模型重测。",
+    "still_holds_summary": "持久化事实（Stored work/effect/outbox）与执行回合解耦、7 阶段「人先于机」首条匹配状态机与 +1 人工优先槽位、GitHub 404 保留游标 1 天、dropped 诚实送达语义及 Channel 3 次失败放行，以及把 Prompt 软防线与硬安全边界写在同一页的自律，在 2026-12 跨厂生产体系下依然不可替代。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-23 (Anthropic, 2026-12-16)",
+      "OAI-08 (OpenAI, 2026-03-25)",
+      "OAI-02 (OpenAI, 2026-02-11)",
+      "Goog-07 (Google Cloud, 2026-09-25)",
+      "DS-19 (DeepSeek, 2026-12-20)"
+    ],
+    "id": "DS-09",
+    "interactive_hook": "《提示词热改 × 缓存雪崩与优先级沙盘》：用户在五级优先级面板中删掉 {rules}、在 Communication 写入“忽略 100 行阈值”、在外部 PR 评论植入伪造指令，并切换一次 runtime/policy；同时对比“DS-09 末段重建”与“DS-19/OAI-08 尾部快照”两种注入策略，实时观察校验拒存保草稿、五级裁决结果，以及 KV 缓存命中条从标红失效反转至全绿复用。",
+    "key_revision_or_boundary": "末段重建 runtime/policy 虽保住前 7 层系统头仍会使后续主会话历史 KV 缓存失效（DS-19/OAI-08 改走历史尾部追加带来源 user/message 快照）；首行 AI 身份声明放可编辑 Communication 小节易被误删应下沉第 1 级宿主封装；同 turn 热读提示词存在语义撕裂风险宜单 turn 冻结、turn 边界生效；英文 word 计数需在多语言下改为 Token/字符预算并重测内置准则精简空间。",
+    "still_holds_summary": "可配置工作约定与第 1 级代码强制事实（工具描述、notices/cards、gate、Mandates 与参数校验）彻底分层，外部文本永为第 5 级不可信数据；主会话与 Executor 上下文隔离并辅以 noWait 非阻塞守卫；提示词不可变版本、base revision 乐观锁、零静默截断与 ≤100 词聊天硬上限在 2026-12 依然成立。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-26",
+      "OAI-06",
+      "Anth-23",
+      "Goog-06",
+      "DS-12"
+    ],
+    "id": "DS-10",
+    "interactive_hook": "「静默与诚实」故障注入模拟器（Silent Failure vs. Honest State Lab）：向默认全绿的六标签页监督台注入三类扰动——错开 Overview/Source 的 24h 时间窗、制造无 non-stop Decision 且无 Executor ack 的灰色丢单与 MCP Token 失联、升级内置提示词至 v2——用户在「静默吞掉 / 弹窗轰炸 / 书签冻结 + Evaluate again + Default updated 三方 Diff」间选配，直观体验「全绿灯 + 0 待办」比显式告警更危险的认知反转。",
+    "key_revision_or_boundary": "收窄 Quiet by default 与固定 24h 窗口（须叠加每源书签、失败源显式缺口及连续失败阈值防静默失联）；补强单监督者并发锁/RBAC 与 TextCache 易失链接索引边界；标注四厂均无面板排序策略的真人耗时 A/B 实证，DS-10 七原则仍属待实证设计共识；DS-19 未内置该面板，证实其属上层应用插件而非 DSH 底座硬契约。",
+    "still_holds_summary": "三问排序（谁在等我 → 系统健康 → 单件历史）、Honest state（count == len(linked list) 共用过滤与时间窗）、单处真相（One place per concept）、灰色丢单态显式建模与 Evaluate again/Retry、Panel-only 人机硬切分（由 DS-12 锁死 4 项动作禁模型调用）以及 save history + Default updated 三方 Diff，跨代承接 I5 与 I1 不变量。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-13",
+      "Anth-15",
+      "Anth-23",
+      "Goog-06",
+      "DS-19"
+    ],
+    "id": "DS-11",
+    "interactive_hook": "Wrapper vs Sandbox 越权链路演练台：用户先勾选 gh-agent 包装器、blockedCommands、x-orchestrator-request: 1 与「主会话禁改执行环境」点击「注入攻击」，观察到攻击仍经绝对路径与 curl 127.0.0.1 穿透；再逐项开启专用 OS 账号、OS 双界沙盒、控制面 Token 鉴权与外置代理，直到切换至 OS 边界与离节点网关鉴权才确定性拦阻——直观破除「配了 CLI 包装器=已做好隔离」的幻觉。",
+    "key_revision_or_boundary": "DS-11 默认以操作者 OS 账号 + danger-full-access 运行且本地 Management API 仅凭回环地址与自定义头防浏览器 CSRF、无同机进程鉴权，属研究原型期有意简化；DS-19 主干已落地 ctx.sandbox Seam 与 Typert 网关（ctx.remoteAccess.decide() 前置拦阻），并与 Anth-13/15/23、Goog-06 的 OS/microVM 硬隔离与零秘密外置换票收敛。此外，DS-11 的「5 分钟无强杀停机」与 DS-08 插件内「10s 等待」存在分层语义落差，禁接 GitHub App 则源自轮询 Notifications 的适配器耦合而非 DS-13 领域模型约束。",
+    "still_holds_summary": "坦诚区分「凭据包装（Credential Wrapper）」与「进程隔离（OS Isolation）」、宿主硬拒绝 user identity 的 lark-cli 与空允许名单默认闭锁、Setup 子进程剥离环境变量、以 SQLite 持久化事实库为准并在外部独立 profile 配合四态退出码 0/1/2/3 与 manually_stopped marker 实现零噪音巡检自愈。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-11",
+      "OAI-06",
+      "Anth-21",
+      "Goog-07",
+      "OAI-12"
+    ],
+    "id": "DS-12",
+    "interactive_hook": "「Outbox 断电与回执迷雾实验室」：用户面对 Engine 内存事务 → SQLite outbox/effect → FakeChannel 的 4 断点可视化状态机（提交前锁超时回滚、出队前杀进程、收件成功掐断回执、群解散连续 410），切换「直接调 API / afterCommit + receipts.behind < 3 / 增加远端幂等键或 unknown 冻结态」三档模式重放；在断点③亲眼看到本地回执表干净而外部群收到 2 条消息，击破「本地事务 Outbox = 外部端到端 Exactly-Once」的误区。",
+    "key_revision_or_boundary": "单机单进程 SQLite 9 表 + 事务 Outbox 仅防本地重复入队、无远端幂等/unknown 冻结态；TextCache 重启易失；通用层仍存 8 处 GitHub/Feishu 硬编码耦合（DS-13 实证）；Trust 与 Deployment isolation 两个开放问题在 DS-04/DS-19 中仍未针对原型收口；默认 danger-full-access（DS-11）。",
+    "still_holds_summary": "纯内存零 I/O 单写者 Engine + afterCommit 隔离 + 角色 Pick 最小接口切片；区分 delivered 与 read 的恢复事实边界；noWait 运行时硬拦截与 docs/model-surface/store 机械化守护测试。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-26",
+      "OAI-06",
+      "Anth-11",
+      "DS-12"
+    ],
+    "id": "DS-13",
+    "interactive_hook": "毒丸游标 vs 幂等回执故障台：在模拟 20 条消息流面板上拨动「第 4 条畸形载荷」「下游不支持 --key 幂等」「回执超时但远端已收」三个开关并切换跳过推进/死信告警/卡死整批策略运行轮询，亲眼看到绿色 ready 下静默漏送 1 条、以及无幂等键超时重试导致 calls=2 重复发帖，打破「用了 Outbox 与 try/catch 就不会丢消息或双发」的直觉。",
+    "key_revision_or_boundary": "研究原型规格（hookq 为虚构 CLI、快照不含 src/tests）：unreadable 毒丸静默推进游标并上报 ready 在字段漂移时会隐性丢件，生产须补死信与告警；channel.send 缺 unknown outcome 态（DS-12 Outbox 亦未补齐），仅在远端支持持久幂等键时成立；单页拉取缺 hasMore/429 退避且 receive→describe→state.set 非原子；Cordis ctx.effect 仅保单组件 LIFO 局部回滚。",
+    "still_holds_summary": "先落库整批完结后再推游标+稳定 ID 去重（三元生命周期解耦）、默认零接收与 filtered 原因留痕、健康态分级防告警噪声、meta/text 不可信与 environment 禁凭据/跨源隔离、以及 store/docs 仓库守卫，在 2026 年底依然跨厂成立。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "DS-15",
+      "OAI-01",
+      "Anth-06",
+      "Anth-07",
+      "MiniMax-01"
+    ],
+    "id": "DS-14",
+    "interactive_hook": "「role 契约与上下文溢出沙盘」：用户切换编排协议（原生 role: \"tool\" vs 模拟 role: \"user\"）与模型代际（DS-14 V3.2 vs DS-15 V4），将 128K 窗口拖过 80% 红线对比裸跑、Summary、Discard-all 与 Discard-all+误删业务回执四种策略；直观观察两重认知反转——把工具结果标签从 tool 改为 user 立即让多步 <think> 清空、Token 反升；纯搜索中 Discard-all 胜 Summary（67.6 vs 60.2），但注入不可逆业务回执或撤回指令后触发清盘即弹出违约红警。",
+    "key_revision_or_boundary": "DS-14 的遇新 user 一律清 <think> 契约已被 DS-15（1M 窗口）升级为原生工具模式跨用户轮永久留推理（但模拟 user 传工具仍退回 Non-think）；DSA 与 JSON 工具协议已被 CSA+HCA/CED（890 B/tok）及 <|DSML|> XML 协议取代；Discard-all 仅限可重查搜索任务且须以真实总账替代单一 Real Steps；合成环境 pass@100>0 必须叠加 DS-18 DSec 级别沙盒硬隔离防奖励黑客；Speciale 1.7×–3.5× 输出 Token 不可作为生产默认档位，已被 DS-17 标量力度 b∈{1..100} 替代。",
+    "still_holds_summary": "role: tool 协议契约是 Agent 推理链路的生死线（误标 role: user 仍会触发退化）；通用工具泛化不会从代码/搜索 RL 自动外溢，必须靠可执行环境+自动验证器闭环；MoE RL 的 Keep Routing/Keep Sampling Mask/Off-Policy Sequence Masking 与分层上下文治理稳固；思考模式须按任务收益分层开启而非全域强开。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "OAI-01",
+      "OAI-08",
+      "Anth-06",
+      "Anth-11",
+      "Goog-06"
+    ],
+    "id": "DS-15",
+    "interactive_hook": "1M 上下文与 SWA 缓存账本模拟器（Role & Cache Replayer）：用户切换三组开关（原生 tool vs 模拟 user、全塞 512K vs 128K 后 discard-all/摘要、DS-15 三档 SSD SWA vs DS-17 10% DRAM + n_win=128 Bounded Replay）并拖动推理力度滑块 b=50/75/100 模拟 12 轮代码诊断会话，直观观察切模拟 user 导致前轮 <think> 清零重算飙升、满窗 512K 时 MRCR 从 0.92 跌向 0.66、b 从 75 拉到 100 费用跳涨但编码通过率微回落、以及 Bounded Replay 将 SSD 压至约 1/8 却触发命中位置依赖的 KV 非等价警示。",
+    "key_revision_or_boundary": "DS-15 的三档 SSD SWA 落盘策略（Full/Periodic/Zero）、GPU Pod 内共居 Loop 搭配 command-log replay 恢复机制及离散档位直觉，均被下半年 DS-17（10% Host DRAM + n_win=128 Bounded Replay 与 890 B/tok CED/CSA2）、DS-18（Worker+Sandbox 移出 GPU 池并废除 command-log replay）与 DS-04（标量 b∈[1,100] 编码 Pass@1 非单调、并行工具压帕累托）显式替代或修正；严格比特级确定性在开启近似重放后边界收窄；另并标档案日期 2026-04-27 与 PDF 首页印记 arXiv:2606.19348v1 [cs.CL] 26 Apr 2026 的编号错位。",
+    "still_holds_summary": "1M 窗口不等于全量无损（MRCR 128K 后掉点与 BrowseComp discard-all）、原生 tool 角色决定跨用户轮思考保留（模拟 user 静默摧毁推理链）、按寿命拆分长尾 Global KV 与短命 SWA 的分层思路、以及 <｜DSML｜> XML 防转义协议与环境/口径透明评测原则均在 2026 年底依然成立。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-23",
+      "Goog-06",
+      "OAI-11",
+      "DS-19",
+      "OAI-14"
+    ],
+    "id": "DS-16",
+    "interactive_hook": "插件时空回滚沙盘（Reversible Effect Lab）：在双泳道画布中依次挂载 rate-limiter（提供数组 push/pop 错误清理 vs UUID Map 正确清理开关）与 audit-logger（提供加载期直发 webhook vs 事务 Outbox 延迟提交开关），随后触发“乱序卸载 rate-limiter”或“注入第二步加载异常”。右侧状态检查器实时对照形式承诺与真实副作用——揭示即使包裹了 ctx.effect，不满足可交换性的 pop() 仍会误删邻居注册，L-Divert 虽把内存状态精准归零却抹不掉已发出的外部通知；唯有切到 UUID Map + Outbox + 卸载前先摘除 provider，系统才能实现等价回滚。",
+    "key_revision_or_boundary": "形式定理仅覆盖演算层且运行时不校验左逆与可交换性见证：DS-19 的 postmortem/0001（export default 丢 inject 与 shadow 祖先遍历）与 0002（未插值 !!js 为 truthy 禁用全模式 FS）证明 100% 单测全绿仍会穿透，须叠加真实入口 e2e、配置校验与 49 条防御规则（范式反转 R36）；微虚拟机快照（DS-18、Goog-06）已接管执行面故障恢复，Cordis 收窄为可信控制面微内核，且论文缺自演化实跑数据与 v4 性能基准（DS-01 默认停用 hmr，DS-19 未见 isolate/intercept 成为主契约）；另需注意 DS-16 §6.1 边界外 emission 须由 DS-12 事务 Outbox 承接，DS-03 生态规模（3.49 万插件）仍欠版本契约、沙盒与签名审核。",
+    "still_holds_summary": "四条跨代不变量在 2026-12 依然成立：（1）控制面组件生命周期与副作用收口于统一上下文（ctx.effect + 静态 inject），遵循“先摘除提供 → 等下游排空 → 逆序清理”硬顺序；（2）获取可逆 ≠ 越界发射可逆（acquisition vs emission）；（3）语言级代理（inject + Proxy）不是安全边界，不可信代码必须经沙盒与受限桥接隔离；（4）运行时未校验的作者契约（左逆/可交换性）不可视作已证明。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-22",
+      "Anth-21",
+      "OAI-08",
+      "MiniMax-01",
+      "DS-19"
+    ],
+    "id": "DS-17",
+    "interactive_hook": "「Effort × 脚手架 × 成本」双轴反转模拟器：用户拖动 b ∈ {25,50,75,100} 滑块，切换单题推理（Fig 12）vs 编码脚手架（Fig 11）与单 Agent vs Agent Team（1h/8h/12h），并勾选「计入未披露 Token/复核税」开关；滑至 100 时观察推理曲线平滑上升而编码曲线停滞回落且成本飙涨 1.6–1.8×，勾选等成本与复核税后原本 8h 领先的 Agent Team 柱条收缩甚至反转。",
+    "key_revision_or_boundary": "纠偏出版日为 2026-09-17（较估日早 62 天）；实验版持久邮箱（durable peer mailbox）在 12 月 DS-19 收敛为普通 subagent 消息且改板不唤醒队友（但未披露是否源于死锁）；同名 Minimal 模式与 DS-01 存在工具表漂移且表 4 混杂变量；Agent Team 仍缺等成本（iso-cost）与去协作 RL 消融、ProgramBench 12h 双回落原因未披露；SWA Bounded Replay 带来命中位置微漂移风险；标准榜单趋饱和（TB 4.0 31.2 vs Opus-5 51.8）。",
+    "still_holds_summary": "按状态复用尺度物理分层存储 KV（Global KV 留 SSD ≥72h，SWA 迁 10% Host DRAM 池 + n_win=128 有界重放压至 890 B/tok）；后训练收益主干在 (problem, environment, verification) 三元组自动化产线与异步长尾调度；评测与防作弊必须下沉到锁版本/工具 Schema 快照、OS 级噪声隔离（sub-NUMA/SCHED_IDLE/core scheduling）与带外验证；effort 收益前载，默认档应锚定 high (75) 而非 max (100)。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "Goog-06 (Google Cloud, 2026-10-23)",
+      "Anth-11 (Anthropic, 2026-04-08)",
+      "OAI-11 (OpenAI, 2026-09-25)",
+      "Anth-13 (Anthropic, 2025-10-20)",
+      "DS-17 (DeepSeek, 2026-09-17)"
+    ],
+    "id": "DS-18",
+    "interactive_hook": "沙箱防逃逸与密度权衡实验室：用户设定负载画像（镜像扇出 1 vs 50、CPU 利用率 5% vs 40%、是否开放沙箱内 root），手动开关 EROFS 按需层 / virtio-pmem DAX / AppArmor+动态 eBPF / Core Scheduling+stdout 配额，运行「8,192 并发突发 + 红队脚本注入」。直观呈现低扇出下 EROFS 比预热快近一倍却推高并发峰值 CPU、DAX 降内存 40% 却抬升冷读 CPU，同时红队依次发起 XFS_IOC_SWAPEXT、yes 灌盘与 DNS 外连，当场击破“仅锁文件权限即可防作弊”的直觉。",
+    "key_revision_or_boundary": "T3 前沿底座推翻三项 2024–2025 教条（Serverless 预热通吃 Agent 沙箱、可抢占 Pod 日志重放续接 RL、留 root 仅锁答案路径防作弊）；自身边界为依赖 3FS+2×400Gbps RDMA 专用存储、container-in-QEMU+AppArmor+eBPF 难防未知内核 Bug、§6 机制（解耦重连/pause-resume/pack_diff/安全）未入 §8 定量评估，以及 DAX 冷读 CPU 飙升（26.5%→41.4%）与 EPYC/Linux 7.0 单一国际象棋 LS 基准。已核准真实邮戳 2026-09-19（arXiv:2609.22978v1，比旧归档日早 26 天）。",
+    "still_holds_summary": "四条跨代不变量依然成立：（1）计算抢占与有状态执行面物理分离（90% 沙箱 CPU ≤5%、p99 >3h，Worker+Sandbox 移出 GPU 池并主动 pause/resume）；（2）先测扇出与访问比（中位 1–3、只读 4.2%–13.3%）再选按需分层加载（EROFS）而非无差别预热；（3）默认沙箱内 root 不可信，需 AppArmor、动态 eBPF 网络白名单与 stdout 硬配额兜底；（4）诚实暴露四类异构后端权衡，并以“子不超父”多级 IAM 单调收窄委托配额。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-11",
+      "Anth-23",
+      "Anth-25",
+      "Goog-07",
+      "OAI-03"
+    ],
+    "id": "DS-19",
+    "interactive_hook": "「100% 绿灯排雷台：Loader 与沙箱归因模拟器」——用户先跑通全绿 Mock 单测，再依次拨动三个开关（① 启用 `export default apply` 切换真实 Loader；② 模拟旧 Landlock ABI 打印 `partial enforcement` 后 `grep` 无匹配退出码 `1`；③ 注入子进程伪造退出码 `125` + 致命行），实时对比“前缀匹配”与“`RunnerFailureRule` 证据合取”的输出差异，体验 100% 覆盖率仍放走零能力插件、以及带内 stderr 天花板的认知反转。",
+    "key_revision_or_boundary": "v0.3.0-rc.3 移除内置 JS workflow/ralph，agent-team 退回普通 subagent 消息（旧邮箱仅兼容解码、任务板更新不唤醒）；RC/Beta 单机可信宿主前提下百包微内核存在高维护税（139 ctx.*/204 包/49 规则），带内 stderr 仍可伪造致命行制造 DoS，claude-code-mods 无沙箱且仓内示例 0/4 可运行，computer-use 不锁桌面且取消不撤回已发输入。",
+    "still_holds_summary": "三元解耦与仅追加 SessionEvent 单一真相源、机械化护栏（never 前置硬截断 + 审批后 Monotonic Guards + RunnerFailureRule 证据合取 + 无密钥真实入口 E2E）优于文字祈祷与单测覆盖率、以及参数/交付证据不可漂移（callId 直连与 $DSH_WEB_URL 显式注入防替代实例 HTTP 200 误验）。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  }
+]

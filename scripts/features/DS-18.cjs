@@ -1,0 +1,333 @@
+'use strict'
+const {assert,document,one,all,click,change,inspect,close}=require('./harness.cjs')('DS-18')
+const kit=g=>'[data-dg-kit="'+g+'"]'
+const ctl=(g,k)=>one(kit(g)+' [data-dg="'+k+'"]')
+const read=(g,q='.dg18-verdict')=>one(kit(g)+' '+q).textContent.trim().replace(/\s+/g,' ')
+const doSteps=(g,...steps)=>{
+ for(const x of steps){
+  const [k,v]=x.split('=')
+  const n=ctl(g,k)
+  assert(n&&!n.disabled,[g,k])
+  n.focus()
+  if(v){
+   change(n,v)
+   assert.equal(ctl(g,k),n,'lost picker '+x)
+   assert.equal(n.value,v)
+  }else click(n)
+  assert(one(kit(g)).contains(document.activeElement),'lost focus '+x)
+ }
+}
+const press=g=>(...q)=>doSteps(g,...q)
+const graph=press('batch'),doc=press('stop'),files=press('files'),pack=press('packs'),mem=press('mem'),arm=press('study'),night=press('sky')
+assert.deepEqual(all('[data-exhibit]').map(n=>+n.dataset.exhibit),[9,7,5,10,11,1])
+for(const n of all('svg image')){
+ assert.match(n.getAttribute('href'),/^local-media\/DS-18\/p(?:05|22|23|24)\.png$/)
+}
+assert.equal(new Set(all('a').map(n=>n.hash)).size,10)
+assert(!one('.dg18-check').open)
+assert.doesNotMatch(one('svg.dg18-crop').getAttribute('aria-label'),/先结束|更迟|冷拉超过/)
+assert.match(one('.dg18-check').textContent,/35 分钟.*60 分钟/)
+assert(!one('.dg18-check-11').open)
+assert.match(one('.dg18-check-11').textContent,/§8\.3[\s\S]*独立解读卡.*直接挂载省去逐沙箱解包复制.*CPU 峰值/)
+assert.doesNotMatch(one('#experiment').textContent,/45 分钟|79 分|1\.76|5\.5 倍|3\.4 倍/)
+assert(!one(kit('batch')+' [data-dg-fig11-note]'))
+graph('gauge-layers')
+assert(!one(kit('batch')+' .dg18-verdict'))
+assert.equal(one(kit('batch')+' [data-dg-time]').nextElementSibling,one(kit('batch')+' [data-dg-fig11-note]'))
+assert.match(read('batch','[data-dg-fig11-note]'),/图 11 独立解读.*§8\.3.*45 分钟.*79 分钟.*1\.76 倍.*5\.5 倍.*3\.4 倍.*未点下方图 10 投票/)
+for(const token of ['45 分钟','1.76','5.5 倍','3.4 倍']){
+ assert.equal(one('#experiment').textContent.split(token).length-1,1,'fig11 duplicate '+token)
+}
+assert.match(read('batch','[data-dg-fig10-vote]'),/图 10 先猜投票.*解耦/)
+graph('reset')
+assert(!one(kit('batch')+' [data-dg-fig11-note]'))
+graph('vote-red')
+assert.match(read('batch'),/还支撑不了/)
+graph('gauge-layers','minute-50','pin','vote-red')
+assert.match(read('batch'),/换了实验/)
+graph('gauge-alive','minute-35','pin','vote-red')
+assert.match(read('batch'),/1.71 倍/)
+graph('pin','vote-red')
+assert.doesNotMatch(read('batch'),/约 35 分钟/)
+graph('undo','undo')
+assert.match(read('batch'),/1.71 倍/)
+for(const time of [35,50]){
+ graph('reset','minute-'+time,'pin','minute-5','vote-blue')
+ assert.match(read('batch'),new RegExp('图 10 第 '+time+' 分钟，冷拉还有容器在跑'))
+ assert.doesNotMatch(read('batch'),/蓝线此刻/)
+ graph('gauge-layers','minute-50','vote-unknown')
+ assert.match(read('batch'),new RegExp('图 10 第 '+time+' 分钟'))
+ graph('vote-red');assert.match(read('batch'),/图 10 第 .*1.71/)
+ graph('gauge-alive','minute-'+time,'pin','gauge-layers','pin','vote-red')
+ assert.match(read('batch'),/图 11 换了实验/)
+ assert.doesNotMatch(read('batch'),/按下|蓝线此刻/)
+}
+for(const n of [5,20,35,50])for(const g of ['alive','rate','volume','layers']){
+ graph('minute-'+n,'gauge-'+g)
+ assert(read('batch','[data-dg-time]').startsWith('第 '+n+' 分钟'))
+ const guides=all(kit('batch')+' svg line[stroke-dasharray]')
+ assert.equal(guides.length,g==='layers'?2:1)
+ const x=g==='alive'?260+n*(334/60):g==='layers'?409+6.69*n:752+n*(333/60)
+ guides.forEach(el=>assert(Math.abs(+el.getAttribute('x1')-x)<1))
+}
+assert(!ctl('batch','minute-80')||one(kit('batch')+' [data-dg="gauge-layers"]').getAttribute('aria-pressed')==='true')
+graph('gauge-layers','minute-80')
+assert.match(read('batch','[data-dg-time]'),/第 80 分钟.*79 分钟/)
+assert.doesNotMatch(read('batch','[data-dg-time]'),/45 分钟|1\.76|5\.5 倍|3\.4 倍/)
+for(const token of ['45 分钟','1.76','5.5 倍','3.4 倍']){
+ assert.equal(one('#experiment').textContent.split(token).length-1,1,'fig11 80m duplicate '+token)
+}
+all(kit('batch')+' svg line[stroke-dasharray]').forEach(el=>assert(Math.abs(+el.getAttribute('x1')-(409+6.69*80))<1))
+graph('gauge-alive')
+assert(!ctl('batch','minute-80'))
+assert(read('batch','[data-dg-time]').startsWith('第 50 分钟'))
+graph('reset')
+assert(!one(kit('batch')+' details'))
+assert(!one(kit('files')+' [data-dg-sum]'))
+assert.doesNotMatch(one(kit('files')).textContent,/0\.403|0\.360/)
+files('guess-py')
+assert.match(read('files'),/比例低不等于读得少.*0\.403 GB.*0\.360 GB/)
+files('guess-js')
+assert.match(read('files'),/这次你判断对了/)
+assert.match(read('files','[data-dg-sum]'),/15.6 GB.*0.763 GB.*4.9%.*JavaScript.*Python/)
+const lang=['cpp','go','java','js','py'],size=[4.9,4.1,12.1,9.6,6],share=[.087,.133,.092,.042,.060]
+for(let k=0;k<32;k++){
+ let total=0,used=0
+ for(const [i,key] of lang.entries()){
+  const included=!!(k&(1<<i))
+  if(included){total+=size[i];used+=size[i]*share[i]}
+  if(ctl('files','sample-'+key).getAttribute('aria-pressed')!==String(included))files('sample-'+key)
+ }
+ const output=read('files','[data-dg-sum]')
+ if(total){
+  assert(output.includes(total.toFixed(1)+' GB'),output)
+  const nearest=Number((used*1000).toFixed(6))
+  assert(output.includes((Math.floor(nearest+0.5)/1000).toFixed(3)+' GB'),output)
+  assert(output.includes((Math.floor(Number((nearest/total).toFixed(8))+0.5)/10).toFixed(1)+'%'),output)
+ }else assert.match(output,/暂不计算/)
+}
+const layers=['A','B','T1','T2']
+assert(!one('.dg18-check-pack').open)
+assert.doesNotMatch(one('#dg-package').textContent,/只发 T1/)
+assert(ctl('packs','check').disabled)
+assert.match(one(kit('packs')+' .dg18-build').textContent,/待核对/)
+assert.doesNotMatch(one(kit('packs')+' .dg18-build').textContent,/换 [ABT]|两处都换|沿用/)
+assert.equal(all(kit('packs')+' .dg18-version i[data-changed="true"]').length,0)
+pack('full-3')
+assert(ctl('packs','check').disabled)
+assert.doesNotMatch(one(kit('packs')+' .dg18-build').textContent,/换 [ABT]|两处都换|沿用/)
+pack('pred-3','check')
+assert.match(read('packs'),/整包份数对上了（3 份），分层层数再核.*重建 1 层，仍要复核 3 份/)
+assert.doesNotMatch(read('packs','.dg18-build'),/待核对/)
+assert.match(read('packs','.dg18-build'),/换 T1.*沿用/)
+assert.equal(all(kit('packs')+' .dg18-version i[data-changed="true"]').length,3)
+pack('full-2','pred-1','check')
+assert.match(read('packs'),/分层层数对上了（1 层），整包份数再核.*3 份/)
+for(let mask=0;mask<=15;mask++){
+ const picked=layers.filter((k,j)=>mask&(1<<j))
+ for(const k of layers)if(ctl('packs','patch-'+k).getAttribute('aria-pressed')!==String(picked.includes(k)))pack('patch-'+k)
+ assert.match(one(kit('packs')+' .dg18-build').textContent,/待核对/)
+ assert.doesNotMatch(one(kit('packs')+' .dg18-build').textContent,/换 [ABT]|两处都换|沿用/)
+ assert.equal(all(kit('packs')+' .dg18-version i[data-changed="true"]').length,0)
+ if(!picked.length){assert(ctl('packs','check').disabled);continue}
+ assert(ctl('packs','check').disabled)
+ const count=['AT1','AT1','BT2','BT1','AT2'].filter(v=>picked.some(k=>v.includes(k))).length
+ pack('full-'+count)
+ assert(ctl('packs','check').disabled)
+ pack('pred-'+picked.length,'check')
+ assert(read('packs').includes('两项预判都对上了：整包需重建 '+count+' 份，分层需重建 '+picked.length+' 层（仍要复核 '+count+' 份工作区）。'))
+ assert.doesNotMatch(read('packs','.dg18-build'),/待核对/)
+ if(picked.includes('A')&&picked.includes('T1'))assert.match(read('packs','.dg18-build'),/两处都换/)
+ assert(all(kit('packs')+' .dg18-version i[data-changed="true"]').length>0)
+}
+inspect()
+const cssText=require('node:fs').readFileSync(require('node:path').resolve(__dirname,'../../site/features/DS-18.css'),'utf8')
+assert.match(cssText,/\.dg18-stem i\{[^}]*font-size:1em/)
+assert.doesNotMatch(cssText,/\.dg18-stem i\{[^}]*14px/)
+assert.match(cssText,/\.dg18-capline\{[^}]*dashed/)
+for(const [share,give,peak,area,series] of [[0,0,7,40,[5,7,7,7,7,7]],[1,0,5,28,[3,5,5,5,5,5]],[0,1,7,31,[5,7,6,4,5,4]],[1,1,5,19,[3,5,4,2,3,2]]]){
+ mem('reset','store')
+ if(share)mem('share')
+ if(give)mem('give')
+ for(const capacity of [4,5,6,7]){
+  mem('reserve='+capacity)
+  const summary=read('mem','[data-dg-numbers]')
+  const count=series.filter(x=>x>capacity).length
+  const capLines=all(kit('mem')+' .dg18-capline')
+  assert.equal(capLines.length,6)
+  assert(capLines.every(el=>el.dataset.dgCap===String(capacity)&&el.getAttribute('style').includes('calc('+capacity+' * 1.56em')))
+  assert(summary.includes('峰值 '+peak+' 格')&&summary.includes('累计 '+area+' 格·分钟'),summary)
+  assert(summary.includes(count?'有 '+count+' 分钟超出':'都能放下'),summary)
+  series.forEach((v,i)=>{
+   mem('tick-'+(i+1))
+   assert(read('mem','[data-dg-cell]').includes('= '+v+' 格'))
+   assert.equal(ctl('mem','tick-'+(i+1)).querySelectorAll('i').length,v)
+  })
+ }
+}
+assert(ctl('study','eval').disabled)
+assert.match(one(kit('study')).textContent,/误差线代表重复试验的区间分布而非单步硬上限/)
+assert.equal(ctl('study','noplan').textContent,'无解，须调整目标或放宽前置约束')
+assert.doesNotMatch(ctl('study','noplan').textContent,/放宽上限或降负载/)
+arm('pane-cpu','pane-mem','arm-fpr','sched-core','eval')
+assert.match(read('study'),/试验区间内同时满足.*21.2%.*17.3%/)
+assert.match(read('study'),/误差线代表试验区间分布而非单步硬上限/)
+arm('noplan','eval')
+assert.match(read('study'),/当前前提存在可行方案，不必直接判无解/)
+arm('goal=peak','headroom=tight','arm-pm','sched-core','eval')
+assert.match(read('study'),/内存或 CPU 余量约束未满足.*40.2%.*26.5%.*41.4%/)
+arm('noplan','eval')
+assert.match(read('study'),/判断准确：当前前提无可行解.*图 12 内存与 CPU 约束冲突/)
+arm('load=10','budget=340','noplan','eval')
+assert.match(read('study'),/判断准确：当前前提无可行解.*图 12 内存与 CPU 约束冲突/)
+assert.doesNotMatch(read('study'),/超过 340 ms 上限/)
+arm('load=50','budget=280')
+arm('headroom=ok','arm-together','sched-core','eval')
+assert.match(read('study'),/同时满足.*不能相加/)
+arm('budget=250','load=50','arm-together','sched-core','eval')
+assert.match(read('study'),/前台延迟超出当前上限.*超过 250 ms 上限.*45.2%/)
+arm('noplan','eval')
+assert.match(read('study'),/判断准确：当前前提无可行解.*超过 250 ms 上限/)
+arm('load=30','arm-together','sched-core','eval')
+assert.match(read('study'),/压线须实测.*249 ms.*254 ms.*估读/)
+arm('noplan','eval')
+assert.match(read('study'),/并非绝对无解.*压线须实测区间/)
+arm('arm-together','sched-core','eval')
+arm('pane-cpu')
+assert.match(read('study'),/压线须实测.*249 ms/)
+assert.equal(document.activeElement,ctl('study','pane-cpu'))
+arm('pane-mem')
+assert.equal(document.activeElement,ctl('study','pane-mem'))
+arm('budget=280','arm-together','sched-core','eval')
+assert.match(read('study'),/同时满足.*249 ms.*254 ms/)
+arm('load=50','budget=340','arm-together','sched-none','eval')
+assert.match(read('study'),/压线须实测.*334 ms.*342 ms/)
+arm('sched-prio','eval')
+assert.match(read('study'),/压线须实测.*323 ms.*345 ms/)
+arm('goal=area','headroom=ok','load=30','budget=280','arm-fpr','sched-none','eval')
+assert.match(read('study'),/前台延迟超出当前上限.*误差线上沿约 286 ms/)
+assert(all('.dg18-latency dd').every(n=>/约 \d+ ms（上沿约 \d+ ms）/.test(n.textContent)))
+const stopCaseLabels=[...ctl('stop','case').options].map(o=>o.textContent).join(' ')
+assert.doesNotMatch(stopCaseLabels,/虚拟机|函数|容器|VM|FnCall/i)
+const stopWaitOpts=[...ctl('stop','wait').options].map(o=>[o.value,o.textContent])
+assert.deepEqual(stopWaitOpts.map(([v])=>v),['short','over'])
+assert.match(stopWaitOpts[0][1],/短时等待/)
+assert.equal(stopWaitOpts[1][1],'超抢占等待窗（节点资源压力强收）')
+assert.doesNotMatch(stopWaitOpts[1][1],/触发 TTL 回收|超时等待/)
+for(const c of ['fn','co','vm','full']){
+ doc('case='+c)
+ assert.doesNotMatch(one(kit('stop')+' .dg18-slip b').textContent,/虚拟机|函数|容器|VM|FnCall/i)
+ for(const engine of ['fn','co','vm','full']){
+  if(c===engine)continue
+  doc('engine-'+engine)
+  assert(!ctl('stop','preempt'))
+  assert.match(read('stop'),/典型搭配/)
+ }
+ doc('engine-'+c)
+ if(!['co','vm'].includes(c)){
+  assert(!ctl('stop','preempt'));continue
+ }
+ for(const [waitMode,action] of [['short','expire'],['short','pause'],['over','pause'],['short','hold'],['over','hold']]){
+  doc('another','wait='+waitMode,'engine-'+c,'preempt')
+  assert.equal(ctl('stop','expire').textContent,'超过时间上限清理')
+  doc(action,'new')
+  assert.match(read('stop'),/没有第 8 步/)
+  assert.equal(Boolean(ctl('stop','reopen')),action!=='expire')
+  doc('undo','reopen')
+  const canResume=action==='pause'||(action==='hold'&&waitMode==='short')
+  assert.equal(read('stop').includes('可以接着第 8 步'),canResume,[c,waitMode,action])
+  if(action==='pause'){
+   assert.match(read('stop'),c==='co'?/容器直接解冻原进程.*共享内核/:/MicroVM 读快照重拉.*独立内核/)
+   assert.match(read('stop'),/不免疫系统 TTL 到期清理.*外部检查点.*超过时间上限清理/)
+   assert.match(read('stop','[data-dg-cost]'),c==='co'?/空闲内存已回收/:/内存与 vCPU 算力已释放/)
+   assert.match(read('stop','[data-dg-cost]'),c==='co'?/直接解冻原容器进程/:/快照读写与恢复代价高于容器/)
+   assert.match(read('stop','[data-dg-cost]'),/不免疫系统 TTL 到期清理.*外部检查点.*超过时间上限清理/)
+   assert.match(read('stop','[data-dg-metrics]'),c==='co'?/memory\.reclaim.*docker pause.*直接解冻原进程/:/宿主机内存全数释放.*Firecracker.*读回快照/)
+   assert.match(read('stop','[data-dg-metrics]'),/TTL 到期边界.*不免疫系统 TTL 到期清理.*外部检查点.*超过时间上限清理/)
+  }
+  if(action==='hold'&&waitMode==='short'){
+   assert.equal(one(kit('stop')+' .dg18-slip').dataset.dgState,'locked')
+   assert.match(read('stop','[data-dg-cost]'),/等待期与锁占代价.*短时等待.*全程被锁住.*未能释放/)
+   assert.match(read('stop','[data-dg-metrics]'),/全程锁占.*全程锁住.*可续跑/)
+   assert.match(read('stop'),c==='co'?/容器短等原地续跑.*对比“暂停保留现场”.*冻结进程树.*直接解冻原进程/:/MicroVM 短等原地续跑.*对比“暂停保留现场”.*落盘快照.*独立内核/)
+   doc('wait=over')
+   assert.match(read('stop'),/已切换抢占等待条件/)
+   assert(ctl('stop','hold')&&!ctl('stop','hold').disabled)
+  }
+  if(action==='hold'&&waitMode==='over'){
+   assert.equal(one(kit('stop')+' .dg18-slip').dataset.dgState,'conflict')
+   assert.match(read('stop','[data-dg-cost]'),/等待期与冲突后果.*超抢占等待窗（节点资源压力强收）.*原地不暂停.*节点资源压力强制回收.*并非系统 TTL 到期清理/)
+   assert.doesNotMatch(read('stop','[data-dg-cost]'),/触发 TTL 回收|超时等待/)
+   assert.match(read('stop','[data-dg-metrics]'),/原地不暂停.*资源压力强收.*非 TTL 回收.*强收阻断.*无法直接续跑/)
+   assert.doesNotMatch(read('stop','[data-dg-metrics]'),/超窗\/TTL|触发 TTL 回收/)
+   assert.match(read('stop'),/等待期资源冲突，原现场已被强制回收而无法直接续跑.*原地不暂停.*节点资源压力强制回收.*并非系统 TTL 到期清理.*对比“暂停保留现场”/)
+   assert.doesNotMatch(read('stop'),/触发 TTL 回收|超出窗口\/TTL/)
+   doc('another','wait=over','engine-'+c,'preempt','hold','new','reopen')
+   assert.match(read('stop'),/等待期资源冲突，原现场已被强制回收而无法直接续跑/)
+  }
+ }
+}
+doc('reset')
+assert.equal(ctl('stop','wait').value,'short')
+assert.match(one('[data-dg-suspend-compare]').textContent,/容器（Container）.*轻量虚拟机（MicroVM）.*恢复启动代价高于容器/s)
+assert.match(one('[data-dg-boundary]').textContent,/相反来源对照.*Agent Compute Engine.*DAX 与 CoW.*virtio-vsock.*Anth-11.*可推翻条件.*EROFS.*virtio-pmem/s)
+assert.doesNotMatch(one('[data-dg-boundary]').textContent,/Agent Sandbox|gVisor|Kata/)
+const flipOptions=[...ctl('sky','flip').options].map(o=>o.textContent).join(' ')
+assert.doesNotMatch(flipOptions,/交给甲|交给乙|脱离全退|两份都退回|单释放|升到 9 GB|降到 6 GB/)
+let count=0
+for(const [duty,n,m,why,flip] of [['clear',6,'b','peak','eitherChange'],['clear',9,'a','cheaper','capOnly'],['keep',6,'none','separate','eitherChange'],['keep',9,'a','total','capOnly']]){
+ night('reset','machine='+n,'hold='+duty)
+ assert(ctl('sky','submit').disabled)
+ night('choice-'+m,'basis='+why)
+ assert(ctl('sky','submit').disabled)
+ night('flip='+flip,'submit')
+ assert.match(read('sky'),/还缺一处/)
+ const wrongBasis=why==='total'?'peak':'total'
+ const wrongChoice=m==='a'?'b':'a'
+ const wrongFlip=flip==='eitherChange'?'capOnly':'eitherChange'
+ night('basis='+wrongBasis,'submit')
+ assert.match(read('sky'),/还有 2 处待改项.*（1）核对行.*（2）判定依据/)
+ night('choice-'+wrongChoice,'flip='+wrongFlip,'submit')
+ assert.match(read('sky'),/还有 4 处待改项.*（1）核对行.*（2）排班选择.*（3）判定依据.*（4）再核改判条件/)
+ night('choice-'+m,'basis='+why,'flip='+flip)
+ night('stamp-2','stamp-sum','submit')
+ assert.match(read('sky'),/还缺一处/)
+ night('stamp-1','submit')
+ assert.match(read('sky'),/峰值并列.*第 1 分钟与整轮合计/)
+ night('stamp-3','stamp-4','submit')
+ assert.match(read('sky'),/不要把无关分钟一并勾上充数/)
+ night('stamp-2','stamp-3','stamp-4')
+ night('choice-'+m,'basis='+why,'flip=neverFlip','submit')
+ assert.match(read('sky'),/排班单还缺一处核对.*严格依赖机器容量与旧校准占用/)
+ night('flip=bothNeeded','submit')
+ assert.match(read('sky'),/排班单还缺一处核对.*不必同时改动两项/)
+ night('flip=holdOnly','submit')
+ assert.match(read('sky'),/排班单还缺一处核对.*单把机器容量调到另一档/)
+ night('flip='+wrongFlip,'submit')
+ assert.match(read('sky'),/排班单还缺一处核对.*再核改判条件/)
+ night('flip='+flip)
+ for(const z of ['peak','total','cheaper','separate'])for(const who of ['a','b','none']){
+  night('choice-'+who,'basis='+z,'submit')
+  const ok=read('sky').includes('可以交给')
+  assert.equal(ok,z===why&&who===m,[n,duty,m,z,who])
+  if(duty==='keep'&&n===9&&who==='a'&&z==='cheaper'){
+   assert.match(read('sky'),/这两份并没有都合格.*18 GB·分配额/)
+   assert.doesNotMatch(read('sky'),/放不下的瞬间和用满/)
+  }
+  count++
+ }
+ night('hold='+(duty==='clear'?'keep':'clear'))
+ assert(!one(kit('sky')+' .dg18-verdict'))
+ assert(ctl('sky','submit').disabled)
+ assert.equal(all(kit('sky')+' [aria-pressed=true]').length,0)
+ night('undo')
+ assert(one(kit('sky')+' .dg18-verdict'))
+}
+for(const k of ['batch','files','packs','mem','study','stop','sky']){
+ assert.doesNotMatch(one(kit(k)).textContent,/。。/)
+ doSteps(k,'reset')
+ assert.equal(ctl(k,'undo').disabled,true)
+ assert(!one(kit(k)+' details'))
+}
+close()
+console.log('DS-18 · 16 chart windows, 32 image selections, 16 update sets, 96 capacity readings, 12 memory comparisons, 5 chess loads, 4 engines, 10 handoffs and',count,'shift decisions')

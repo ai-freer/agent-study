@@ -1,0 +1,361 @@
+[
+  "[data-bm-unit=\"read\"] [data-bm=\"later\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"no\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"repeat\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"repeat\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"both\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"cursor\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"west\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"east\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"cursor\"]",
+  [
+    "[data-bm-unit=\"read\"] [data-bm=\"calendar\"]",
+    "machine"
+  ],
+  "[data-bm-unit=\"read\"] [data-bm=\"east\"]",
+  [
+    "[data-bm-unit=\"read\"] [data-bm=\"calendar\"]",
+    "shop"
+  ],
+  "[data-bm-unit=\"read\"] [data-bm=\"west\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"east\"]",
+  "[data-bm-unit=\"read\"] summary",
+  "[data-bm-unit=\"read\"] summary",
+  "[data-bm-unit=\"post\"] [data-bm=\"take\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"collect\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"submit\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"undo\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"sign\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"pause\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"submit\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"stop\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"retry\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"check\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"next\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"collect\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"submit\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"check\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"item\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"both\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"quiet\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"both\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"item\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"both\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"next\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"take\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"move\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"sign\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"move\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"sign\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"collect\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"submit\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"stop\"]",
+  "[data-bm-unit=\"post\"] summary",
+  "[data-bm-unit=\"post\"] summary",
+  "[data-bm-unit=\"post\"] [data-bm=\"reset\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"collect\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"stop\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"submit\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"undo\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"undo\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"submit\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"check\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"reset\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"quiet\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"both\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"take\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"collect\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"sign\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"item\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"both\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"submit\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"undo\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"take\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"sign\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"submit\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"quiet\"]",
+  "[data-bm-unit=\"read\"] [data-bm=\"both\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"check\"]",
+  "[data-bm-unit=\"post\"] [data-bm=\"reset\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"false\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"stop\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"miss\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"stop\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"undo\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"undo\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"stop\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"undo\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"good\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"stop\"]",
+  "[data-bm-unit=\"count\"] summary",
+  "[data-bm-unit=\"count\"] summary",
+  "[data-bm-unit=\"count\"] [data-bm=\"reset\"]",
+  [
+    "[data-bm-unit=\"count\"] [data-bm=\"person\"]",
+    "here"
+  ],
+  "[data-bm-unit=\"count\"] [data-bm=\"false\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"false\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"false\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"reset\"]",
+  [
+    "[data-bm-unit=\"count\"] [data-bm=\"person\"]",
+    "here"
+  ],
+  "[data-bm-unit=\"count\"] [data-bm=\"stop\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"good\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"false\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"good\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"stop\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"good\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"false\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"reset\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"stop\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"good\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"stop\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"stop\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"stop\"]",
+  "[data-bm-unit=\"count\"] [data-bm=\"reset\"]",
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"decision\"]",
+    "merge"
+  ],
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"why\"]",
+    "done"
+  ],
+  "[data-bm-unit=\"code\"] [data-bm=\"decide\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"test\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"edit\"]",
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"rule\"]",
+    "cursor"
+  ],
+  "[data-bm-unit=\"code\"] [data-bm=\"edit\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"review\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"finish\"]",
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"decision\"]",
+    "merge"
+  ],
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"why\"]",
+    "both"
+  ],
+  "[data-bm-unit=\"code\"] [data-bm=\"decide\"]",
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"decision\"]",
+    "wait"
+  ],
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"why\"]",
+    "version"
+  ],
+  "[data-bm-unit=\"code\"] [data-bm=\"decide\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"test\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"finish\"]",
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"decision\"]",
+    "revise"
+  ],
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"why\"]",
+    "pages"
+  ],
+  "[data-bm-unit=\"code\"] [data-bm=\"decide\"]",
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"why\"]",
+    "repeat"
+  ],
+  "[data-bm-unit=\"code\"] [data-bm=\"decide\"]",
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"rule\"]",
+    "distinct"
+  ],
+  "[data-bm-unit=\"code\"] [data-bm=\"edit\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"test\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"finish\"]",
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"decision\"]",
+    "wait"
+  ],
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"why\"]",
+    "review"
+  ],
+  "[data-bm-unit=\"code\"] [data-bm=\"decide\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"review\"]",
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"decision\"]",
+    "merge"
+  ],
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"why\"]",
+    "both"
+  ],
+  "[data-bm-unit=\"code\"] [data-bm=\"decide\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"undo\"]",
+  "[data-bm-unit=\"code\"] summary",
+  "[data-bm-unit=\"code\"] summary",
+  "[data-bm-unit=\"code\"] [data-bm=\"reset\"]",
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"rule\"]",
+    "distinct"
+  ],
+  "[data-bm-unit=\"code\"] [data-bm=\"edit\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"test\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"review\"]",
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"rule\"]",
+    "polish"
+  ],
+  "[data-bm-unit=\"code\"] [data-bm=\"edit\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"finish\"]",
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"decision\"]",
+    "merge"
+  ],
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"why\"]",
+    "both"
+  ],
+  "[data-bm-unit=\"code\"] [data-bm=\"decide\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"test\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"finish\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"review\"]",
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"decision\"]",
+    "merge"
+  ],
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"why\"]",
+    "both"
+  ],
+  "[data-bm-unit=\"code\"] [data-bm=\"decide\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"reset\"]",
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"rule\"]",
+    "cursor"
+  ],
+  "[data-bm-unit=\"code\"] [data-bm=\"edit\"]",
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"rule\"]",
+    "polish"
+  ],
+  "[data-bm-unit=\"code\"] [data-bm=\"edit\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"test\"]",
+  "[data-bm-unit=\"code\"] [data-bm=\"finish\"]",
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"decision\"]",
+    "human"
+  ],
+  [
+    "[data-bm-unit=\"code\"] [data-bm=\"why\"]",
+    "repeat"
+  ],
+  "[data-bm-unit=\"code\"] [data-bm=\"decide\"]",
+  "[data-bm-unit=\"reuse\"] [data-bm=\"file\"]",
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"plan\"]",
+    "two"
+  ],
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"call\"]",
+    "join"
+  ],
+  "[data-bm-unit=\"reuse\"] [data-bm=\"file\"]",
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"proof\"]",
+    "old"
+  ],
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"plan\"]",
+    "one"
+  ],
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"call\"]",
+    "hold"
+  ],
+  "[data-bm-unit=\"reuse\"] [data-bm=\"file\"]",
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"proof\"]",
+    "some"
+  ],
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"plan\"]",
+    "two"
+  ],
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"call\"]",
+    "hold"
+  ],
+  "[data-bm-unit=\"reuse\"] [data-bm=\"file\"]",
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"plan\"]",
+    "one"
+  ],
+  "[data-bm-unit=\"reuse\"] [data-bm=\"file\"]",
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"proof\"]",
+    "both"
+  ],
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"owner\"]",
+    "7"
+  ],
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"plan\"]",
+    "two"
+  ],
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"call\"]",
+    "join"
+  ],
+  "[data-bm-unit=\"reuse\"] [data-bm=\"file\"]",
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"call\"]",
+    "hold"
+  ],
+  "[data-bm-unit=\"reuse\"] [data-bm=\"file\"]",
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"owner\"]",
+    "8"
+  ],
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"plan\"]",
+    "two"
+  ],
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"call\"]",
+    "join"
+  ],
+  "[data-bm-unit=\"reuse\"] [data-bm=\"file\"]",
+  "[data-bm-unit=\"reuse\"] [data-bm=\"undo\"]",
+  "[data-bm-unit=\"reuse\"] [data-bm=\"file\"]",
+  "[data-bm-unit=\"reuse\"] summary",
+  "[data-bm-unit=\"reuse\"] summary",
+  "[data-bm-unit=\"reuse\"] [data-bm=\"reset\"]",
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"proof\"]",
+    "both"
+  ],
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"plan\"]",
+    "none"
+  ],
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"call\"]",
+    "hold"
+  ],
+  "[data-bm-unit=\"reuse\"] [data-bm=\"file\"]",
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"call\"]",
+    "join"
+  ],
+  [
+    "[data-bm-unit=\"reuse\"] [data-bm=\"plan\"]",
+    "two"
+  ],
+  "[data-bm-unit=\"reuse\"] [data-bm=\"file\"]",
+  "[data-bm-unit=\"reuse\"] [data-bm=\"reset\"]"
+]

@@ -1,0 +1,48 @@
+{
+  "book1": {
+    "book": "01-全景全书",
+    "turn1": {
+      "a_fixed_count": 33,
+      "b_added_count": 27,
+      "book": "01-全景全书 (Turn 1/2: YAML + 导言 + Ch.1–5)",
+      "c_notes": "已原地完成 `agent-design-and-engineering-panoramic-treatise-2026.md` Turn 1（YAML + 导言 + 第 1–5 章）升级，文件从 1,226 行 / 194,120 B 扩展至 1,375 行 / 223,893 B，未改动第六至第十章（Ch.6 现位于 L876）。结构核验全绿：第 0 字节为 `---`，`updated: 2026-12-21`、`authorship: agent-derived`、`voice: assistant-derived` 完整保留；12 个 `## ` 标题与 48 个 `### ` 标题与原稿 100% 逐字一致，未新增任何 `## ` 或 `### ` 标题（新增专题均为 `#### ` 与表格）；`study/...` 相对链接 0 条；`TODO`/`TBD`/`待补全` 0 命中；32 项关键事实与锚点校验全部 `[OK]`。证据密度与成熟度标签已在导言 §0.3、第 2–3 章与第 5 章就位（D3 仅 7 篇跨厂来源、Google Cloud 8 篇无公开可复现定量基准、`Goog-05` Preview、`Goog-08` Managed Agents API A2A/治理 *coming soon*、`DS-05..13` 单仓库研究原型规范非生产 SLA、`DS-17` 真实 arXiv `2026-09-17` / `DS-18` `2026-09-19` / `DS-15` `26 Apr 2026` 与 `2606.19348` 错位待核、`MiniMax-01` 8-Harness 横评属观察性比较）。未执行任何 git 写操作，未修改 `Agent study/docs/`。",
+      "remaining_issues": [
+        "Turn 2 待处理 A 类纠偏（Ch.6–10 及跨章尾项）：A-04（Ch.7.3 部分）、A-06（§8.4）、A-10（§8.1）、A-11（Anth-14/16 §7.4/7.5）、A-12（Anth-12/17/18 Ch.6/8）、A-16（§6.4/6.5）、A-20（§7.3/附录）、A-21（附录 OAI-06）、A-22（§7.1）、A-23（附录 C OAI-11）、A-34（§6.1）、A-35（§7.3）、A-37（附录 D Goog-05）、A-38（附录 E DS-17/18/15 日期）、A-43（Ch.8/附录 E DS-02）、A-44（§7.5/附录 DS-04）、A-46（§6.3 MiniMax-01 230/230 终值与 oh-my-pi）。",
+        "Turn 2 待处理 B 类补全（Ch.6–10）：B-01（§10.1 同步）、B-02（§7.3/§7.4/§8.4 Cloud/AutoMode/Ship）、B-04（Anth-15 §7.1–7.3）、B-07（Anth-13 §7.2/7.3）、B-08（Anth-20 §8.4 Scion/Antique）、B-10（Anth-26 §8.1）、B-11（Anth-12 §6.1–6.5）、B-12（OAI-13 §7.1）、B-13（OAI-01 MCP 沙盒盲区 §7）、B-14（OAI-02 第 8 章）、B-18（OAI-06 §7/§8.3）、B-20（OAI-10 §6.4）、B-21（OAI-12 §10.1 同步）、B-22（OAI-11 §7.2）、B-23/B-24（Goog-06 §7.3/§8/§10.1）、B-31/B-32/B-33/B-34/B-35（DS-14/15/17/18/04 第 6–8 章部分）、B-37（DS-02 第 6–7 章）、B-38（DS-05..13 第 7–8 章展开）。",
+        "待主控在 Turn 2 完成后统一运行 `sync_from_wiki.py` 并核验生成副本。"
+      ]
+    },
+    "turn2": {
+      "a_fixed_count": 18,
+      "b_added_count": 18,
+      "book": "01-全景全书 (Turn 2/2: Ch.6–10 + 末尾索引区)",
+      "c_notes": "已原地完成 `agent-design-and-engineering-panoramic-treatise-2026.md` Turn 2（第 6–10 章及来源总账），全书现为 1,396 行 / 235,397 B。本轮计数仅计 Turn 2 新增：A 类纠偏 18 项（`A-04[Ch.7.3], A-06, A-10, A-11[Anth-14/16], A-12[Anth-12/17/18], A-16, A-20, A-21, A-22, A-23, A-34, A-35, A-36, A-37, A-38, A-43, A-44, A-46`，并同步校准 §10.2 A–E 中 67 行来源总账），B 类重大技术块 18 项（`B-01[§10.1], B-02[§7.3/7.4/8.4], B-04, B-07, B-08, B-10, B-11, B-12, B-13[MCP盲区], B-14[Ch.8], B-18, B-20, B-21[§10.1], B-22, B-23, B-24, B-33[§6.4], B-34`）。全部自动化核验全绿：第 0 字节为 `---`，`updated: 2026-12-21`、`authorship: agent-derived`、`voice: assistant-derived` 完整保留；12 个 `## ` 与 48 个 `### ` 标题 100% 逐字匹配原稿；§10.2 来源表完整保留 67 行；`## 配套精要与库内常青卡片导航` 下方 12 行非空内容全部严格以 `- ` / `  - ` 开头（0 行违规）；`study/...` 相对链接 0 条；`TODO`/`TBD`/`待补全` 0 命中；Turn 2 32/32 项关键事实断言全部通过。证据密度与成熟度标签已在 §10.1 与对应章节完整落位。未执行任何 git 写操作，未修改 `Agent study/docs/`。",
+      "remaining_issues": [
+        "两轮原地升级已全部完成（Turn 1: A=33, B=27；Turn 2: A=18, B=18；覆盖工作单全部 47 项 A 类纠偏与 40 项 B 类补全在全景全书内的落点，其中 `A-04/A-11/A-12` 跨章拆分为两轮各自计入）。待主控统一运行 `sync_from_wiki.py` 生成并校验 `Agent study/docs/` 副本。",
+        "跨书项提示（不属于本书范围）：工作单中标明同步至 `02-产品精要` 或 `03-工程精要` 的子项（如 `A-37` 产品精要 L533、`B-14` 产品精要与工程精要目录清单、`B-20` 02 反馈字段、`B-22` 02 §4.3 等）应由对应子书编辑在各自文件内完成。"
+      ]
+    }
+  },
+  "book2": {
+    "a_fixed_count": 2,
+    "b_added_count": 29,
+    "book": "02-产品精要 (agent-product-and-ux-design-playbook-2026.md)",
+    "c_notes": "已原地完成 02-产品精要（595 行 → 693 行，75,164 B → 95,710 B）的结构无损升级，全部 50 个现有 ## / ### 标题与锚点 100% 保留，新增 13 个 #### 子标题，0 条 study/ 相对链接，0 个 TODO/TBD/待补全占位符，YAML frontmatter 完好（updated: 2026-12-21，authorship: agent-derived，voice: assistant-derived），27/27 核查项通过。已补齐全部 A 类纠偏（A-01 Goog-04/05 拆分、A-02 DS-06 Mandate 不可变与重试/扩权分流）、主要 B 类产品与 UX 模块及四项证据密度/成熟度标注（D3 仅 7 篇跨厂来源；Google Cloud 8 篇无公开可复现定量基准、Goog-05 Preview、Goog-08 A2A/治理 coming soon；DS-05..13 研究原型非生产 SLA、DS-17 arXiv 2026-09-17、DS-18 arXiv 2026-09-19、DS-15 首页 26 Apr 2026 编号 2606.19348 错位待核；MiniMax-01 8-Harness 横评属观察性结果且 45 组范围非 CI）。未执行 git commit/push/reset/checkout，未触碰 Agent study/docs/。",
+    "remaining_issues": [
+      "纯底层架构与工程实现项（B-27 Cordis/DSH 四模式及运营统计口径、B-29 DSH Postmortem 0001/0002/0004 与 RunnerFailureRule、OAI-12 9 家沙箱合作生态与客户自报数字、Anth-11 六组件完整伪代码、Anth-13 本地双 Socat 代理细节、Anth-20 Scion 三级缓存与耗时细项、DS-14 DSA 与合成 RL 消融、DS-18 四级沙盒矩阵）按书目分工不在产品精要展开，交由 01-全景全书与 03-工程精要承载。",
+      "DS-03 原书 §10.4 既存表述「约 60%」仍沿用原文（图 58.94% vs 正文 ~60% 口径差待在 01/03 与主控同步校准）。",
+      "主控可在全部三书完成后统一运行 sync_from_wiki.py 生成副本。"
+    ]
+  },
+  "book3": {
+    "a_fixed_count": 6,
+    "b_added_count": 40,
+    "book": "03-工程精要 (agent-engineering-and-production-playbook-2026.md)",
+    "c_notes": "原地升级权威 Wiki 文件（597→749 行，80,256→117,054 B），YAML frontmatter 保持完整（第 0 字节 `---`、`updated: 2026-12-21`、`authorship: agent-derived`、`voice: assistant-derived`）。38/38 个既有 `##`/`###` 标题原样保留未改动、未新增任何无编号 `##` 标题、零 `study/` 相对链接、零 TODO/TBD/待补全、全部 Markdown 表格列数一致。已显式标注：D3（检索/语义层/长期记忆）仅 7 篇跨厂来源；Google Cloud 8 篇无公开可复现定量基准且 `Goog-05` 为 Preview、`Goog-08` Managed Agents API 的 A2A/治理仍为 coming soon；DeepSeek `DS-05..13` 为单仓库研究原型规范（非生产 SLA）、`DS-17` 真实 arXiv 日期 `2026-09-17`、`DS-18` 为 `2026-09-19`、`DS-15` 首页 `26 Apr 2026` 与编号 `2606.19348` 错位待核；`MiniMax-01` 8-Harness 横评属观察性结果而非预注册非劣效检验。未执行 git commit/push/reset/checkout，也未改动 `Agent study/docs/` 生成副本。A-01（`Anth-23`）中 Bash/Read Deny 4 大绕过面与 `autoMode` 四字段、`on-stop.sh` 退出码契约已对照 `01-raw` 原文核实；A-02/A-04/A-05/A-06/A-07 已全部清零；`DS-04` 零引用缺口已补齐；`DS-19` 补齐 Postmortem 0001/0002/0004、RunnerFailureRule、不可变 JSONL generation 与审批无参数副本。",
+    "remaining_issues": [
+      "A-03（`Anth-14/15/16/19/20` 真实日期与原题元数据）原标目标为 `docs/专题/Anthropic-工程导读.md`，不在 `03-工程精要` 正文范围内（已核实本书正文未印出上述 5 篇的错误日期或英文标题），需在对应专题导读或主控同步环节单独修复。",
+      "待主控在全部三本书升级完成后统一运行 `sync_from_wiki.py` 生成 `Agent study/docs/` 副本。",
+      "`DS-15` 首页日期 `26 Apr 2026` 与 arXiv 编号 `2606.19348` 错位，已在文中标注待核，后续取得上游勘误后可再更新。"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+<style>
+.tile{fill:#2d56b6}
+.fg{stroke:#ffffff}
+.dot{fill:#ffffff}
+@media (prefers-color-scheme:dark){
+ .tile{fill:#789de9}
+ .fg{stroke:#13171d}
+ .dot{fill:#13171d}
+}
+</style>
+<rect class="tile" width="32" height="32" rx="7.5"/>
+<path class="fg" d="M23.8 13.47A8.2 8.2 0 1 1 16.29 7.8" fill="none" stroke-width="2.65" stroke-linecap="round"/>
+<path class="dot fg" d="M20.39 7.94L15.9 10.8L16.1 4.8Z" stroke-width=".9" stroke-linejoin="round"/>
+<circle class="dot" cx="16" cy="16" r="2.7"/>
+</svg>

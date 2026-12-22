@@ -1,0 +1,95 @@
+/* The two paper strips have independent scales. Every cell has an outline. */
+[data-feature="OAI-04"] [hidden]{display:none!important}
+[data-feature="OAI-04"] :is([tabindex="-1"],button,select,input,summary){scroll-margin-block:116px 18px}
+[data-feature="OAI-04"] [tabindex="-1"]:focus-visible{outline:3px solid var(--brand-focus);outline-offset:3px}
+[data-feature="OAI-04"] [data-o4-unit]{font-variant-numeric:tabular-nums}
+[data-feature="OAI-04"] [data-o4-unit] :where(label,select,button){max-inline-size:100%;min-inline-size:0}
+[data-feature="OAI-04"] [data-o4-unit] :where(label){display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:550}
+[data-feature="OAI-04"] [data-o4-unit] select{font-weight:450;background-color:var(--surface)}
+[data-feature="OAI-04"] .o4-trial figure{margin:0 0 18px}
+[data-feature="OAI-04"] .o4-source{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+[data-feature="OAI-04"] .o4-source b{font-size:17px;color:var(--ink)}
+[data-feature="OAI-04"] .o4-source span,
+[data-feature="OAI-04"] .o4-size{font-size:14px;color:var(--muted)}
+[data-feature="OAI-04"] .o4-size{color:var(--sem-context-ink);margin-top:2px}
+[data-feature="OAI-04"] #o4-a-rows{margin-bottom:18px}
+[data-feature="OAI-04"] .o4-strip{display:flex;gap:clamp(2px,.6cqi,5px);height:26px;margin:8px 0;align-items:stretch}
+[data-feature="OAI-04"] .o4-strip i{flex:1 1 0;min-width:0;position:relative;border:1px solid var(--sem-context-line);border-radius:2px}
+[data-feature="OAI-04"] .o4-kept{background:var(--sem-context-fill)}
+[data-feature="OAI-04"] .o4-strip .o4-kept{border-bottom-width:5px}
+[data-feature="OAI-04"] .o4-strip .o4-cut{border-style:dashed;border-color:var(--sem-env-line);overflow:hidden}
+[data-feature="OAI-04"] .o4-cut::after{content:"";position:absolute;left:50%;top:-15%;height:130%;border-left:2px solid var(--sem-env-line);transform:skew(-18deg)}
+[data-feature="OAI-04"] .o4-strip .o4-unused{height:65%;align-self:center;border:1.5px dotted var(--muted)}
+[data-feature="OAI-04"] .o4-output{display:flex;flex-wrap:wrap;gap:6px 15px;align-items:baseline;font-size:15px}
+[data-feature="OAI-04"] .o4-output :is(span,em){border-bottom:1px solid var(--tone-line);font-style:normal}
+[data-feature="OAI-04"] .o4-output em{color:var(--muted);border-bottom-style:dashed}
+[data-feature="OAI-04"] #o4-question{display:block;color:var(--ink)}
+[data-feature="OAI-04"] .o4-ticket{border-top:1px solid var(--rule-strong);padding-top:18px;margin-top:18px}
+[data-feature="OAI-04"] .o4-pick{display:flex;align-items:end;flex-wrap:wrap;gap:12px 14px;margin:12px 0}
+[data-feature="OAI-04"] .o4-pick label{display:grid;align-content:start;gap:5px;flex:1 1 155px}
+[data-feature="OAI-04"] .o4-notice,
+[data-feature="OAI-04"] .o4-restored{color:var(--tone-ink);font-size:14px}
+[data-feature="OAI-04"] :is(.o4-notice,.o4-restored):empty{margin:0}
+[data-feature="OAI-04"] :is(.o4-trial,.o4-desk,.o4-appeal) .ft-actions:last-of-type{margin-bottom:4px}
+[data-feature="OAI-04"] .o4-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:16px 0}
+[data-feature="OAI-04"] .o4-compare>div{padding-top:10px;border-top:2px solid var(--sem-env-line)}
+[data-feature="OAI-04"] .o4-compare>div+div{border-top-color:var(--sem-context-line);border-top-style:dashed}
+[data-feature="OAI-04"] .o4-compare span{display:block;margin-top:6px}
+[data-feature="OAI-04"] .o4-compare p{grid-column:1/-1;margin:0;color:var(--ink);font-weight:550}
+[data-feature="OAI-04"] [data-o4-unit] h3{font-size:20px;margin:28px 0 10px;border-top:1px solid var(--rule-strong);padding-top:24px}
+[data-feature="OAI-04"] .o4-desk h3:first-child{border:0;margin-top:0;padding:0}
+[data-feature="OAI-04"] .o4-lane{display:grid;grid-template-columns:minmax(0,5.6em) 1fr minmax(0,5.8em);align-items:center;gap:10px;margin-top:10px;font-size:15px}
+[data-feature="OAI-04"] .o4-lane span{text-align:end}
+[data-feature="OAI-04"] .o4-path{display:flex;align-items:center;justify-content:space-between;min-width:0;min-height:22px;color:var(--sem-tool-line)}
+[data-feature="OAI-04"] .o4-path i{width:13px;height:13px;border-radius:50%;border:1.5px solid currentColor;flex:0 0 auto}
+[data-feature="OAI-04"] .o4-path::before,
+[data-feature="OAI-04"] .o4-path::after{content:"";display:block;flex:1 1 0;border-top:2px dashed currentColor;order:1}
+[data-feature="OAI-04"] .o4-path i:nth-child(2){order:2}
+[data-feature="OAI-04"] .o4-path::after{order:3}
+[data-feature="OAI-04"] .o4-path i:last-child{order:4}
+[data-feature="OAI-04"] .o4-began::before,
+[data-feature="OAI-04"] .o4-arrived::after{border-top-style:solid}
+[data-feature="OAI-04"] .o4-proposed i:first-child,
+[data-feature="OAI-04"] .o4-began i:nth-child(2),
+[data-feature="OAI-04"] .o4-arrived i:last-child{border-width:4px;background:var(--sem-tool-fill)}
+[data-feature="OAI-04"] .o4-denied i:last-child{width:18px;height:18px;border:0;border-radius:0;position:relative;background:transparent;color:var(--sem-human-line)}
+[data-feature="OAI-04"] .o4-denied i:last-child::before,
+[data-feature="OAI-04"] .o4-denied i:last-child::after{content:"";position:absolute;top:8px;left:0;right:0;border-top:3px solid currentColor;transform:rotate(45deg)}
+[data-feature="OAI-04"] .o4-denied i:last-child::after{transform:rotate(-45deg)}
+[data-feature="OAI-04"] .o4-folder,
+[data-feature="OAI-04"] .o4-files{padding:10px 14px;background:var(--surface);border-left:3px solid var(--sem-env-line);margin:14px 0}
+[data-feature="OAI-04"] .o4-folder :is(code,span),
+[data-feature="OAI-04"] .o4-files span{display:block;margin-top:4px}
+[data-feature="OAI-04"] .o4-folder code{font-size:14px;line-height:1.6;white-space:normal;overflow-wrap:anywhere}
+[data-feature="OAI-04"] #o4-window{color:var(--sem-model-ink);font-weight:550}
+[data-feature="OAI-04"] #o4-send[aria-disabled=true]{background:var(--surface-subtle);color:var(--muted);border-color:var(--rule-strong);cursor:default}
+[data-feature="OAI-04"] .o4-sheet{margin:12px 0;padding-block:10px;border-block:1px solid var(--sem-context-line);font-size:15px}
+[data-feature="OAI-04"] .o4-sheet :is(ul,p){margin:6px 0}
+[data-feature="OAI-04"] #o4-register{margin-top:18px;font-size:15px}
+[data-feature="OAI-04"] #o4-register li{margin-bottom:6px}
+[data-feature="OAI-04"] #o4-register summary{padding-block:10px;color:var(--brand);font-weight:600}
+[data-feature="OAI-04"] .o4-receipts{padding:0;min-width:0;border:0;margin:18px 0}
+[data-feature="OAI-04"] .o4-receipts legend{margin-bottom:8px;font-weight:600}
+[data-feature="OAI-04"] .o4-receipts label{display:grid;align-items:start;grid-template-columns:22px 1.3em minmax(0,1fr);padding:12px 4px;gap:8px;border-top:1px solid var(--rule-strong);cursor:pointer;font-weight:400}
+[data-feature="OAI-04"] .o4-receipts input{width:18px;height:18px;margin:4px 0 0}
+[data-feature="OAI-04"] .o4-receipts b{font-family:var(--font-en);text-align:center;color:var(--tone-ink)}
+[data-feature="OAI-04"] .o4-receipts input:checked~span{font-weight:600;color:var(--brand)}
+[data-feature="OAI-04"] .o4-proof{margin:0}
+[data-feature="OAI-04"] .o4-proof div{margin:10px 0}
+[data-feature="OAI-04"] .o4-proof dt{color:var(--muted);font-size:14px}
+[data-feature="OAI-04"] .o4-proof dd{margin:0}
+@container(max-width:475px){
+  [data-feature="OAI-04"] .o4-lane{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+  [data-feature="OAI-04"] .o4-path{grid-row:2;grid-column:1/-1}
+  [data-feature="OAI-04"] .o4-output{font-size:14px;gap:5px 10px}
+  [data-feature="OAI-04"] .o4-pick label{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-basis:100%}
+  [data-feature="OAI-04"] .o4-source{gap:1px}
+  [data-feature="OAI-04"] .o4-source span{flex-basis:100%}
+  [data-feature="OAI-04"] .o4-compare{gap:10px}
+}
+@media(forced-colors:active){
+  [data-feature="OAI-04"] :is(.o4-strip i,.o4-cut::after,.o4-path,.o4-path i,.o4-path::before,.o4-path::after){color:CanvasText;border-color:CanvasText}
+  [data-feature="OAI-04"] button[aria-pressed=true]{border:3px double Highlight;text-decoration:underline}
+  [data-feature="OAI-04"] button.ft-primary{border:2px solid ButtonText}
+  [data-feature="OAI-04"] :is(button,select,input,summary,[tabindex]):focus-visible{outline-color:Highlight}
+}

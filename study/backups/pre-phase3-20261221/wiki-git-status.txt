@@ -1,0 +1,5 @@
+HEAD: dad3524ce7e80113d8f73e18a2d64a99e44f8cf1
+ M 02-knowledge/syntheses/agent-design-and-engineering-panoramic-treatise-2026.md
+ M 02-knowledge/syntheses/agent-engineering-and-production-playbook-2026.md
+ M 02-knowledge/syntheses/agent-product-and-ux-design-playbook-2026.md
+ M "03-index/Anthropic Agent \345\267\245\347\250\213 26 \347\257\207.md"

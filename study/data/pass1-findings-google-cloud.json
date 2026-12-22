@@ -1,0 +1,416 @@
+[
+  {
+    "bytes_written": 38466,
+    "core_thesis": "Google Cloud 将 Agent 设计模式选型建立在任务特征、延迟/性能、成本与人工介入四维权衡之上：优先评估非 Agentic 与单 Agent 基线，按“是否需要 AI 模型负责编排路由”区分硬编码多 Agent 模式（Sequential / Parallel / Loop 及其子实现 Review & critique、Iterative refinement）与动态/协作模式（Coordinator 及其子实现 Hierarchical task decomposition、无中心协调的 Swarm），辅以 ReAct 与 Human-in-the-loop，并以 ADK 三类工作流原语和 Agent Gateway/Identity/Registry 三件套承接生产落地。",
+    "domains": [
+      "D1-编排与控制流",
+      "D2-循环与上下文工程",
+      "D5-长程框架与运行时",
+      "D7-安全沙盒与授权遏制"
+    ],
+    "external_links_count": 15,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "索引 L1118 将 ReAct 与 Human-in-the-loop 统称为“两种交互模式”不够精确；§1.2 合并了 Loop、Review and critique 与 Iterative refinement，遗漏了父子继承关系与三角色 session state 闭环（Generator → Quality evaluator → Prompt enhancer）；Swarm 行淡化了不负责编排的 dispatcher 定位与不收敛风险（同行内混有“18 并行”与“16 并行”不一致）；§1.2 未纳入多 Agent 治理三件套（尤其 Agent Registry）。",
+        "suggested_section": "§1.2（L99–111）及第 10 章索引（L1118）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "虽在 L562 提及 ADK，但完全遗漏了 Goog-01 对 ADK 三类工作流原语的官方划分：Graph-based workflows、Dynamic workflows（命令式控制流 + typed outputs + 自动子节点 checkpointing）与 Collaborative coordination workflows（自动为声明的子代理生成 delegation tools）。",
+        "suggested_section": "§1.2 或 §5.3（L562 Google 四阶梯 ADK 段落）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "遗漏了 Human-in-the-loop 检查点暂停后需接入外部消息系统完成审批与修订回流的架构/UX 成本；未完整引入四维需求过滤清单（含摘要、翻译、反馈分类等非 Agentic 早退例）及 Review & critique 与 Iterative refinement 在单次校验 vs 多轮返修等待时间上的差异。",
+        "suggested_section": "§1.1（L40）及 §4.1 / 人工审批相关小节"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "仅引用并行只读查询与汇合条件，遗漏了 Loop/Iterative refinement/Swarm 退出条件缺陷导致的死循环与不收敛风险、Sequential 无法跳过慢步骤的累积延迟、Parallel gather 冲突解决复杂度、ReAct 工具观察错误传播与 Model thinking 调试轨迹、ADK 三类工作流原语及 Agent Gateway/Identity/Registry 治理组合。",
+        "suggested_section": "§4.1（L271–272）或新增编排与治理落地小节"
+      }
+    ],
+    "id": "Goog-01",
+    "key_metrics": [
+      "原文为定性架构选型指南（guide），无定量基准、Token 倍率、延迟毫秒数或准确率实测数据",
+      "包含 1 个单 Agent 模式、8 个多 Agent 模式（含 Loop→Review & critique / Iterative refinement、Coordinator→Hierarchical 两对继承关系）、ReAct 与 Human-in-the-loop 共 11 种模式",
+      "本地 Markdown 快照 assets_count=0，原文正文中引用了 11 张高层架构图（L55–L189）但未随快照捕获",
+      "原文包含 15 个唯一技术/文档外部资源 URL（不含本文自身 URL 及 17 位贡献者 LinkedIn 主页）"
+    ],
+    "open_questions_for_pass2": [
+      "“单 Agent 工具增多导致退化 → 拆多 Agent”与 2026 年按需加载工具 / 折叠回单主循环（Anth-21/22、OAI-03/14）趋势之间的边界如何校准？",
+      "Goog-01 中点名的 Agent Gateway、Agent Identity、Agent Registry、Model thinking 与 ADK 三类工作流如何在 Google 其余 7 篇材料（Goog-02 至 Goog-08）中落到运行时架构？",
+      "如何将 Anth/OAI/DS/MiniMax 的实测 Token、延迟与准确率数据挂接回 Goog-01 的定性模式表，校准 2026 年底生产默认模式？",
+      "ADK Dynamic workflows（代码级控制流 + typed outputs + 自动子节点 checkpointing）与 Anth-25 动态工作流、OAI-06 Symphony DAG 调度分别解决哪一层的问题？"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/google-cloud/Goog-01-choose-agentic-design-pattern.md"
+  },
+  {
+    "bytes_written": 36703,
+    "core_thesis": "Agent Harness 是包裹在 AI 模型外围的运行时软件基础设施与控制层：它通过执行循环、状态与上下文记忆、基于 MCP 的标准化工具桥接，以及模型与外部系统之间的安全检查点（权限、IAM、SQL 校验、人工审批、错误恢复与可观测性），将只会生成文本的模型转化为可靠、可控、可在企业云环境持续运行的多步自主智能体。同时，它与聚焦开发期代码编写体验的编排框架正交，且仅在超越固定提示词问答式 Chatbot、需要真实外部行动时才具备引入必要性。",
+    "domains": [
+      "D5-长程框架与运行时",
+      "D4-工具与技能接口",
+      "D7-安全沙盒与授权遏制",
+      "D2-循环与上下文工程"
+    ],
+    "external_links_count": 14,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "L213 将 goog-02 与 oai-01 并列称「把 Agent 的核心循环拆解得极其透彻」并紧接 O(N^2) token 累加公式与缓存算例；但 Goog-02 原文完全没有 token 级成本公式、前缀缓存或微循环计费拆解，仅提供概念级四步循环说明，属引用口径过强。",
+        "suggested_section": "#sec-2-1（L213）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "L512 将「AI Agent = LLM + Agent Harness」等式同时归给 goog-02 与 goog-07，同句并提 Prompt and Pray / Lazy Prompter；Goog-02 原文从未出现该等式及这些术语，需拆分核实并单独归因。",
+        "suggested_section": "#sec-5（L512）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "附录 L1119 标注 Goog-02 贡献「传统编排框架分工边界（第 1、2、5 章）」，但正文未展开「开发期编排框架 vs 运行时 Harness」对比表，也未收录 FAQ #2「基础 Chatbot 不需要完整 Harness」边界、两阶段部署梯度（无服务器容器原型→带监控/追踪/模拟评测/治理的编排平台）及五类 Google Cloud 企业参考模式。",
+        "suggested_section": "#sec-1-1 与 #sec-5"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "索引标注 ≈4.4，但正文零引用 Goog-02，未提炼面向产品立项的「基础固定 Prompt Chatbot 无需完整 Harness」反过度设计判据，以及「用户级权限安全检查点 + 运维排障仅建议修复而非自动执行」的信任边界。",
+        "suggested_section": "#sec-4-4 或第 1 章选型导言"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "索引标注 ≈1.1，但正文零引用 Goog-02，缺乏从初学者概念到三元生命周期拆分的工程桥梁：MCP 解决传统 API 缺动态上下文的动机、四步原型到两阶段部署路线，以及 SQL 校验/IAM 过滤放在模型外安全检查点的具体清单。",
+        "suggested_section": "#sec-1-1"
+      }
+    ],
+    "id": "Goog-02",
+    "key_metrics": [
+      "原文无定量实验、基准跑分、延迟或成本对比数据（纯概念与云上参考架构指南）",
+      "内嵌 1 条 2 分 55 秒介绍视频外链（未本地下载/转写）",
+      "原文列举 9 项 Harness 核心能力、4 大收益、4 步理论搭建路径及 5 类 Google Cloud 典型企业参考模式",
+      "原文标注 Last updated: 10/15/2026（与 2026 Q1 归档日期存在时间线差，缺少版本 diff）",
+      "正文中含 14 个独立外部引用 URL（全部指向 Google Cloud 生态及 1 条 YouTube 视频），无学术论文或开源仓库引用"
+    ],
+    "open_questions_for_pass2": [
+      "核实 AI Agent = LLM + Agent Harness、Prompt and Pray、Lazy Prompter、Capability Overhang 与 Shift Left 的准确出处（重点查 Goog-07），避免再误归到 Goog-02。",
+      "核对 Goog-02 页面标注 Last updated: 10/15/2026 对代际定位的影响：对照 Goog-01/03/06/08 与 Anth-11/21、OAI-02，判断它是 Q1 概念定界还是 10 月回填后的官方口径汇总。",
+      "对照 Goog-08 四阶梯平台、OAI-12 Agents API 与 Anth-11 Managed Agents，检验「开发期编排框架 vs 运行时 Harness」二分法在 2026 年底是否已被全托管 Harness + 可插拔沙盒 + MCP/A2A 整合为新分层。",
+      "交叉核对四家厂商关于 MCP 规模化工具上下文税与渐进式披露的后期实践，校准 Goog-02 对 MCP 几乎零保留的推荐边界。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/google-cloud/Goog-02-what-is-agent-harness.md"
+  },
+  {
+    "bytes_written": 37015,
+    "core_thesis": "Goog-03 是一篇面向开发者的「五维生产级 Agent 导航博客」（本身不含定量基准或代码，链出 Kaggle 五份白皮书，并附 2026-09 更新注记）：将原型到生产拆解为 LLM 核心循环与五组件编排层、MCP（无状态工具与数据源）+ A2A（跨框架 Agent 协商协作）双协议栈、上下文工程、以轨迹（Trajectory）四维度（工具选择、推理质量、错误恢复、适时澄清追问）为核心的评测体系，以及涵盖会话/记忆/带鉴权工具/实时日志与 sandbox→canary→production 三阶发布的生产底座。",
+    "domains": [
+      "D1-编排与控制流",
+      "D2-循环与上下文工程",
+      "D4-工具与技能接口",
+      "D6-评测与自进化飞轮"
+    ],
+    "external_links_count": 6,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "1.1 节第 89 行将「何时值得引入 Autonomous Agent」的三条落地判据（路径不可预先穷举、脆弱规则迷宫、高密度非结构化跨模态综合）归因给 Google Cloud（01、03），但 Goog-03 原文并未提出这三条判据，也未讨论 Workflow 与 Autonomous Agent 的取舍成本。",
+        "suggested_section": "1.1 精确界定：非 Agent、Workflow 与 Autonomous Agent"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "6.1 节第 658–662 行将 Anth-12 与 Goog-03 合并署名，随后直接导出 Task/Trial、三类 Grader、pass@k/pass^k 及「主评分必须锚定 Outcome 而非僵化比对工具调用序列」，但这些均非 Goog-03 内容；Goog-03 强调的是「聚焦 Trajectory 而非仅看最终答案」及四维轨迹检查（含适时澄清追问），二者张力被混并淡化。",
+        "suggested_section": "6.1 Agent 评测解剖学：概念、三类 Grader 与概率指标"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "正文未展开 Goog-03 对 MCP（external data sources and stateless tools）与 A2A（跨框架能力发现、交互协商、结构化消息交换）的明确分工，附录第 1120 行也未提示 Goog-03 是无源码/无定量实验的导航总览博客且附有 Update (September 2026) 注记。",
+        "suggested_section": "第四章 / 第五章 / 附录资料清单（第 1120 行）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "10.5 节周度复盘虽提到追查执行过程，但未引入 Goog-03 的四维轨迹抽检标签（尤其「该追问时是否提出澄清性问题」这一直接影响用户体验的指标），也未在正文点名引用 Goog-03。",
+        "suggested_section": "≈10.5 每周如何决定下一件该改什么"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "5.1 节聚焦终态测试夹具，未呈现 Goog-03 的三层验证发布阶梯（Unit tests → Trajectory analysis → sandbox/canary/production），未点明实时决策日志是轨迹分析前置条件，也未在接口边界说明 MCP（无状态工具）与 A2A（跨框架有状态协商）的分工。",
+        "suggested_section": "≈5.1 从业务终态反推测试环境"
+      }
+    ],
+    "id": "Goog-03",
+    "key_metrics": [
+      "原文无任何定量实验、基准得分或性能数据（属概念导航型官方博客）",
+      "正文约千词，无内置插图、数据表或代码块，assets_count = 0",
+      "索引 5 份 Kaggle 白皮书 + 1 篇 Kaggle 集训回顾，共 6 条核心外部技术/课程链接（另有 1 条注册推广链接与 3 条博客分类标签）",
+      "提出 4 项轨迹评测维度：工具选择、推理质量、错误恢复、是否在该追问时提出澄清性问题",
+      "提出 3 阶发布流程（sandbox → canary → production）与 4 项生产底座要素（会话管理、持久化记忆、带鉴权工具集成、实时日志）"
+    ],
+    "open_questions_for_pass2": [
+      "「轨迹优先」vs「终态优先」跨厂商对账：对照 Goog-03（及 2026-09 更新后的 Agent Quality 白皮书）与 Anth-12、OAI-09，确认四家是否收敛为「硬性 Outcome 主评分 + Trajectory 诊断审计」双轨制。",
+      "MCP 的「无状态工具」假设在 2026 下半年是否仍成立：结合 Goog-06/08 与 Anthropic/OpenAI 的托管容器/浏览器会话实践，核查有状态工具与 A2A 的真实边界。",
+      "Kaggle 五份白皮书 2026-09 更新增量核查：与 Goog-07、Goog-08（ADK / Antigravity / Managed Agents API / Interactions API）交叉比对，标出 2026-02 抽象占位与 2026-05–09 真实原语的演进差异。",
+      "Goog-03 在 01-全景全书 1.1 节的引用清理：联合 Goog-01/02、Anth-01、OAI-02/12 复核「何时值得引入 Autonomous Agent」三条判据的真实原始出处。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/google-cloud/Goog-03-devs-guide-production-agents.md"
+  },
+  {
+    "bytes_written": 34096,
+    "core_thesis": "当 Agentic 工作流从问答走向触发真实业务动作时，多步串联会指数放大单步查询错误（条件概率算例中单步 90% 五步跌至 59%，80% 跌至 33%）；面对 LLM 懂 SQL 方言却不懂企业业务逻辑与私有取值的鸿沟，必须将数据库上下文当作一等代码来建设，通过 Schema Ontology（语义本体）、Query Blueprints（含刚性高可解释 Templates 与可组合 Facets）与 Value Searches（基于数据库内置向量+文本混合检索的实体纠错与重名消歧）三大支柱，让专用工具（如 QueryData）同时追求近 100% 查询准确率与可供 HITL/上游 Agent 复核的可解释性。",
+    "domains": [
+      "D2-循环与上下文工程",
+      "D3-检索与长期记忆",
+      "D4-工具与技能接口"
+    ],
+    "external_links_count": 5,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "§3.2（L347–L350）将 Goog-04 概括为「两层核心制品：Schema Ontology 与 Query Blueprints」，把第 3 条位置给了 Goog-05 的 Knowledge Catalog，完全遗漏 Goog-04 原文 L74 明确列出的第三支柱 Value Searches（及 \"Westwod\" 误拼与经纪公司/城市双重实体碰撞示例）；§10.2 总账 L1121 同样遗漏 Value Searches 与 QueryData。",
+        "suggested_section": "§3.2 企业结构化数据的「近 100% 准确率」上下文工程（#sec-3-2）及 §10.2 总账（L1121）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "§3.2 未区分 Query Blueprints 中 Templates（整句意图↔完整参数化 SQL，高准确率与可解释性但低灵活性）与 Facets（原子意图↔带别名约束 SQL 片段 T.\"price\" BETWEEN $1 AND $2，用于多条件自由组合），也遗漏了用数据库存储过程（school_score）固化 A/B 实验排序权重与用 Gemini CLI 从示例生成 JSON 蓝图的路径；且 L347 的「EMEA 净营收」是本书自拟示例而非 Goog-04 原文（原文为房地产租户入驻五步流与房源/学区搜索），建议注明来源区分并补齐 QueryData 及四款支持数据库。",
+        "suggested_section": "§3.2 企业结构化数据的「近 100% 准确率」上下文工程（#sec-3-2）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "§11.1（L533）将 Goog-04 与 Goog-05 并称「把业务定义和更新权限放在受管理的资料中」，混淆了两篇边界（更新权限与自动发布阈值属 Goog-05）；且全书未提炼 Goog-04 最关键的两项产品 UX 洞察——Templates 赋予工具向 HITL 解释问题如何被解读的能力，以及 Value Searches 在私有数据拼写/重名歧义时向 Agent 反馈候选触发澄清，以及 LLM 默认硬阈值（school_ranking <= 5）vs 业务权衡排序的反例。",
+        "suggested_section": "§2.2（#sec-2-2）及 §11.1（#sec-11-1）"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§3.5（L243–L247）分母去重测试集写得扎实，但提及 Goog-04 时仅覆盖 Schema Ontology 与 Query Blueprint，遗漏工程落地最关键的 Value Searches（数据库内置向量+文本混合检索实体消歧）、Templates 与 Facets 的分层复用契约（含表别名规范），以及将多目标打分下沉为数据库存储过程（school_score）的确定性解耦边界。",
+        "suggested_section": "§3.5 数据库问答的难处往往在分母（#sec-3-5）"
+      }
+    ],
+    "id": "Goog-04",
+    "key_metrics": [
+      "条件概率算例（非实测）：单步 90% 串联 → 2 步 81%、5 步 0.90^5 = 59%",
+      "条件概率算例（非实测）：单步 80% 串联 → 5 步 33%",
+      "原文无受控定量基准测试、样本量或消融实验；「near-100% accuracy」系 QueryData 产品设计目标而非已证实跨企业评测结果",
+      "原文正文含 5 个实质性技术文档外链（QueryData + AlloyDB / Cloud SQL PostgreSQL / Cloud SQL MySQL / Spanner 的 Context Sets 概览），另有 1 个推广 CTA 与 2 个博客分类标签页",
+      "本地图片资产 0 张（原文 L129 提及的 Nanobanana 速查信息图未随网页采集留存）"
+    ],
+    "open_questions_for_pass2": [
+      "与 Goog-05（Knowledge Catalog 自学习）的演进衔接：静态三支柱制品如何通过 PII 脱敏轨迹回流、Context Sets 与可配置置信度发布机制实现持续维护与冲突治理？",
+      "在 2026 下半年跨厂商 Unhobbling/精简 Harness 演进中，哪些部分属于永不应删的确定性业务契约（如存储过程排序公式、实体消歧、财务分母），哪些手工 Schema 提示或固定 Templates 会随模型升级而冗余？",
+      "横向对比 Goog-04（Value Searches + Context-as-Code）与 Anth-04（Contextual Retrieval）、Anth-24（Markdown 记忆与 Dreaming）、OAI-02（仓库可读地图）在适用数据形态、更新延迟与防幻觉机制上的互补关系。",
+      "AlloyDB、Cloud SQL PostgreSQL/MySQL 与 Spanner 四款数据库的 Context Sets 文档在多租户权限隔离、Facet 组合防 fan-out 与高并发写入场景下的真实支持边界差异。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/google-cloud/Goog-04-near-100-accurate-data-context.md"
+  },
+  {
+    "bytes_written": 32295,
+    "core_thesis": "Google Cloud Knowledge Catalog 通过 Gemini 驱动的自学习上下文富化（preview）与新版 Knowledge Studio（preview），将企业级业务知识治理从易失步的手工维护升级为「多源扫描 + PII 脱敏交互轨迹缺口检测 → 带出处与置信度的候选补丁 + 自定义 Evaluation Set 端到端验证 → 置信度阈值自动发布与删除等敏感变更人工 Change Request 审批 → 受 IAM 与底层数据权限双层隔离且基于 OKF 可移植的 Context Sets」闭环。",
+    "domains": [
+      "D2-循环与上下文工程",
+      "D3-检索与长期记忆",
+      "D6-评测与自进化飞轮",
+      "D7-安全沙盒与授权遏制"
+    ],
+    "external_links_count": 7,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "遗漏 Context Sets 的三大关键设计：同一术语（如 net revenue）可在 Sales/Finance 多域合法并存、静态绑定与 Search 动态检索双模式、IAM 管控 Context Set 与底层数据既有权限双层分离，以及 Open Knowledge Format (OKF) 开放格式导入导出。",
+        "suggested_section": "sec-3-2"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "写浅 5 类富化制品、非结构化连接器列表、4 类交互失败信号、自定义 Evaluation Set 端到端测试、Knowledge Studio 运行监控（Token 用量/时长/邮件通知），且未标注两项核心能力处于 preview 状态。",
+        "suggested_section": "sec-3-2"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "未收录原文开头的内部基准宣称指标（nearly 4X 准确率、up to 33% 延迟降低、up to 75% Token 节省）及其无公开方法学/分母/离线开销披露的边界；同时附录 D 标称对应「第 3、6 章」但第 6 章（含 sec-6-4）正文实际未引用 Goog-05。",
+        "suggested_section": "sec-6-4 / 附录 D"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "举例「集团去重 vs 门店覆盖率」时未引入 Context Sets「分域合法并存」的产品建模，也未完整提炼自动发布总开关、置信度阈值、Change Request 审批流（Approve/Edit/Reject）、运行账本监控以及「PII 脱敏 + 不用于模型训练」的企业信任承诺。",
+        "suggested_section": "sec-7-3"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "遗漏源端变更检测与旧定义退役、自定义 Evaluation Set 回归、软件式版本回滚、双层权限分离与 OKF 序列化边界，且未警示原文未披露置信度校准方式、以及「原地修改核心指标公式」在超阈值时可能绕过删除类人工拦截的工程风险。",
+        "suggested_section": "sec-3-6"
+      }
+    ],
+    "id": "Goog-05",
+    "key_metrics": [
+      "宣称准确率提升接近 4 倍（nearly 4X，based on internal benchmarks，未披露数据集/基线/分母）",
+      "宣称延迟最高降低 33%（up to 33% lower latency，based on internal benchmarks，上限口径，未披露 P50/P95）",
+      "宣称 Token 消耗最高减少 75%（up to 75% fewer tokens，based on internal benchmarks，未披露是否计入离线富化任务 Token 成本）",
+      "示例自动发布置信度阈值：85%（管理员可配置示例值，非实验标定最优阈值；删除等敏感操作即使超阈值仍须人工 Change Request 审批）",
+      "5 类富化制品 + 4 类 PII 脱敏交互失败信号 + 4 项 Knowledge Studio 核心能力（均为 preview）"
+    ],
+    "open_questions_for_pass2": [
+      "轨迹驱动自学习的厂商谱系对照：Goog-05（PII 脱敏轨迹→Change Request→Context Sets）与 Anthropic 异步整理/Dreaming、OpenAI Trace→Eval→PR 飞轮（如 OAI-10）的同构与分歧。",
+      "结构化语义治理 vs 代码库即时探索的边界：对比 Goog-04/05 的重型 Catalog + 后台富化路线与 Just-in-Time 探索路线，何种条件值得持续投入离线富化成本。",
+      "「置信度阈值」与 E4 去脚手架（Unhobbling）的张力：区分能力不足时的临时提醒与权限/业务责任边界（如 IAM 分离、删除拦截、核心口径审签）。",
+      "开放上下文格式（OKF）与各家 AGENTS.md / SKILL.md / Markdown Wiki 记忆目录的生态收敛趋势。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/google-cloud/Goog-05-knowledge-catalog-self-learning.md"
+  },
+  {
+    "bytes_written": 34025,
+    "core_thesis": "Google Cloud 通过 Agent Compute Engine（ACE）将执行环境抽象为硬件隔离的单租户 microVM，并用 Harness/Sandbox 二元分离、Titan/Titanium IPU 零凭据架构与四重身份离节点网关飞行换票解决安全与治理，借应用感知空闲挂起、DAX/CoW 预热内存去重与三层存储解决等待态成本与挂载槽位瓶颈，再靠全球策略感知错峰调度与统一硬件池承载亿级 C/B 端与评测/RL 负载。",
+    "domains": [
+      "D5-长程框架与运行时",
+      "D7-安全沙盒与授权遏制",
+      "D8-规模并发与无人值守",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 6,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "缺失三层持久化存储分层（Ephemeral Scratch / Read-only Shared 与宿主机控凭据 GCS FUSE / Persistent Workspace，及 Hyperdisk 双加密）与“高密度下磁盘挂载槽位先于 CPU 耗尽”的容量瓶颈。",
+        "suggested_section": "§7.3 或 §8"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "缺失全球化错峰调度与统一可互换硬件池三机制（策略感知路由、非实时延迟/定时任务填谷、C 端/B 端/评测 RL 峰谷互补共享裸机/虚机池）。",
+        "suggested_section": "§8 或 §10.1"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "四重身份校验口径易被误读为每次请求同时校验全部四项；原文为 ID-3（SPIFFE）唯一入沙盒且不可直调后端，网关校验的是“用户委派 + Agent 身份 + 节点/Titan 证明”三元组，ID-2（OBO）与 ID-4（Workforce）分属两种主体模式。另缺 Agent Registry/Identity/Gateway 三件套分工与 PSC + VPC-SC 私网免搬迁接入。",
+        "suggested_section": "§7.3（L827）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "缺少 IPU 硬件介导块存储挂载（instance-bound cryptographic grants）、静态快照 CMK/授权令牌解锁、持续 Fuzzing/红队、禁访云元数据服务器等安全支柱；§5.3 需区分 Goog-06 的 Harness/Sandbox 二元分离（无统一外部 Session Log），并标注 2026-10-23 仍属 Preview 前夕且无定量延迟/成本数据。",
+        "suggested_section": "§7.3 与 §5.3"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "目前仅引用等待状态一点，漏掉“跨天环境级记忆（依赖/脚本/图表留存）”“实时交互 vs 可延后后台任务的分层预期”与“企业数据不搬迁、免开防火墙端口”三项核心产品与采纳门槛。",
+        "suggested_section": "§4（或企业信任相关小节）"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§1.1 未展开“应用感知空闲检测须由沙盒命令运行时与宿主机执行器协同设计”及 DAX/CoW + 三层存储防槽位耗尽；§6.1 缺 virtio-vsock 无网卡 IPC 边界、禁访云元数据服务器、本地代理绑定 Titan 证明、SPIFFE 不可外用与快照静态加密授权令牌解锁链路。",
+        "suggested_section": "§1.1 与 §6.1"
+      }
+    ],
+    "id": "Goog-06",
+    "key_metrics": [
+      "本文为工程架构深潜博客，无受控对比实验表或具体延迟/成本/密度绝对数值；截至 2026-10-23 仍处“未来数月 Preview”阶段。",
+      "传统 VM 启动、挂起与恢复耗时“数秒到数分钟（seconds to minutes）”。",
+      "典型会话中“大多数 Agent 大部分时间都在等待”，任一时刻仅“小部分（small portion）”会话在执行代码。",
+      "应用感知 Checkpoint-and-Restore 在等待态消耗“零活跃资源（zero active resources）”，单节点存活 microVM 密度比传统 VM 高“几个数量级（orders of magnitude）”。",
+      "同宿主机运行“数百个（hundreds of）”同基础镜像/Python/浏览器 Agent 时，预热快照 + DAX/CoW 仅保留一份静态物理页与私有变更页。",
+      "Gemini 规模下若一代理一标准盘，宿主机将在 CPU 耗尽前先耗尽“磁盘挂载槽位（disk attachment slots）”。",
+      "评测与 RL 管线并行拉起并分叉“数千条（thousands of）”环境轨迹；全舰队规模面向“数亿级（hundreds of millions）”Agent。"
+    ],
+    "open_questions_for_pass2": [
+      "二元 vs 三元运行时边界对照：Goog-06（Harness/Sandbox 二元分离 + 计算环境挂起）与 Anth-11（Session/Harness/Sandbox 三元解耦 + 按需容器）、OAI-12（托管 Agents API + 可插拔沙盒）在恢复点、状态归属与计费模型上如何互补或互斥？",
+      "“零活跃资源”与外部副作用一致性：microVM 的 snapshot/fork/rewind/rollback 与 DeepSeek DS-08（Ticket/Assignment/Outbox）或 Anth-11 事件日志重放如何协作，避免分叉或回滚后重复触发非幂等外部动作？",
+      "硬件信任链 vs 软件隔离成本边界：对照 Goog-06（Titan/Titanium IPU 单租户 microVM）、Anth-13/15/16 与 OAI-11（DNS 隧道越狱事故），哪些威胁模型必须上定制硬件，哪些靠无网卡 virtio-vsock + 代理策略即可守住？",
+      "Google 内部产品线联动验证：Goog-06 与 Goog-08（Gemini Enterprise Agent Platform 四阶梯）、Goog-02（Agent Harness 定义）的层次映射是否一致，以及截至 2026-12 Preview 是否已披露定量基准？"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/google-cloud/Goog-06-agent-compute-engine-deep-dive.md"
+  },
+  {
+    "bytes_written": 39599,
+    "core_thesis": "AI Agent = LLM + Agent Harness。自主编码的真正杠杆不在盲目堆更大模型或反复重试 Prompt，而在于 Harness Engineering：按「Prompts → Repo Docs → Linters → Tests → Upstream Evals」把工程标准左移（Shift Left）为持久环境资产，把投入沉淀在跨模型升级保值的工具与上下文（含标准 CLI 与 Markdown 锚点下置）上，并以「快模型（Gemini 3.8 Flash 应对 20–60 跳成本延迟复利）+ 轻量编排与护栏（Linear / Closed-Loop 5 轮上限 / ADK 上下文压缩与 Shell 预拦截 / Antigravity /boost 改前独立审计）+ 跨 Harness 领域知识包（Google Skills）」组成三层栈，逐步消除前沿模型的 Capability Overhang。",
+    "domains": [
+      "D5-长程框架与运行时",
+      "D2-循环与上下文工程",
+      "D4-工具与技能接口",
+      "D1-编排与控制流"
+    ],
+    "external_links_count": 11,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "§5.4 L578 将 oai-02 与 goog-07 并列后紧接写出「3–7 名工程师、5 个月、100 万行代码、~1,500 PR、人均 3.5 PR/天」以及 CDP、LogQL/PromQL/TraceQL 与后台 GC 清理 Agent，但 goog-07 原文并未包含上述统计与机制，需拆分归属以免混写。",
+        "suggested_section": "§5.4 (L578–584)"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "缺失 Goog-07 独有内容：Shift Left 五级干预阶梯、Markdown 链接锚点置于正文块正下方缓解 lost in the middle 的排版技巧、RPG 角色属性点共享 Agent 隐喻、「投资工具与上下文而非自建定制 Harness」主张、正文未展开 Capability Overhang 定义（仅在 L1124 索引出现）、Billy Jacobson 三决策与三模式（Linear / Closed-Loop 5 轮上限 / ADK 上下文压缩与 Shell 预拦截 Hook），以及 Smitha Kolan 三层开发栈（Gemini 3.8 Flash、Antigravity /boost、Google Skills）。",
+        "suggested_section": "§5.4 及 §5.4–§5.5 衔接处"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "索引映射至 ≈§10.5，但正文 L509–522 未显式引用 Goog-07；缺少把纠偏从「重试 Prompt」左移为共享环境资产、Lazy Prompter 终态工件审阅 UX、RPG Stats 团队能力沉淀隐喻，以及 20–60 跳延迟/成本复利对产品模型选型的约束。",
+        "suggested_section": "§10.5 (L509–522)"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "索引映射至 ≈§4.3，但正文 L293–308 未显式引用 Goog-07；缺少五级 Shift Left 排障阶梯、Markdown 锚点下置上下文工程技巧、工具与上下文优先于自建定制 Harness 原则、ADK 预执行拦截 Hook + 5 轮闭环上限最小模板，以及快模型 + 编排/改前审计 + 领域知识包的三层栈选型参考。",
+        "suggested_section": "§4.3 (L293–308)"
+      }
+    ],
+    "id": "Goog-07",
+    "key_metrics": [
+      "原文为工程访谈与代码演示回顾，无受控对照基准或统计实验数据",
+      "Ryan Lopopolo 自述「自去年五月起」（约 2025 年 5 月）未打开传统代码编辑器（个人经验陈述，无团队人数/代码量/PR 总数口径）",
+      "Closed-Loop Agent Harness 演示设置 5 轮迭代上限（five-iteration ceiling）以防止死循环与失控成本",
+      "典型高频编码 Agentic Loop 每任务包含 20–60 次连续跳数（sequential hops，经验区间说明）",
+      "Google Skills Repository：>19,000 GitHub stars、100+ 精选领域包（覆盖 Google Cloud、Firebase、Flutter、Maps）"
+    ],
+    "open_questions_for_pass2": [
+      "agent harness 术语归属与观点同源性核查：Goog-07 称 Ryan Lopopolo 提出该术语并链向 oai-02（2026-02），需对照 Goog-02 与 OAI-02 精确拆分全景全书 §5.4 的合并引述。",
+      "Shift Left「持续加护栏」与 Unhobbling「定期拆约束」的张力：哪些左移资产属必须保留的外部事实/硬约束，哪些随模型跃升退化为过时束缚？需与 Anth-21 / Anth-23 交叉校准。",
+      "应用层 Shell 预执行拦截 Hook 与底层沙盒隔离的边界：面对间接命令、脚本包装或网络越界，Hook 防不住什么？需对照 Goog-06 与 OAI-11 定位防线分层。",
+      "快模型多跳栈（Gemini 3.8 Flash + /boost + Skills）的真实成本/质量曲线：Pass 2 需核对其他厂商量化评测，界定「快模型 + 强 Harness」与「强模型 + 极简 Harness」各自适用区间。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/google-cloud/Goog-07-agent-factory-harnesses.md"
+  },
+  {
+    "bytes_written": 42495,
+    "core_thesis": "Google Cloud 在 I/O '26 后通过 Gemini Enterprise Agent Platform 推出刻意可叠加的四级开发阶梯（Agent Studio 低代码、Managed Agents API + Interactions API、Antigravity 2.0/CLI/SDK 与 ADK 2.0），并以 A2A/MCP/可移植 Skills 与 Cloud OAuth 区域端点衔接本地原型与云端边界；但截至 2026-05-20，全文无定量基准实验，且 Managed Agents API 的 A2A 与治理安全完整集成仍为 coming soon。",
+    "domains": [
+      "D5-长程框架与运行时",
+      "D4-工具与技能接口",
+      "D1-编排与控制流",
+      "D7-安全沙盒与授权遏制"
+    ],
+    "external_links_count": 20,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "将 Rung 1 误写为「无代码」而非原文的 Agent Studio (low code)，且紧跟 A2A 互操作声明后遗漏了 Managed Agents API 的 A2A 与治理/安全完整集成仍为 coming soon 这一关键成熟度限制；亦缺少 Antigravity SDK、Cloud OAuth 区域边界及对 Claude Code/Cursor 等第三方工具的开放兼容。",
+        "suggested_section": "§5.3（第 562 行）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "附录 D 仅映射第 5 章，漏掉了 ADK 2.0 的统一图引擎（动态↔确定性滑块）、Python v2.0.0 协作工作流三种显式模式（chat / task / single-turn）、Dynamic workflows、ADK Kotlin (Beta) 以及分支超过 2 条时迁移到图模型的启发式阈值。",
+        "suggested_section": "§1.2 / §1.5 / §5.3 及附录 D（第 1125 行）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "未记录 Skill Registry（public preview，经 SkillToolset 跨 API/SDK/ADK 复用）、google/skills 与 Agents CLI（将 ADK/eval/deploy/observability/publishing 打包为编码 Agent 技能），以及评测套件四件套（合成用户模拟、Mock API、LLM autoraters、Trace 失败聚类）。",
+        "suggested_section": "第 4 章（工具与技能）与第 6 章（评测）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "正文未直接引用 Goog-08；缺少三项产品模式：Cloud OAuth + Project ID + Region 将本地/第三方工具推理锁定至企业云边界、ADK 2.0 的 chat/task/single-turn 人类打扰与控制权移交分档、以及四级 Additive Ladder 与 Starter Tier 免绑卡前 2 次免费部署的入门设计。",
+        "suggested_section": "§6.2 及协作/入门相关章节"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "正文未直接引用 Goog-08；缺少配置面（Managed Agents API）与调用面（Interactions API）分离、临时沙盒预置 Skills/MCP/服务端工具、>2 分支迁移阈值、零定量指标与无恢复/幂等语义提示，以及发文时 A2A/治理集成 coming soon 的成熟度边界。",
+        "suggested_section": "§1.1 及第 4、6 章"
+      }
+    ],
+    "id": "Goog-08",
+    "key_metrics": [
+      "全文零定量性能基准、延迟、吞吐或成本对比实验（所有效率/成本改进均为定性表述）",
+      "ADK 图引擎迁移经验阈值：分支路径超过 2 条（more than two branching paths）时值得投入学习曲线",
+      "ADK Python v2.0.0 协作工作流 3 种显式委派模式：chat / task / single-turn",
+      "四级阶梯（Agent Studio / Managed Agents API / Antigravity / ADK 2.0）与 Starter Tier 免绑卡前 2 次应用部署免费",
+      "正文共 23 处 Markdown 超链接（20 个独立 URL，其中 17 个正文技术资源与 3 个页面导航链接）"
+    ],
+    "open_questions_for_pass2": [
+      "对照 Goog-06、Goog-07 与 Goog-01（2026-11-13），Goog-08（2026-05-20）中标注为 coming soon / public preview / Beta / 未发布的能力（Managed Agents API A2A 与治理集成、Skill Registry 并入 Agent Registry、ADK Kotlin、CodeMender）在 2026 年下半年究竟哪些已 GA？",
+      "Managed Agents API 的临时 Google Cloud sandbox 与 Goog-06 的 Agent Compute Engine 是否同源，并与 Anth-11（三元解耦）、OAI-12（托管 Codex Harness + 可插拔沙盒）在托管边界上有何本质差异？",
+      "A2A + MCP + 可移植 Skills（Skill Registry）与 Anth / OAI / DS 生态的技能/插件方案到 2026-12 是收敛为事实跨工具标准，还是保持局部兼容？",
+      "需横向核对 Google Cloud 8 篇资料中关于 Harness、ADK 2.0 协作模式与评测闭环的演进口径，区分 I/O 产品宣讲与后期架构定稿。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/google-cloud/Goog-08-io26-agent-developers.md"
+  }
+]

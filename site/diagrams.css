@@ -1,0 +1,158 @@
+/* Offline study diagrams. Labels stay in normal text at every width. */
+figure.dg {
+  --dg-gap: clamp(12px, 2.4vw, 20px);
+  container-type: inline-size;
+  max-width: 100%;
+  margin: 24px 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-plate);
+  background: var(--surface);
+  font: 400 clamp(14px, calc(var(--reading-size,18px) * .84), 19px)/1.55 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--body);
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+figure.dg > figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 14px var(--dg-gap) 10px;
+  color: var(--muted);
+  font: 400 13px/1.55 var(--font-body);
+}
+.dg > figcaption strong { font: 700 19px/1.35 var(--font-display); color: var(--ink) }
+.dg [data-role=human] { --dg-ink: var(--sem-human-ink); --dg-tint: var(--sem-human-fill); --dg-stroke: var(--sem-human-line) }
+.dg [data-role=model] { --dg-ink: var(--sem-model-ink); --dg-tint: var(--sem-model-fill); --dg-stroke: var(--sem-model-line) }
+.dg [data-role=tool] { --dg-ink: var(--sem-tool-ink); --dg-tint: var(--sem-tool-fill); --dg-stroke: var(--sem-tool-line) }
+.dg [data-role=context] { --dg-ink: var(--sem-context-ink); --dg-tint: var(--sem-context-fill); --dg-stroke: var(--sem-context-line) }
+.dg [data-role=env] { --dg-ink: var(--sem-env-ink); --dg-tint: var(--sem-env-fill); --dg-stroke: var(--sem-env-line) }
+.dg-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0 var(--dg-gap) 12px; font-size: 12.5px }
+.dg-legend span { color: var(--dg-ink); display: inline-flex; align-items: center; gap: 5px }
+.dg-legend span:before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--dg-stroke); background: var(--dg-tint) }
+.dg-controls { background: var(--surface) }
+.dg-open .dg-controls { position: sticky; top: var(--bar); z-index: 2; border-bottom: 1px solid var(--rule) }
+.dg-open .dg-inspect { max-height: 30svh; overflow-y: auto }
+.dg-bar { display: flex; align-items: center; gap: 8px; padding: 9px var(--dg-gap); border-top: 1px solid var(--rule) }
+.dg-bar button { border: 1px solid var(--rule-strong); border-radius: var(--radius-ctl); min-height: 34px; padding: 4px 10px; font: 500 14px/1.3 var(--font-body) }
+.dg-bar button:is([data-dg-action=back],[data-dg-action=forward]) { font-size: 18px; width: 36px; padding: 0; color: var(--brand) }
+.dg-bar button:not(:disabled):hover { border-color: var(--brand); color: var(--brand) }
+.dg-bar [data-dg-action=expand] { margin-left: auto; color: var(--brand) }
+.dg-bar [hidden] { display: none }
+.dg-progress { min-width: 56px; color: var(--muted); text-align: center; font-size: 13px }
+.dg-inspect:not(:empty) {
+  display: grid;
+  gap: 3px;
+  padding: 12px var(--dg-gap);
+  border-top: 1px solid var(--rule);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 14px;
+}
+.dg-endpoint { font-weight: 550 }
+.dg-relation { color: var(--brand); padding-left: 6px }
+.dg-context { font-size: .93em; color: var(--muted) }
+.dg-name, .dg-via, .dg-branch { white-space: pre-line }
+.dg-actors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,218px),1fr));
+  gap: 8px 16px;
+  padding: 12px var(--dg-gap);
+  border-top: 1px solid var(--rule);
+  font-size: .94em;
+}
+.dg-actors > div { display: flex; align-items: baseline; gap: 8px }
+.dg-window {
+  --dg-rail: clamp(42px, min(20cqi, calc(25px + 11px * var(--dg-lanes,1))), 120px);
+  border-top: 1px solid var(--rule);
+  padding-bottom: 4px;
+  border-radius: 0 0 var(--radius-plate) var(--radius-plate);
+}
+.dg[data-dg=sequence] .dg-window { --dg-rail: min(33cqi, calc(32px * var(--dg-actors,4))) }
+.dg-ready:not(.dg-open) .dg-window { max-height: min(62svh, 420px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent }
+.dg-body { position: relative; padding: 0 var(--dg-gap) }
+.dg-ready .dg-body { padding-left: var(--dg-rail) }
+.dg-row { display: flex; align-items: flex-start; gap: 10px; padding: 12px 4px; color: var(--body); border-bottom: 1px solid var(--rule) }
+.dg-row:last-child, .dg-msg:last-child { border-bottom-color: transparent }
+.dg-no {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--dg-stroke,var(--muted));
+  background-color: var(--dg-tint,var(--surface));
+  color: var(--dg-ink,var(--ink));
+  font: 500 12.5px/1 var(--font-mono);
+}
+.dg-actors .dg-no { width: 23px; height: 23px }
+.dg-copy { min-width: 0; flex: 1 }
+.dg-row[data-level="1"] .dg-copy { padding-left: 10px; border-left: 2px solid var(--rule) }
+.dg-row[data-level="2"] .dg-copy { padding-left: 20px; border-left: 3px double var(--rule-strong) }
+.dg-tag, .dg-branch span { color: var(--muted); font: 500 .85em/1.5 var(--font-body); margin-right: 8px }
+.dg-group .dg-name, .dg-decision .dg-name { font-weight: 600; color: var(--ink) }
+.dg-group .dg-no { border-radius: 5px; background: var(--ink); color: var(--surface); border-color: var(--ink) }
+.dg-decision .dg-no { border: 2px solid var(--muted); border-radius: 6px }
+.dg-edge, .dg-msg { gap: 6px; border-radius: 5px; font-weight: 450; font-size: .93em; color: var(--body); text-align: left; overflow-wrap: anywhere }
+.dg-edge { display: inline-flex; justify-content: start; vertical-align: baseline; max-width: 100%; margin: 1px 0 0 5px; padding: 3px 6px; min-height: 29px }
+.dg-edge:has(.dg-via) { display: flex; margin-left: 0; border-left: 1px solid var(--rule-strong); border-radius: 0 5px 5px 0; padding-left: 10px; margin-top: 6px }
+.dg-tip { display: inline-block; color: var(--brand); white-space: nowrap; font: 550 13px/1.45 var(--font-mono) }
+.dg button:is(.dg-edge,.dg-msg):disabled { cursor: auto; opacity: 1 }
+.dg button:is(.dg-edge,.dg-msg):not(:disabled):hover { background-color: var(--surface-subtle) }
+.dg button:is(.dg-edge,.dg-msg)[aria-pressed=true] { background: var(--brand-tint); color: var(--brand) }
+.dg-active > .dg-no { outline: 2px solid var(--brand); outline-offset: 2px }
+.dg-active .dg-name { font-weight: 600; color: var(--ink) }
+.dg-axis {
+  width: var(--dg-rail);
+  display: grid;
+  grid-template-columns: repeat(var(--dg-actors),1fr);
+  background: var(--surface);
+  color: var(--muted);
+  padding-block: 4px;
+  text-align: center;
+  font: 550 13px/1.4 var(--font-mono);
+}
+.dg-ready:not(.dg-open) .dg-axis { position: sticky; top: 0; z-index: 1 }
+.dg-msg { display: flex; justify-content: flex-start; width: 100%; gap: 12px; padding: 10px 6px; border-bottom: 1px solid var(--rule); border-radius: 0 }
+.dg-msg .dg-tip { flex: none; min-width: 46px }
+.dg-msg[data-line=note] .dg-via { color: var(--muted) }
+.dg-block { border-left: 2px solid var(--rule-strong); padding-left: 8px; margin: 8px 0 }
+.dg-branch { color: var(--ink); background: var(--surface-subtle); padding: 6px; font-size: .92em; font-weight: 550 }
+.dg-chart { display: block; position: absolute; left: 0; top: 0; width: var(--dg-rail); height: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none }
+.dg-life { stroke: var(--dg-stroke,var(--rule-strong)); stroke-width: 1; stroke-dasharray: 3 5 }
+.dg-wire { stroke-width: 1.25; stroke: var(--muted) }
+.dg-wire-dash .dg-trace, .dg-wire-stop .dg-trace { stroke-dasharray: 4 4 }
+.dg-wire-note .dg-trace { stroke-dasharray: 1 3 }
+.dg-wire .dg-dot { stroke-width: 4.5 }
+.dg-focused .dg-wire:not(.dg-active) { opacity: .28 }
+.dg-wire.dg-active { stroke: var(--brand); stroke-width: 2.4 }
+@container (max-width: 480px) {
+  .dg-actors { grid-template-columns: 1fr; gap: 6px; font-size: 13px }
+  .dg > figcaption { font-size: 12.5px }
+  .dg > figcaption strong { font-size: 17px }
+  .dg-bar { gap: 5px }
+  .dg-bar button { font-size: 13px; padding-inline: 7px }
+  .dg-progress { min-width: 49px; font-size: 12px }
+  .dg-inspect:not(:empty) { font-size: 13px }
+  .dg-row { gap: 8px; padding-block: 10px }
+  .dg-row[data-level="1"] .dg-copy { padding-left: 5px }
+  .dg-row[data-level="2"] .dg-copy { padding-left: 8px }
+  .dg-msg { flex-direction: column; align-items: flex-start; gap: 4px; padding-block: 8px }
+}
+@container (max-width: 290px) {
+  .dg-bar { flex-wrap: wrap }
+  .dg-edge { flex-wrap: wrap }
+  .dg-msg .dg-tip { white-space: normal }
+}
+@media print {
+  .dg .dg-controls { display: none }
+  .dg.dg-ready .dg-window { max-height: none; overflow: visible }
+  .dg .dg-axis { position: static }
+  .dg .dg-wire { opacity: 1 }
+  .dg-msg, .dg-row { break-inside: avoid }
+}

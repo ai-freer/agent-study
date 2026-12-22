@@ -1,0 +1,12 @@
+.DS_Store
+**/__pycache__/
+*.py[cod]
+.firebase/
+firebase-debug.log*
+.env
+.env.*
+
+# Third-party original materials & local reference media (not redistributed in public GitHub repo)
+raw/
+site/local-media/
+site/local-figures/

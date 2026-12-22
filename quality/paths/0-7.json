@@ -1,0 +1,187 @@
+[
+  "[data-lp-zone=\"counter\"] [data-lp=\"send\"]",
+  "[data-lp-zone=\"counter\"] [data-lp=\"trim\"]",
+  "[data-lp-zone=\"counter\"] [data-lp=\"whole\"]",
+  "[data-lp-zone=\"counter\"] [data-lp=\"order\"]",
+  "[data-lp-zone=\"counter\"] [data-lp=\"send\"]",
+  "[data-lp-zone=\"counter\"] [data-lp=\"order\"]",
+  "[data-lp-zone=\"counter\"] [data-lp=\"order\"]",
+  "[data-lp-zone=\"counter\"] [data-lp=\"hang\"]",
+  "[data-lp-zone=\"counter\"] [data-lp=\"undo\"]",
+  "[data-lp-zone=\"counter\"] [data-lp=\"hang\"]",
+  "[data-lp-zone=\"counter\"] [data-lp=\"send\"]",
+  "[data-lp-zone=\"counter\"] [data-lp=\"hang\"]",
+  "[data-lp-zone=\"counter\"] [data-lp=\"order\"]",
+  "[data-lp-zone=\"counter\"] summary",
+  "[data-lp-zone=\"counter\"] summary",
+  "[data-lp-zone=\"room\"] [data-lp=\"east\"]",
+  "[data-lp-zone=\"room\"] [data-lp=\"wood-1\"]",
+  "[data-lp-zone=\"room\"] [data-lp=\"wood-2\"]",
+  "[data-lp-zone=\"room\"] [data-lp=\"print\"]",
+  [
+    "[data-lp-zone=\"room\"] [data-lp=\"desk\"]",
+    "pair"
+  ],
+  "[data-lp-zone=\"room\"] [data-lp=\"print\"]",
+  "[data-lp-zone=\"room\"] [data-lp=\"east\"]",
+  "[data-lp-zone=\"room\"] [data-lp=\"west\"]",
+  [
+    "[data-lp-zone=\"room\"] [data-lp=\"route\"]",
+    "both"
+  ],
+  "[data-lp-zone=\"room\"] [data-lp=\"west\"]",
+  "[data-lp-zone=\"room\"] [data-lp=\"wood-2\"]",
+  "[data-lp-zone=\"room\"] [data-lp=\"wood-1\"]",
+  "[data-lp-zone=\"room\"] [data-lp=\"print\"]",
+  [
+    "[data-lp-zone=\"room\"] [data-lp=\"desk\"]",
+    "full"
+  ],
+  "[data-lp-zone=\"room\"] [data-lp=\"print\"]",
+  [
+    "[data-lp-zone=\"room\"] [data-lp=\"route\"]",
+    "none"
+  ],
+  "[data-lp-zone=\"room\"] [data-lp=\"east\"]",
+  "[data-lp-zone=\"room\"] [data-lp=\"undo\"]",
+  [
+    "[data-lp-zone=\"room\"] [data-lp=\"route\"]",
+    "east"
+  ],
+  [
+    "[data-lp-zone=\"room\"] [data-lp=\"desk\"]",
+    "read"
+  ],
+  "[data-lp-zone=\"room\"] [data-lp=\"east\"]",
+  "[data-lp-zone=\"room\"] summary",
+  "[data-lp-zone=\"room\"] summary",
+  "[data-lp-zone=\"filter\"] [data-lp=\"guess-0\"]",
+  "[data-lp-zone=\"filter\"] [data-lp=\"guess-1\"]",
+  [
+    "[data-lp-zone=\"filter\"] [data-lp=\"risk\"]",
+    "10"
+  ],
+  "[data-lp-zone=\"filter\"] [data-lp=\"guess-0\"]",
+  [
+    "[data-lp-zone=\"filter\"] [data-lp=\"risk\"]",
+    "50"
+  ],
+  [
+    "[data-lp-zone=\"filter\"] [data-lp=\"repair\"]",
+    "81"
+  ],
+  "[data-lp-zone=\"filter\"] [data-lp=\"guess-3\"]",
+  "[data-lp-zone=\"filter\"] [data-lp=\"guess-2\"]",
+  [
+    "[data-lp-zone=\"filter\"] [data-lp=\"repair\"]",
+    "82"
+  ],
+  "[data-lp-zone=\"filter\"] [data-lp=\"guess-3\"]",
+  [
+    "[data-lp-zone=\"filter\"] [data-lp=\"repair\"]",
+    "80"
+  ],
+  "[data-lp-zone=\"filter\"] [data-lp=\"guess-1\"]",
+  "[data-lp-zone=\"filter\"] [data-lp=\"undo\"]",
+  "[data-lp-zone=\"filter\"] [data-lp=\"undo\"]",
+  [
+    "[data-lp-zone=\"filter\"] [data-lp=\"risk\"]",
+    "0"
+  ],
+  "[data-lp-zone=\"filter\"] [data-lp=\"guess-0\"]",
+  [
+    "[data-lp-zone=\"filter\"] [data-lp=\"risk\"]",
+    "2000"
+  ],
+  "[data-lp-zone=\"filter\"] [data-lp=\"guess-3\"]",
+  "[data-lp-zone=\"filter\"] summary",
+  "[data-lp-zone=\"filter\"] summary",
+  "[data-lp-zone=\"bell\"] [data-lp=\"line-3\"]",
+  "[data-lp-zone=\"bell\"] [data-lp=\"line-1\"]",
+  [
+    "[data-lp-zone=\"bell\"] [data-lp=\"at\"]",
+    "36305"
+  ],
+  "[data-lp-zone=\"bell\"] [data-lp=\"line-0\"]",
+  [
+    "[data-lp-zone=\"bell\"] [data-lp=\"at\"]",
+    "45269"
+  ],
+  "[data-lp-zone=\"bell\"] [data-lp=\"line-2\"]",
+  [
+    "[data-lp-zone=\"bell\"] [data-lp=\"at\"]",
+    "45270"
+  ],
+  "[data-lp-zone=\"bell\"] [data-lp=\"line-3\"]",
+  [
+    "[data-lp-zone=\"bell\"] [data-lp=\"wait\"]",
+    "600"
+  ],
+  "[data-lp-zone=\"bell\"] [data-lp=\"line-1\"]",
+  [
+    "[data-lp-zone=\"bell\"] [data-lp=\"at\"]",
+    "45869"
+  ],
+  "[data-lp-zone=\"bell\"] [data-lp=\"line-1\"]",
+  [
+    "[data-lp-zone=\"bell\"] [data-lp=\"at\"]",
+    "45870"
+  ],
+  "[data-lp-zone=\"bell\"] [data-lp=\"line-3\"]",
+  [
+    "[data-lp-zone=\"bell\"] [data-lp=\"wait\"]",
+    "missing"
+  ],
+  "[data-lp-zone=\"bell\"] [data-lp=\"line-2\"]",
+  "[data-lp-zone=\"bell\"] [data-lp=\"line-1\"]",
+  "[data-lp-zone=\"bell\"] [data-lp=\"undo\"]",
+  "[data-lp-zone=\"bell\"] summary",
+  "[data-lp-zone=\"bell\"] summary",
+  "[data-lp-zone=\"stage\"] [data-lp=\"check\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"track-1\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"track-2\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"track-3\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"rec-1\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"play\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"check\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"track-3\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"track-1\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"track-0\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"check\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"wait\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"check\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"rec-2\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"check\"]",
+  [
+    "[data-lp-zone=\"stage\"] [data-lp=\"swap\"]",
+    "echo"
+  ],
+  "[data-lp-zone=\"stage\"] [data-lp=\"rec-4\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"wait\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"check\"]",
+  [
+    "[data-lp-zone=\"stage\"] [data-lp=\"swap\"]",
+    "private"
+  ],
+  "[data-lp-zone=\"stage\"] [data-lp=\"rec-2\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"wait\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"check\"]",
+  [
+    "[data-lp-zone=\"stage\"] [data-lp=\"swap\"]",
+    "spare"
+  ],
+  "[data-lp-zone=\"stage\"] [data-lp=\"rec-2\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"play\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"check\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"rec-1\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"check\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"undo\"]",
+  "[data-lp-zone=\"stage\"] [data-lp=\"check\"]",
+  "[data-lp-zone=\"stage\"] summary",
+  "[data-lp-zone=\"stage\"] summary",
+  "[data-lp-zone=\"stage\"] [data-lp=\"reset\"]",
+  "[data-lp-zone=\"bell\"] [data-lp=\"reset\"]",
+  "[data-lp-zone=\"filter\"] [data-lp=\"reset\"]",
+  "[data-lp-zone=\"room\"] [data-lp=\"reset\"]",
+  "[data-lp-zone=\"counter\"] [data-lp=\"reset\"]"
+]

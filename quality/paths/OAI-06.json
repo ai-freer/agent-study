@@ -1,0 +1,162 @@
+[
+  "[data-sy-unit=\"board\"] [data-sy=\"vote-18\"]",
+  "[data-sy-unit=\"board\"] [data-sy=\"vote-23\"]",
+  "[data-sy-unit=\"board\"] [data-sy=\"poll\"]",
+  "[data-sy-unit=\"board\"] [data-sy=\"vote-23\"]",
+  "[data-sy-unit=\"board\"] [data-sy=\"vote-18\"]",
+  "[data-sy-unit=\"board\"] [data-sy=\"vote-24\"]",
+  "[data-sy-unit=\"board\"] [data-sy=\"vote-31\"]",
+  "[data-sy-unit=\"board\"] [data-sy=\"poll\"]",
+  [
+    "[data-sy-unit=\"board\"] [data-sy=\"vite\"]",
+    "done"
+  ],
+  "[data-sy-unit=\"board\"] [data-sy=\"poll\"]",
+  [
+    "[data-sy-unit=\"board\"] [data-sy=\"cap\"]",
+    "2"
+  ],
+  "[data-sy-unit=\"board\"] [data-sy=\"poll\"]",
+  [
+    "[data-sy-unit=\"board\"] [data-sy=\"vite\"]",
+    "cancel"
+  ],
+  "[data-sy-unit=\"board\"] [data-sy=\"poll\"]",
+  [
+    "[data-sy-unit=\"board\"] [data-sy=\"vite\"]",
+    "review"
+  ],
+  [
+    "[data-sy-unit=\"board\"] [data-sy=\"react\"]",
+    "active"
+  ],
+  "[data-sy-unit=\"board\"] [data-sy=\"poll\"]",
+  [
+    "[data-sy-unit=\"board\"] [data-sy=\"react\"]",
+    "todo"
+  ],
+  [
+    "[data-sy-unit=\"board\"] [data-sy=\"cap\"]",
+    "1"
+  ],
+  "[data-sy-unit=\"board\"] [data-sy-more=\"faults\"] summary",
+  [
+    "[data-sy-unit=\"board\"] [data-sy=\"slot\"]",
+    "queued"
+  ],
+  "[data-sy-unit=\"board\"] [data-sy=\"poll\"]",
+  [
+    "[data-sy-unit=\"board\"] [data-sy=\"reads\"]",
+    "status"
+  ],
+  "[data-sy-unit=\"board\"] [data-sy=\"poll\"]",
+  [
+    "[data-sy-unit=\"board\"] [data-sy=\"vite\"]",
+    "cancel"
+  ],
+  "[data-sy-unit=\"board\"] [data-sy=\"poll\"]",
+  [
+    "[data-sy-unit=\"board\"] [data-sy=\"vite\"]",
+    "review"
+  ],
+  [
+    "[data-sy-unit=\"board\"] [data-sy=\"reads\"]",
+    "preflight"
+  ],
+  "[data-sy-unit=\"board\"] [data-sy=\"poll\"]",
+  [
+    "[data-sy-unit=\"board\"] [data-sy=\"vite\"]",
+    "done"
+  ],
+  "[data-sy-unit=\"board\"] [data-sy=\"poll\"]",
+  [
+    "[data-sy-unit=\"board\"] [data-sy=\"reads\"]",
+    "candidates"
+  ],
+  "[data-sy-unit=\"board\"] [data-sy=\"poll\"]",
+  "[data-sy-unit=\"board\"] [data-sy-more=\"polls\"] summary",
+  "[data-sy-unit=\"board\"] [data-sy-more=\"polls\"] summary",
+  "[data-sy-unit=\"board\"] [data-sy=\"undo\"]",
+  "[data-sy-unit=\"board\"] [data-sy=\"reset\"]",
+  [
+    "[data-sy-unit=\"film\"] [data-sy=\"board\"]",
+    "done"
+  ],
+  "[data-sy-unit=\"film\"] [data-sy=\"next\"]",
+  "[data-sy-unit=\"film\"] [data-sy=\"bookmark\"]",
+  [
+    "[data-sy-unit=\"film\"] [data-sy=\"board\"]",
+    "done"
+  ],
+  "[data-sy-unit=\"film\"] [data-sy=\"finish\"]",
+  "[data-sy-unit=\"film\"] [data-sy=\"next\"]",
+  "[data-sy-unit=\"film\"] [data-sy=\"next\"]",
+  "[data-sy-unit=\"film\"] [data-sy-more=\"startloss\"] summary",
+  "[data-sy-unit=\"film\"] [data-sy=\"offline\"]",
+  "[data-sy-unit=\"film\"] [data-sy=\"restart\"]",
+  [
+    "[data-sy-unit=\"film\"] [data-sy=\"board\"]",
+    "active"
+  ],
+  "[data-sy-unit=\"film\"] [data-sy=\"next\"]",
+  "[data-sy-unit=\"film\"] [data-sy-more=\"movie\"] summary",
+  "[data-sy-unit=\"film\"] [data-sy-more=\"movie\"] summary",
+  "[data-sy-unit=\"film\"] [data-sy=\"undo\"]",
+  "[data-sy-unit=\"film\"] [data-sy=\"reset\"]",
+  "[data-sy-unit=\"film\"] [data-sy=\"finish\"]",
+  "[data-sy-unit=\"film\"] [data-sy=\"finish\"]",
+  "[data-sy-unit=\"film\"] [data-sy=\"next\"]",
+  "[data-sy-unit=\"film\"] [data-sy=\"fail\"]",
+  "[data-sy-unit=\"film\"] [data-sy=\"next\"]",
+  "[data-sy-unit=\"film\"] [data-sy=\"restart\"]",
+  "[data-sy-unit=\"film\"] [data-sy=\"reset\"]",
+  [
+    "[data-sy-unit=\"film\"] [data-sy=\"board\"]",
+    "review"
+  ],
+  "[data-sy-unit=\"film\"] [data-sy=\"next\"]",
+  [
+    "[data-sy-unit=\"film\"] [data-sy=\"rule\"]",
+    "purge"
+  ],
+  "[data-sy-unit=\"film\"] [data-sy=\"next\"]",
+  "[data-sy-unit=\"film\"] [data-sy=\"restart\"]",
+  "[data-sy-unit=\"film\"] [data-sy=\"undo\"]",
+  "[data-sy-unit=\"film\"] [data-sy=\"reset\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"test\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"stamp-41-note\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"take-41-keep\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"stamp-42-event\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"take-42-keep\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"test\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"stamp-41-start\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"take-42-lost\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"test\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"case-note\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"stamp-41-start\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"take-41-keep\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"stamp-42-event\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"take-42-lost\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"test\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"case-early\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"stamp-41-start\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"take-41-lost\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"stamp-42-event\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"take-42-lost\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"test\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"case-late\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"stamp-41-done\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"take-41-lost\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"stamp-42-start\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"take-42-lost\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"test\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"stamp-41-start\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"take-41-keep\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"stamp-42-event\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"take-42-keep\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"test\"]",
+  "[data-sy-unit=\"proof\"] [data-sy-more=\"proofs\"] summary",
+  "[data-sy-unit=\"proof\"] [data-sy-more=\"proofs\"] summary",
+  "[data-sy-unit=\"proof\"] [data-sy=\"undo\"]",
+  "[data-sy-unit=\"proof\"] [data-sy=\"reset\"]"
+]

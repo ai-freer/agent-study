@@ -1,0 +1,135 @@
+/* Anthropic reading plates. Geometry only; colours come from the shared
+   human / model / tool / context / environment palette in experiments.css. */
+.xlab .al-strip {
+  display:flex; height:20px; margin:8px 0 16px; background:var(--surface-subtle);
+  border-radius:4px; overflow:hidden; outline:1px solid var(--rule); outline-offset:-1px;
+}
+.al-strip i { display:block; background:var(--xl-figure) }
+.al-strip i+i { border-left:1px solid var(--surface) }
+.al-strip .al-hatch {
+  background:repeating-linear-gradient(125deg,var(--surface) 0 3px,var(--xl-figure) 3px 4.5px);
+  outline:1px solid var(--xl-figure); outline-offset:-1px;
+}
+.al-panels,.al-stages,.al-session { display:grid; gap:6px 16px; margin-block:12px }
+.al-panels { grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)) }
+.al-panels>div { padding-block:6px 8px; border-top:1px solid var(--rule-strong) }
+.al-panels>div>b { display:block; font:600 17px/1.7 var(--font-body) }
+.al-panels .xl-note { margin-top:2px }
+.al-stages { grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr)); gap:10px }
+.al-stages>div { padding:8px 4px 2px; border-top:2px solid var(--xl-figure); position:relative }
+.al-stages>div:before {
+  content:""; position:absolute; width:9px; height:9px; top:-5px; left:0; border-radius:50%;
+  background:var(--xl-figure); outline:2px solid var(--surface);
+}
+.al-stages .al-pending { border-top-style:dashed }
+.al-stages .al-pending:before { background:var(--surface); border:1.5px solid var(--xl-figure) }
+.al-stages span { display:block; color:var(--xl-ink); font-size:13px }
+.xlab .al-stages b { font-size:14px; font-weight:550 }
+.al-ranks .xl-meter { display:grid; grid-template-columns:minmax(230px,1.1fr) minmax(0,1fr); gap:18px; align-items:center }
+.al-ranks .xl-meter>div:first-child { margin:0 }
+.al-ranks .xl-track { height:11px }
+.al-thread { margin:12px 0 18px; padding-left:12px }
+.al-thread>div { display:flex; align-items:center; gap:8px 14px; padding:6px 0 6px 20px; border-left:1.5px solid var(--rule-strong); position:relative }
+.al-thread>div:before { content:""; position:absolute; left:0; top:50%; width:15px; border-top:1.5px solid var(--rule-strong) }
+.al-thread>div:first-child { padding-left:0; margin-left:-11px; border:0 }
+.al-thread>div:first-child:before { display:none }
+.al-thread .xl-chip { font-family:var(--font-mono); font-size:13px; flex:none }
+.al-thread>div>span+span { font-size:14px }
+.al-sheet { border-block:1px solid var(--rule-strong); margin:12px 0; max-width:450px }
+.al-sheet>div { display:grid; grid-template-columns:2.4em repeat(2,minmax(0,1fr)); font-size:14px; align-items:center }
+.al-sheet>div+div { border-top:1px solid var(--rule) }
+.al-sheet span { padding:6px 10px }
+.al-sheet span:first-child { background:var(--surface-subtle); font-family:var(--font-mono); color:var(--muted); text-align:center }
+.al-sheet span+span { border-left:1px solid var(--rule) }
+.al-directory>div { display:grid; grid-template-columns: minmax(0,210px) minmax(0,1fr); align-items:center; gap:4px 12px; margin-bottom:12px; font-size:14px }
+.al-directory .xl-chip { position:relative; width:fit-content; max-width:100% }
+.al-directory>div[data-level="1"] .xl-chip { margin-left:14px }
+.al-directory>div[data-level="2"] .xl-chip { margin-left:28px }
+.al-directory>div:not([data-level="0"]) .xl-chip:before {
+  content:""; position:absolute; top:-9px; left:-13px; height:28px; width:9px;
+  border:solid var(--rule-strong); border-width:0 0 1.5px 1.5px;
+}
+.al-session { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+.al-session>div {
+  display:grid; align-content:start; gap:3px; padding:10px 14px;
+  border:1px solid var(--xl-figure); border-radius:var(--radius-ctl); font-size:14px;
+}
+.al-session>div>b { color:var(--xl-ink) }
+.al-session .al-trace { border-left:5px solid var(--xl-figure); padding-left:10px; background:var(--xl-fill) }
+.al-session .al-replace { border-style:dashed }
+.al-session .al-trace.al-replace { border-left-style:solid }
+.al-curves {
+  display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 6px; color:var(--muted);
+  font:500 12.5px/1.35 var(--font-mono); max-width:500px; margin:0 auto 16px;
+}
+.al-curves>div { display:flex; flex-direction:column; justify-content:space-between; text-align:right }
+.al-curves .al-ends { grid-column:2; flex-direction:row; padding-inline:1% }
+.al-curves svg { width:100%; height:auto; fill:none; stroke-width:1 }
+.al-curves .al-grid { stroke:var(--rule-strong) }
+.al-curves .al-demand { stroke:var(--muted); stroke-dasharray:1 3 }
+.al-curves polyline { stroke-width:2.5; stroke-linejoin:round }
+.al-curves polyline.al-p0 { stroke:var(--sem-model-line) }
+.al-curves polyline.al-p1 { stroke:var(--sem-model-line); stroke-dasharray:6 4 }
+.al-curves circle { fill:var(--ink); stroke:var(--surface); stroke-width:1.5 }
+.al-boundaries { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px }
+.al-ring {
+  display:grid; justify-items:center; text-align:center; align-content:start;
+  gap:12px; padding:14px; border:1.5px solid var(--sem-env-line); border-radius:var(--radius-plate);
+}
+.al-ring.al-unknown { border-style:dashed }
+.al-ring>span { color:var(--sem-env-ink); display:flex; align-items:center; gap:7px; font-size:14px }
+.al-ring>span:before { content:""; display:block; flex:none; width:10px; height:10px; border-radius:50%; background:var(--sem-env-line) }
+.al-ring .al-outside:before { background:transparent; border:2px solid var(--sem-env-line) }
+.xlab .al-ring>b { font-size:14px; font-weight:600 }
+.al-rate { display:grid; grid-template-columns:minmax(135px,1.1fr) minmax(0,2fr) 4em; gap:8px 12px; align-items:center; padding:11px 8px; font-size:14px; border-left:3px solid transparent }
+.al-rate>div { position:relative; height:12px; background:var(--surface-subtle) }
+.al-rate i { display:block; height:100%; background:var(--sem-model-line) }
+.al-rate em { position:absolute; top:-4px; bottom:-4px; border-left:1.5px solid var(--ink); outline:1px solid var(--surface) }
+.al-rate b { font:600 14px/1.5 var(--font-mono); text-align:right }
+.al-rate.al-focus { border-color:var(--sem-model-line); font-weight:600 }
+.al-rate.al-focus>span { color:var(--sem-model-ink) }
+.al-pass>div { display:grid; grid-template-columns:4.5em minmax(0,1fr) 4.5em; gap:4px 12px; align-items:center; border-top:1px solid var(--rule); padding:12px 0 }
+.al-pass>div:last-child { border-bottom:1px solid var(--rule) }
+.al-pass span { color:var(--muted); font-size:14px }
+.al-pass em { font-style:normal; border:1px solid var(--sem-env-line); background:var(--sem-env-fill); color:var(--sem-env-ink); border-radius:var(--radius-ctl); text-align:center; padding:4px; font-size:14px }
+.al-pass .al-unknown em { border-style:dashed; background:var(--surface) }
+.al-trust { display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding-block:12px; border-block:1px solid var(--rule) }
+.al-files { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px }
+.al-files>div { display:grid; text-align:center; padding:5px 0; border-radius:6px; border:1px solid var(--rule-strong) }
+.al-files>div>span { font:500 13px/1.4 var(--font-mono); color:var(--muted) }
+.al-files>div>b { font-weight:550; font-size:13px; color:var(--sem-tool-ink) }
+.al-files .al-suspect { border-color:var(--sem-tool-line); background:var(--sem-tool-fill); outline:1px solid var(--sem-tool-line) }
+.al-files .al-suspect>span { font-weight:700; color:var(--ink) }
+.al-diff { font-size:14px; text-align:center; margin-bottom:8px }
+.al-diff>div { display:grid; grid-template-columns:4em repeat(3,minmax(0,1fr)); gap:5px; padding:4px; border-left:3px solid transparent; align-items:center }
+.al-diff>div:first-child { font-size:13px; color:var(--muted) }
+.al-diff .al-selected { border-color:var(--sem-env-line) }
+.al-diff .al-selected>b { text-decoration:underline; text-underline-offset:3px }
+.al-diff span { padding:6px 0; border-radius:5px; outline:1px solid var(--rule) }
+.al-diff>div:first-child span { outline:none }
+.al-diff .al-unread { background:repeating-linear-gradient(125deg,var(--surface) 0 4px,var(--rule) 4px 5px) }
+.al-diff .al-mismatch { color:var(--sem-env-ink); background:var(--sem-env-fill); outline-color:var(--sem-env-line); font-weight:600 }
+@container (max-width:530px) {
+  .al-ranks .xl-meter,.al-directory>div { grid-template-columns:minmax(0,1fr); gap:5px }
+  .al-ranks .xl-track { height:8px }
+  .al-directory>div>span:last-child { padding-left:12px }
+  .al-rate { grid-template-columns:minmax(0,1fr) 4em; gap:7px 8px }
+  .al-rate>div { grid-column:1/-1; grid-row:2 }
+  .al-files { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .al-pass>div { font-size:14px; grid-template-columns:3.5em minmax(0,1fr) 4em; gap:8px }
+}
+@container (max-width:350px) {
+  .al-ring { gap:6px; padding:10px 6px }
+  .al-thread>div { gap:6px }
+  .al-thread .xl-chip,.al-sheet span { padding-inline:6px }
+  .al-diff>div { grid-template-columns:2.5em repeat(3,minmax(0,1fr)); gap:4px }
+  .al-stages { gap:14px 7px }
+  .al-stages>div { padding-inline:0 }
+  .al-session>div { padding:8px 10px }
+  .al-session .al-trace { padding-left:6px }
+}
+@media (forced-colors:active) {
+  .al-strip i { border:1px solid currentColor }
+  .al-files .al-suspect,.al-diff .al-selected { outline:2px solid currentColor }
+  .al-curves polyline,.al-curves .al-demand,.al-curves .al-grid { stroke:currentColor }
+}

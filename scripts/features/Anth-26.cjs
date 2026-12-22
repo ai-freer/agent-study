@@ -1,0 +1,347 @@
+'use strict'
+const fs=require('node:fs'),path=require('node:path')
+const {host,one,all,click,change,document,assert,inspect,close}=require('./harness.cjs')('Anth-26')
+const find=k=>'[data-wf="'+k+'"]'
+const key=k=>one(find(k))
+const read=s=>one(s).textContent.replace(/\s+/g,' ').trim()
+const note=id=>read('#wf-'+id)
+const hit=(...actions)=>{
+  for(const action of actions){
+    const [k,v]=Array.isArray(action)?action:[action]
+    assert.equal(all(find(k)).length,1,k)
+    const d=key(k)
+    assert(!d.disabled,k+' disabled')
+    const more=d.closest('details')
+    if(more&&!more.open)click(more.querySelector('summary'))
+    d.focus()
+    if(v===undefined)click(d)
+    else{
+      change(d,v)
+      assert.equal(key(k),d,'select must stay mounted: '+k)
+      assert.equal(d.value,v)
+      assert.equal(document.activeElement,d)
+    }
+    const active=document.activeElement
+    assert(host.contains(active)&&!active.disabled,'focus lost: '+k)
+    assert(!active.closest('details:not([open])')||active.tagName==='SUMMARY','hidden focus: '+k)
+  }
+}
+const pressed=k=>key(k)?.getAttribute('aria-pressed')==='true'
+const found=k=>read('[data-wf-found="'+k+'"]')
+const issue=k=>one('#wf-'+k).parentElement.textContent
+const noFuture=()=>{for(const word of ['已选窄纹','底色已定','现在单独查这条','周一 17:10','03:48','23:59'])assert(!host.textContent.includes(word),word)}
+const correct=()=>hit('all','line-drop','tile-rain','line-drop','tile-grid','line-carry','tile-leaf','line-edit')
+const goToTrial=scene=>{
+  hit('desk-reset')
+  if(scene!=='down')hit('setup-'+scene)
+  correct()
+  if(scene==='down')hit(['tail','down'])
+  if(scene==='empty')hit(['tail','quiet'])
+  hit('proof')
+  assert(key('try'))
+}
+const refs=new Set()
+for(const a of all('a[href]')){
+  const parts=a.hash.slice(1).split('/')
+  assert(['source','learn'].includes(parts[0]))
+  const learn=parts[0]==='learn',name=learn?parts[1]+'-'+parts[2]:parts[1],id=parts[learn?3:2]
+  const file=path.join(__dirname,'../../site/library',name+'.js')
+  const text=fs.readFileSync(file,'utf8').replaceAll(String.fromCharCode(92,34),'"')
+  if(id==='experiment')assert(fs.existsSync(path.join(__dirname,'../../site/features',name+'.js')))
+  else assert(text.includes('"id":"'+id+'"')||text.includes('id="'+id+'"'),a.hash)
+  refs.add(a.hash)
+}
+for(const id of ['source/Anth-26/s2-3','learn/0/8/sec-8-5','learn/1/8/sec-8-2','learn/2/6/sec-6-3'])assert(refs.has('#'+id),id)
+
+noFuture()
+assert(!key('tag').closest('details')&&!key('count').closest('details'))
+assert.match(read('.wf-other'),/S31.*周二 07:26.*吊牌以后不用报了.*未入稿/)
+assert.match(read('.wf-other'),/S32.*周二 07:29.*12 份样布待审.*07:29 书签位.*未入稿/)
+assert.doesNotMatch(read('.wf-paper'),/S31|S32|吊牌|12 份/)
+assert(key('desk-back').disabled&&key('bean-back').disabled)
+hit('proof')
+assert.match(issue('trouble'),/S21 还没复查/)
+noFuture()
+hit('fix','one','proof')
+assert.match(note('trouble'),/已选窄纹/)
+assert(!host.textContent.includes('底色已定'))
+hit('fix','line-drop','tile-leaf','one')
+assert.match(read('.wf-live'),/底色已定/)
+hit('line-carry','proof')
+assert.match(note('trouble'),/叶尖朝向.*没有这个编号/)
+hit('fix','line-edit','tile-rain','one','line-carry','proof')
+assert.match(note('trouble'),/没拿到最新状态/)
+hit('fix','line-drop','tile-grid','one','line-drop','proof')
+assert.match(note('trouble'),/等你定/)
+hit('fix','line-new','proof')
+assert.match(note('trouble'),/昨天已经收过/)
+hit('fix','line-carry','tag','count','proof')
+assert.match(note('trouble'),/吊牌|提醒/)
+hit('fix','tag','proof')
+assert.match(issue('trouble'),/12/)
+hit('fix','count','proof')
+assert.match(note('trouble'),/覆盖缺口/)
+hit('fix',['tail','quiet'],'proof')
+assert.match(note('trouble'),/工具没有出现/)
+hit('fix',['tail','down'],'proof')
+assert.match(read('.wf-paper'),/第 2 天.*选叶尖朝向.*未能读取 GitHub/)
+assert.doesNotMatch(read('.wf-paper'),/底色|S21|S29|吊牌|12 份/)
+hit('edit')
+assert(pressed('line-carry'))
+hit('desk-back')
+assert(key('try'))
+hit('try')
+assert.match(read('.wf-note'),/posting/)
+assert(!key('vote-wait')&&!one('.wf-books'))
+hit('receipt','vote-half','tomorrow','collect')
+assert.match(read('.wf-vote'),/双叶今天提醒过/)
+assert.match(note('rows'),/双叶、竹节/)
+assert.match(found('leaf'),/还得翻已报簿/)
+assert.match(found('cane'),/增量/)
+assert.match(found('wave'),/已结/)
+assert.match(found('rain'),/07:29.*07:22/)
+hit('cuts','collect')
+assert.match(found('rain'),/删项.*待定/)
+hit('ledger','collect')
+assert.match(found('leaf'),/已报簿里还没有这项/)
+assert.match(found('grid'),/第 3 天/)
+hit('applyRuleWed','collect')
+assert.match(found('leaf'),/增量.*已报簿.*第 2 天/)
+assert.match(found('grid'),/第 3 天/)
+hit(['route','day'])
+assert(!one('#wf-rows'))
+hit('collect')
+assert.match(found('cane'),/未读到.*周一 17:10/)
+hit('wed-back','wed-back')
+assert.match(issue('rows'),/4 件仍待决定/)
+hit('clearWed','wed-back')
+assert.match(issue('rows'),/4 件仍待决定/)
+hit('today','again',['path','noid'],'try','receipt','vote-advance')
+assert.match(read('[data-wf-more="earlier"]'),/已发.*双叶今天提醒过/)
+assert.match(note('final'),/没有消息时间标识/)
+assert.match(read('.wf-books'),/周一 07:25 → 周二 07:29.*回件不完整却已前推书签/)
+assert.match(read('.wf-books'),/蓝格 S17、双叶 S26.*回件不完整却已写入已报簿/)
+hit('tomorrow','collect')
+assert.match(issue('rows'),/周三查到 2 件仍待决定/)
+assert.match(found('grid'),/未读到.*07:29.*漏报/)
+assert.match(found('rain'),/未读到.*07:29.*漏报/)
+assert.match(found('leaf'),/周二误记进了已报簿/)
+hit('applyRuleWed','collect')
+assert.match(issue('rows'),/周三查到 4 件仍待决定/)
+assert.match(found('grid'),/增量.*待定/)
+assert.match(found('rain'),/增量.*待定/)
+hit('wed-back','wed-back','wed-back','today','desk-back')
+assert.match(read('[data-wf-zone="desk"] .wf-heading'),/没有 ts/)
+assert(!one('.wf-books'))
+hit('vote-wait','tomorrow','collect')
+assert.match(issue('rows'),/4 件.*周二交出的稿还没对清.*不自动再发/)
+assert.match(found('rain'),/增量.*待定/)
+hit('today','desk-reset')
+noFuture()
+inspect()
+
+hit('setup-open')
+correct()
+hit('tile-cane','line-carry','proof')
+assert.match(note('trouble'),/提交日期不能代替/)
+hit('fix','line-new',['tail','quiet'],'proof')
+assert.match(note('trouble'),/P48/)
+hit('fix',['tail','down'],'proof')
+assert.match(note('trouble'),/已经读通/)
+hit('setup-missing')
+assert.match(note('final'),/没有读 Slack 或 GitHub/)
+assert(!key('try')&&!key('again'))
+assert.match(read('.wf-books'),/未读来源/)
+assert.match(all('.wf-books dd')[0].textContent,/未读来源。/)
+assert.doesNotMatch(all('.wf-books dd')[0].textContent,/本稿未确认/)
+hit('tomorrow','cuts','collect')
+assert.match(found('rain'),/增量.*待定/)
+assert.doesNotMatch(found('rain'),/删项/)
+hit(['route','day'],'collect')
+assert.match(found('rain'),/没有删项/)
+hit('today','desk-back','desk-back','desk-back','desk-back','desk-back')
+assert.match(note('trouble'),/已经读通/)
+inspect()
+
+let plans=0
+for(const scene of ['open','down','empty']){
+  for(const result of ['yes','lost','nook','noid','pause','prior']){
+    const ok=result==='yes',tried=!['pause','prior'].includes(result)
+    goToTrial(scene)
+    if(!ok)hit(['path',result])
+    hit('try')
+    if(tried){
+      assert(!one('.wf-books'))
+      hit('receipt')
+      const votes=ok?['half','wait','advance']:['half','advance','wait']
+      for(const v of votes){
+        hit('vote-'+v)
+        assert.match(read('.wf-vote'),ok?{half:/双叶/,advance:/作证/,wait:/旧请求/}[v]:{half:/风险/,advance:/没有发生/,wait:/不足/}[v])
+        if(v!==votes.at(-1))hit('desk-back')
+      }
+    }else{
+      assert(!key('receipt')&&!one('.wf-vote'))
+      assert.match(note('final'),result==='pause'?/还没查标题或提交/:/不再发第二份/)
+    }
+    const b=all('.wf-books dd').map(d=>d.textContent)
+    assert(b[0].startsWith('周一 07:25 → '+(ok?'周二 07:29':'周一 07:25')))
+    assert(b[1].startsWith('周一 07:20 → '+(ok&&scene==='open'?'周一 17:10':'周一 07:20')))
+    assert.equal(b[2].split('周一')[0].includes('S17'),ok)
+    assert.equal(b[2].includes('S26'),ok)
+    assert.equal(b[2].includes('P48'),ok&&scene==='open')
+    assert.doesNotMatch(b[2],/S29|S21|S31|S32/)
+    assert.match(b[3],/S29/)
+    if(ok)assert.match(b[1],{down:/没能读取/,empty:/没有更新/,open:/读到 P48/}[scene])
+    if(!tried){
+      assert.match(b[0],/未发件，保留原位。/)
+      assert.doesNotMatch(b[0],/本稿未确认/)
+      if(scene==='open'){
+        assert.match(b[1],/未发件，保留原位。/)
+        assert.doesNotMatch(b[1],/送达确认/)
+      }
+    }else if(!ok){
+      assert.match(b[0],/本稿未确认，保留原位。/)
+    }
+    hit('tomorrow')
+    for(const [route,ledger,cuts] of [['marks',false,false],['marks',true,false],['marks',true,true],['day',true,true],['day',false,true],['day',false,false],['day',true,false],['marks',false,true]]){
+      if(key('route').value!==route)hit(['route',route])
+      if(pressed('cuts')!==cuts)hit('cuts')
+      if(pressed('ledger')!==ledger)hit('ledger')
+      hit('collect')
+      const grid=ledger||route==='marks'&&!ok,rain=cuts||route==='marks'&&!ok
+      const cane=scene!=='empty'&&(ok&&scene==='open'?ledger:route==='marks')
+      const num=1+Number(grid)+Number(rain)+Number(cane)
+      assert(issue('rows').includes(num+' 件仍待决定'),JSON.stringify({scene,result,route,ledger,cuts,num}))
+      // The matrix also shows the closed water pattern. Count distinct
+      // candidates separately from the number of successful lookups.
+      const chart=all('.wf-threads>div').slice(1)
+      assert.equal(chart.length,scene==='empty'?4:5)
+      assert.equal(chart.filter(r=>r.querySelector('.wf-in')).length,num+1)
+      const expected=[2+2*Number(route==='marks'&&!ok)+Number(cane&&!(ok&&scene==='open')),
+        ledger?1+Number(ok)+Number(ok&&scene==='open'):0,Number(cuts)]
+      for(const [i,n] of expected.entries()){
+        const cells=chart.map(r=>r.querySelectorAll('span')[i])
+        const enabled=[true,ledger,cuts][i]
+        assert.equal(cells.filter(c=>c.textContent==='●').length,n)
+        assert.equal(cells.filter(c=>c.textContent==='—').length,enabled?0:chart.length)
+        assert.equal(all('.wf-threads small')[i].textContent,enabled?n+' 项':'未查')
+      }
+      assert.equal(found('grid').includes('未读到'),!grid)
+      assert.equal(found('rain').includes('未读到'),!rain)
+      if(scene==='empty')assert(!one('[data-wf-found="cane"]'))
+      else assert.equal(found('cane').includes('未读到'),!cane)
+      if(tried&&!ok){
+        assert.match(found('leaf'),/在周二交出的稿里.*是否送达/)
+        if(cane&&scene==='open')assert.match(found('cane'),/在周二交出的稿里/)
+        if(cane&&scene==='down'){
+          assert.match(found('cane'),/交出的稿里没有它/)
+          assert.doesNotMatch(found('cane'),/是否送达|有没有报过/)
+        }
+      }
+      if(result==='prior'){
+        assert.match(found('leaf'),/没有发出.*另有同题稿/)
+        if(cane&&scene==='down')assert.match(found('cane'),/这份稿没有它.*另有同题稿/)
+      }
+      assert.match(found('leaf'),/选叶尖朝向/)
+      assert.match(found('wave'),/已结/)
+      plans++
+    }
+    inspect()
+  }
+}
+goToTrial('down')
+for(const path of ['lost','nook','noid']){
+  hit(['path',path],'try','receipt','vote-wait')
+  assert.match(read('[data-wf-zone="desk"]'),/以下书签与已报簿按原文规则登记/)
+  hit('again')
+}
+hit(['path','noid'],'try','receipt','vote-half','tomorrow','collect')
+assert.match(issue('rows'),/周三查到 2 件仍待决定/)
+assert.match(found('grid'),/未读到.*07:29.*漏报/)
+assert.match(found('rain'),/未读到.*07:29.*漏报/)
+hit('today','applyRule','tomorrow','collect')
+assert.match(issue('rows'),/周三查到 4 件仍待决定/)
+goToTrial('open')
+hit(['path','noid'],'try','receipt','vote-half','tomorrow','ledger','cuts','collect')
+assert.match(found('cane'),/未读到.*周一 17:10.*翻旧账也找不到/)
+hit('applyRuleWed','collect')
+assert.match(issue('rows'),/周三查到 4 件仍待决定/)
+assert.match(found('cane'),/增量.*待定/)
+for(const path of ['noid','nook','lost']){
+  goToTrial('open')
+  hit(['path',path],'try','receipt','vote-advance','tomorrow','collect')
+  assert.match(found('cane'),/回件不完整.*误记进已报簿.*不能当成已经送达.*漏报/)
+  assert.doesNotMatch(found('cane'),/昨天已经报过/)
+  hit(['route','day'],'collect')
+  assert.match(found('cane'),/回件不完整.*误记进了已报簿.*不能当成已经送达.*漏报/)
+  assert.doesNotMatch(found('cane'),/昨天已经报过/)
+}
+goToTrial('down')
+for(const path of ['lost','nook','noid']){
+  hit(['path',path],'try','receipt','vote-wait')
+  hit('again')
+}
+assert.match(read('[data-wf-more="earlier"]'),/等不到|等待结束/)
+assert.match(read('[data-wf-more="earlier"]'),/ts 记为 M76。没有 ok/)
+assert.match(read('[data-wf-more="earlier"]'),/ok 为 true。没有 ts/)
+assert.equal(plans,144)
+hit('desk-reset','grade')
+assert.match(issue('night'),/还没写刊期/)
+assert.doesNotMatch(note('night'),/42|58|31/)
+hit(['day','server'],'grade')
+assert.match(issue('night'),/先把刊期换算到当地时间/)
+assert.doesNotMatch(note('night'),/42|58|31/)
+hit('include-31','grade')
+assert.match(note('night'),/缺 31 的最后状态/)
+assert.doesNotMatch(note('night'),/42|58/)
+hit('bean-reset',['day','server'],'ask-58','grade')
+assert.match(issue('night'),/先把刊期换算到当地时间/)
+assert.doesNotMatch(note('night'),/42/)
+hit('bean-reset')
+hit('desk-reset','include-42',['day','local'],['test','42'],'grade')
+assert.match(note('night'),/缺 42、58 的最后状态/)
+assert.doesNotMatch(note('night'),/缺 31/)
+hit('ask-58','ask-42','grade')
+assert.match(note('night'),/10 月 13 日 00:00 改为 10 月 12 日 23:59/)
+assert.doesNotMatch(note('night'),/-1|-0/)
+hit('include-31','grade')
+assert.match(note('night'),/缺 31 的最后状态/)
+hit('include-31','ask-31','grade')
+assert.match(note('night'),/10 月 13 日 00:00 改为 10 月 12 日 23:59/)
+hit('bean-back')
+assert(!one('#wf-night')&&pressed('include-42'))
+hit('grade')
+const old=note('night')
+hit('setup-missing','desk-reset')
+assert.equal(note('night'),old)
+hit('revise',['test','31'],'grade')
+assert.match(note('night'),/10 月 12 日 23:55 改为 10 月 12 日 23:54/)
+hit(['test','58'],'grade')
+assert.match(note('night'),/10 月 13 日 23:32 改为 10 月 13 日 23:31/)
+hit(['day','server'],'grade')
+assert.match(issue('night'),/批次对了.*刊期/)
+hit('include-58','grade')
+assert.match(note('night'),/截稿时刻.*58 号/)
+hit('include-42','include-31',['day','local'],'grade')
+assert.match(note('night'),/刊期可以保留.*31 号.*58 号.*漏掉/)
+hit(['test','unfilled'],'include-31','include-58','include-42','grade')
+assert.match(issue('night'),/缺一张/)
+hit('bean-reset','ask-31','ask-42','ask-58')
+let judged=0
+for(const day of ['prev','local','server']){
+  hit(['day',day])
+  for(let mask=0;mask<8;mask++){
+    for(const [i,id] of ['31','42','58'].entries())if(pressed('include-'+id)!==Boolean(mask&(1<<i)))hit('include-'+id)
+    for(const correction of ['31','42','58']){
+      hit(['test',correction],'grade')
+      assert.equal(issue('night').includes('更正后本期没有待试批次'),day==='local'&&mask===2&&correction==='42')
+      assert.doesNotMatch(note('night'),/NaN|undefined|-1:|:-1/)
+      judged++
+    }
+  }
+}
+hit('bean-reset')
+assert(key('bean-back').disabled)
+noFuture()
+close()
+console.log('Anth-26 ·',plans,'source, delivery and reread combinations ·',judged,'night briefs ·',refs.size,'unique internal links · correction, focus, undo and reset passed')

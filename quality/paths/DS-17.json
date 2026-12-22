@@ -1,0 +1,271 @@
+[
+  "[data-kv17-lab=\"replay\"] [data-kv17=\"pass-none\"]",
+  [
+    "[data-kv17-lab=\"replay\"] [data-kv17=\"local\"]",
+    "kept"
+  ],
+  "[data-kv17-lab=\"replay\"] [data-kv17=\"pass-d\"]",
+  "[data-kv17-lab=\"replay\"] [data-kv17=\"undo\"]",
+  "[data-kv17-lab=\"replay\"] [data-kv17=\"undo\"]",
+  [
+    "[data-kv17-lab=\"replay\"] [data-kv17=\"spot\"]",
+    "352"
+  ],
+  "[data-kv17-lab=\"replay\"] [data-kv17=\"pass-none\"]",
+  [
+    "[data-kv17-lab=\"replay\"] [data-kv17=\"spot\"]",
+    "353"
+  ],
+  "[data-kv17-lab=\"replay\"] [data-kv17=\"pass-e\"]",
+  [
+    "[data-kv17-lab=\"replay\"] [data-kv17=\"spot\"]",
+    "385"
+  ],
+  "[data-kv17-lab=\"replay\"] [data-kv17=\"pass-both\"]",
+  [
+    "[data-kv17-lab=\"replay\"] [data-kv17=\"hit\"]",
+    "384"
+  ],
+  "[data-kv17-lab=\"replay\"] [data-kv17=\"pass-both\"]",
+  [
+    "[data-kv17-lab=\"replay\"] [data-kv17=\"spot\"]",
+    "384"
+  ],
+  "[data-kv17-lab=\"replay\"] [data-kv17=\"pass-e\"]",
+  [
+    "[data-kv17-lab=\"replay\"] [data-kv17=\"hit\"]",
+    "0"
+  ],
+  "[data-kv17-lab=\"replay\"] [data-kv17=\"pass-e\"]",
+  [
+    "[data-kv17-lab=\"replay\"] [data-kv17=\"hit\"]",
+    "512"
+  ],
+  [
+    "[data-kv17-lab=\"replay\"] [data-kv17=\"local\"]",
+    "kept"
+  ],
+  "[data-kv17-lab=\"replay\"] [data-kv17=\"pass-none\"]",
+  "[data-kv17-lab=\"replay\"] [data-kv17-log] > summary",
+  "[data-kv17-lab=\"replay\"] [data-kv17-log] > summary",
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"test-pass\"]",
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"a\"]",
+    "90"
+  ],
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"test-pass\"]",
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"test-out\"]",
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"a\"]",
+    "75"
+  ],
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"b\"]",
+    "80"
+  ],
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"test-out\"]",
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"a\"]",
+    "80"
+  ],
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"test-pass\"]",
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"a\"]",
+    "90"
+  ],
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"test-out\"]",
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"undo\"]",
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"undo\"]",
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"sheet\"]",
+    "mean"
+  ],
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"b\"]",
+    "90"
+  ],
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"test-pass\"]",
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"a\"]",
+    "25"
+  ],
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"b\"]",
+    "100"
+  ],
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"test-pass\"]",
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"sheet\"]",
+    "mini"
+  ],
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"test-pass\"]",
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"a\"]",
+    "75"
+  ],
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"b\"]",
+    "80"
+  ],
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"test-pass\"]",
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"test-out\"]",
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"sheet\"]",
+    "claude"
+  ],
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"test-out\"]",
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"sheet\"]",
+    "simple"
+  ],
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"a\"]",
+    "40"
+  ],
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"b\"]",
+    "50"
+  ],
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"test-pass\"]",
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"a\"]",
+    "75"
+  ],
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"b\"]",
+    "80"
+  ],
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"test-out\"]",
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"sheet\"]",
+    "mean"
+  ],
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"test-out\"]",
+  [
+    "[data-kv17-lab=\"curve\"] [data-kv17=\"sheet\"]",
+    "term"
+  ],
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"test-out\"]",
+  "[data-kv17-lab=\"curve\"] [data-kv17-log] > summary",
+  "[data-kv17-lab=\"curve\"] [data-kv17-log] > summary",
+  "[data-kv17-lab=\"cost\"] [data-kv17=\"bet-single\"]",
+  [
+    "[data-kv17-lab=\"cost\"] [data-kv17=\"recheck\"]",
+    "43"
+  ],
+  "[data-kv17-lab=\"cost\"] [data-kv17=\"bet-team\"]",
+  [
+    "[data-kv17-lab=\"cost\"] [data-kv17=\"recheck\"]",
+    "44"
+  ],
+  "[data-kv17-lab=\"cost\"] [data-kv17=\"bet-team\"]",
+  "[data-kv17-lab=\"cost\"] [data-kv17=\"undo\"]",
+  "[data-kv17-lab=\"cost\"] [data-kv17=\"undo\"]",
+  [
+    "[data-kv17-lab=\"cost\"] [data-kv17=\"spend\"]",
+    "1800"
+  ],
+  [
+    "[data-kv17-lab=\"cost\"] [data-kv17=\"recheck\"]",
+    "0"
+  ],
+  "[data-kv17-lab=\"cost\"] [data-kv17=\"bet-single\"]",
+  [
+    "[data-kv17-lab=\"cost\"] [data-kv17=\"deadline\"]",
+    "p1"
+  ],
+  "[data-kv17-lab=\"cost\"] [data-kv17=\"bet-single\"]",
+  [
+    "[data-kv17-lab=\"cost\"] [data-kv17=\"deadline\"]",
+    "p12"
+  ],
+  "[data-kv17-lab=\"cost\"] [data-kv17=\"bet-single\"]",
+  "[data-kv17-lab=\"cost\"] [data-kv17=\"bet-missing\"]",
+  [
+    "[data-kv17-lab=\"cost\"] [data-kv17=\"spend\"]",
+    "600"
+  ],
+  "[data-kv17-lab=\"cost\"] [data-kv17=\"bet-team\"]",
+  [
+    "[data-kv17-lab=\"cost\"] [data-kv17=\"deadline\"]",
+    "f20"
+  ],
+  [
+    "[data-kv17-lab=\"cost\"] [data-kv17=\"spend\"]",
+    "690"
+  ],
+  [
+    "[data-kv17-lab=\"cost\"] [data-kv17=\"recheck\"]",
+    "10"
+  ],
+  "[data-kv17-lab=\"cost\"] [data-kv17=\"bet-even\"]",
+  [
+    "[data-kv17-lab=\"cost\"] [data-kv17=\"recheck\"]",
+    "20"
+  ],
+  "[data-kv17-lab=\"cost\"] [data-kv17=\"bet-single\"]",
+  [
+    "[data-kv17-lab=\"cost\"] [data-kv17=\"deadline\"]",
+    "f1"
+  ],
+  "[data-kv17-lab=\"cost\"] [data-kv17=\"bet-team\"]",
+  "[data-kv17-lab=\"cost\"] [data-kv17-log] > summary",
+  "[data-kv17-lab=\"cost\"] [data-kv17-log] > summary",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vol-0-0\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vol-1-0\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vol-1-3\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vote-joint\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vote-alone\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vol-1-3\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vol-0-1\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vol-1-1\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vol-1-2\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vote-alone\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vote-joint\"]",
+  [
+    "[data-kv17-lab=\"atlas\"] [data-kv17=\"cut\"]",
+    "1"
+  ],
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vote-joint\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vote-alone\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vol-1-0\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vol-0-2\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vote-alone\"]",
+  [
+    "[data-kv17-lab=\"atlas\"] [data-kv17=\"basis\"]",
+    "1"
+  ],
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vote-wait\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vote-alone\"]",
+  [
+    "[data-kv17-lab=\"atlas\"] [data-kv17=\"cut\"]",
+    "0"
+  ],
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vol-1-0\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vol-0-2\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vote-joint\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vote-wait\"]",
+  [
+    "[data-kv17-lab=\"atlas\"] [data-kv17=\"fee\"]",
+    "1"
+  ],
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vote-tie\"]",
+  [
+    "[data-kv17-lab=\"atlas\"] [data-kv17=\"fee\"]",
+    "2"
+  ],
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vote-alone\"]",
+  [
+    "[data-kv17-lab=\"atlas\"] [data-kv17=\"basis\"]",
+    "0"
+  ],
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"vote-joint\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17-log] > summary",
+  "[data-kv17-lab=\"atlas\"] [data-kv17-log] > summary",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"undo\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"undo\"]",
+  "[data-kv17-lab=\"atlas\"] [data-kv17=\"reset\"]",
+  "[data-kv17-lab=\"cost\"] [data-kv17=\"reset\"]",
+  "[data-kv17-lab=\"curve\"] [data-kv17=\"reset\"]",
+  "[data-kv17-lab=\"replay\"] [data-kv17=\"reset\"]"
+]

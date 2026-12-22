@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script src="appearance.js?v=d50dcead48a5"></script>
+<title>Agent Study · AI Agent 设计与工程实践</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13171d" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="tokens.css?v=51fdf5fa5b1a">
+<link rel="stylesheet" href="style.css?v=07f8d01e48ea">
+<link rel="stylesheet" href="loop-cost.css?v=56885f10288a">
+<link rel="stylesheet" href="codex-loop.css?v=00a65f9fc540">
+<link rel="stylesheet" href="minimax.css?v=c0a8c38ac6f1">
+<link rel="stylesheet" href="mm-quality.css?v=c82f45fdc8bd">
+<link rel="stylesheet" href="mm-attention.css?v=f433205a8f3d">
+<link rel="stylesheet" href="diagrams.css?v=704a15644fe8">
+<link rel="stylesheet" href="experiments.css?v=c6cc4d1da4e4">
+<link rel="stylesheet" href="labs-deepseek.css?v=7a2e1ee9ab1d">
+<link rel="stylesheet" href="labs-anthropic.css?v=75f7193c39d1">
+<link rel="stylesheet" href="labs-platform.css?v=c697eb67df62">
+<link rel="stylesheet" href="labs-course.css?v=bddb26c40b09">
+<link rel="stylesheet" href="reading.css?v=e0921527e495">
+<link rel="stylesheet" href="features.css?v=488921e0a468">
+<link rel="stylesheet" href="features/0-1.css?v=ebe3df8e45c4">
+<link rel="stylesheet" href="features/1-4.css?v=145fd89fa6a3">
+<link rel="stylesheet" href="features/2-7.css?v=f4d0ae372866">
+<link rel="stylesheet" href="features/OAI-12.css?v=b21c9dcd65cc">
+<link rel="stylesheet" href="features/Anth-06.css?v=ed4623f3a12a">
+<link rel="stylesheet" href="features/DS-11.css?v=46b57bf59d0a">
+<link rel="stylesheet" href="inline-figures.css?v=34ce06deca98">
+<script defer src="inline-figures.js?v=dca0ca29c386"></script>
+<link rel="stylesheet" href="classics/Anth-01.css?v=889d0a26849a">
+<link rel="stylesheet" href="classics/1-6.css?v=3c1dc346a89c">
+<link rel="stylesheet" href="appearance.css?v=8b0068ba7422">
+<script defer src="content.js?v=2372f404d880"></script>
+<script defer src="features.js?v=85527c0cc9b3"></script>
+<script defer src="editions.js?v=2b414d372e9f"></script>
+<script defer src="action-plate.js?v=dd5179a2d938"></script>
+<script defer src="art.js?v=0dc49c2bfe2e"></script>
+<script defer src="plates.js?v=7c6c051f82f2"></script>
+<script defer src="loop-cost.js?v=d7f3ec2442dd"></script>
+<script defer src="codex-loop.js?v=65193fc537fa"></script>
+<script defer src="mm-catalog.js?v=794895fa6100"></script>
+<script defer src="mm-quality.js?v=7367b77e9923"></script>
+<script defer src="mm-attention.js?v=368ab4004730"></script>
+<script defer src="minimax.js?v=2160424ce549"></script>
+<script defer src="classics/Anth-01.js?v=1973cffdb58b"></script>
+<script defer src="source.js?v=ec909515c0f8"></script>
+<script defer src="diagrams.js?v=4f13f2d10b6d"></script>
+<script defer src="experiments.js?v=87413523457c"></script>
+<script defer src="labs-deepseek.js?v=99637a94e922"></script>
+<script defer src="labs-anthropic.js?v=1b457685f5c2"></script>
+<script defer src="labs-platform.js?v=f5894503aa4a"></script>
+<script defer src="labs-course.js?v=2e2bea2061b2"></script>
+<script defer src="search-terms.js?v=db7ca69c34c9"></script>
+<script defer src="library.js?v=bbcd1726611d"></script>
+<script defer src="reader.js?v=1128fb70bf6c"></script>
+<script defer src="reading-tools.js?v=ff32ec674659"></script>
+<script defer src="chapters.js?v=85b518dbe4e9"></script>
+<script defer src="plates-overview.js?v=7410d94a2c05"></script>
+<script defer src="plates-product.js?v=97377bb5c371"></script>
+<script defer src="plates-engineering.js?v=654e8aad990b"></script>
+<script defer src="feature-art.js?v=ac879b1cfa18"></script>
+<script defer src="selection.js?v=09de9bf8e2ca"></script>
+<script defer src="features/0-1.js?v=2e8c7b0a12a6"></script>
+<script defer src="features/1-4.js?v=859718536747"></script>
+<script defer src="features/2-7.js?v=f956904601a6"></script>
+<script defer src="features/OAI-12.js?v=5b809b5750d8"></script>
+<script defer src="features/Anth-06.js?v=07f582841e9c"></script>
+<script defer src="features/DS-11.js?v=e96627942d1a"></script>
+<script defer src="classics/1-6.js?v=f406ba518fc9"></script>
+<script defer src="study.js?v=da454a79bc92"></script>
+</head>
+<body>
+<header><div class="frame mast">
+<a href="#home" class="brand"><img src="mark.svg" alt="" width="28" height="28">Agent Study</a>
+<nav aria-label="主导航"><a href="#home">首页</a><a href="#map">学习全集</a><a href="#product">产品专题</a><a href="#engineering">工程专题</a><a href="#sources">核心资料</a></nav>
+<div class="actions"><button id="search" aria-label="搜索全站"></button><button id="saved" aria-label="我的收藏" title="我的收藏"></button></div>
+</div><div id="progress"></div></header>
+<main id="app"></main>
+<footer><div class="frame"><a class="brand" href="#home"><img src="mark.svg" width="22" height="22" alt="">Agent Study</a><a href="#map">学习地图</a><a href="#sources">核心资料索引</a><a href="#research">研究与导读</a><button onclick="window.scrollTo({top:0,behavior:'smooth'})">回到顶部 ↑</button></div><div class="frame footer-meta" id="footer-meta"></div></footer>
+<dialog id="palette" aria-label="查找内容"></dialog>
+<dialog id="updates" aria-label="研究更新"></dialog>
+<div id="toast" role="status"></div>
+</body></html>

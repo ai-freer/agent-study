@@ -1,0 +1,104 @@
+/* The day palette comes from tokens.css. Redefine roles, including topic scopes.
+   Source images keep their own colours. No filter is applied to the page. */
+:root[data-scheme=dark]{
+  --surface:oklch(0.202 0.014 260);
+  --surface-subtle:oklch(0.245 0.017 260);
+  --ink:oklch(0.943 0.009 258);
+  --body:oklch(0.869 0.012 258);
+  --muted:oklch(0.717 0.019 260);
+  --rule:oklch(0.341 0.018 260);
+  --rule-strong:oklch(0.472 0.024 260);
+  --brand:oklch(0.763 0.121 265);
+  --brand-hover:oklch(0.86 0.073 265);
+  --brand-focus:oklch(0.835 0.102 264);
+  --brand-tint:oklch(0.303 0.055 264);
+  --sem-model-fill:var(--sem-model-dark-fill);
+  --sem-model-ink:var(--sem-model-dark-ink);
+  --sem-model-line:oklch(0.672 0.103 295);
+  --sem-tool-fill:var(--sem-tool-dark-fill);
+  --sem-tool-ink:var(--sem-tool-dark-ink);
+  --sem-tool-line:oklch(0.69 0.112 75);
+  --sem-human-fill:var(--sem-human-dark-fill);
+  --sem-human-ink:var(--sem-human-dark-ink);
+  --sem-human-line:oklch(0.695 0.118 15);
+  --sem-context-fill:var(--sem-context-dark-fill);
+  --sem-context-ink:var(--sem-context-dark-ink);
+  --sem-context-line:oklch(0.69 0.099 165);
+  --sem-env-fill:var(--sem-env-dark-fill);
+  --sem-env-ink:var(--sem-env-dark-ink);
+  --sem-env-line:oklch(0.672 0.032 250);
+  --dark-canvas:oklch(0.164 0.019 260);
+  --dark-rule:oklch(0.40 0.027 260);
+}
+:root[data-scheme=dark],:root[data-scheme=dark] [data-area]{
+  --tone-ink:oklch(0.799 calc(var(--t-c) * .86) var(--t-h));
+  --tone-mid:oklch(0.696 calc(var(--t-c) * .93) var(--t-h));
+  --tone-wash:oklch(0.258 0.028 var(--t-h));
+  --tone-line:oklch(0.41 calc(var(--t-c) * .45) var(--t-h));
+  --sec-1:oklch(.835 var(--t-c) calc(var(--t-h) - 20));
+  --sec-2:oklch(.758 var(--t-c) calc(var(--t-h) - 7));
+  --sec-3:oklch(.677 var(--t-c) calc(var(--t-h) + 7));
+  --sec-4:oklch(.60 var(--t-c) calc(var(--t-h) + 20));
+}
+:root[data-scheme=dark] :is(.cx-event>div:first-child,.at-flow,.d11-recorder,#toast){--surface:var(--ink)}
+:root[data-scheme=dark] .brand img{filter:brightness(1.38) saturate(.84)}
+:root[data-scheme=dark] ::selection{color:var(--ink);background:oklch(.414 .098 264)}
+:root[data-scheme=dark] dialog{color:var(--body);background-color:var(--surface);border-color:var(--rule-strong)}
+:root[data-scheme=dark] dialog::backdrop{background:oklch(.09 .012 260/.72)}
+:root[data-scheme=dark] :where(input,textarea){caret-color:var(--brand)}
+:root[data-scheme=dark] :where(input,textarea)::placeholder{color:var(--muted);opacity:1}
+:root[data-scheme=dark] :is(.media-view,.mm-image,.mm-viewer) img{background-color:oklch(.97 .004 260)}
+:root[data-scheme=dark] .hero .action-art img{border-radius:var(--radius-ctl)}
+.appearance{position:relative;flex:none;display:flex;align-items:center}
+#appearance{width:34px;height:34px;color:var(--body);border-radius:var(--radius-ctl)}
+#appearance:is(:hover,[aria-expanded=true]){background:var(--brand-tint);color:var(--brand)}
+#appearance-panel{
+  position:absolute;top:calc(100% + 8px);right:0;z-index:5;width:min(192px,90vw);
+  max-height:calc(100dvh - 60px);overflow:auto;overscroll-behavior:contain;
+  background:var(--surface);color:var(--body);border-radius:12px;
+  box-shadow:0 8px 32px oklch(.13 .02 260/.14);border:1px solid var(--rule);
+  padding:6px;font:15px/1.5 var(--font-body)
+}
+#appearance-panel[hidden]{display:none}
+.appearance-top{display:flex;align-items:center;justify-content:space-between;padding:8px 11px 7px;font-size:13px;color:var(--muted)}
+.appearance-top small{font-size:12px;color:inherit}
+#appearance-panel button{display:flex;width:100%;min-height:44px;gap:10px;padding:7px 11px;justify-content:flex-start;border-radius:7px;text-align:start}
+#appearance-panel button>svg:last-child{width:16px;margin-left:auto;visibility:hidden}
+#appearance-panel button[aria-pressed=true]{color:var(--brand);background:var(--brand-tint);font-weight:600}
+#appearance-panel button[aria-pressed=true]>svg:last-child{visibility:visible}
+#appearance-panel button:hover{background:var(--surface-subtle);color:var(--brand-hover)}
+#appearance-panel :focus-visible{outline-offset:-3px}
+@media(max-width:960px){
+  .mast .actions{gap:4px}
+  .reader-index{right:calc(4% + 164px)}
+}
+@media(min-width:761px) and (max-width:870px){
+  .mast #search span{display:none}
+  .mast #search{padding:0;border:0;width:34px;color:var(--body)}
+  .mast{gap:10px}
+  .mast nav{gap:14px}
+  .reader-index{right:calc(4% + 116px)}
+}
+@media(max-width:760px){
+  .mast .actions{gap:3px}
+  .mast :is(#appearance,#search,#saved){width:36px;height:38px;padding:0}
+  .reader-index{right:calc(4% + 119px);top:7px}
+}
+@media(max-width:400px){
+  .mast .actions{gap:1px}
+  .reader-index{right:calc(4% + 114px)}
+}
+@media(max-width:355px){
+  .mast .brand{font-size:17px;gap:5px}
+  .mast .brand img{width:22px}
+  .mast :is(#appearance,#search,#saved){width:34px}
+  .reader-index{right:calc(4% + 109px)}
+}
+@media(forced-colors:active){
+  #appearance-panel{border-color:CanvasText}
+  #appearance-panel button[aria-pressed=true]{border:2px solid Highlight}
+  .brand img{filter:none}
+}
+@media print{
+  .appearance{display:none}
+}

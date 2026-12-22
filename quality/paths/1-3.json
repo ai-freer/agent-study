@@ -1,0 +1,103 @@
+[
+  [
+    "[data-cq-field=\"scope\"]",
+    "both"
+  ],
+  "[data-cq-lab=\"desk\"] [data-cq=\"directory\"]",
+  [
+    "[data-cq-field=\"b\"]",
+    "count"
+  ],
+  "[data-cq-lab=\"desk\"] [data-cq=\"rule\"]",
+  [
+    "[data-cq-field=\"b\"]",
+    "risk"
+  ],
+  "[data-cq-lab=\"desk\"] [data-cq=\"ask\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"early-old\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"early\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"finish\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"again\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"directory\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"rule\"]",
+  [
+    "[data-cq-field=\"scope\"]",
+    "both"
+  ],
+  [
+    "[data-cq-field=\"a\"]",
+    "risk"
+  ],
+  "[data-cq-lab=\"desk\"] [data-cq=\"send\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"ask\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"idle\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"case-both\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"late-old\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"undo\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"undo\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"undo\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"early\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"case-away\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"case-locked\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"late-old\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"case-both\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"late-old\"]",
+  [
+    "[data-cq-field=\"criterion\"]",
+    "merge"
+  ],
+  [
+    "[data-cq-field=\"sort\"]",
+    "count"
+  ],
+  [
+    "[data-cq-field=\"sort\"]",
+    "risk"
+  ],
+  [
+    "[data-cq-field=\"criterion\"]",
+    "test"
+  ],
+  "[data-cq-lab=\"desk\"] [data-cq=\"send\"]",
+  ".cq-more summary",
+  "[data-cq-lab=\"tape\"] [data-cq=\"check\"]",
+  "[data-cq-paper=\"slip\"]",
+  "[data-cq-paper=\"old\"]",
+  "[data-cq-lab=\"tape\"] [data-cq=\"take-class\"]",
+  [
+    "[data-cq-field=\"ask\"]",
+    "copy"
+  ],
+  [
+    "[data-cq-field=\"flip\"]",
+    "memo"
+  ],
+  "[data-cq-lab=\"tape\"] [data-cq=\"check\"]",
+  "[data-cq-paper=\"old\"]",
+  "[data-cq-paper=\"recipe\"]",
+  "[data-cq-lab=\"tape\"] [data-cq=\"take-river\"]",
+  [
+    "[data-cq-field=\"ask\"]",
+    "use"
+  ],
+  [
+    "[data-cq-field=\"flip\"]",
+    "stamp"
+  ],
+  "[data-cq-lab=\"tape\"] [data-cq=\"check\"]",
+  "[data-cq-lab=\"tape\"] [data-cq=\"next\"]",
+  "[data-cq-lab=\"tape\"] [data-cq=\"take-class\"]",
+  [
+    "[data-cq-field=\"dest\"]",
+    "send"
+  ],
+  "[data-cq-lab=\"tape\"] [data-cq=\"check\"]",
+  "[data-cq-lab=\"tape\"] [data-cq=\"take-show\"]",
+  [
+    "[data-cq-field=\"dest\"]",
+    "draft"
+  ],
+  "[data-cq-lab=\"tape\"] [data-cq=\"check\"]",
+  "[data-cq-lab=\"tape\"] [data-cq=\"reset\"]",
+  "[data-cq-lab=\"desk\"] [data-cq=\"reset\"]"
+]

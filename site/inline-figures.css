@@ -1,0 +1,30 @@
+.feature img[data-inline-plate]{cursor:zoom-in}
+.feature button.plate-open{
+  display:inline-block;min-height:36px;padding:4px 8px;margin:2px 0 2px .3em;
+  font-size:14px;line-height:1.5;color:var(--brand);background:var(--surface);
+  border:1px solid var(--rule-strong);vertical-align:middle
+}
+.plate-open::after{content:" ⤢"}
+html:has(dialog.plate-zoom[open]){overflow:hidden}
+dialog.reader-panel.plate-zoom{width:min(96vw,1400px);height:93dvh;max-height:96dvh;background:var(--surface);overflow:hidden}
+.plate-zoom[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.plate-zoom .plate-tools{display:flex;align-items:center;gap:6px;padding:9px clamp(8px,2vw,18px);border-bottom:1px solid var(--rule)}
+.plate-tools b{font-size:16px;margin-right:auto}
+.plate-tools button{min-width:42px;min-height:42px;line-height:1;border:1px solid var(--rule-strong);border-radius:var(--radius-ctl);font-size:20px;color:var(--ink)}
+.plate-tools [data-plate="fit"]{width:4.6em;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.plate-tools [data-plate="close"]{font-size:25px;border:none;margin-left:6px}
+.plate-tools button:hover{background:var(--brand-tint)}
+.plate-tools button[aria-disabled="true"]{color:var(--muted);border-style:dashed}
+.plate-glass{
+  min-height:0;min-width:0;display:flex;overflow:auto;overscroll-behavior:contain;
+  background:var(--surface-subtle);touch-action:pan-x pan-y pinch-zoom
+}
+.plate-glass img{margin:auto;height:auto;max-width:none;max-height:none;flex:none;width:auto;cursor:zoom-in;user-select:none;background:white}
+.plate-zoom[data-large="true"] img{cursor:grab}
+.plate-zoom[data-large="true"] img:active{cursor:grabbing}
+.plate-zoom :is(button,.plate-glass):focus-visible{outline:2px solid var(--brand-focus);outline-offset:2px}
+.plate-zoom .plate-glass:focus-visible{outline-offset:-3px}
+.plate-foot{padding:10px clamp(12px,2vw,24px);border-top:1px solid var(--rule);font-size:14px;line-height:1.58;max-height:20dvh;overflow-y:auto}
+.plate-foot span{font-size:13px;color:var(--muted)}
+.plate-foot p{margin:3px 0 0;overflow-wrap:anywhere}
+@media print{.plate-open,.plate-zoom{display:none!important}}

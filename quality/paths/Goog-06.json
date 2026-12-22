@@ -1,0 +1,316 @@
+[
+  "[data-ace-unit=\"power\"] [data-ace=\"power-1\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"power-2\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"power-0\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"power-2\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"power-0\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"render\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"power-1\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"power-0\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"power-1\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"undo\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"power-2\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"power-1\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"render\"]",
+  "[data-ace-unit=\"power\"] summary",
+  "[data-ace-unit=\"power\"] summary",
+  "[data-ace-unit=\"power\"] [data-ace=\"reset\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"power-2\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"power-0\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"power-2\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"power-0\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"power-1\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"render\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"power-1\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"power-0\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"undo\"]",
+  "[data-ace-unit=\"power\"] [data-ace=\"reset\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"draw\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"draw\"]",
+  [
+    "[data-ace-unit=\"page\"] [data-ace=\"who\"]",
+    "1"
+  ],
+  "[data-ace-unit=\"page\"] [data-ace=\"draw\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"spread\"]",
+  [
+    "[data-ace-unit=\"page\"] [data-ace=\"who\"]",
+    "2"
+  ],
+  "[data-ace-unit=\"page\"] [data-ace=\"spread\"]",
+  [
+    "[data-ace-unit=\"page\"] [data-ace=\"part\"]",
+    "2"
+  ],
+  "[data-ace-unit=\"page\"] [data-ace=\"undo\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"borrow\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"repay\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"wipe\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"repay\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"draw\"]",
+  "[data-ace-unit=\"page\"] summary",
+  "[data-ace-unit=\"page\"] summary",
+  "[data-ace-unit=\"page\"] [data-ace=\"reset\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"spread\"]",
+  [
+    "[data-ace-unit=\"page\"] [data-ace=\"who\"]",
+    "1"
+  ],
+  "[data-ace-unit=\"page\"] [data-ace=\"spread\"]",
+  [
+    "[data-ace-unit=\"page\"] [data-ace=\"who\"]",
+    "2"
+  ],
+  "[data-ace-unit=\"page\"] [data-ace=\"draw\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"spread\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"borrow\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"draw\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"repay\"]",
+  [
+    "[data-ace-unit=\"page\"] [data-ace=\"who\"]",
+    "0"
+  ],
+  "[data-ace-unit=\"page\"] [data-ace=\"wipe\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"repay\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"undo\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"undo\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"reset\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"draw\"]",
+  [
+    "[data-ace-unit=\"page\"] [data-ace=\"who\"]",
+    "1"
+  ],
+  "[data-ace-unit=\"page\"] [data-ace=\"spread\"]",
+  [
+    "[data-ace-unit=\"page\"] [data-ace=\"who\"]",
+    "2"
+  ],
+  "[data-ace-unit=\"page\"] [data-ace=\"draw\"]",
+  [
+    "[data-ace-unit=\"page\"] [data-ace=\"part\"]",
+    "2"
+  ],
+  "[data-ace-unit=\"page\"] [data-ace=\"draw\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"spread\"]",
+  "[data-ace-unit=\"page\"] [data-ace=\"borrow\"]",
+  "[data-ace-unit=\"page\"] summary",
+  "[data-ace-unit=\"page\"] summary",
+  "[data-ace-unit=\"page\"] [data-ace=\"reset\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"edit\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"save\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  [
+    "[data-ace-unit=\"map\"] [data-ace=\"who\"]",
+    "owner"
+  ],
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"rewind\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"verify\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"grant\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"new\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"edit\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"save\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  [
+    "[data-ace-unit=\"map\"] [data-ace=\"to\"]",
+    "station"
+  ],
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  [
+    "[data-ace-unit=\"map\"] [data-ace=\"who\"]",
+    "agent"
+  ],
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"edit\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"new\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"verify\"]",
+  [
+    "[data-ace-unit=\"map\"] [data-ace=\"to\"]",
+    "desk"
+  ],
+  "[data-ace-unit=\"map\"] [data-ace=\"verify\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"grant\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  [
+    "[data-ace-unit=\"map\"] [data-ace=\"who\"]",
+    "owner"
+  ],
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"verify\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"rewind\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"edit\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"save\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"verify\"]",
+  "[data-ace-unit=\"map\"] summary",
+  "[data-ace-unit=\"map\"] summary",
+  "[data-ace-unit=\"map\"] [data-ace=\"undo\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"reset\"]",
+  [
+    "[data-ace-unit=\"map\"] [data-ace=\"who\"]",
+    "owner"
+  ],
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"verify\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"edit\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"save\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"verify\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"rewind\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"verify\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"reset\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"edit\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"save\"]",
+  [
+    "[data-ace-unit=\"map\"] [data-ace=\"who\"]",
+    "owner"
+  ],
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"verify\"]",
+  [
+    "[data-ace-unit=\"map\"] [data-ace=\"policy\"]",
+    "station"
+  ],
+  "[data-ace-unit=\"map\"] [data-ace=\"rewind\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"new\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"grant\"]",
+  [
+    "[data-ace-unit=\"map\"] [data-ace=\"policy\"]",
+    "closed"
+  ],
+  [
+    "[data-ace-unit=\"map\"] [data-ace=\"to\"]",
+    "station"
+  ],
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  [
+    "[data-ace-unit=\"map\"] [data-ace=\"to\"]",
+    "desk"
+  ],
+  [
+    "[data-ace-unit=\"map\"] [data-ace=\"policy\"]",
+    "both"
+  ],
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"verify\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"grant\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"verify\"]",
+  [
+    "[data-ace-unit=\"map\"] [data-ace=\"policy\"]",
+    "closed"
+  ],
+  "[data-ace-unit=\"map\"] [data-ace=\"put\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"undo\"]",
+  "[data-ace-unit=\"map\"] [data-ace=\"undo\"]",
+  "[data-ace-unit=\"map\"] summary",
+  "[data-ace-unit=\"map\"] summary",
+  "[data-ace-unit=\"map\"] [data-ace=\"reset\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"check\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"master\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"slot-w10\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"trailer\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"slot-e10\"]",
+  [
+    "[data-ace-unit=\"plan\"] [data-ace=\"basis\"]",
+    "slot"
+  ],
+  "[data-ace-unit=\"plan\"] [data-ace=\"check\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"master\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"slot-e10\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"trailer\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"slot-w10\"]",
+  [
+    "[data-ace-unit=\"plan\"] [data-ace=\"basis\"]",
+    "local"
+  ],
+  "[data-ace-unit=\"plan\"] [data-ace=\"check\"]",
+  [
+    "[data-ace-unit=\"plan\"] [data-ace=\"basis\"]",
+    "load"
+  ],
+  "[data-ace-unit=\"plan\"] [data-ace=\"check\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"empty\"]",
+  [
+    "[data-ace-unit=\"plan\"] [data-ace=\"basis\"]",
+    "slot"
+  ],
+  "[data-ace-unit=\"plan\"] [data-ace=\"check\"]",
+  [
+    "[data-ace-unit=\"plan\"] [data-ace=\"extra\"]",
+    "low"
+  ],
+  "[data-ace-unit=\"plan\"] [data-ace=\"empty\"]",
+  [
+    "[data-ace-unit=\"plan\"] [data-ace=\"basis\"]",
+    "load"
+  ],
+  "[data-ace-unit=\"plan\"] [data-ace=\"check\"]",
+  [
+    "[data-ace-unit=\"plan\"] [data-ace=\"basis\"]",
+    "idle"
+  ],
+  "[data-ace-unit=\"plan\"] [data-ace=\"check\"]",
+  [
+    "[data-ace-unit=\"plan\"] [data-ace=\"extra\"]",
+    "clear"
+  ],
+  "[data-ace-unit=\"plan\"] [data-ace=\"slot-e9\"]",
+  [
+    "[data-ace-unit=\"plan\"] [data-ace=\"basis\"]",
+    "idle"
+  ],
+  "[data-ace-unit=\"plan\"] [data-ace=\"check\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"master\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"slot-e9\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"trailer\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"slot-e10\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"check\"]",
+  [
+    "[data-ace-unit=\"plan\"] [data-ace=\"extra\"]",
+    "west"
+  ],
+  "[data-ace-unit=\"plan\"] [data-ace=\"slot-w9\"]",
+  [
+    "[data-ace-unit=\"plan\"] [data-ace=\"basis\"]",
+    "local"
+  ],
+  "[data-ace-unit=\"plan\"] [data-ace=\"check\"]",
+  [
+    "[data-ace-unit=\"plan\"] [data-ace=\"basis\"]",
+    "image"
+  ],
+  "[data-ace-unit=\"plan\"] [data-ace=\"check\"]",
+  [
+    "[data-ace-unit=\"plan\"] [data-ace=\"extra\"]",
+    "later"
+  ],
+  "[data-ace-unit=\"plan\"] [data-ace=\"slot-w11\"]",
+  [
+    "[data-ace-unit=\"plan\"] [data-ace=\"basis\"]",
+    "due"
+  ],
+  "[data-ace-unit=\"plan\"] [data-ace=\"check\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"undo\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"check\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"master\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"slot-w11\"]",
+  [
+    "[data-ace-unit=\"plan\"] [data-ace=\"basis\"]",
+    "owner"
+  ],
+  "[data-ace-unit=\"plan\"] [data-ace=\"check\"]",
+  [
+    "[data-ace-unit=\"plan\"] [data-ace=\"basis\"]",
+    "due"
+  ],
+  "[data-ace-unit=\"plan\"] [data-ace=\"check\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"slot-e10\"]",
+  "[data-ace-unit=\"plan\"] [data-ace=\"check\"]",
+  "[data-ace-unit=\"plan\"] summary",
+  "[data-ace-unit=\"plan\"] summary",
+  "[data-ace-unit=\"plan\"] [data-ace=\"reset\"]"
+]

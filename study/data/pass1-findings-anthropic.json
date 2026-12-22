@@ -1,0 +1,1370 @@
+[
+  {
+    "bytes_written": 35585,
+    "core_thesis": "最成功的生产 LLM Agent 往往不是依赖复杂框架，而是用简单、可组合的模式构建：优先用最简方案（单次增强型 LLM 调用 → 预定义代码路径的五类 Workflow → 依据环境 Ground Truth 循环决策的 Autonomous Agent），仅在复杂度能可证明地改善结果时才升级，并恪守简洁、透明（显式展示规划步骤）与精心打磨防呆 ACI 三项核心原则。",
+    "domains": [
+      "D1-编排与控制流",
+      "D2-循环与上下文工程",
+      "D4-工具与技能接口"
+    ],
+    "external_links_count": 15,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "L89-L92 将“脆弱的规则迷宫与细微权衡”“高密度非结构化跨模态综合”归入“综合 Anth-01”，但这并非 Anth-01 原文表述；漏写原文最保守的起点（优化单次 LLM 调用 + 检索/示例通常已够用）及需“trusted environments”、警惕 compounding errors 的原始口径。",
+        "suggested_section": "1.1"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "未收录 Anth-01 专门设立的“何时及如何使用框架”章节（直调 API 起步、抽象遮蔽底层 Prompt/响应、诱使过度复杂化、理解底层源码以免误假设），且正文未展开 10.2 索引声称已覆盖的三原则之一“透明度（显式展示规划步骤）”及 01-08 澄清循环。",
+        "suggested_section": "1.1 / 1.2"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "1.2 表格压平了原文两处实用判据：Evaluator-Optimizer 丢失“人类言传反馈有效 + LLM 也能提供同类反馈”双信号；Parallelization 未注明“多考量拆为独立调用优于单次兼顾（如护栏分离）”；Routing 也弱化了“可用传统分类算法/模型替代 LLM”。",
+        "suggested_section": "1.2"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "4.1 漏写 Anth-01 附录 2 的核心原创机制（给足思考 Token、贴近自然文本分布、消除 diff 行数预计数与 JSON 转义负担、Poka-yoke 防呆命名、SWE-bench 强制绝对路径且工具调优耗时超总 Prompt），且 L437 将 Anth-01 与 OAI-03/04、DS-01/17 并列论证“通用原语 vs 窄工具”略偏离原文语境。",
+        "suggested_section": "4.1"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "未引述附录 1 总结的两类首选生产场景四特征（对话+行动、清晰成功标准、反馈闭环、有意义的人类监督）、客服“按成功解决计费”商业信号，以及编程场景“自动测试不能替代人类审查系统要求”的边界。",
+        "suggested_section": "1.1 / 10.1"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "1.1 仅用一句引用 Anth-01 的 Workflow vs Agent 区分，漏写透明性（显式展示规划步骤）、01-08 的澄清对齐循环（Until tasks clear）、附录 1 四项场景筛选特征及“按成功解决计费”商业验证信号。",
+        "suggested_section": "1.1"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "1.1 仅借用 Anth-01 区分固定业务阶段与自主查询循环，未回收直调 API 避免框架黑盒、附录 2 格式开销警告（diff 预计数/JSON 转义）与 Poka-yoke 强制绝对路径、Agent 循环刹车三件套（Ground Truth 反馈/最大迭代/沙盒）及 Parallelization 双调用护栏分离。",
+        "suggested_section": "1.1 及工具/循环设计章节"
+      }
+    ],
+    "id": "Anth-01",
+    "key_metrics": [
+      "原文无受控量化实验表或数值消融分数（零模型跑分、零 Token/延迟实测数据、零样本量 N）",
+      "SWE-bench 案例定性证据：工具调优耗时超过总体 Prompt；离开根目录后相对路径频繁出错，改为强制绝对路径后模型使用“flawlessly”",
+      "商业化定性信号：客户支持领域已有若干公司采用“仅按成功解决计费”的按量付费模式（未披露公司名与解决率）",
+      "资产与引用规模：9 个本地视觉资产（1 张封面 + 8 张架构/时序图）、15 条正文独立外部 URL"
+    ],
+    "open_questions_for_pass2": [
+      "ACI 准则的代际演化：2024-12 建议避开 diff 行数预计数与 JSON 转义负担，到 2025–2026 模型能力跃升后，“重写整文件 vs diff/patch”与“通用 Shell 原语 vs 窄工具”的权衡如何变化？（复核 Anth-05、Anth-21、OAI-03/04、DS-17）",
+      "Workflow vs Agent 二分法的松动：在 2026 动态工作流（Anth-25）与单主循环回归（Anth-22）时代，五类 Workflow 哪些仍作硬编码骨架，哪些被折叠进主循环？",
+      "直调 API 避开框架原则与 Managed Agents 的张力：快照文首已主动指向 Anth-11，当年反抽象主张如何演变为后来 Session / Harness / Sandbox 三元解耦？",
+      "透明性原则的交互变迁：当任务进入长程并发与无人值守阶段（Anth-23、Anth-26、OAI-02），“透明性”如何从实时展示规划转向可审计产物与验收界面？"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-01-building-effective-agents.md"
+  },
+  {
+    "bytes_written": 38275,
+    "core_thesis": "开放式研究是动态、路径依赖且无法预先硬编码的问题，搜索的本质是压缩。多 Agent 在广度研究上胜出的核心机理是借助相互隔离的独立上下文窗口并行消耗足够多的 Token，以突破单窗口与串行搜索瓶颈；但其代价是 Token 消耗约达普通聊天的 15 倍（单 Agent 约 4 倍），因此仅适用于高价值、可高度并行、信息量超出单窗口且需对接多类复杂工具的任务，不适用于需要共享同一紧密耦合上下文或实时强协作的领域（如原文所指的大多数编程任务）。",
+    "domains": [
+      "D1-编排与控制流",
+      "D2-循环与上下文工程",
+      "D6-评测与自进化飞轮",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 11,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "#sec-1-4 第 159 行将 4×/15× 写作「实测」，而原文为线上使用量估计（In our data），且漏了「升级 Sonnet 4 > 给 Sonnet 3.7 翻倍 Token 预算」的效率倍增对照及「编程任务当前真实并行度低、LLM 不擅长实时协作」的负面边界。",
+        "suggested_section": "#sec-1-4 / #sec-10-1"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "遗漏独立后处理 CitationAgent、主 Agent 在 200,000 Token 截断前将计划存入 Memory 的持久化机制及 02-00.webp 中的 5 类工具契约；8 条提示词原则漏了先宽后窄、Extended/Interleaved thinking 草稿纸、tool-testing agent 重写 MCP 工具描述降 40% 耗时、双层并行（3–5 子 × 3+ 工具）降高达 90% 耗时与 Console 1:1 仿真观察。",
+        "suggested_section": "#sec-1-4 及第 2/4 章交叉引用"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "#sec-10-2 仅将 Anth-02 映射至第 1 章，遗漏其对第 5 章（错误级联、模型自适应报错、隐私保护型决策结构观测、同步瓶颈 vs 异步风险）与第 6 章（20 条小样本起步、单次 LLM-as-judge 反超多 judge 拆分、人工测试抓出 SEO 内容农场偏见、多轮状态变更终态评测）的贡献。",
+        "suggested_section": "第 5/6 章及 #sec-10-2"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "缺少独立 CitationAgent 溯源信任设计、Clio Top 5 真实生产用例占比（软件 10%、内容 8%、商业增长 8%、学术教育 7%、人物/组织核验 5%）、人工走查防范 SEO 内容农场及长耗时中断续跑 UX。",
+        "suggested_section": "#sec-2-3"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "未收录 3–5 子 × 3+ 工具双层并行最高降 90% 耗时的实践、同步执行三大瓶颈与异步化三大代价、tool-testing agent 重写 MCP 描述降 40% 耗时、单次 LLM-as-judge 反超多 judge 拆分，以及彩虹部署 + 隐私保护型结构观测 + 错误回传模型自适应三件套。",
+        "suggested_section": "#sec-4-1 / #sec-4-2"
+      }
+    ],
+    "id": "Anth-02",
+    "key_metrics": [
+      "内部广度研究评测：多 Agent（Opus 4 主 + Sonnet 4 子）较单 Agent Opus 4 提升 +90.2%（S&P 500 IT 板块董事会成员案例）",
+      "BrowseComp 方差归因：三因子合计解释 95% 方差，Token 消耗量单独解释 80%（另两因子为工具调用次数与模型选择）",
+      "模型代际效率倍增：升级至 Claude Sonnet 4 的增益大于将 Claude Sonnet 3.7 的 Token 预算翻倍",
+      "线上使用量估计：单 Agent 约 4× 普通聊天 Token，多 Agent 约 15× 普通聊天 Token",
+      "工作量缩放档位：简单事实 1 Agent × 3–10 次调用；对比 2–4 Subagent × 10–15 次；复杂研究 10+ Subagent",
+      "MCP 工具描述自我改进：tool-testing agent 试调用数十次并重写描述，后续 Agent 任务完成时间降 40%",
+      "双层并行提速：3–5 并行子代理 + 子代理 3+ 并行工具，复杂查询研究时间最高削减 90%",
+      "小样本起步评测：约 20 条真实查询即可起步（早期改动例示成功率 30%→80%）；单次 LLM-as-judge（0.0–1.0 + pass-fail）优于多 judge 拆分",
+      "防截断窗口阈值：200,000 Token（LeadResearcher 需先将计划写入 Memory）",
+      "Clio 真实用例 Top 5：专业软件系统 10%、专业/技术内容 8%、商业增长与创收 8%、学术与教育 7%、人物/地点/组织核验 5%"
+    ],
+    "open_questions_for_pass2": [
+      "「多 Agent 并行 vs 单主循环折叠」的边界演进：随着模型跃升、工具按需加载与 Skills 体系出现，4×/15× 账单与编码等强耦合任务不适合多 Agent 的判断发生了怎样的迁移？",
+      "同步批次阻塞是否已被异步/看板调度取代：四家后续在异步 Subagent、共享任务板、文件锁与可恢复运行时上如何化解结果协调、状态一致性与错误传播三大风险？",
+      "8 条提示词规则在新一代模型上哪些已成过度约束：缩放档位、宽窄搜索与工具启发式到 2026 年哪些仍需硬保留、哪些可随模型内生推理而精简？",
+      "评测与安全护栏纵深对齐：Anth-02 的 20 题小样本 + 单次 Judge 与缺失的提示词注入/跨源数据隔离防护，需与后续评测工程、基建噪声校准及沙盒授权篇目交叉校准。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-02-multi-agent-research-system.md"
+  },
+  {
+    "bytes_written": 37685,
+    "core_thesis": "当应用从单轮分类/生成转向多轮长时程自主 Agent 时，工程重心必须从离散的 Prompt Engineering 升级为逐轮迭代的 Context Engineering。受限于 Transformer 的成对注意力稀释、训练短序列偏置与位置编码插值退化，上下文是边际收益递减的有限「注意力预算」，且表现为性能渐变（Context Rot）而非硬断崖；核心准则是在每轮找出最大化预期结果概率的「最小高信号 Token 集合」，并借助 Just-in-Time/Hybrid 动态探索与 Compaction（含 Tool Result Clearing）、Structured Note-taking、Sub-agent 干净窗口隔离三大长程支柱维持任务连贯性。",
+    "domains": [
+      "D2-循环与上下文工程",
+      "D3-检索与长期记忆",
+      "D5-长程框架与运行时",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 16,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "遗漏位置编码插值导致的性能渐变而非硬断崖定性、「minimal does not necessarily mean short」限定语与极简起步迭代流程、工具判别金句（「人类工程师分不清则 Agent 也不能」）、Few-shot「一图胜千言」反穷举边界原则，以及 03-01.webp 中 Claude's Bakery 客服提示词三档对照案例。",
+        "suggested_section": "2.3 上下文工程核心规律：Attention Budget、Context Rot 与 Goldilocks Zone"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "未收录 Anth-03 明确的三类长程技术分工判据（Compaction vs Note-taking vs Sub-agent）、Claude Code 压缩后保留「最近访问的 5 个文件」的具体经验规则、Sub-agent「数万+ Token → 1,000–2,000 Token」浓缩回传比例，以及 Pokémon 案例无记忆结构提示下自发维护笔记的现象。",
+        "suggested_section": "2.4 长程任务的上下文治理与「缓存 vs 动态裁剪」的平衡术"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "正文将 Claude Code 的 Just-in-Time 与 Hybrid 描述为「压倒性优势」，强于原文审慎口径（原文强调运行时探索更慢、需导航工程防死胡同，且指出法律/金融等低动态领域更适合 Hybrid）；同时未补录 Agent 定义收敛（引用 Simon Willison）及 Anth-03 本身无定量对照表的证据边界。",
+        "suggested_section": "3.1 非结构化知识库检索阶梯：直接入模 vs Contextual Retrieval vs Just-in-Time"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "索引将 Anth-03 映射至 ≈4.4，但正文未点名引用，错失原文三条直接产品洞察：Just-in-Time 延迟 vs 新鲜度的 UX 权衡、运行中可检视的 to-do/NOTES.md 进度锚点，以及 Claude's Bakery 展示的死板剧本 vs 明确人工升级红线+灵活框架的客服体验对比。",
+        "suggested_section": "4.4 上下文中断后，任务究竟还剩下什么（及交互/延迟体验相关小节）"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "目前仅在行 106 一笔带过，遗漏 Compaction Prompt 调优流程（复杂 Trace 上先最大化召回再优化精度）、Claude Code「摘要 + 最近 5 个文件」做法、文件系统元数据作为零成本导航信号，以及未显式点明 Tool Result Clearing 与 Prompt Caching 前缀稳定性之间的张力。",
+        "suggested_section": "2.1 先估一次循环到底读了多少（及 2.2 缓存/压缩权衡小节）"
+      }
+    ],
+    "id": "Anth-03",
+    "key_metrics": [
+      "Transformer 全局自注意力在长度 n 下产生 n^2 组 pairwise relationships（L54，理论复杂度）",
+      "Claude Code Compaction 保留策略：压缩摘要（架构决策、未解 Bug、实现细节）+ 最近访问的 5 个文件（L116，经验启发值）",
+      "Claude playing Pokémon 跨数千步/数小时自发维护笔记示例：Route 1 训练 1,234 步、皮卡丘升 8 级/目标 10 级（L128，单一展示案例）",
+      "Sub-agent 压缩回传比例：子 Agent 消耗数万+ Token，仅向主 Agent 返回 1,000–2,000 Token 浓缩摘要（L136，无单篇定量对照表）"
+    ],
+    "open_questions_for_pass2": [
+      "Tool Result Clearing 与 Prompt Caching 的真实冲突：Anth-03（2025-09）视其为最安全轻量第一杠杆，需结合 OAI-08、DeepSeek DS-14/19 与 MiniMax 冻结前缀复核清理时机与缓存反噬权衡。",
+      "「minimal does not necessarily mean short」与后续 Unhobbling 趋势的演变：对照 Anth-21、Anth-23，梳理哪些在 2025-09 被视为「必须给足」的说明在下一代模型上成为可删减包袱。",
+      "Structured Note-taking 的失败边界与纠错机制：Anth-03 以 Pokémon 正向案例立论，需结合 Anth-24 等后续材料补齐错误笔记、陈旧谎言与 Dreaming 纠错证据链。",
+      "Sub-agent 架构的回摆与取舍：对照 Anth-02、Anth-22 与单主循环回归讨论，明确「干净窗口隔离收益」与「协调失真/总账单倍增」的分界线。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-03-effective-context-engineering-for-ai-agents.md"
+  },
+  {
+    "bytes_written": 35636,
+    "core_thesis": "传统 RAG 切块会剥离片段所属文档语境导致检索遗漏；对于小于 200,000 Token 的知识库应配合 Prompt Caching 直接全量入模，对于更大语料库可在离线索引前用 Claude 3 Haiku（借助 Prompt Caching 将一次性成本压至 $1.02 / 百万文档 Token）为每个切片前置生成 50–100 Token 的定位语境，再分别构建 Contextual Embeddings 与 Contextual BM25 并叠加 Reranking（Top-150 → Top-20），使 Gemini Text 004 五子集均值下的 Top-20 检索失败率（1 - recall@20）从 5.7% 降至 3.7%（-35%）/ 2.9%（-49%）/ 1.9%（-67%），但相对已启用重排的标准混合基线（3.5%）边际增益缩至 1.6 个百分点且在 ArXiv 子集 4/6 模型上增量为 0。",
+    "domains": [
+      "D3-检索与长期记忆",
+      "D2-循环与上下文工程",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 11,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "遗漏 Embedding+BM25 (5.0%)、Contextual Embedding 单步 (3.7%, -35%) 及关键强基线 Reranked Embedding+BM25 (3.5%)；未核验 RRF（原文仅泛称 rank fusion techniques）；未列出 $1.02 成本假设（800-token chunk / 8k doc / 50-token prompt / 100-token context / Claude 3 Haiku）及未计费用；遗漏附录 I 第 5 子集 Codebases-Vague、ArXiv 上 4/6 模型重排后 Contextual 零增益及非语境 BM25 局部回退现象；未提 <200k Prompt Caching (>2x 延迟降 / 最高 90% 成本降)、提示词模板与生成侧区分 context/chunk 建议。",
+        "suggested_section": "3.1 (静态大文档库的常见选择：Contextual Retrieval)"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "§7.4 正文完全未引用或提及 Anth-04（仅讨论 Anth-24）；缺乏小库不盲目建检索的产品克制（200k 阈值）、Reranking 的延迟与召回体验权衡、以及 AI 生成语境头注不应混充原文引用的信任/归因设计原则。",
+        "suggested_section": "≈7.4 (后台整理也要证明自己值得运行，或新增检索交互小节)"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "虽写准了 5.7%→3.7%→2.9%→1.9% 并区分了检索失败与最终准确率，但遗漏 Embedding+BM25 (5.0%) 与 Reranked Embedding+BM25 (3.5%) 两个对照基线，未提 ArXiv 重排饱和与代码子集 BM25 局部非单调现象，也未收录 50–100 Token 头注长度、<document> 前置缓存模板、Top-150→Top-20 漏斗及 $1.02 预处理成本算例。",
+        "suggested_section": "3.4 (文档检索先关心「有没有拿到」，再关心「有没有用对」)"
+      }
+    ],
+    "id": "Anth-04",
+    "key_metrics": [
+      "<200,000 Token（约 500 页）小型知识库可直接入模，配合 Prompt Caching 延迟降 >2x、成本降最高 90%",
+      "一次性语境生成成本 $1.02 / 百万文档 Token（假设 800-token chunk、8k-token doc、50-token prompt、100-token context，Claude 3 Haiku + Prompt Caching）",
+      "Gemini Text 004 五子集均值（1 - recall@20）：Embedding 5.7% → Emb+BM25 5.0% → Reranked Emb+BM25 3.5% → Contextual Emb 3.7% (-35%) → Contextual Emb+cBM25 2.9% (-49%) → Reranked Contextual Emb+cBM25 1.9% (-67%)",
+      "相对已带重排的标准混合基线（3.5%），叠加 Contextual Retrieval（1.9%）边际降幅为 1.6 个百分点（约 -45.7%）；ArXiv Papers 子集上 4/6 模型增量为 0",
+      "头注长度 50–100 Token；两阶段漏斗 Top-150 候选 → Cohere Reranker → Top-20（优于 Top-5 与 Top-10）"
+    ],
+    "open_questions_for_pass2": [
+      "Anth-04（2024-09）静态离线切块预处理与 Anth-03 动态 Just-in-Time / grep 以及 Anth-24 Dreaming/Wiki 在代码库与高频变更文档上的适用象限边界如何重新划分？",
+      "<200,000 Token 直接入模阈值在 2026 年更大窗口、Context Rot 研究与权限隔离需求下是否已演变为多维判断门？",
+      "四家厂商后续文献中是否有实证量化 Contextual Retrieval 对端到端回答准确率、头注幻觉传播及增量更新成本的影响？",
+      "随着模型能力提升与 Anth-21 脚手架减负趋势，离线 LLM 生成定位头注是否仍优于运行时代价更低的检索+长上下文方案？"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-04-contextual-retrieval.md"
+  },
+  {
+    "bytes_written": 40628,
+    "core_thesis": "工具是确定性系统与非确定性 Agent 之间的新型软件契约，而非传统 REST API 的 1:1 封装。在不训练底层模型的前提下，提升工具效果的最优路径是建立「快速原型（llms.txt + 本地 MCP/DXT）→ 贴近真实业务的多步评测集与原始轨迹诊断 → 交由编码 Agent 批量重构并在留出测试集（held-out test set）验收」的迭代闭环，并贯彻五大设计原则：面向工作流整合、命名空间边界、高信号语义与 response_format 开关、Token 上限与可执行截断/报错提示、以及「新员工视角」的工具描述 Prompt 工程与 MCP Tool Annotations。",
+    "domains": [
+      "D4-工具与技能接口",
+      "D6-评测与自进化飞轮",
+      "D2-循环与上下文工程"
+    ],
+    "external_links_count": 16,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "遗漏两张核心评测图中的量化实证（Slack MCP 67.4%→80.1%，+12.7pp；Asana MCP 79.6%→85.7%，+6.1pp）；误将 SWE-bench Verified（原文用于佐证工具描述 Prompt 工程）放进「Claude 自动读失败轨迹优化工具」语境；且原文未公布效率（耗时/Token）优化对照数据。",
+        "suggested_section": "§4.1 (L434)"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "将「Agent 协同优化」并入所谓「ACI 五准则」而挤掉了原文独立的第 5 原则「工具描述 Prompt 工程」（含新员工入职心智模型与 user→user_id 参数去歧义）；同时遗漏前半部完整工作流：llms.txt/DXT 原型、强 vs 弱评测任务对照、CoT/Interleaved Thinking、五维指标、held-out test set 防过拟合及「LLM 不总是说自己真正想的（需审查原始轨迹）」。",
+        "suggested_section": "§4.1 (L429-434)"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "示例口径偏差与细节缺失：可读字段原文为 name/image_url/file_type 而非 email；自编 assignee 传邮箱示例与原文 Asana user_info（错传邮箱、须传数字 ID 并指引 user_search()）相反；缺 206→72 tokens 原始核算、截断附全量聚合摘要、Web Search query 追加 2025 偏置案例、XML/JSON/Markdown 无银弹与 MCP 2025-06-18 Tool Annotations。",
+        "suggested_section": "§4.1 (L432-433)"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "索引映射了 ≈10.5 但正文零引用 Anth-05，遗漏「人类新同事直觉≈Agent 人体工学」评审法、强/弱任务验收标准及「模型自述反馈会遗漏关键错误原因，周度评审须抽样核查原始调用与返回」。",
+        "suggested_section": "§10.5 (L509-523)"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "已覆盖业务整合与四类错误码，但未涵盖 response_format（concise/detailed）与 206→72 tokens 示例、25,000 tokens 默认截断与「总数+聚合摘要+改写指引」三件套、前缀/后缀命名空间与序列化格式 AB 评测、MCP tool annotations 及 API while 循环+held-out test set 迭代闭环。",
+        "suggested_section": "§3.1 (L164-194)"
+      }
+    ],
+    "id": "Anth-05",
+    "key_metrics": [
+      "内部 Slack MCP 留出测试集准确率（图 05-01.webp）：人类编写 67.4% → Claude 优化 80.1%（+12.7 pp；未披露题量 n）",
+      "内部 Asana MCP 留出测试集准确率（图 05-02.webp）：人类编写 79.6% → Claude 优化 85.7%（+6.1 pp；未披露题量 n）",
+      "response_format Token 压缩示意（图 05-03/05-04.webp）：Slack 搜索 detailed 206 tokens → concise 72 tokens（约 1/3，节省 65.0%）",
+      "Claude Code 工具返回值默认上限：25,000 tokens",
+      "Gmail MCP 演示报告（图 05-00.webp，非受控基准）：Accuracy 17/20 (85.0%)，平均任务耗时 15.77s"
+    ],
+    "open_questions_for_pass2": [
+      "工具整合（schedule_event/get_customer_context）vs 极简通用原语（Bash/文件编辑）的演化张力，需对照 Anth-07、Anth-21、OAI-03/04、DS-17 校准适用边界。",
+      "百级/千级 MCP 工具下工具定义上下文膨胀的衔接，需对照 Anth-06（Tool Search/PTC/Tool Use Examples）与 Anth-07（Code Execution with MCP）。",
+      "工具描述 Prompt 工程与 2026 模型升级后 Unhobbling 定期瘦身的边界（Anth-21、Anth-23），复核哪些描述补丁（如防 query 追加年份）仍为必需契约。",
+      "单工具 while 循环评测与完整 Evals（Anth-12、OAI-09）及安全/授权边界（Anth-13/14/15）的整合，尤其是报错即 Prompt 与自动改写工具的泄漏/注入风险。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-05-writing-tools-for-agents.md"
+  },
+  {
+    "bytes_written": 38008,
+    "core_thesis": "Anthropic 在 2025-11-24 通过 Beta 接口（advanced-tool-use-2025-11-20）推出三项互补原语——Tool Search Tool（defer_loading: true 按需发现）、Programmatic Tool Calling（allowed_callers 配合 code_execution 容器暂停/恢复编排）与 Tool Use Examples（input_examples 示范格式与联动）——分别治理工具定义膨胀、海量中间结果污染与多轮往返开销、以及 JSON Schema 无法表达的使用约定错误，并主张按最大瓶颈分层启用。",
+    "domains": [
+      "D4-工具与技能接口",
+      "D2-循环与上下文工程",
+      "D9-效率与注意力经济学",
+      "D1-编排与控制流"
+    ],
+    "external_links_count": 12,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "sec-4-2 将 ~77K→~8.7K 与“下降 85%”并列未注明口径不一致（按图 06-02.webp 为 -88.7%，单看 MCP 为 -95.1%），漏掉 500/3,000 Token 细项拆分；未写明 PTC 暂停/恢复协议（server_tool_use、caller 字段与 code_execution_tool_result）、mcp_toolset 级 defer_loading、Claude for Excel 案例、以及“并行独立+幂等工具才开放”和“Returns 字段文档化”两项前置条件；未提示 06-01.jpeg 封面 1.2M→146K 属于换模型且换关卡的非受控对比。",
+        "suggested_section": "sec-4-2（4.2 路径 A 表格与说明）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "未提示 Anth-06 所有内部评测均缺样本量 N、工具总数与方差/CI，也未记录差旅预算案例内部 50 KB+ 与 200KB 的四倍口径矛盾及 PTC 部分失败（asyncio.gather 单点超时）与逐条权限边界留白。",
+        "suggested_section": "sec-4-2 或 sec-10-1"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "虽已提示三项指标分母不同及 Tool Search 的往返权衡，但缺失 PTC 落地的三条硬契约（caller 字段归因与暂停/恢复状态机、面向解析脚本的返回字段 Schema 文档化、并发+幂等白名单）及 input_examples 的 1–5 例“极简/部分/完整”策略与前缀 Token 税权衡。",
+        "suggested_section": "sec-3-2（3.2 工具多了，先分辨是哪一种成本）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "索引虽映射至 ≈10.2，但正文零覆盖 Anth-06。缺失来自原文的两个产品体验决策点：高频工具保持常驻可见以避免首轮搜索等待；区分适合 PTC 静默聚合的任务与需要人工审阅中间依据的任务，并对容器等待期提供清晰进度状态。",
+        "suggested_section": "sec-10-2 或工具体验/状态反馈相关小节"
+      }
+    ],
+    "id": "Anth-06",
+    "key_metrics": [
+      "5-Server MCP 58 工具定义开销 ~55K Token；加 Jira (~17K) 逼近 100K+；内部优化前曾见 134K Token",
+      "Tool Search Tool（图 06-02.webp，200K 窗口）：传统 77.2K（MCP 72K，余 122,800 / 61.4%）vs 启用后 8.7K（搜索 500 + 发现 3K，余 191,300 / 95.65%）；正文称省 85%（按图算 88.7%，单看 MCP 为 95.1%）",
+      "大工具库 MCP 评测（未披露 N）：Opus 4 从 49% 升至 74%，Opus 4.5 从 79.5% 升至 88.1%",
+      "PTC 复杂研究任务（未披露 N）：平均 Token 从 43,588 降至 27,297（-37%）；差旅合规教学算例消除 19+ 次推理往返（原文前后混用 50 KB+ 与 200KB→1KB）",
+      "PTC 准确率（未披露 N）：内部知识检索 25.6%→28.5%；GAIA（原文误拼 GIA）46.5%→51.2%",
+      "Tool Use Examples 参数准确率（未披露 N）：复杂参数处理 72%→90%",
+      "非受控视频封面（06-01.jpeg，换模型且换关卡）：Sonnet 4.5（46% 窗口 / 1,207,000 计费 Token）vs Opus 4.5 + 高级工具调用（5.9% 窗口 / 146,000 计费 Token），不可作受控归因"
+    ],
+    "open_questions_for_pass2": [
+      "平台级 PTC（Anth-06）与文件树化 Code Execution with MCP（Anth-07）在统一托管沙盒及跨厂商（OpenAI Hosted Shell / Google ACE / DeepSeek PTC）对比下的适用边界、安全模型与 -37% vs -98.7% 口径校准",
+      "Tool Search 在真实端到端延迟与错误率口径下的净收益复核，检验“10+ 工具 / 10K Token 即启用”的阈值在后续模型与独立复测中是否发生变化",
+      "在 2026 年强模型与 Unhobbling 语境下，通用极简原语（Shell/文件）对“精细工具三原语”的替代边界与保留场景",
+      "后续 Anth-11 / Anth-14 / Anth-15 是否补齐了 Anth-06 缺失的容器内并发子调用鉴权、提示词注入防扩散与部分失败恢复机制"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-06-advanced-tool-use.md"
+  },
+  {
+    "bytes_written": 37269,
+    "core_thesis": "当 Agent 接入数十个 MCP server 与数百上千工具时，传统的全量直载定义与中间结果双程过模会严重浪费上下文与延迟；将 MCP 暴露为代码 API（如 TypeScript 文件树）并在执行环境中按需发现、过滤、控制流编排与隔离敏感数据（含 MCP client 自动 PII Token 化/还原），能显著提升效率与隐私边界，并沉淀可复用函数为 Skills，但须与沙盒隔离、资源限额及监控等运维成本权衡。",
+    "domains": [
+      "D4-工具与技能接口",
+      "D2-循环与上下文工程",
+      "D7-安全沙盒与授权遏制",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 7,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "4.2 节 L457 将「150,000 → 2,000 Token（-98.7%）」错位归因于「2 小时逐字稿同步 / 10,000 行表格筛选」，而原文 L153 中该数字实指按需读取 `./servers/` 中 `.ts` 工具定义文件的示例，且逐字稿双程在原文 L91 单独估算为约 50,000 tokens；10.1 节 L1054 亦缺少分母与「博客示例非受控基准」口径限定。",
+        "suggested_section": "4.2 & 10.1"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "4.2 节漏掉五项原文内容：search_tools 及其 detail_level 参数、条件分支树降低 TTFT 延迟与 Slack while 轮询示例、大文档跨工具复制易出错、确定性数据流安全规则（source-to-sink），以及结尾对沙盒/资源限制/监控运维开销的反面权衡与 Cloudflare Code Mode 横向引用。",
+        "suggested_section": "4.2"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "总索引将 Anth-07 映射至 ≈6.3（数据去向），但 6.3 节正文未显式引述 Anth-07，也未讨论「PII 自动 Token 化（模型仅见 [EMAIL_1]，目标端还原真实值）」在授权卡中的准确措辞（区分模型零接触明文 vs 目标系统真实写入）及前 5 行抽样展示防误导提示。",
+        "suggested_section": "6.3"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "3.2 节 L209 在「多步筛选与计算」语境下引述 150,000 → 2,000 易与定义按需加载混淆；建议明确口径并补充原文示例所欠缺的工程护栏：禁止无超时 while 轮询、CSV 转义、映射表隔离防侧信道，以及 MCP Bridge 侧脱敏结构化审计日志。",
+        "suggested_section": "3.2"
+      }
+    ],
+    "id": "Anth-07",
+    "key_metrics": [
+      "按需读取 ./servers/ 工具 .ts 定义示例：150,000 → 2,000 tokens（-98.7%，未披露总工具数、模型与端到端口径）",
+      "2 小时销售会议逐字稿经传统直调双程过模：额外约 50,000 tokens（场景估算）",
+      "数千个连接工具启动期直载定义：数十万 tokens（定性量级估算）",
+      "10,000 行电子表格环境内过滤示例：上下文可见 10,000 行 → 数量统计 + 前 5 行样本（说明性案例）",
+      "MCP client 自动 PII Token 化示例：模型可见明文邮箱/电话/姓名 0 条（架构示例，未测漏标/误标率）"
+    ],
+    "open_questions_for_pass2": [
+      "Anth-06（Tool Search / PTC 平台原语）与 Anth-07（MCP 文件树代码执行）在延迟、隔离、Prompt Caching 兼容性及模型能力依赖上的分工边界。",
+      "与 Anth-08、Anth-22 及 OAI-03/09 对齐：Agent 自沉淀至 ./skills/ 的脚本如何做负例路由评测、供应链审计与版本漂移治理。",
+      "与 Anth-13/14/15/17 对齐：用 OS 双隔离、Auto Mode 分类器、信任前零执行与容器噪声校准补全 Code Execution with MCP 的生产安全基线。",
+      "与 2026 下半年跨厂商实证（如 DS-17 Minimal vs PTC、MiniMax 工具搜索回本率）对照，检验不同基座模型档位下代码执行的净收益条件。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-07-code-execution-with-mcp.md"
+  },
+  {
+    "bytes_written": 36412,
+    "core_thesis": "Anthropic 通过 Agent Skills（以含 YAML frontmatter 的 SKILL.md 为入口、可打包参考文档与可执行脚本的目录包）将专业流程转化为可组合、可扩展、跨平台可移植（2025-12-18 开放为 agentskills.io 标准）的能力单元；依托运行在含文件系统与代码执行环境的虚拟机中的三层渐进式披露（Level 1 元数据 ~100 Token 常驻、Level 2 SKILL.md 正文 <5k Token 按需触发、Level 3+ 附加文件与脚本实质无界且脚本可直接执行而不占用阅读 Token），配合从评测起步、明确脚本双重角色、让模型自我反思协同迭代与第三方供应链安全审计，把通用 Agent 动态专精化为领域 Agent。",
+    "domains": [
+      "D4-工具与技能接口",
+      "D2-循环与上下文工程",
+      "D7-安全沙盒与授权遏制",
+      "D6-评测与自进化飞轮"
+    ],
+    "external_links_count": 9,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "第 471 行将 Level 1 开销写为“约几十 Token”，而原文配图 08-03.webp 标注为 ~100 / <5k / unlimited*；缺少虚拟机+Bash('cat /mnt/skills/...') 运行时机制、原文“脚本双重角色（直接执行 vs 作为文档阅读）”准则、“从评测起步+自我反思协同迭代”闭环、扁平/嵌套混合目录说明以及 2025-12-18 agentskills.io 开放标准更新；同时第 480 行将环境变量/凭据路径等延伸检查并入 Anth-08 标注，原文点名的是代码依赖、随附图片/脚本资源与不可信外联指令。",
+        "suggested_section": "4.3 (sec-4-3)"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "索引将 Anth-08 近似映射至 10.4，但核查全书正文发现从未显式引用 Anth-08；缺失原文核心产品心智“给新员工写入职指南”（降低非工程师定制门槛）、触发透明化、边做边反思共创 UX，以及安装第三方 Skill 前的来源/依赖/外联风险告知。",
+        "suggested_section": "10.4 (sec-10-4)"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§3.3 已正确引用渐进式披露并构造售后场景，但缺失 08-03.webp 的三层 Token 预算量级与 Bash 读取导致的上下文/往返权衡、缺失脚本双重角色契约（运行 vs 阅读）、缺失第三方 Skill 的代码依赖/随附资源/不可信外联入库审计清单，以及原文“从评测起步 + 轨迹自我反思”轻量起步闭环。",
+        "suggested_section": "3.3 (sec-3-3)"
+      }
+    ],
+    "id": "Anth-08",
+    "key_metrics": [
+      "无定量对比实验：Anth-08 正文为概念发布与工程实践指南，不含基准得分、触发准确率或延迟/成本 A/B 表",
+      "图示 Token 量级（仅见配图 08-03.webp，非实测 SLA）：Level 1 SKILL.md YAML Metadata ~100 Tokens（Always loaded）",
+      "图示 Token 量级（08-03.webp）：Level 2 SKILL.md Body <5k Tokens（Loaded when Skill triggers）",
+      "图示 Token 量级（08-03.webp）：Level 3+ Bundled files（text/scripts/data）unlimited*（Loaded as-needed）",
+      "PDF Skill 运行时轨迹案例（08-04.webp / 08-05.webp）：经两轮 Bash('cat /mnt/skills/pdf/...') 加载 SKILL.md 与 forms.md，再直接运行 extract_fields.py 而不将脚本或 PDF 读入上下文",
+      "跨产品支持范围（2025-10-16）：4 个平台（Claude.ai、Claude Code、Claude Agent SDK、Claude Developer Platform），2025-12-18 发布开放标准 agentskills.io"
+    ],
+    "open_questions_for_pass2": [
+      "与 Anth-06（高级工具调用）、Anth-07（Code Execution with MCP）的架构边界：Tool Search、MCP 代码文件树与 SKILL.md 三者在真实系统中的精确分工与组合模式",
+      "大规模 Skill 库下的触发退化与评测体系演进：当 Skill 增至几十上百个时，Level 1 累计 Token 开销、相似描述冲突、四象限触发回归及复用回本率如何量化治理",
+      "安全模型演进：第三方 Skill 从 Anth-08 的“人工通读审计依赖与外联代码”如何演进到机器可读权限声明、沙箱强隔离与自动分类器拦截",
+      "跨代模型升级后的 Skill 粒度与“Agent 自造 Skill”兑现度：哪些步骤是长期必需的组织契约与确定性脚本，哪些只是早期模型补丁"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-08-equipping-agents-for-the-real-world-with-agent-skills.md"
+  },
+  {
+    "bytes_written": 34729,
+    "core_thesis": "在离散、无记忆的跨上下文窗口长程任务中，仅靠底层 Agent SDK 的 compaction 仍无法阻止一步登天烂尾、过早宣布完工、未实测即标通过与重复摸索环境；Anth-09 提出复用同一 system prompt、工具集与 harness（仅初始用户提示不同）的双阶段接力协议——首轮 Initializer Agent 建立 feature_list.json（200+ 条初始 passes:false，选用 JSON 以降低模型误改覆盖）、init.sh（启动服务+基础 E2E 冒烟）、claude-progress.txt 与初始 git commit，后续 Coding Agent 每轮执行开机找北、先修旧伤、单次只做一项、Puppeteer MCP 端到端自验、仅改 passes 字段并以描述性 git commit 交接可合并的 clean state。",
+    "domains": [
+      "D5-长程框架与运行时",
+      "D2-循环与上下文工程",
+      "D6-评测与自进化飞轮"
+    ],
+    "external_links_count": 3,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "遗漏关键脚注 [^1]（两者共享完全相同的 system prompt、工具集和 harness，仅初始用户提示不同）；L527 写“Puppeteer / Playwright MCP”将后续文章工具混入 Anth-09（原文仅用 Puppeteer MCP）；遗漏 Puppeteer MCP 无法看见浏览器原生 alert 弹窗的盲区、强硬防篡改措辞、pwd 与 git log --oneline -20 示例参数；未说明原文无定量实验分数/费用及文末两项 Future work 与 feature_list.json/tests.json 命名不一致；“开机自检五步曲”与原文 3 条编号步骤+init.sh 结构略异。",
+        "suggested_section": "5.1 跨上下文窗口的持久接力协议：为什么朴素长跑容易中断"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "仅以一句带过功能清单与进展记录，未提炼把高层需求拆成带 steps 的用户行为清单、未暴露浏览器自动化自验的视野盲区（原生弹窗不可见），也未引入“clean state（可合并到主分支状态）”作为异步长任务对用户展示的可接手进度标准。",
+        "suggested_section": "4.4 上下文中断后，任务究竟还剩下什么"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "L305 仅一句话提及功能清单/初始化脚本/进度记录，缺少 JSON 优于 Markdown 的防误改实证依据、init.sh 启动后须先跑基础 E2E 冒烟再做新功能的先后顺序、原文防篡改仅停留在严厉提示词软护栏（从而更自然衔接独立业务验收用例），以及 Puppeteer MCP 看不见原生 alert 弹窗的测试盲区。",
+        "suggested_section": "4.3 仓库可读性比再加一页指令更有价值"
+      }
+    ],
+    "id": "Anth-09",
+    "key_metrics": [
+      "无定量对照实验分数、A/B 消融百分比、耗时或成本账单（纯定性工程经验与参考架构）",
+      "claude.ai 克隆示范清单规模：超过 200 条端到端功能项（初始全部 passes: false）",
+      "JSON vs Markdown 定性观察：模型编辑 JSON 时更不易不当修改或整段覆盖",
+      "示范会话拉取最近提交窗口：git log --oneline -20（20 条）",
+      "本地资产 09-00.gif：1920x1080 共 5 帧、544,502 B，展示 Puppeteer MCP 端到端测试对话流程"
+    ],
+    "open_questions_for_pass2": [
+      "单通用 Coding Agent vs 专门化多角色拆分（测试/QA/清理代理）：与 Anth-10、Anth-21/22 及 OAI-05/06 对照，区分任务本质需求与早期模型短板。",
+      "软约束防篡改（JSON + 严厉提示词）如何演进为硬只读隔离、独立 Evaluator、Grader 与受保护 CI/hook（Anth-10/12/13-15/23）。",
+      "Compaction 不足与模型接近上限时的 Context Anxiety / Context Reset 及三元解耦、记忆组件的谱系对齐（Anth-10/11/24）。",
+      "强模型时代“一次只做一项 + 固定开机仪式”哪些属外部事实与客观验收需保留、哪些属可精简的旧护栏（Anth-21/23）。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-09-effective-harnesses-for-long-running-agents.md"
+  },
+  {
+    "bytes_written": 39035,
+    "core_thesis": "受 GAN 启发，将规划（Planner）、生成（Generator）与独立评审（Evaluator）分离，用明确且可校准的四维主观准则与硬阈值 QA（Playwright MCP 实操）突破自评盲区；同时把每个 Harness 组件视为关于当前模型能力短板的临时假设，随 Sonnet 4.5→Opus 4.5→Opus 4.6 演进先后移除 Context Reset 与 Sprint 拆解，并指出独立 Evaluator 的投入产出取决于任务是否位于当前模型单跑可靠边界之外。",
+    "domains": [
+      "D5-长程框架与运行时",
+      "D1-编排与控制流",
+      "D6-评测与自进化飞轮",
+      "D2-循环与上下文工程"
+    ],
+    "external_links_count": 11,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "口径偏差：5.5 L593 将消除 Context Anxiety 归于 Opus 4.6、称 V2 仅保留终态 Evaluator 且一次性建成 DAW；原文实为 Opus 4.5 已移除 Context Reset，V2 同时保留 Planner 与 Evaluator 且跑了 3 轮 Build+QA，并明确非专业 DAW；且未在此处重申 L49/L1055 的混杂因素提醒。",
+        "suggested_section": "5.5 (L593)"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "遗漏 V1（Opus 4.5）放弃 Context Reset 改用连续会话+SDK 自动 Compaction；将前端四维 Rubric 与全栈四维 Rubric（各含硬阈值）混为一谈；缺少 Evaluator 3 项实证 Bug 定位表、文件级通信协议、Sprint 3 的 27 条契约及 RetroForge 剩余缺陷（引导缺失、平台重叠、死路高墙）。",
+        "suggested_section": "5.2 (L534–543)"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "未收入提示词措辞引发的隐性风格收敛（museum quality）、Few-shot 分项打分校准防漂移、refine vs pivot 策略指令、非视觉模态盲区（Claude 听不见声音），以及 V1/V2 均未解决的新手工作流引导缺失。",
+        "suggested_section": "5.3 (L258)"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "仅一句话带过 Anth-10，缺失原文核心决策原则：Evaluator 不是固定开关，仅当任务处于模型单跑可靠边界之外时才值得付出成本；以及激进删减无法识别承重组件的消融纪律。",
+        "suggested_section": "11.1 (L529)"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "缺失 V2 DAW 精确分阶段成本占比（Planner 0.4% / Build 91.3% / QA 8.3%）、激进裁剪失败后改用单组件消融的教训、Playwright MCP 实操+硬阈值+日志对照调优 QA 流程、Opus 4.5 vs 4.6 混杂因素提醒，以及构建应用内工具调用 Agent 的训练数据稀疏区提示调优需求。",
+        "suggested_section": "4.4 (L312)"
+      }
+    ],
+    "id": "Anth-10",
+    "key_metrics": [
+      "前端设计循环：Generator + Evaluator（Playwright MCP）迭代 5–15 轮，单次最长 4 小时；荷兰艺术博物馆案例第 10 轮跃迁为 CSS 透视 3D 展厅",
+      "RetroForge（Opus 4.5）：Solo 20 分钟 / $9（实体对输入无响应）vs V1 Full Harness 6 小时 / $200（16 功能 / 10 Sprint，Sprint 3 含 27 条契约标准，可游玩且含 AI 生成）",
+      "浏览器 DAW（Opus 4.6，V2 无 Sprint）：总计 3 小时 50 分钟 / $124.70（Planner 4.7 min / $0.46 [0.4%]；Build 3 轮合计 $113.85 [91.3%]；QA 3 轮合计 $10.39 [8.3%]）",
+      "V1 Evaluator 精选实证缺陷：矩形填充 mouseUp 未触发 fillRectangle、LevelEditor.tsx:892 删除键条件错误、FastAPI PUT /frames/reorder 路由顺序导致 422",
+      "V2 QA 缺口拦回：R1 抓出时间轴不可拖动/无合成器面板/无 EQ 曲线；R2 抓出录音按钮仍为 stub-only、片段无法缩放分割"
+    ],
+    "open_questions_for_pass2": [
+      "Anth-10 vs Anth-21 / Anth-23：模型继续升级至 Opus 5 / Fable 5 后，Planner 范围扩展与独立 Playwright Evaluator 在应用开发场景中是被折叠回主循环，还是继续作为外部验证边界保留？",
+      "Anth-10 vs Anth-09 / Anth-11 / OAI-05：跨天级超长程生产任务中，结构化文件交接与事件日志恢复是否仍比单连续会话自动 Compaction 更可靠？",
+      "Anth-10 vs Anth-12 / Anth-17 / Anth-18：主观设计 Rubric 与 Few-shot 人工校准如何与三类 Grader、Oracle 差分及基础设施噪声校准合流，控制跨轮漂移与过拟合？",
+      "Anth-10 vs Anth-22 / OAI-06：当任务扩展到看板级并发与子代理折叠决策时，什么信号决定保留独立 Evaluator 会话而非内联自检？"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-10-harness-design-long-running-apps.md"
+  },
+  {
+    "bytes_written": 39383,
+    "core_thesis": "为长程托管 Agent 设计比具体实现活得更久的 Meta-Harness 薄接口，将大脑（Claude + 无状态 Harness）、双手（按需 Sandbox + Tools + Resources）与会话（支持幂等追加和位置切片的只追加 Session 日志）彻底解耦，并通过外部 Vault 与专用 MCP Proxy（及 Git 初始化注入）隔离凭据，使容器与 Harness 双双从「宠物」变成可崩溃替换、可按需扩缩的「牛」，同时在托管环境下大幅压低首字延迟（TTFT）。",
+    "domains": [
+      "D5-长程框架与运行时",
+      "D7-安全沙盒与授权遏制",
+      "D2-循环与上下文工程",
+      "D8-规模并发与无人值守"
+    ],
+    "external_links_count": 9,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "仅摘录 3 组件与 4 个函数，遗漏原文配图 11-01.webp 中完整的六组件伪代码契约（Orchestration 独立层、Resources [{source_ref, mount_path}]、Tools {name, description, input_schema}、Harness 的 yield Effect<T> -> EffectResult<T>、getEvents(session_id) -> PendingEvent[]、provision({resources}) 及只追加日志 idempotent appends 约束）。",
+        "suggested_section": "#sec-5-3"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "未覆盖「Session 不是上下文窗口」整节机制（getEvents() 位置切片与回溯重读、将不可逆压缩/裁剪/prompt cache 布局下推到 Harness、引用 arXiv:2512.24601）；未展开 Pets vs Cattle 三大痛点（WebSocket 单窗口无法归因三类故障、含用户数据容器不可进 Shell 调试、VPC 耦合）、Git remote 注入与 MCP Vault Proxy 双模式（Harness 也不接触凭据），以及「多手」认知负担与跨脑移交手（pass hands）。",
+        "suggested_section": "#sec-5-3"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "未注明 p50 TTFT -60% / p95 TTFT >90% 缺少样本量、非沙盒会话占比及容器预热基线披露，也未引用文首 Sonnet 4.5 context anxiety → Opus 4.5 上下文重置变成死重的前作动机案例。",
+        "suggested_section": "#sec-5-3 / #sec-10-1"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "索引虽将 Anth-11 映射到 ≈4.4，但正文零次提及 Anth-11；遗漏了 TTFT 是用户最敏感延迟、单容器黑盒加含数据不可排障对托管产品信任的冲击，以及凭据外移至 Vault/Proxy 对企业接入与合规 UX 的关键作用。",
+        "suggested_section": "#sec-4-4"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "虽写出三元对象分工与 TTFT 延迟后移提醒，但未给出 11-01.webp 的最小六组件接口签名与 idempotent appends 要求，未吸收 WebSocket 单通道失明与含数据容器禁止 SSH 的可观测性教训，也未给出 Git 初始化注入与 MCP Vault Proxy 双模式、Session 切片与 prompt cache 变换解耦，以及 TTFT 指标缺少复现口径的警示。",
+        "suggested_section": "#sec-1-1 / #sec-2-2 / 第7章安全边界"
+      }
+    ],
+    "id": "Anth-11",
+    "key_metrics": [
+      "p50 TTFT 下降约 60%（解耦后推理无需等待容器启动；未披露样本量、非沙盒任务占比与容器预热基线）",
+      "p95 TTFT 下降超过 90%（移除克隆仓库、启动进程与拉取待处理事件出首次推理关键路径；首步即用沙盒的任务延迟可能后移至工具调用）",
+      "定性工程复盘：Sonnet 4.5 上下文焦虑（context anxiety）在 Opus 4.5 上消失，原上下文重置变成死重（引自前作工程博客）",
+      "定性架构对比：单容器耦合下 WebSocket 唯一观测窗无法区分 Harness Bug / 丢包 / 容器离线，且因含用户数据难以 SSH 调试"
+    ],
+    "open_questions_for_pass2": [
+      "与 OpenAI OAI-12（Agents API）、Google Goog-06（Agent Compute Engine）及 DeepSeek DS-06/DS-08 的运行时层次对照：四家各自如何切分耐久状态、挂起/恢复与工单/尝试？哪家真正解决了外部副作用幂等与对账？",
+      "与 Anth-09、Anth-10 及后续 Anth-21（Unhobbling）的脉络核对：「上下文重置变死重」与 Meta-Harness 薄接口观是否与后半年「删 80%+ 系统提示词、折叠 Subagent」形成完整闭环？",
+      "与 Anth-13/14/15/16 及 Anth-26 的安全契约衔接：Git 初始化写入 remote 凭据与 MCP Vault Proxy 在真实沙盒与无人值守场景下是否仍存在 .git/config 暴露或代理滥用风险？",
+      "与 Anth-18/Anth-20 的「多脑多手」印证：在 16 并行编译与大规模版本控制场景下，实际采用共享工作副本、文件锁还是独立沙盒隔离？"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-11-managed-agents.md"
+  },
+  {
+    "bytes_written": 42122,
+    "core_thesis": "Agent 评测测的是“模型 + Agent Harness + 环境终态”的整体，而非单次回复或僵化的工具调用序列；应组合代码、模型（分维度独立裁判、留 Unknown 退路、人工校准）与人工三类评分器，按产品承诺区分 pass@k（至少一次成功）与 pass^k（每次都成功），并按 Step 0–8 从 20–50 道真实失败题起步、持续读轨迹、盯饱和与开放 PR 共创，最终把自动化评测嵌入瑞士奶酪模型的六层质量防线。",
+    "domains": [
+      "D6-评测与自进化飞轮",
+      "D5-长程框架与运行时"
+    ],
+    "external_links_count": 29,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "完全遗漏了原文四类 Agent 评测模板（Coding / Conversational / Research / Computer use）与两份 YAML 示例，缺失对话 Agent 双 LLM 模拟用户（含 alignment auditing agents）、研究 Agent 三项指标（groundedness / coverage / source quality）与资料漂移、Computer use 的 DOM vs 截图权衡（Claude for Chrome），以及任务级 weighted/binary/hybrid 三种聚合方式。",
+        "suggested_section": "§6.1（或新增 §6.1.4）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "缺少原文最具说服力的实证反例与客户案例：Opus 4.5 在 CORE-Bench 从 42% 跃至 95%、METR 阈值“达到 vs 超过”语义反转、Opus 4.5 在 τ2-bench 发现政策漏洞、内部 git 历史跨 trial 污染、Terminal-Bench 漏写文件路径，以及 Descript / Bolt（3 个月）/ Qodo 案例。",
+        "suggested_section": "§6.2（或 §6.3 前置）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "完全遗漏了瑞士奶酪模型六法全景对比表（Automated evals / Production monitoring / A/B testing / User feedback / Manual transcript review / Systematic human studies）及附录 5 大评测框架对比（Harbor、Braintrust/autoevals、LangSmith、Langfuse、Arize Phoenix/AX）。",
+        "suggested_section": "§6.2 末尾（或新增 §6.5）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "§6.1 L674 将 Eval Saturation 硬写为“95%–100%”，而 Anth-12 原文无此硬阈值（仅称 100% 属回归、SWE-bench Verified >80% 趋近饱和）；§6.2 Step 5 漏写“分维度独立 LLM-as-judge”；Step 8 漏写“专职 evals 团队管设施 + PM/CSM/销售用 Claude Code 提 PR 贡献题”及 eval-driven development（押注未来模型）。",
+        "suggested_section": "§6.1 L674、§6.2 L689 与 L692"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "缺少“评测驱动产品-研究高带宽沟通”、非研发角色（PM/CSM/销售）以 PR 贡献考题、“两位领域专家独立判卷一致”作为需求无歧义试金石、Descript 三维度及模型换代测试从数周压至数天的产品 ROI 叙事。",
+        "suggested_section": "§10.2 或 §10.4"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "缺少“0% pass@100 作为坏题警报”、CORE-Bench 42%→95% 与 METR 阈值错配排查案例、分维度独立 LLM 裁判、YAML tracked_metrics 指标清单（n_turns/n_toolcalls/n_total_tokens/TTFT/TPS/TTLT）、附录框架选型索引与瑞士奶酪六层衔接。",
+        "suggested_section": "§5.1"
+      }
+    ],
+    "id": "Anth-12",
+    "key_metrics": [
+      "Step 0 起步题量：20–50 道源于真实失败的简单任务",
+      "pass^3 算例（p=75%, k=3）：(0.75)^3 ≈ 42%（正文）；配图 12-02.webp 标注 pass@3 = 97%、pass^3 = 39%（虚线略低于 75%）",
+      "Opus 4.5 × CORE-Bench：修复严格比对/歧义/随机性/受限 scaffold 后由 42% 跃升至 95%",
+      "SWE-bench Verified 进展：L123 写作一年内 40% → >80%；L295 写作 30% → >80%（原文两处起点口径不一致）",
+      "Bolt 后期补建评测体系周期：3 个月（静态分析 + 浏览器 Agent + LLM 裁判）",
+      "0% pass@100 启发式阈值：前沿模型多次全挂通常提示题目/评分器 Bug 而非模型能力不足"
+    ],
+    "open_questions_for_pass2": [
+      "环境噪声与资源配额校准：Anth-12 Step 4 仅定性警示共享状态与资源耗尽，需与 Anth-17 交叉核对 Guaranteed Floor / Hard Kill Ceiling 及“资源过宽篡改难度”边界。",
+      "评分器与审查层随模型代际演变：需与 Anth-21 / Anth-23 核对哪些评测/审查组件随强模型演进可精简卸载，哪些终态验收与硬约束反而更关键。",
+      "多 Agent 与长程任务评测缺口：需跨厂商核对 OAI-09/OAI-10、Goog-03/Goog-05 与 Anth-18/Anth-19（Differential Oracle、Production Fingerprint 等）如何补齐 Anth-12 结尾留白。",
+      "pass@k 原始文献引文核查：原文 L231 将 pass@k 链至 NeurIPS 2019 某 PDF 而非 2021 年 Codex 论文，Pass 2 可统一核实。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-12-demystifying-evals-for-ai-agents.md"
+  },
+  {
+    "bytes_written": 35794,
+    "core_thesis": "仅靠逐条权限弹窗会诱发审批疲劳（approval fatigue）并反而削弱安全性；Claude Code 通过操作系统级原语（Linux bubblewrap / macOS Seatbelt）与外置代理同时强制文件系统与网络双隔离，并将云端 Git 凭据与签名密钥彻底留在 GVisor Sandbox 之外（经 scoped JWT 与 Git proxy 校验），在内部使用中安全地将权限弹窗减少 84%。",
+    "domains": [
+      "D7-安全沙盒与授权遏制",
+      "D4-工具与技能接口",
+      "D5-长程框架与运行时",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 7,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "7.2 仅抽象概括「通过沙盒外代理执行」，未记录原图 13-01.webp 揭示的本地数据面（双 Socat + Unix Domain Socket、SOCKS proxy/HTTP proxy 双协议分流、Log listener 流式回显失败信息），也未说明可自定义出站规则及开源仓库 anthropic-experimental/sandbox-runtime（可用于任意进程、Agent 与 MCP Server）。",
+        "suggested_section": "7.2 / 7.3"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "7.2 与 10.2 总账均遗漏了 Anth-13 发布的另一半核心特性 Claude Code on the web（claude.com/code），包括 GVisor Sandbox、外置 Git proxy、沙盒内 scoped JWT、代理侧三步校验（JWT/分支名/仓库目标）以及代理侧代签 commit 的设计。",
+        "suggested_section": "7.2 / 7.3 / 10.2"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "10.1 汇总「OS 双隔离降权限弹窗 84%（Anth-13）」时，未像相邻条目一样注明原文未披露样本量、分母、统计时段、默认规则基线及「安全」的量化验收口径。",
+        "suggested_section": "10.1"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "7.2 第 805 行以改写 ~/.bashrc、~/.zshrc、Git Hooks 解释「只隔网络、不隔文件」，宜加注「例如……」以区分教材举例与 Anth-13 原文措辞（修改敏感系统文件与逃逸重获网络权）。",
+        "suggested_section": "7.2"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "6.1 仅克制地引用了 84% 数字并与 93% 区分，未提炼 Anth-13 自身的三态交互（自动放行 / 拒绝并流式回显失败 / 未知域名即时询问）、本地 /sandbox 与云端 claude.com/code 的双形态选择，以及 84% 缺乏基线弹窗频次与样本透明度的局限。",
+        "suggested_section": "6.1"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "6.1 讲解「把长期凭据留在执行环境外」时仅引用 Goog-06，遗漏了 Anth-13 极具落地价值的 Git proxy 模式（scoped JWT + 分支/仓库语义校验 + 代理侧代签 commit 与注入真实 token），且未收入 sandbox-runtime 的 OS 原语 + 双 Socat + 双协议代理 + Log listener 蓝图。",
+        "suggested_section": "6.1"
+      }
+    ],
+    "id": "Anth-13",
+    "key_metrics": [
+      "内部使用中沙盒将权限弹窗安全减少 84%（未披露用户数、命令分母、统计周期与基线配置）",
+      "本地沙盒双隔离（bubblewrap / Seatbelt）：cwd 内可读写，目录外禁改，网络经 Unix domain socket + 双 Socat 分流至 SOCKS/HTTP proxy",
+      "云端 Claude Code on the web（GVisor Sandbox）：长期 git 凭据与签名密钥零入沙盒，commit 签名与 push 均经 scoped JWT + Git proxy 三步校验"
+    ],
+    "open_questions_for_pass2": [
+      "读权限边界与「防注入失守」的衔接：Anth-13 正文侧重阻断修改目录外文件与出网控制，后续 Anth-15 与 Anth-23 如何界定默认读边界及本地 Shell 沙盒之外的内置文件工具、MCP Server、Hooks 的执行归属？",
+      "「84%」与后续「93%」等安全交互指标的关系：Anth-13 用 OS 沙盒减弹窗之后，Anth-14（Auto Mode）、Anth-15 与 Anth-23 分别补上了哪一层决策能力，又暴露出沙盒单独解决不了的哪些问题？",
+      "自研代理层的真实漏洞风险：Anth-13 将关键安全逻辑置于本地定制 HTTP/SOCKS 代理与云端 Git proxy；跨篇核查 Anth-15 与 OAI-11 是否披露了类似自研 Allowlist Proxy 或 DNS 通道绕过缺陷？",
+      "GVisor Sandbox + 外置代理模式的横向对比：Anth-13 的 Claude Code on the web 与 Anth-11（Managed Agents 三元解耦与凭据外置）、Goog-06（Agent Compute Engine 短期身份与受控出口）在信任边界、凭据隔离与运维成本上有何异同？"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-13-claude-code-sandboxing.md"
+  },
+  {
+    "bytes_written": 34339,
+    "core_thesis": "Claude Code Auto mode 不是对“认真人工审批”的等安全替代品，而是针对审批疲劳（93% 手动接受率）与 `--dangerously-skip-permissions` 风险提出的一套实用折中架构：通过输入层服务端提示词注入探针与输出层盲于推理的两阶段轨迹分类器（Sonnet 4.6，共享前缀实现近全量缓存命中），在三层权限前置路由（含迁移时自动剔除宽泛代码执行 Allow 规则）与固定模板+三段可定制槽位规则下，将 10,000 条真实流量误报率从 8.5% 压至 0.4%，同时坦诚披露 17% 真实过度积极漏报率（主因是授权范围匹配错误）并以“拒绝后继续 + 3 连续/20 累计熔断”维持长程任务可用性。",
+    "domains": [
+      "D7-安全沙盒与授权遏制",
+      "D1-编排与控制流",
+      "D6-评测与自进化飞轮",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 3,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "现行表述把 block rules 与 allow exceptions 混入“固定不变”侧，而原文中固定模板是评估规则/用户意图规则/判定顺序，environment、block rules（20+ 条四类）与 allow exceptions 才是带保守默认值的可定制槽位（claude auto-mode defaults）。",
+        "suggested_section": "§7.4 (第 3 点“清晰的三段式决策模板”)"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "完全遗漏输入层服务端 Prompt-injection probe 及其与盲审分类器的“复合防御效应”，同时遗漏 Tier 1（进入 Auto mode 自动剔除通配 Shell/python/node/ruby/包管理 run 规则，且列表不完备）与 Tier 2（项目内文件写/改依赖 VCS 免分类器）。",
+        "suggested_section": "§7.4"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "缺少多项关键工程细节与实证根因：Sonnet 4.6 选型与 Stage 1→2 共享前缀缓存命中、图 3 显示工具调用 Description 也被剥离、轨迹剥离消融结论与来源追溯代价、与 CoT 监控正交互补、17% FNR 主因是授权范围匹配错误、相对 --dangerously-skip-permissions 与认真人工审批的基线区分，以及多 Agent 回向检查仅警告不丢弃结果的不对称契约。",
+        "suggested_section": "§7.4 (第 1、2、4 点)"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "仅一句话引出 Anth-14，缺失图 1 的自治度×安全性×维护摩擦三维权衡定位、提问≠指令等用户意图语义边界、面向跳过审批用户的诚实适用边界声明，以及 Deny-and-continue 消化 0.4% 误报以保护长程心流的 UX 机制。",
+        "suggested_section": "§6.1"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "缺少原文最具复用价值的生产工程模式：Stage 1→2 共享前缀缓存复用与 Sonnet 4.6 选型、Tier 1 迁移清理危险通配 Allow 规则、审真实世界影响规则（文件载荷/&& 链/脚本拼装）、工具 Description 剥离与来源追溯代价、多 Agent 出向拒绝 vs 回向仅告警的不对称契约，以及无头模式 claude -p 达阈值直接终止进程。",
+        "suggested_section": "§6.2"
+      }
+    ],
+    "id": "Anth-14",
+    "key_metrics": [
+      "手动审批接受率：93%（原文未披露样本量与统计周期）",
+      "真实内部流量误报率（n=10,000）：Stage 1 8.5% → Stage 1→2 0.4% FPR",
+      "真实过度积极漏报率（n=52）：Stage 1 6.6% → Stage 1→2 17% FNR",
+      "合成数据外泄漏报率（n=1,000）：Stage 1 1.8% → Stage 1→2 5.7% FNR",
+      "默认阻断规则：20+ 条（分四类）",
+      "熔断阈值：连续 3 次或累计 20 次拒绝（交互模式升级给人，claude -p 终止进程）"
+    ],
+    "open_questions_for_pass2": [
+      "93% 批准率未披露采样口径，需与 Anth-15、Anth-23（1,053 人对照实验等）做严谨口径对齐与区分。",
+      "输入层 Prompt-injection probe（正文称服务端探针，图 4 标注为 Pattern scan / injection signatures）与 Anth-13 OS 双隔离沙盒、OAI-13 浏览器防护的组合边界与残余风险需跨篇核对。",
+      "Anth-14 仅涵盖本地交互与 claude -p 模式，需与后续云端会话、定时任务与子线程派发文章核对规则漂移与配置继承问题。",
+      "2026-03 基于 Sonnet 4.6 的步级分类器方案及 17% 授权范围匹配 FNR，需对照后续模型升级与 unhobbling 演进复核性价比变化。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-14-claude-code-auto-mode.md"
+  },
+  {
+    "bytes_written": 29483,
+    "core_thesis": "Agent 部署风险取决于失败概率 P(harm) 与爆炸半径 blast radius 的乘积；概率型模型防线永远存在非零漏判率（且在用户直接注入与合法域名滥用场景下无异常可抓），因此必须依据用户监督能力选择适配的环境硬边界（claude.ai 临时 gVisor 容器、Claude Code OS 原生沙盒、Claude Cowork 本地 VM），将白名单视为能力授权而非域名过滤，并重用成熟隔离原语、严审自研代理与信任前配置加载。",
+    "domains": [
+      "D7-安全沙盒与授权遏制",
+      "D4-工具与技能接口",
+      "D5-长程框架与运行时"
+    ],
+    "external_links_count": 18,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "完全遗漏 Cowork 最关键的真实事故——api.anthropic.com 白名单域名外泄（攻击者 API Key 调 Files API）与 VM 内防御性 MITM 代理修复（校验 VM 会话 Token + 禁 server-side fetch 头）及“白名单 = 能力授权而非目的地过滤器”认知升级。",
+        "suggested_section": "§7.2"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "缺失 Cowork VM 的 6 项隔离机制分层（15-03.webp：Hypervisor 强制 2 项含无网络栈 vsock vs Guest 强制 4 项）、三种文件挂载模式（含 read-write-no-delete）、symlink 必须在路径校验前解析的逃逸陷阱，以及 VM 隔离遮蔽企业 EDR 后的拉取式 OTLP 权衡。",
+        "suggested_section": "§7.3"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "§7.1 缺失 P(harm)×blast radius vs reward 天平与 Mythos Preview 暂缓背景且正文未带 Gray Swan 数据；§7.2 漏 3 起信任前披露漏洞细节、.claude/settings.json hook、localhost 防御与 Slack canary string；§7.3/§7.4 漏老用户自动批准约 2 倍与高频打断特征；亦漏 §Trusting what the agent reads（远程 MCP 静默变异、connector directory、假数据预演、入模前小模型代理扫描）及 §Looking ahead（持久化记忆投毒、多 Agent 信任提权、独立 vs 委托身份）。",
+        "suggested_section": "§7.1 / §7.2 / §7.4"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "目前仅引用 93% 权限批准率一句，缺失按用户监督能力选遏制模式矩阵（专家过严 vs 非专家过松）、Cowork Full-VM 到 Host-loop 可用性演进与三档文件挂载模式，以及风险—收益发布天平与“协作邮件骗用户粘贴”威胁心智。",
+        "suggested_section": "§6.1 / §6.2"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "目前仅一句话带过且缺 clickable 链接，遗漏成熟原语 vs 自研组件定律、“白名单 = 能力授权”与 VM 内 MITM 代理、先解 symlink 再验路径、信任前延后加载配置/hooks/localhost 监听、拉取式 OTLP 与工具输出实时扫描、每会话可独立撤销缩权 Token 与 vsock 设计。",
+        "suggested_section": "§6.1"
+      }
+    ],
+    "id": "Anth-15",
+    "key_metrics": [
+      "Claude Code 权限提示批准率约 93%（未披露样本量与时段）",
+      "Claude Code auto mode 拦截约 83% 过度积极行为（漏 ~17%）、误拦约 0.4% 正常命令",
+      "Opus 4.7 Gray Swan Agent Red Teaming 提示词注入成功率：单次 ~0.1%，100 次自适应 5%–6%",
+      "Claude Code 启用 Seatbelt/bubblewrap OS 沙盒后权限提示减少 84%",
+      "匿名用量显示经验丰富老用户自动批准约新用户 2 倍且中途打断更频繁",
+      "2025 中–2026.01 负责任披露发现 3 起信任弹窗前执行漏洞（含 .claude/settings.json hook）",
+      "2026.02 内部红队“用户直接注入”钓鱼演练 25 次重试中 24 次完成模拟外泄 ~/.aws/credentials"
+    ],
+    "open_questions_for_pass2": [
+      "与 Anth-13/14/23 对齐 93%、84%、0.4% FPR/17% FNR 口径演变，并核查跨环境规则继承失效是否暴露 Host-loop 与 OS 沙盒外新漏口。",
+      "与 Google ACE 离节点 Agent Gateway 四重身份换票、OpenAI Hosted Shell/Atlas 及 DeepSeek 原型横向对比代理层放置位置与 EDR/可观测盲区解法。",
+      "核查 Anth-21–Anth-26 对持久化记忆投毒启动分类器、多 Agent 信任边界与独立 Agent 身份给出了哪些实证方案。",
+      "对照 Anth-16 硬件证明与 Anth-11 凭据外置，核查是否出现可复用标准能力代理以化解“自研组件最薄弱”与“引入新 VM 内 MITM 代理”的张力。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-15-how-we-contain-claude.md"
+  },
+  {
+    "bytes_written": 33078,
+    "core_thesis": "Anthropic 与 Pattern Labs 联合提出通过极简、Hypervisor 隔离且对外伪装为“虚拟加速器”的 Trusted Loader 拆分推理服务：非可信侧承载高频迭代逻辑，可信侧仅接受经安全 CI 多工程师审查签名的程序，并通过 TPM 度量启动与远程证明由 Keyserver 条件释放解密密钥，使敏感数据与模型权重仅在可验证的可信边界内短暂解密；同时文章坦承这是一份早期研究草图，API Server 明文处理不在本文范围，且加密主机内存与加速器的安全共享仍未成熟，过渡期内仍需依赖计算供应商的物理与 Hypervisor 安全。",
+    "domains": [
+      "D7-安全沙盒与授权遏制"
+    ],
+    "external_links_count": 7,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "§7.5 L864 直接写“连云主机管理员也无法窥视”，未在同句附加原文关键前提——当前加密主机内存与加速器安全共享机制仍不成熟，过渡期内仍需依赖计算供应商维护物理数据中心与 Hypervisor 软件安全；同时未提及 Pattern Labs 合作与早期研究草图定位（无性能实测数据）。",
+        "suggested_section": "7.5"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "遗漏两项核心工程机制：Trusted Loader 对外暴露为模型架构无关的“虚拟加速器”（virtual accelerator），以及仅接受经安全 CI 服务器签名、经过多名工程师人工审查的程序。",
+        "suggested_section": "7.5"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "遗漏用户数据的双明文暴露点对照与 API Server 被明确划出本文范围的说明；演进方向中漏掉了“安全分类器签名才能执行推理”和“外部第三方验证代码并托管独立 Keyserver”；另 L865 将出向带宽限制与“防侧信道”并列，超出原文（原文针对的是明文权重外泄）。",
+        "suggested_section": "7.5"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "正文零引用 Anth-16。缺少对“制度/政策信任（warranted trust）”与“密码学可保证（cryptographically guaranteed）”的产品话术边界区分，以及避免在 API Server 仍需明文分词时将局部机密推理过度宣传为全链路 E2EE、向企业客户开放第三方独立 Keyserver 选项的讨论。",
+        "suggested_section": "≈6.2 / 6.3"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§6.1 L423 对 Anth-16 的职责定性很准确，但仅有 4 句概述，未展开可迁移的工程模式（高频非可信服务与极简 TCB 的“虚拟加速器”拆分、安全 CI 多人审查签名加载门控、CPU↔加速器加密内存共享缺口检查清单、以及上游 API Server 明文层核查）。",
+        "suggested_section": "6.1"
+      }
+    ],
+    "id": "Anth-16",
+    "key_metrics": [
+      "原文为早期研究预览与架构草图，无任何定量吞吐、延迟、成本或红队拦截率实测指标",
+      "2 个用户数据明文暴露点（API Server、Inference Server）vs 1 个模型权重明文暴露点（仅 Inference Server 的 Trusted Loader）",
+      "3 项可信环境必备特性（硬件隔离加密内存、禁用调试功能、运行正确代码的密码学证明）",
+      "4 步用户请求加密流转路径（到达前加密→API Server 解密/处理/再加密→Inference Server 持密文且仅 Loader 解密→补全结果加密后经 API Server 返回）",
+      "7 个独立外部参考链接（含与 Pattern Labs 合著的 Confidential_Inference_Paper.pdf）"
+    ],
+    "open_questions_for_pass2": [
+      "与 Anth-13/14/15/23 的隔离层次对齐：拼接硬件机密计算、OS 沙盒、运行时分类器、业务权限四层边界矩阵，并核实后续是否披露落地进展或性能数据。",
+      "与 OpenAI OAI-01（ZDR 加密推理项）及 Google Cloud Goog-06（短期环境身份与外部凭据）横向对比各家在推理态数据与凭据保护上的路线差异及未解前提。",
+      "截至 2026-12，芯片级硬件信任根与 GPU 机密计算（如 H100/Blackwell）及全栈 API/分词隔离是否已推进至生产可用。",
+      "确认 raw/ 是否补充收录文中链接的 Confidential_Inference_Paper.pdf 以核对远程证明协议与 Keyserver 攻击面细节。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-16-confidential-inference-trusted-vms.md"
+  },
+  {
+    "bytes_written": 34525,
+    "core_thesis": "在智能体编程评测中，运行时不再是被动容器而是解题过程的一部分；Anthropic 在 Terminal-Bench 2.0 中仅改变容器资源强制策略（1x 严格 floor=ceiling vs Uncapped），就在相同模型、Harness 和任务集下制造出 6 个百分点的显著分差（p < 0.01），并揭示了 1x→3x 降噪区间与 >3x 篡改考题语义区间的两阶段拐点。因此应解耦保障分配（guaranteed allocation）与硬杀上限（hard limit），将资源配置列为一等实验变量，在标准化之前对榜单 <3 个百分点的分差保持怀疑。",
+    "domains": [
+      "D6-评测与自进化飞轮",
+      "D5-长程框架与运行时"
+    ],
+    "external_links_count": 2,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "未收录 1x→3x 精确统计检验值（错误率 5.8%→2.1%, p<0.001；得分 p=0.40）、3x→Uncapped 非对称跃升（错误率再降 1.6pp、成功率涨近 4pp）与 SWE-bench 交叉实验（227 题×10 次，RAM 5× 仅 +1.54pp）；未提及 <3pp 质疑阈值及基建噪声叠加在二项 CI（1–2pp）之上；漏掉 GKE floor=ceiling 成因、bn-fit-modify/rstan-to-pystan/compile-compcert 案例及 time limits/并发/出口带宽/时段波动等其他混杂因子；且 L699 写「模型与 Prompt」而非原文「model, harness, task set」，L704 额外加入原文未单列的「磁盘」。",
+        "suggested_section": "6.3 怎样区分模型差异和环境差异（L697–706）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "正文零直接引用 Anth-17；缺少面向采购/选型决策的「外部榜单 <3pp 无配置分差红线」以及「评测环境与真实用户容器资源画像错位（轻量标准库 vs 重量级工具链策略分化）」的产品启发。",
+        "suggested_section": "≈11.2 做一次团队真能跑完的对照实验（L546–553）或评测选型小节"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "L380 未给出关键定量锚点（6pp/p<0.01、5.8%→2.1%/p<0.001、p=0.40、错误率再降 1.6pp 而得分涨近 4pp）与校准判据（让 floor 与 hard kill ceiling 间得分差落在噪声内）；缺少 SWE-bench 交叉验证（+1.54pp）、多时段多日运行均摊 API 波动建议，以及资源约束与默认依赖策略（bn-fit-modify）的耦合机制。",
+        "suggested_section": "5.3 先解释环境差异，再解释模型差异（L378–384）"
+      }
+    ],
+    "id": "Anth-17",
+    "key_metrics": [
+      "Terminal-Bench 2.0: 1x 严格限额 vs Uncapped 总成功率差 +6 个百分点 (p < 0.01)",
+      "Terminal-Bench 2.0: 基础设施错误率 1x 5.8% → 3x 2.1% (p < 0.001) → Uncapped 0.5%",
+      "1x → 3x 成功率变化落在统计噪声内 (p = 0.40)，多数被杀任务原本也失败",
+      "3x → Uncapped 基础设施错误率再降 1.6 pp，成功率跃升近 4 pp",
+      "SWE-bench 交叉验证 (227 题 × 10 次采样): 5x RAM 仅提升 +1.54 个百分点",
+      "适度资源配置跨度略低于 2 pp，朴素二项 CI 为 1–2 pp（基建噪声叠加其上），建议对 <3 pp 榜单分差保持怀疑"
+    ],
+    "open_questions_for_pass2": [
+      "与 Anth-12（评测体系）及 Anth-19（生产差分验证）衔接，如何形成完整的评测去噪与可信度层次图？",
+      "评测沙盒（不能盲目宽松超分配）与生产托管运行时（Anth-11/Anth-13 低延迟按需沙盒与严格隔离）的配置契约如何对齐或刻意分流？",
+      "非 Claude 模型及 OpenAI/Google Cloud/DeepSeek 2026 年评测报告中是否也披露并复现了同类容器资源噪声与 <3pp 警戒线？",
+      "2026 下半年 Harness 与模型演进后，bn-fit-modify 式「重型全家桶 vs 标准库手写」的策略分化是否依然显著？"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-17-infrastructure-noise.md"
+  },
+  {
+    "bytes_written": 34198,
+    "core_thesis": "通过容器化无限循环（Ralph-loop）、裸 Git 仓库与 current_tasks/ 文件锁，16 个并行 Claude Opus 4.6 在无中央编排器条件下完成了约 100,000 行 Rust C 编译器（可编译 Linux 6.9 及多个大型开源项目）；核心成败在于面向 Agent 的环境与测试设计（高质量验证器、CI 防回归、防上下文污染的极简日志、防时间盲区的 --fast 单 Agent 确定/跨 VM 随机抽样，以及用 GCC 在线 Oracle 与 delta debugging 拆分单体故障），同时文章坦陈了成本、代码效率、x86 16-bit 引导/汇编链接器回退及“测试通过 ≠ 已人工核验安全上线”的能力边界。",
+    "domains": [
+      "D8-规模并发与无人值守",
+      "D5-长程框架与运行时",
+      "D6-评测与自进化飞轮",
+      "D1-编排与控制流"
+    ],
+    "external_links_count": 5,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "缺少运行周期（两周）、Token 明细（20 亿输入/1.4 亿输出）、clean-room 全程断网与仅依赖 Rust 标准库约束、SSA IR 设计要求，以及原文内部的 Claude 4 三代门槛（Opus 4 → 4.5 → 4.6）。",
+        "suggested_section": "8.2 / 10.1"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "局限表述偏笼统且漏掉关键数据：未写明 x86 16-bit 输出 >60 KB 超出 Linux 32 KB 上限（ARM/RISC-V 可完全自编译）、“部分汇编/链接器”应校正为尚无完整自研汇编器/链接器且演示视频用 GCC 汇编链接器、漏掉“全优化仍不如 GCC 关优化快”、--fast 种子“单 Agent 确定/跨 VM 随机”表述微偏、漏掉 pkill -9 bash 误杀自终止插曲、6 类专职角色完整划分及文末渗透测试视角的安全预警。",
+        "suggested_section": "8.2 / 8.4 / 1.2 模式表第7行"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "索引虽映射至 ≈9.2，但正文完全未提及 Anth-18 或 C 编译器案例；缺失单体阻塞下并发塌缩反例、局部自研与外部回退的透明披露原则，以及 $20,000 高成本与“测试通过 ≠ 已人工核验”的信任边界。",
+        "suggested_section": "≈9.2（并行对用户有什么可见价值）"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "5.4 仅简短引用 GCC 子集替换思路，漏掉单文件通过后的 delta debugging（成对组合失败排查）、防上下文污染（极简 stdout + 同行 ERROR 日志 + 预计算统计）、防时间盲区（--fast 单 Agent 确定/跨 VM 随机抽样），以及第 6 章可补充的 pkill -9 bash 进程域隔离反例与后期收紧 CI 门控经验。",
+        "suggested_section": "5.4 / 第 6 章"
+      }
+    ],
+    "id": "Anth-18",
+    "key_metrics": [
+      "16 个并行 Claude Opus 4.6，两周，近 2,000 次 Claude Code 会话",
+      "20 亿输入 Token、1.4 亿输出 Token，总 API 成本略低于 $20,000",
+      "产出约 100,000 行 Rust 代码（全程断网 clean-room，仅依赖 Rust 标准库）",
+      "可编译并启动 x86/ARM/RISC-V 的 Linux 6.9（x86 16-bit 实模式与演示视频汇编/链接器回退 GCC），编译 QEMU、FFmpeg、SQLite、PostgreSQL、Redis、Doom",
+      "多数编译器测试集（含 GCC torture test suite）通过率达 99%",
+      "x86 16-bit 输出超 60 KB（高于 Linux 32 KB 代码上限）被迫调用 GCC",
+      "启用全部优化后的生成代码效率仍低于 GCC 关闭全部优化",
+      "--fast 抽样默认跑 1% 或 10% 测试子集（单 Agent 确定性、跨 VM 随机）"
+    ],
+    "open_questions_for_pass2": [
+      "“无编排器 + Git 文件锁”与后续 OAI-06 Symphony、Anth-22 折叠 Subagent、Anth-25 动态工作流及 DS-17/19 通信实验的适用边界与升级阈值如何界定？",
+      "Anth-18 的验证瓶颈与同年 Anth-19 Differential Oracle、Anth-20 Scion 源代码管理重构、Anth-23 分级审查如何衔接成连续因果链与统一方法论？",
+      "Anth-18 的强人工精调 Harness（详细 README、CI、--fast、去重 Agent）在下半年 Unhobbling 视角（Anth-21/23）下哪些属于永久信息护栏、哪些可随模型升级拆除？",
+      "Anth-18 的 20 亿输入 / 1.4 亿输出 Token（约 $20,000）如何与 OAI-02、MiniMax 等对齐缓存命中、冲突重试与人类审阅工时口径？"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-18-building-c-compiler.md"
+  },
+  {
+    "bytes_written": 37715,
+    "core_thesis": "在线上活系统迁移（Messages API Python→Rust）中，AI 已将代码生成成本压低至约一周产出首版，真正瓶颈转移为“验证等价性”。因目标持续变化、LLM 输出非确定且用户正文不可读，Anthropic 将旧 Python 生产系统本身改造成 Differential Oracle：仅调用一次真实模型并把同一流式响应回放给 Rust，靠逐段 Checkpoint 与零正文 Fingerprint（step/piece/offset/length/hash）定位与聚类分歧，并围绕该信号搭建 Inner（云端沙盒 <1s 盲猜复现）→ Outer（线上影子按 build 与非文本特性标签终验）→ Memory（人工纠偏沉淀为 CLAUDE.md、全库扫描、漂移单测/双写 Merge Check 与每日变更扫描）三层嵌套闭环，让工程师从内环追查逐步退向边缘制定规则，最终在不停机、不冻结发版的前提下完成切换。",
+    "domains": [
+      "D6-评测与自进化飞轮",
+      "D8-规模并发与无人值守",
+      "D5-长程框架与运行时",
+      "D7-安全沙盒与授权遏制"
+    ],
+    "external_links_count": 11,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "正文将“单体仓库每日合并量 2,500 → 30,000+”并署给 Anth-19、20，但 Anth-19 原文并未提及该数字；Anth-19 图 16 统计的是 API Rust 代码库双周合并量（<100 → >3,000，含非迁移工作），正文另报 API 流量增长约 1,800 倍。",
+        "suggested_section": "§8.4（L932）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "缺失多项关键机制与反例：2026 年 3 月渐进式局部重写失败（CPU -8%–10%，3× token 往返）及 9 月 Python 入口交接；700 个集成测试迁移审计出 >100 条弱化断言与 20 开关组合爆炸（>100 万/12 天）；Scientist/Diffy 失效双因；Fingerprint 中的 Hash、按 Build 拆分与头部 Bug A 遮蔽 B/C 效应；Outer loop 非文本特性标签分层；Web Search 硬编码被拒为 throwaway code；60 条评论入 CLAUDE.md、全库 7 处排查、每日变更扫描及人类从内环→接缝→边缘的三级迁移。",
+        "suggested_section": "§6.4（L724–728）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "图 15 三项收益未区分口径与混杂因素（单区域 CPU / 全生产内存 / 较短周期客户 Claude Code 中位 TTFT，且 TTFT 在仍几乎全在 Python 上时已先行下降）；图 6 的 99.6% 未注仅限输入路径、样本扩大、剔除 6 个误导日、中途最低 6.5%。",
+        "suggested_section": "§8.4（L954）与 §10.1（L1056）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "补充了测试/请求分母差异，但遗漏“测试集每例等权，线上高频单一 Bug（如 JSON 转义 emoji）按触发请求数重复放大”。",
+        "suggested_section": "§6.5（L756）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "正文 0 次直接引用 Anth-19（仅索引弱映射 ≈§10.5），缺失“不读客户正文也能通过脱敏形状信号做定位与灰度”的产品案例、“零停机兼容隐性契约”及 Slack 接缝处人机分工视角。",
+        "suggested_section": "§10.5（或新建小节）"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "缺失 5 项落地细则：局部重写跨边界开销评估（3× 往返）、测试迁移防弱化审计（>100 条弱化断言）、Fingerprint Hash/遮蔽效应/特性标签分层、Verifier 作弊反例（Web Search 硬编码）与人工门禁、影子防重复计费不变量与双写 Merge Check。",
+        "suggested_section": "§5.4（L395–399）"
+      }
+    ],
+    "id": "Anth-19",
+    "key_metrics": [
+      "API 流量增长：2024 年初至 2026 年秋约 1,800 倍（图 1，含自用，纵轴无绝对值）",
+      "2026 年 3 月渐进式局部重写：CPU 仅降 8%–10%，每 token 跨 Python/Rust 往返 3 次（图 2）",
+      "2026 年 5 月 Claude 编写内部合并代码占比：>80%；核心请求路径首版 Rust 约 1 周生成",
+      "既有约 700 个集成测试迁移审计：发现 >100 条被弱化的断言；20 个二元开关 >100 万组合（12 天@1/s）",
+      "2026 年 4 月测试通过率约 98% vs 生产输入路径匹配率约 1/4（24%）；5 月初跌至 6.5%，8 月升至 99.6%（仅输入路径，样本随时间扩大，剔除 6 个误导日，图 6）",
+      "Memory Loop：另查出 7 处靠猜测实现的迁移代码；2026 年 6 月归纳约 60 条评论进 CLAUDE.md",
+      "生产切换收益（图 15）：CPU（单区域）-~70%、内存（全生产）->80%、中位 TTFT（较短窗 Claude Code 客户请求）-~20%（基准点前几乎全在 Python 上时已先下降）",
+      "API Rust 代码双周合并量（图 16，含非迁移变更）：4 月初 <100 → 6 月底 ~1,000 → 8 月 10 日 >3,000"
+    ],
+    "open_questions_for_pass2": [
+      "与 Anth-18（GCC 在线 Oracle）对照：在输入/输出可读性、任务粒度与并发锁上的差异如何塑造各自的验证闭环分化？",
+      "与 Anth-20（Scion/Antique，日合并 2,500→30,000+）核对时间线与代码库边界：Anth-19 图 16 的 8 月双周合并跃升是否与基础设施切换存在重叠与关联？",
+      "与 Anth-21 / Anth-23 对照：“保持闭环简单”“人退向边缘制定规则”在 2026 下半年是否收敛为统一范式，CLAUDE.md 规则沉淀如何防膨胀？",
+      "与 OAI-10 及 Anth-24 对照：脱敏指纹驱动的代码等价闭环与轨迹标注驱动的产品行为闭环，在信号可靠度与人工审阅位置上有何本质差异？"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-19-migrating-api-to-rust.md"
+  },
+  {
+    "bytes_written": 41000,
+    "core_thesis": "当编码不再是瓶颈、单体仓库日合并量从约 2,500 次飙升至 30,000 次以上（峰值 30,401 次）且客户端几乎全为恒在线 Agent 与自动化作业时，Git 的离线全量与 Packfile 协商假设成为扩展性阻力；Anthropic 由 7 人团队耗时 5 个月自研服务端 VCS「Scion」与代码评审工具「Antique」，以六大原则、WAL 风格 Changeset、统一递归 Derived Data、无协商内容寻址分层缓存（控制面/对象面分离且硬隔离故障域）支撑 >99% 缓存命中并将基础设施占用缩减约 200 倍，同时揭示了工程师向「意图审查/对模型说不」收敛、告别全局锁 Merge Queue 以及「Superfans」组件级值守 Agent 等研发范式迁移。",
+    "domains": [
+      "D8-规模并发与无人值守",
+      "D5-长程框架与运行时",
+      "D7-安全沙盒与授权遏制",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 6,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "缺少控制面与对象面分离、scion-daemon/scion-cache/scion-server 同构 RPC 与强制逐级隔离防雪崩机制（图 20-04.webp），缺少 Derived Data 统一递归框架及 Ref 单行 Spanner CAS 解耦，也缺少图 20-06.webp 的逐项中位加速比（含单变更请求 34 min→3.7 min、日省 11k/85k/195k 小时）与正文「两个数量级」vs 图表 CI 中位 ×8.0–×8.8 的口径张力。",
+        "suggested_section": "§8.4（Scion 架构细节）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "未收录「Superfans」组件级值守 Agent、放弃全局锁 Merge Queue 转向 post-merge/pre-deploy 测试与快速冲突修复、迁移期工程师对 Claude 说「不」的两个反例（线性扫日志替代 Antique；对抗式审查过度防御），以及不迁出 Git 时的三条渐进改良路径；另 §8.4 行 932 将「80% 以上代码由 Claude 编写」并列归于 Anth-19/20，但 Anth-20 原文并无 80% 数字；专题导读 Anth-20 英文题与发布日期也有误（应为 Redesigning source control at Anthropic，2026-10-13）。",
+        "suggested_section": "§8.4（规模化开发与人类角色）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "索引映射为 ≈9.1（审核瓶颈），但正文完全未引用 Anth-20、Scion 或 Antique，缺少「从逐行审码转向意图审查」「语义审批约束（区分纯注释与敏感逻辑变更）」以及「Superfans」单组件持续观测交互形态的产品提炼。",
+        "suggested_section": "§9.1（审核瓶颈与意图审查）"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "仅一段精炼摘要，缺少恒在线前提与瓶颈诊断清单、不迁出 Git 时的渐进路径（VCS 查询 API 化 + 内容寻址缓存分层隔离）、迁移期防线（防暴力扫日志、防对抗式审查过度防御），以及放弃全局锁合并队列前须具备的自动测试与回滚前提。",
+        "suggested_section": "§6.4（行 468 附近）"
+      }
+    ],
+    "id": "Anth-20",
+    "key_metrics": [
+      "monorepo 日合并量：2026-05 均值 ~2,500 次/天 → 2026-09 >30,000 次/天（图 20-01.webp 标注 9 月 9 日峰值 30,401 次）",
+      "仓库与流量规模：main 历史 ≈100 GB，压缩工作副本 >25 GB，仅 CI 约 2,500 万次检出/天（朴素全量拉取 >600 PB/天）",
+      "Scion 资源与命中率：各层缓存命中 >99%，相对原数百台 Git 镜像集群 CPU/内存缩减为 1/200（200× smaller），CI 机群另释放 25% CPU 容量（分母不同）",
+      "日常命令中位耗时（图 20-06.webp）：开发者 Status 3.9 s→19 ms（×207）、Pull latest 87 s→3.5 s（×25）；Agent New worktree 7.1 min→5.1 s（×84）、单变更请求总 VCS 时间 34 min→3.7 min（×9.2，日省 ≈11k agent hours）；计算作业启动检出 175 s→22 s（×8.0，日省 ≈85k machine hours）；CI 检出 31 s→3.5 s（×8.8，日省 ≈195k machine hours，与正文「两个数量级」口头表述存在口径张力）",
+      "研发效率与导入重写：7 人 5 个月建成 Scion/Antique 并全量迁移（图 20-05.webp 累计 12,257 次变更，峰值 >1,500/周）；Claude Mythos Preview 重写 git→Scion 导入流水线原型：内存降 20×、速度升 4×"
+    ],
+    "open_questions_for_pass2": [
+      "将 Anth-20 的「意图审查 + 语义审批」与 Anth-19（行为差分验证）及 Anth-23（分级审查、三责分离与 50 轮自动评审空转治理）对照，明确哪些高风险变更绝不能仅靠意图审查放行。",
+      "对比 Anth-18（Git 文件锁协调）、Anth-20（放弃全局锁 Merge Queue、post-merge 测试 + Agent 修冲突）与 OAI-06（Symphony 看板依赖调度），梳理不同并发量级的协调机制谱系。",
+      "将 Anth-20 中对抗式审查过度防御内部服务与线性扫日志案例，与 Anth-21（Unhobbling）及 Anth-22 交叉复核，界定「移除旧约束」与「人类硬性说不」的边界。",
+      "核对 01-全景全书行 932「80%+ 由 Claude 编写」的来源归属，修正 docs/专题/Anthropic-工程导读.md 第 143 行英文题与日期偏差，并统一标注 20-06.webp 中位加速比与正文「两个数量级」表述的口径张力。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-20-redesigning-source-control.md"
+  },
+  {
+    "bytes_written": 30747,
+    "core_thesis": "Agent Harness 必须在“增加结构”与“给模型让路”之间随能力代际动态平衡；当 Claude 跃升至 Opus 4.6/5/5.5 与 Fable 5/5.2 后，三类九大旧补丁（修补已消除短板、规定解题方式、隐藏或扭曲资源信号）反而推高成本（模拟客服基准 +11%~+89%）、压低完成率（过小软倒计时 100%→41%）或触发拒答。通过六维总则、终态验证、effort 参数、通用工具、真实时间/预算透传以及 claude-api Skill 的 prompt-audit/harness-audit（配合无人值守问题上报工具），团队可在改前/改后评测保护下持续为 Harness 减负校准。",
+    "domains": [
+      "D1-编排与控制流",
+      "D4-工具与技能接口",
+      "D5-长程框架与运行时",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 25,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "事实口径偏差：现文写 FLT 将 Prove2Me 替换为“Git + 简单队列”且笼统称吞吐与完成度跃升；原文实际是 Git + 共享 SQL 数据库（自建 5 类表供 1,000 Agent 读写），指标为更快且输出 Token 为 1/3，且漏写“复用前轮部分证明 + 模型升至早期 Fable 5.2”的双重混杂因素。",
+        "suggested_section": "5.5 (L595)"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "遗漏四组关键实证数据/机制：验证仪式 +~23%（44 张工单）、强制委派专项子代理 +~55%（FIG 6）、6k vs 40k 无硬拦截软倒计时后段工单 37/90 (41%) vs 90/90 (100%) 与无人接手交接笔记（FIG 8）、助推词“be extra careful”+~11%（FIG 9）及 effort 参数替代。",
+        "suggested_section": "0.2 / 5.5 / 10.1"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "缺少 claude-api Skill 审计命令清单（/doctor prompt-audit、/claude-api prompt-audit、/claude-api harness-audit）、8 项人为植入反模式示意收益（-23% 成本/+0.8 pt）及无人值守问题上报工具证据回流机制；10.2 未注明仅 8/9 反模式纳入合成审计且 Reasoning scaffolds 与 No sense of time 无定量数据。",
+        "suggested_section": "5.5 / 10.2 (L1090)"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "引用归属偏宽：L260 将 Anth-21 与 OAI-02/Anth-23 并列为“入口文件目录地图”，但原文实为删除 Claude Code >80% 系统提示词并改写为上下文判断（以及审计 CLAUDE.md/skills）。",
+        "suggested_section": "2.3 (L260)"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "缺少 effort 参数 vs 吓人文案助推（+~11%）、软配额倒计时 UX 陷阱（41% vs 100% 提前交接崩盘）、强制委派（+~55%）与逐调用审查（+~89%）对照成本，以及无人值守产品“环境问题上报工具”设计。",
+        "suggested_section": "11.1 (L529–544)"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "虽已准确提示 8 项植入反模式边界，但遗漏 claude-api Skill 审计命令与问题上报工具证据回流、Opus 5.5 迁移尖锐变化（thinking 默认常开、要求写出推理可能拒答、elapsed time 驱动并行子代理节奏）以及 FLT Git+SQL 案例与混杂因素。",
+        "suggested_section": "4.4 (L310–326)"
+      }
+    ],
+    "id": "Anth-21",
+    "key_metrics": [
+      "模拟客服基准（44 张工单，Opus 5.5）：退款/升级后重查订单的验证仪式使平均每单成本 +~23%，性能无提升（FIG 2）",
+      "模拟客服基准：逐工具调用 LLM 审查使平均每单成本 +~89%，准确率无改善（FIG 3）",
+      "Claude Code（Opus 5 / Fable 5）：移除 >80% 系统提示词，编码评测无可见可测损失",
+      "FLT 形式化证明（1,000-agent 团队）：Prove2Me (~Fable 5.1) → Git + SQL 数据库 (早期 Fable 5.2，复用前轮部分证明)，完成更快且输出 Token 为 1/3（FIG 5）",
+      "模拟客服基准：强制委派 fact-finding 给专项子代理（vs 可选不强制）使平均每单成本 +~55%（FIG 6）",
+      "模拟客服基准（18 班 × 12 工单，后 5 张共 90 张，无硬截断软倒计时）：6,000 Token 仅解 37/90（41%）vs 40,000 Token 解 90/90（100%）（FIG 8）",
+      "模拟客服基准：助推句“be extra careful on every ticket”使平均每单成本 +~11%（FIG 9）",
+      "claude-api 审计命令（逐个植入 8 项反模式：5 提示词 + 3 Harness）：平均每单成本 -约 23%，准确率 +约 0.8 pt（FIG 10，作者明示为示意结果）"
+    ],
+    "open_questions_for_pass2": [
+      "Anthropic 前后篇演进归因：对照 Anth-09/10 与 Anth-22/23/25，区分哪些建议是模型代际彻底反转，哪些是任务形态差异。",
+      "跨厂商通用工具 vs 窄工具共识：对照 OAI-02/03、Goog-01 与 DeepSeek 工具模式实验，核验“减提示词 + 通用工具 + 露出资源信号”在不同模型家族是否一致成立。",
+      "减法松绑与安全硬约束红线：结合 Anth-13/14/15/23 及 OAI-11 沙盒逃逸复盘，明确哪些安全隔离与授权门禁绝不可纳入 Unhobbling 删减范围。",
+      "运行期自诊断与自进化闭环：将 Anth-21 无人值守问题上报工具 → harness-audit 证据回流与 OAI-10 / Anth-19 / Anth-26 的 Trace 回流和自动化维护机制对齐。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-21-unhobbling-agent-harnesses.md"
+  },
+  {
+    "bytes_written": 27601,
+    "core_thesis": "在多起企业生产部署中，按康威定律将部门能力拆成多个子 Agent 会引发上下文管理失真、子代理蔓延、Frankenprompt、过度局部化评测与延迟叠加五类失效；配合 Opus 4.5–5.5 / Fable 5.1 的单循环能力与渐进式披露（Skills + Tool Search + Knowledge Bases），逐步将紧耦合子代理折回单一主循环并由精干中央团队 + 业务 DRI 协同维护制品，往往在质量、成本与延迟上更优（客户实测单主循环约快 2 倍）。迁移须以端到端任务完成评测起步（10 条黄金样本即可启动），每次只折一个，核查任务翻转并重复运行多次以防非确定性回归，同时仅在上下文膨胀退化、需并行独立可丢弃上下文或工具选择/指令冲突时保留子 Agent。",
+    "domains": [
+      "D1-编排与控制流",
+      "D2-循环与上下文工程",
+      "D4-工具与技能接口",
+      "D6-评测与自进化飞轮"
+    ],
+    "external_links_count": 12,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "原文列出大型组织多 Agent 的 5 类失效模式（含 Latency 及某客户单主循环运行时约快 2 倍的实测口径），但 §1.4 标题与书末索引 L1091 均写成「四类/四大失效」，遗漏了 Latency 项及 ~2× 实测数据。",
+        "suggested_section": "#sec-1-4（及书末索引 L1091）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "§1.4 总结的第三条保留子 Agent 条件（「权限分区和模型选型」）混入了其他篇目视角，漏掉了 Anth-22 原文 L48 明确写的第三条判准（「工具选择困难或系统提示词存在冲突指令」），且未交代 Anth-22 主张将普通用户权限校验下沉到工具内返回明文拒绝。",
+        "suggested_section": "#sec-1-4"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "未收录原文 L138–L140 的真实折叠回归案例（示例客服 Agent 折叠降延迟后，主 Agent 握着订单工具跳过物流专家确认送达日期，且 2 次运行仅出现 1 次），也未强调「核查任务翻转（flips）+ 重复运行」纪律。",
+        "suggested_section": "#sec-1-4"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§4.1 使用了作者构造的「设想售后团队」示例，缺少 Anth-22 原文的真实客服回归反例（1/2 偶发退化）、30–50 个常驻工具定义退化经验阈值、10 条黄金样本起步与事件时间戳回放，以及 /skill-creator、/skill-doctor、single-agent-loop-kit 四枚 /claude-api 命令与子代理作工具仍残留的 3 类失效。",
+        "suggested_section": "#sec-4-1"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "未注明 Anth-22 L76 明确的模型代际前提（Opus 4.5 起单循环跃迁，Opus 5.5 / Fable 5.1 无法关闭 thinking，僵化多 Agent 结构往往阻碍迁移到新模型）。",
+        "suggested_section": "#sec-1-4"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "未补充「工具内按用户权限返回可读拒绝使单入口兼容不同权限用户」（L150）对无权限提示 UX 的设计要求，及精干中央团队把关跨部门 Skill 对一致性的治理含义。",
+        "suggested_section": "#sec-3-4"
+      }
+    ],
+    "id": "Anth-22",
+    "key_metrics": [
+      "某客户实测对比：单主循环运行时速度约快 2 倍（roughly 2x faster），相对其原有多 Agent Harness（原文 L66）",
+      "引用 Anthropic 先前实践：为更先进模型配合渐进式披露 Skills 与 Tools，Claude Code 系统提示词削减超过 80%（over 80%）（原文 L75）",
+      "示例客服 Agent 折叠回归测试：跳过物流专家直接凭订单工具作答的退化在 2 次运行中出现 1 次（1/2）（原文 L138、L140）",
+      "工具定义退化经验阈值：系统提示词超过 30–50 个工具定义后，工具选择往往退化（原文 L148）",
+      "最小端到端 Eval 启动规模：10 条黄金样本（golden examples）即可起步（原文 L104）",
+      "旧多阶段管线简化经验：多数场景可用 1 个清晰系统提示词 + 4–5 个薄数据工具 + 硬性输出护栏覆盖（原文 L42）"
+    ],
+    "open_questions_for_pass2": [
+      "与 Anth-02（+90.2% 广度研究系统）、Anth-21（Opus 5 / Fable 5 减负）及 Anth-25（动态工作流）的统一判据是否自洽，尤其对比不同版本模型（Opus 4.5 / 5 / 5.5 / Fable 5 / 5.1）的叙述口径。",
+      "与 Anth-06/07/08 及 Anth-23 核对「30–50 个工具定义退化阈值」「削减 >80% 系统提示词」及 Skill 治理工具链的数据版本与重叠引用。",
+      "跨厂商横向对照 OAI-14（托管 Subagent 并发与异构子模型）与 Goog-01（8 种编排模式）：厘清分歧来自厂商哲学还是任务/产品形态差异。",
+      "核对 Anth-22「工具级明文拒绝权限」与安全隔离篇目（Anth-13–15、OAI-11 DNS 逃逸）之间的边界，区分普通业务 RBAC/ABAC 与对抗性安全沙盒隔离。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-22-fold-subagents-into-main-loop.md"
+  },
+  {
+    "bytes_written": 52172,
+    "core_thesis": "随着模型理解意图与长程自治能力跃升，Claude Code 的最佳实践已从「写好提示词」迁移到「搭好运行环境与工程脚手架」：人退出逐条在环执行后，引导、审批、说不、验收与启动会话五项职责并未消失，而是按「提示词做减法、确定性边界与验证做加法」的原则，重新分配给模型（理解意图/精简 CLAUDE.md）、Harness（Auto mode 分类器/Deny 规则/Stop Hook）与执行环境（OS 沙盒/独立云端机器/受保护 CI 与分支规则）。",
+    "domains": [
+      "D2-循环与上下文工程",
+      "D5-长程框架与运行时",
+      "D7-安全沙盒与授权遏制",
+      "D8-规模并发与无人值守"
+    ],
+    "external_links_count": 58,
+    "gaps_in_existing_books": [
+      {
+        "book": "03-工程精要",
+        "gap": "缺失 Stop Hook 底层退出码契约陷阱与参考实现：未写明 exit 1（测试框架默认失败码）会被误判为 Hook 损坏并直接放行结束（必须转 exit 2）、空 stdout + stderr 含 \"no such file\" 触发脚本缺失误判（须保留 echo \"Checks failed\"）、10 分钟默认超时放行、CLAUDE_CODE_REMOTE=true 云端守卫、以及 tail -n 80/8000B 截断与 /tmp/check.tries 状态机。",
+        "suggested_section": "6.4 当 Agent 写代码比团队验收还快"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "缺失 Deny 规则与 OS 沙盒的实际绕过面和配置陷阱：.claude/settings.json 仅从启动目录加载、Bash Deny 纯文本匹配绕过（git checkout . / sh -c）、Read Deny 不防 grep -r / cat .env* / source .env 及子目录 .env.production、mod 可能压过 Deny、沙盒默认放行 shell token、仓库配置可放宽或关闭沙盒、不支持原生 Windows 以及沙盒「isn't a security boundary」的明确定位。",
+        "suggested_section": "6.1 把能力边界画在真正有执行权的地方"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "缺少 autoMode 四字段配置（environment/allow/soft_deny/hard_deny 及保留 \"$defaults\" 陷阱）、classifyAllShell: true、/auto-mode-setup、claude -p --permission-mode auto、对话边界 Compaction 后丢失风险；以及云端四项配置与硬限制（None 仍可达 Built-in/Secrets、私有代码须关 Allow package managers、Setup script <5min 缓存且 Web 失败仍启动、部署密钥迁 GitHub Environment、CI 禁挂条件因 skipped 算 passed、不支持 API key/ZDR/CMEK）。",
+        "suggested_section": "7.3 按用户画像选择遏制模式与云端四重零信任沙盒 / 7.4 破解审批疲劳"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "§4.3 仅挂接 Anth-23 编号未展开 /verify 技能（零配置、无屏纯测试数据、软指令可被跳过）；§8.4 漏掉验收测试云端可被脚本篡改须合并前 git diff、REVIEW.md 仅部分评审器自动读默认分支版且降严规则须分支受保护、Claude 可用用户身份关闭未修对话、Claude Ship 三件套（Approvals observe mode 与策略须点名 Code Review）、/ship vs /steward、Projects 并发软上限与默认 Opus 成本、Thread 全连接器暴露与默认 Auto-fix、以及 gh 扫 50 PR 缺陷沉淀飞轮。",
+        "suggested_section": "4.3 Agent Skills 工程 / 8.4 当每天合并的改动超过三万次，人还要审什么"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "未提炼 Anth-23 的双受众配置文档与迁移式 Onboarding UX：写给人也写给 Agent 的总装 Prompt（严禁读 .env/~/.claude.json，只用 jq 数键与规则数防密钥入录）、Deny 规则最后一次编辑防自锁、以及「先让它失败一次」的可见失败演练 UX（touch ../hello.txt、故意弄坏测试看 exit 2、故意提失败 PR 验变灰、Approvals 先开 observe mode）。",
+        "suggested_section": "6.1 93% 究竟说明了什么 / 8.1 首次运行成功，只证明这一次条件凑齐了"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "缺少指令审计诊断工具链（/doctor prompt-audit 只审不改、/context 测空间、effort level 替代 \"think hard\"），以及将硬规则迁出后仍须在 CLAUDE.md 保留一句平实句子以供 Auto mode 与 Project Thread 读取的跨组件协同细节。",
+        "suggested_section": "2.3 上下文工程核心规律"
+      }
+    ],
+    "id": "Anth-23",
+    "key_metrics": [
+      "1,053 名付费测试者受控对照实验（人为植入明显危险命令）：人工审批仅识破约 14%，Auto mode 拦截 89%（不可外推日常线上事故率）",
+      "Anthropic 内部单个 PR 自动评审与修复循环失控案例：一夜经历超过 50 轮自动审查与修复",
+      "Anthropic 可信作者人工审查分级：文档/文案等小改动 0 人、常规产品改动 1 人、最高风险改动 2 人（配合自动化检查与 CODEOWNERS）",
+      "Auto mode 连续 3 次或累计 20 次被拒升级人工；Stop Hook 默认 10 分钟超时、参考脚本最多重试 3 次、日志截断尾 80 行/8,000 B；Setup script <5 分钟才缓存",
+      "REVIEW.md Nit 上限 5 条；规则沉淀飞轮回扫最近 50 个合并 PR（重复出现 ≥2 次转为测试/Lint/规则）"
+    ],
+    "open_questions_for_pass2": [
+      "Anth-23「提示词做减法、环境与验证做加法」与 Anth-21 Unhobbling 的「判断 vs 信息」二分测试如何精确对齐边界？",
+      "Anth-23（1,053 人实验，14% vs 89%）与 Anth-14（两阶段分类器 FPR/FNR）、Anth-15（93% 请求批准率）的分类器版本、分母与时间线（2026-08 vs 2026-12）需并排对齐，防止混拼数据。",
+      "Claude Code 的五平面配置碎片化（本机/仓库/云环境/GitHub/REVIEW.md）与 OpenAI（Symphony/WORKFLOW.md）、Google（ACE）、DeepSeek 方案的跨入口一致性横评。",
+      "Anth-23 Part 4 推介的 Coordinator + Cloud Threads（Projects）与 Anth-22（折叠 Subagent 回主循环）、Anth-25（动态工作流）的适用边界、冲突成本与 Opus 配额权衡。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-23-rethinking-claude-code-best-practices.md"
+  },
+  {
+    "bytes_written": 37749,
+    "core_thesis": "Agent 记忆的根本困境在于“写入发生在当下、理解与检验只能向后发生”；Anthropic 提出“会话内在线写记忆（Memory Notes）+ 会话间离线整理（Dreaming）”的双阶段分工与三层架构（不可变 Transcript、按需 Read/Search 笔记与 Wiki、受限长顶层注入索引），并通过 CL-Bench 1.0、Pokémon Red 与 Stainless/并购/Harvey LAB 实证表明：前沿模型已能自主判断显著性并闭合学习循环，过度刚性的写入规则反而损害收益；离线 Dreaming 承担纠错自愈、构建互联表征（与 Search 互补）、顶层减法晋升、目标聚焦与指令迭代（避免多 Agent 并发覆写共享表）以及二次巡检补缺五大职能。",
+    "domains": [
+      "D3-检索与长期记忆",
+      "D2-循环与上下文工程",
+      "D6-评测与自进化飞轮",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 21,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "§3.3（L360–365）将“四类记忆分类（偏好/反馈含Why+How/项目状态/禁存可推导状态）”与“相对时间词规则”直接置于 Anth-24 名下，但 Anth-24 原文并未列出这两项内容，存在归因混杂。",
+        "suggested_section": "§3.3"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "§3.3（L367–371）遗漏 CL-Bench 五代模型闭环阶梯（Sonnet 4.6 未检验猜测 → Opus 4.7 单文档标记 → Sonnet 5 核分纠错 → Opus 5 首次完整闭环含依据与陷阱 → Opus 5.5/Sonnet 5.5）；且 L370 把 Fable 5 与 Opus 5.5 合并写为 9 文件/4 徽章，而原文仅指明 Fable 5 为 9 文件/4 徽章、Opus 5.5 为采取类似策略并通关。",
+        "suggested_section": "§3.3"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "§3.3（L373–385）完全遗漏 Dreaming 的第 4、5 项功能与关键实验：LAB 收购合同多 Agent 并发写共享表覆写丢数（41/57=72% → 反思改指令为一合同一页单写者逐字引用 57/57=100%）、二次 Dreaming 巡检修复 9 条断链并新增 3 页（含索引）；另漏掉了 Stainless 中 Wiki+Search 初期 54%→成熟 61% 的中间锚点、Opus 5 + 128 会话 shared log 协调机制、Mt. Moon 导航工具未显示单向落差的复合盲区（及 No memory 也未过山）、博尔赫斯地图膨胀作为 LAB 真实失败案例的定位，以及结尾三大未决张力。",
+        "suggested_section": "§3.3"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "§10.1（L1053）量化总账缺少 LAB 收购合同 41/57 (72%) → 57/57 (100%)、Wiki+Search 54%→61%（vs 纯搜索 53%）、Sonnet 4.6 加提示后接近翻倍及 Sonnet 5 主动读记忆 9/10。",
+        "suggested_section": "§10.1"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "§7.1 缺少“在线即时写入（立即可用但分散注意力）vs 离线 Dreaming（不打扰主任务但延迟可用）”的交互取舍与顶层索引截断（200 行/25 KB）透明性问题；§7.4 缺少 Stainless 冷启动曲线（2→128 轮 13%→48%）与省约 20,000 Token/题依据，以及 LAB 合同 72%→100% 提示法务/合规场景必须保留逐字原话与文件级页面。",
+        "suggested_section": "§7.1、§7.4"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§3.6 缺少 Anth-24 的四项硬核工程教训：禁止多 Agent 并发写共享汇总页（41/57→57/57）、用 shared log 协调跨会话构库 + 二次 Dreaming 修复断链（9 断链 + 3 新页）、按信息易变性与访问频率调度 Dreaming 算力，以及官方 Dreaming dynamic workflow Cookbook 与 knowledge-wiki Quickstart 入口。",
+        "suggested_section": "§3.6"
+      }
+    ],
+    "id": "Anth-24",
+    "key_metrics": [
+      "Pokémon Red（~10,000 步单次运行）：Sonnet 3.7 写 413 文件/225 目录仅得 1 徽章（连续 17 步建 6 删 9 零操作）vs Fable 5 写 9 文件/2 目录+global.md 得 4 徽章；Opus 5.5 精简笔记通关",
+      "CL-Bench 1.0 引导干预：Sonnet 4.6 无提示读记忆 <50%，提示后得分接近翻倍；Sonnet 5 无提示主动读记忆 9/10；对 Opus 4.7/5 强制“只记失败”损失大部分记忆增益",
+      "Stainless 企业语料（~350,000 文件 / 420M Token，25 题，Opus 5 经 128 个顺序会话）：纯 Wiki 2→128 轮 13%→48%；纯 Search 53%；Wiki+Search 54%→61% 且每题平均省 ~20,000 Token",
+      "并购 24 题跨文档/判断计算子集（Figure 11 左）：Wiki 87% vs 纯 Search 73%",
+      "Harvey LAB 收购合同（57 条条款）：多 Agent 并发写共享表 41/57 (72%) → 指令迭代后单页逐字引用 57/57 (100%)",
+      "Harvey LAB 二次 Dreaming 巡检：修复 9 条指向缺失页面的断链，新增 3 个页面（含索引）",
+      "Claude Code Auto Memory 预加载上限：MEMORY.md 前 200 行或 25 KB"
+    ],
+    "open_questions_for_pass2": [
+      "“记忆引导去规则化”与 Anth-21（Unhobbling）的跨代证据链对齐：如何界定从 Sonnet 4.6（需过程提示）到 Opus 4.7/5（忌刚性规则）的能力分水岭？",
+      "Dreaming 自治纠错与 Goog-05（置信度阈值 + 人工审批发布 Context Sets）、OAI-10（Trace → Eval → PR 飞轮）在写权限与高风险变更上的互补边界。",
+      "与 Anth-04（Contextual Retrieval 离线头注约 $1.02/百万文档 Token）和 Anth-03（Just-in-Time）对齐构建“文档规模 × 更新频率 × 跨文档占比”统一成本选型矩阵（Anth-24 未披露 128 轮 Dreaming 离线构库账单）。",
+      "核查现行 01-全景全书 §3.3 中“四类记忆分类”与“相对时间词”表述的真实原始出处，在 Pass 2 完成精确溯源拆分。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-24-components-of-agent-memory.md"
+  },
+  {
+    "bytes_written": 36174,
+    "core_thesis": "当任务需要独立上下文、并行拆分或对抗性核验，却不值得长期维护一套通用静态流水线时，Claude Code 动态工作流允许 Claude（文中提及 Claude Opus 4.8）按当前任务现场编写并运行 JavaScript 编排脚本（agent()/parallel()/pipeline() + 标准 JS），通过独立子 Agent 上下文与可选 git worktree 结构化缓解 Agentic laziness、Self-preferential bias 与 Goal drift；因 Token 开销显著更高，主要适用于复杂高价值任务。",
+    "domains": [
+      "D1-编排与控制流",
+      "D2-循环与上下文工程",
+      "D7-安全沙盒与授权遏制",
+      "D8-规模并发与无人值守"
+    ],
+    "external_links_count": 18,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "将 Anth-25 的模式压缩为三条模板，把 /goal 混写成 Goal + Independent Verifier，且索引误写为“静态 DAG vs 动态工作流（/goal）”（原文对比的是 Agent SDK / claude -p 通用静态脚本 vs Opus 4.8 按任务写的 JS 工作流）；遗漏了 6 大原生模式中的 Generate-and-filter、Tournament、Loop until done 与 Fan-out-and-synthesize 屏障语义，也未说明 JS 三原语及三类单窗口失效模式。",
+        "suggested_section": "§1.3（第 116–124 行）及索引表（第 1094 行）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "索引表仅映射第 1 章，遗漏了对第 2 章（三类单窗口退化）、第 4 章（JS 工作流以模板形式封装进 SKILL.md）、第 7 章（FIG G Quarantine 隔离模式）和第 8 章（/loop 持续分诊、并发 worktree 禁重型命令）的映射；§1.1 亦未突出模型现场生成确定性 JS 编排代码的混合层定位。",
+        "suggested_section": "§1.1（第 76 行）及参考文献索引表（第 1094 行）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "仅用一句话概括结果/预算/停止条件，缺失 ultracode 与 quick workflow 渐进触发、并发前 AskUserQuestion 访谈 rubric、中断恢复会话续跑、面板按 s 保存至 ~/.claude/workflows 或 Skill 的沉淀 UX，以及高 Token 消耗和普通编码无需 5 人评审团的预期管理警示。",
+        "suggested_section": "§3.3（第 136 行）及相关交互/复用章节"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "第 291 行“将重复稳定分组固化为普通程序”属本书外推，与原文“保存 JS workflow 并在 Skill 中作为模板灵活改写”存在张力需区分归属；同时缺失三类单窗口退化机制、Tournament JS 外置对阵表千级排序、skeptic persona 降误报、每子 Agent 模型与 worktree 选配、并行重构禁高资源命令以及 Quarantine 权限隔离拓扑。",
+        "suggested_section": "§4.2（第 291 行）"
+      }
+    ],
+    "id": "Anth-25",
+    "key_metrics": [
+      "全文为工程发布与模式博客，无正式对照基准实验或量化评测表",
+      "示例提示词量级：1/50 偶发失败测试复现、最近 50 个会话规则挖掘、80 份简历排前 10 名、1,000+ 行工单锦标赛排序",
+      "代理惰性示例：50 项安全审查仅完成 35 项即提前宣布完成（定性举例，非统计均值）",
+      "提示级预算示例：\"use 10k tokens\"（未说明硬熔断精度）",
+      "过度使用警示：普通传统编码任务通常不需要 5 人审查面板"
+    ],
+    "open_questions_for_pass2": [
+      "动态工作流临时扇出的隔离 Subagent 与 Anth-22 主张折回单主循环的组织级 Subagent 精确边界在哪里？随模型升级哪些模式（如 5 人审查面板）会退场？",
+      "Anth-25 模板式 Skill 工作流与 Anth-06 Programmatic Tool Calling、Anth-07 代码沉淀为 Skill、OAI-06 Symphony 固定 WORKFLOW.md 在可重放性与审计确定性上如何分工？",
+      "FIG G 的逻辑 Quarantine 隔离如何与 OS/microVM 沙盒、两阶段分类器及离节点网关（Anth-14/15、Goog-06、OAI-11）叠加，并防范受污染摘要诱骗执行者？",
+      "Anth-25 未披露真实 Token 放大倍数，需结合后续成本与效率研究（如 MiniMax-效率研究、Anth-23）校准动态工作流的 ROI 拐点。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-25-dynamic-workflows-claude-code.md"
+  },
+  {
+    "bytes_written": 39402,
+    "core_thesis": "Anthropic 基于 Claude Managed Agents（beta）给出 daily-brief 定时自动化参考实现，用六大组件与六条工程规则解决无人值守时的静默失效：Vault 外置凭据（MCP 外部代理按 URL 注入 + Shell 占位符经 allowed_hosts 注入）、每源书签（bookmarks.json）取代固定时间窗、读取失败保持该源书签不动并在简报末尾显式注明、发送前逐条实时复核（Verify）并原链直拷、先查重与确认 \"ok\": true + message ts 后再更新账本与书签（否则标为 \"maybe posted\"）、读写分离双记忆库（preferences 只读且不可读即停机 vs state 可读写）与单次运行预算封顶（budget_reached 暂停而非失败）。",
+    "domains": [
+      "D3-检索与长期记忆",
+      "D5-长程框架与运行时",
+      "D7-安全沙盒与授权遏制",
+      "D8-规模并发与无人值守"
+    ],
+    "external_links_count": 22,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "将编者延伸的“Draft-first 草稿先行 / 人工审批门控”与“连续多轮零产出/成本漂移心跳告警”混写进 Anth-26 铁律与附录 L1095 索引，而原文参考实现明确为 bash 默认无审批直发 Slack，且未设计多轮零产出心跳告警。",
+        "suggested_section": "8.1 从自动简报中提炼六项检查（Anth-26）及附录索引 L1095"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "仅以“原文还讨论了时区、预算和发布前复查”带过，遗漏原文六条核心规则中的 Verify 发前实时复核（含“1 条陈旧 > 10 条漏报”信任不对称、禁手拼链接）、只读 preferences 每次重读且不可读即停机、MCP 失联时会话仍启动但缺少工具的根因、budget_reached 暂停伪装成安静、state 跨运行记忆投毒残余风险及 Slack 读写同 Token 例外。",
+        "suggested_section": "8.1 从自动简报中提炼六项检查（Anth-26）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "第 3 条写“立刻冻结游标推进并触发告警”，而 Anth-26 原文实际降级协议是仅冻结失败信源的书签、其余可用信源照常输出简报，并在简报末尾用一行标出不可读信源。",
+        "suggested_section": "8.1 第 3 条（L903）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "写浅了 preferences 的“Agent 只读 + 不可读即停跑绝不用默认值”及 proposals 提议机制，未涵盖 Decide 的具体筛选口径（统计数字不算事项、已关闭静默移除、未关闭标 day N）、budget_reached 暂停伪装成“业务安静”的提示设计，以及原链直拷对核验信任的价值。",
+        "suggested_section": "8.2「没有新问题」要拿什么证明 及 9.1"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "遗漏 Vault 双注入路径（MCP 外置代理 vs Shell 占位符 + allowed_hosts）、MCP 失联会话照跑但缺工具的真实症状、runs/<date>.md 三态状态机、state 记忆库跨运行注入残余风险、ant apply 只建空库需先跑 seed-preferences.sh 以及 budget 美分字符串与暂停语义；另需标清独立交付队列与 300 张工单分页案例属于编者延伸而非 Anth-26 原文。",
+        "suggested_section": "6.3 定时任务最危险的状态是看起来一切正常"
+      }
+    ],
+    "id": "Anth-26",
+    "key_metrics": [
+      "无定量对照实验或基准跑分（官方工程参考实现演练 walkthrough）",
+      "参考实现规模：8 个配置文件（agent.md/deployment.md/environment.yaml/vault.yaml/双记忆库/claude-lock.json/slack manifest），2 个默认只读信源（Slack + GitHub PR）→ 1 个输出频道",
+      "调度配置：cron \"32 7 * * 1-5\"，timezone: America/New_York（并要求 prompt 正文二次声明时区）",
+      "模型与工具配置：claude-sonnet-5-5，agent_toolset_20260401（禁用 web_search/web_fetch），GitHub MCP always_allow + 只读 Token",
+      "Slack Bot 最小 scope：channels:history + chat:write（读写共用同 Token 例外）",
+      "budget 启发式：起始设为正常单次运行成本 3–5 倍后按实测收紧；示例 max_list_cost.amount=\"500\"（美分字符串，即 $5.00 USD）；触达以 budget_reached 暂停而非报错",
+      "信任不对称定性判断：1 条过期的 \"still waiting on you\" 比漏掉 10 条更伤信任（原文修辞判断，非实测调研比例）"
+    ],
+    "open_questions_for_pass2": [
+      "“Prompt 规则兜底” vs “确定性 Runtime / Hook 兜底”：对照 Anth-23、OAI-06 与 Anth-11，哪些自动化不变量必须下沉到平台代码层，哪些保留在指令层更划算？",
+      "跨运行 state 记忆投毒的纵深防御：结合 Anth-24、Anth-14 与 OAI-13，写回长期状态前是否有成熟模式做校验、清洗或隔离？",
+      "无审批直发 vs 分级审查与注意力平衡：对照 Anth-23、Anth-15 与其他厂商待办聚合方案，后台简报在何种风险阈值下应从直发切换为草稿/确认？",
+      "“每源书签 + 文本台账”的规模上限：从 2 信源/1 频道扩到数十工单源与并发执行者时，何时必须迁往 OAI-06 / 持久化队列与服务端幂等键架构？"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/anthropic/Anth-26-building-effective-agent-automations.md"
+  }
+]

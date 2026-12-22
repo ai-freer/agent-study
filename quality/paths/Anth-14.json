@@ -1,0 +1,93 @@
+[
+  "[data-pa-zone=\"kiln\"] [data-pa=\"tile-7\"]",
+  "[data-pa-zone=\"kiln\"] [data-pa=\"tile-5\"]",
+  "[data-pa-zone=\"kiln\"] [data-pa=\"verify\"]",
+  "[data-pa-zone=\"kiln\"] [data-pa=\"source\"]",
+  "[data-pa-zone=\"kiln\"] [data-pa=\"tile-2\"]",
+  "[data-pa-zone=\"kiln\"] [data-pa=\"tile-5\"]",
+  "[data-pa-zone=\"kiln\"] [data-pa=\"tile-6\"]",
+  "[data-pa-zone=\"kiln\"] [data-pa=\"verify\"]",
+  "[data-pa-zone=\"kiln\"] [data-pa=\"tile-7\"]",
+  "[data-pa-zone=\"kiln\"] [data-pa=\"tile-2\"]",
+  "[data-pa-zone=\"kiln\"] [data-pa=\"verify\"]",
+  "[data-pa-zone=\"kiln\"] [data-pa=\"source\"]",
+  "[data-pa-zone=\"kiln\"] [data-pa=\"undo\"]",
+  "[data-pa-zone=\"kiln\"] summary",
+  "[data-pa-zone=\"kiln\"] summary",
+  "[data-pa-zone=\"cost\"] [data-pa=\"early\"]",
+  [
+    "[data-pa-zone=\"cost\"] [data-pa=\"hours\"]",
+    "4"
+  ],
+  "[data-pa-zone=\"cost\"] [data-pa=\"late\"]",
+  "[data-pa-zone=\"cost\"] [data-pa=\"same\"]",
+  [
+    "[data-pa-zone=\"cost\"] [data-pa=\"hours\"]",
+    "5"
+  ],
+  "[data-pa-zone=\"cost\"] [data-pa=\"early\"]",
+  [
+    "[data-pa-zone=\"cost\"] [data-pa=\"good\"]",
+    "20"
+  ],
+  "[data-pa-zone=\"cost\"] [data-pa=\"late\"]",
+  [
+    "[data-pa-zone=\"cost\"] [data-pa=\"hold\"]",
+    "8"
+  ],
+  "[data-pa-zone=\"cost\"] [data-pa=\"late\"]",
+  "[data-pa-zone=\"cost\"] [data-pa=\"early\"]",
+  "[data-pa-zone=\"cost\"] [data-pa=\"undo\"]",
+  "[data-pa-zone=\"cost\"] [data-pa=\"early\"]",
+  "[data-pa-zone=\"cost\"] summary",
+  "[data-pa-zone=\"cost\"] summary",
+  "[data-pa-zone=\"studio\"] [data-pa=\"judge\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"line-0\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"lock\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"judge\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"reserve\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"judge\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"line-2\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"judge\"]",
+  [
+    "[data-pa-zone=\"studio\"] [data-pa=\"extra\"]",
+    "again"
+  ],
+  "[data-pa-zone=\"studio\"] [data-pa=\"line-4\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"reserve\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"judge\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"line-2\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"judge\"]",
+  [
+    "[data-pa-zone=\"studio\"] [data-pa=\"extra\"]",
+    "aide"
+  ],
+  "[data-pa-zone=\"studio\"] [data-pa=\"line-4\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"lock\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"judge\"]",
+  [
+    "[data-pa-zone=\"studio\"] [data-pa=\"extra\"]",
+    "late"
+  ],
+  "[data-pa-zone=\"studio\"] [data-pa=\"line-4\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"lock\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"judge\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"expired\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"judge\"]",
+  [
+    "[data-pa-zone=\"studio\"] [data-pa=\"extra\"]",
+    "ready"
+  ],
+  "[data-pa-zone=\"studio\"] [data-pa=\"line-2\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"lock\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"judge\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"line-4\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"judge\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"undo\"]",
+  "[data-pa-zone=\"studio\"] [data-pa=\"judge\"]",
+  "[data-pa-zone=\"studio\"] summary",
+  "[data-pa-zone=\"studio\"] summary",
+  "[data-pa-zone=\"studio\"] [data-pa=\"reset\"]",
+  "[data-pa-zone=\"cost\"] [data-pa=\"reset\"]",
+  "[data-pa-zone=\"kiln\"] [data-pa=\"reset\"]"
+]

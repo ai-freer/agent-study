@@ -1,0 +1,232 @@
+// Run in the shared DOM harness, without a router, timer, server or network.
+'use strict'
+const fs=require('node:fs')
+const path=require('node:path')
+const h=require('./harness.cjs')('1-8')
+const {assert,host,one,all,document,inspect}=h
+const get=k=>one('#qw-'+k)
+const words=k=>get(k).textContent.replace(/\s+/g,' ').trim()
+const has=(k,re)=>assert.match(words(k),re,k+' → '+words(k))
+const lacks=(k,re)=>assert.doesNotMatch(words(k),re,k+' → '+words(k))
+const visible=k=>!!get(k)&&!get(k).closest('[hidden]')
+const control=k=>{
+  assert.equal(all('#qw-'+k).length,1,k)
+  const el=get(k)
+  assert(visible(k)&&!el.disabled,'unavailable '+k)
+  el.focus()
+  return el
+}
+const click=(...keys)=>keys.forEach(k=>{
+  h.click(control(k))
+  assert(host.contains(document.activeElement),'focus after '+k)
+  assert(!document.activeElement.closest('[hidden]'),'hidden focus after '+k)
+})
+const set=(k,v)=>{
+  const target=control(k)
+  h.change(target,v)
+  assert.equal(get(k),target,k+' native control was replaced')
+  assert.equal(document.activeElement,target,k+' lost focus')
+  assert.equal(target.value,v)
+}
+const ack=(mode='whole',coverage='all',cut='due')=>{
+  click('desk-reset');set('mode',mode);set('care',coverage);set('cut',cut);click('run','check','post')
+}
+const stamps=(t,c)=>assert.deepEqual(all('#qw-marks .qw-track small').map(e=>e.textContent),[t,c].map(x=>'书签在 '+['11/26','12/03','12/10'][x]+' 16:00'))
+const committed=n=>assert.equal(all('#qw-balance li').length,n)
+const checkLog=(k,headline)=>{has(k,headline);inspect()}
+
+assert(!visible('log'))
+lacks('calendar',/第 3 页|启动|核完/)
+assert(get('mail-undo').disabled)
+assert(get('delivery-undo').disabled)
+click('guess-both')
+assert.equal(document.activeElement,get('calendar'))
+has('calendar',/已读|3 页全到/)
+has('calendar',/第 2 页/)
+lacks('calendar',/15:48/)
+click('pass')
+has('mail-reply',/先写/)
+set('route','file');click('pass')
+lacks('archive',/值班簿/)
+lacks('mail-reply',/15:48/);set('route','')
+for(const [sample,route,re] of [
+ ['page','service',/15:48/],['back','lead',/K08/],['paused','budget',/暂停/],['absent','schedule',/排程/],
+ ['skip','skip',/跳过/],['prefs','owner',/偏好/],['clear','file',/两期/]
+]){
+ if(get('sample').value!==sample)set('sample',sample)
+ assert(!get('route').value);has('pred',/两期都写/)
+ for(const other of Array.from(get('route').options,o=>o.value).filter(v=>v&&v!==route)){
+   set('route',other);click('pass')
+   assert(!/undefined|NaN/.test(words('mail-reply')))
+   if(sample==='page'&&other==='owner')has('mail-reply',/底单提到偏好缺失了吗/)
+   if(sample==='skip')assert.equal(words('mail-reply').includes('查完没有发现'),other==='file')
+   if(sample==='paused')assert.equal(words('mail-reply').includes('这次有启动记录'),other==='schedule')
+   if(sample==='clear')assert.equal(words('mail-reply').includes('下周再查'),other==='skip')
+   has('mail-reply',({page:/尚有一页/,back:/K08 的状态变了，编号没变/,paused:/已停在预算限制上/,absent:/本应启动/,skip:/主动跳过.*三处来源都没查/,prefs:/没取得最新版偏好/,clear:/三处已核到期末/})[sample])
+ }
+ set('route',route);click('pass');has('mail-reply',re)
+}
+assert.equal(all('#qw-archive li').length,7)
+click('pass');assert.equal(all('#qw-archive li').length,7)
+click('mail-undo');assert.equal(all('#qw-archive li').length,6)
+click('mail-reset')
+assert(!visible('log'));assert(get('mail-undo').disabled);has('calendar',/11 月 19 日/)
+click('guess-second','mail-undo')
+assert(!visible('log'));assert.equal(document.activeElement,get('guess-second'))
+stamps(0,0);committed(0)
+click('post');has('send-note',/没有草稿/)
+click('run','pin')
+has('read-note',/留下/);has('file',/T28.*本期新增.*C31.*截止后/);lacks('file',/C17/)
+has('file',/17 小时/)
+set('cut','due');assert.equal(words('file'),'')
+click('run')
+has('compare',/条数相同。少了 C31，多了 C17/);has('file',/新增 2 条（C17、T28）/);lacks('file',/C31/)
+const paper=words('file')
+click('preview');assert(visible('sample-card'));assert.equal(words('file'),paper);stamps(0,0);committed(0)
+click('preview','check','post');has('send-note',/个人草稿/)
+set('mode','whole');click('post');has('send-note',/没有草稿/)
+click('run','post');has('send-note',/原单/)
+set('fresh','done');click('check')
+has('verify-note',/T28 已解决.*提醒 C17。/);has('file',/新增 2 条/)
+set('fresh','missing');click('post');has('send-note',/原单/);click('check')
+has('verify-note',/删减清单.*提醒 C17。/)
+set('fresh','open');click('check');has('verify-note',/提醒 C17、T28/)
+click('desk-undo','desk-undo');assert.equal(get('fresh').value,'missing')
+has('verify-note',/删减清单/)
+for(const [env,why] of [['prefs',/偏好/],['closed',/归档/],['unknown',/暂未查明/]]){
+ set('env',env);click('run');has('read-note',why);assert.equal(words('file'),'')
+ click('post');has('send-note',why);stamps(0,0)
+}
+set('env','mask');click('run','check','post')
+has('send-note',/脱敏/);committed(0)
+click('desk-reset','skip')
+assert(get('run').disabled);assert(get('skip').disabled);has('current',/跳过/)
+has('attempts',/跳过本期.*没有本期检查/)
+click('next');set('cut','due');click('run')
+has('file',/补录 C17、T28/);has('file',/新增 1 条（C31）/);has('file',/旧单变化 K08/);stamps(0,0)
+click('stop');assert(get('run').disabled)
+click('stop');assert.equal(get('mode').value,'solo')
+click('post');has('send-note',/没有草稿/)
+
+let configurations=0
+for(const mode of ['solo','part','whole'])for(const care of ['all','half','none'])for(const cut of ['week','actual','due']){
+ ack(mode,care,cut);configurations++
+ const canSend=cut!=='week'&&mode!=='solo'&&(care==='all'||mode==='part')
+ assert.equal(visible('channel'),canSend,[mode,care,cut].join('/'))
+ assert.equal(get('mode').disabled,canSend)
+ if(care!=='all')lacks('file',/新增 2 条|补录 C17/)
+ if(cut==='week')has('file',/17 小时/)
+ if(cut==='actual'&&care==='all')has('file',/C31.*截止后/)
+ if(cut==='due')lacks('file',/C31/)
+ if(canSend){click('hit');stamps(1,care==='all'?1:0);committed(1)}
+ else{stamps(0,0);committed(0)}
+}
+ack('whole','all','actual')
+click('lost')
+assert(visible('investigate'));assert(!visible('channel'))
+checkLog('current-slip',/maybe posted/)
+const frozen=words('current-slip')
+for(const [reply,hint] of [['blank',/标题/],['other',/目标不符/],['old',/版号/],['noid',/缺消息号/]]){
+ set('reply',reply);click('audit','post')
+ has('attempts',hint);has('send-note',/不能再交/);stamps(0,0);committed(0)
+ assert.equal(words('current-slip'),frozen)
+}
+click('next','run','check','post')
+has('current',/对账草稿.*补录 C17、T28/);has('send-note',/不能再交/);stamps(0,0)
+set('reply','yes');click('audit')
+has('send-note',/旧书签.*撤下/);stamps(1,1);committed(1)
+assert.equal(words('file'),'');assert(get('check').disabled)
+click('delivery-undo');stamps(0,0);has('current',/对账草稿/)
+click('audit','run')
+has('file',/新增 1 条（C31）/);lacks('file',/C17|T28/);assert(!visible('latest'))
+click('check','post','hit','post');committed(2);stamps(2,2);has('send-note',/不重复|没有重复/)
+assert.equal(all('#qw-balance li').filter(e=>e.textContent.includes('C17')).length,1)
+click('delivery-reset');assert(!get('trail').open)
+ack('part','half','actual');has('file',/仅是线索/);click('lost','stop');stamps(0,0)
+assert.equal(get('mode').value,'solo');has('current-slip',/授权群发/)
+set('reply','yes');click('audit')
+stamps(1,0);has('balance',/缺项已注明/);lacks('balance',/C17|C31/)
+click('next');assert(get('run').disabled);click('stop')
+set('mode','whole');set('cut','week');click('run')
+has('file',/客服从 .*168 小时/);lacks('file',/工单从/)
+click('check','post');has('send-note',/跳过/)
+set('cut','due');click('run')
+has('file',/C17.*补录.*C31.*本期新增.*K08.*变化/);lacks('file',/T28/)
+has('picture',/工单.*12\/03 16:00.*客服.*11\/26 16:00/)
+click('check','post','hit');committed(2);stamps(2,2)
+
+click('desk-reset');set('cut','due');click('run','pin','check')
+has('skip',/停止本期投递/)
+set('cut','actual');click('skip')
+has('attempts',/停止投递.*第 1 版.*C17.*T28.*当时的复核意见/)
+lacks('current',/没有本期检查/)
+has('compare',/C17.*T28/);stamps(0,0)
+ack('part','half');click('lost');set('reply','no');click('audit','skip')
+has('attempts',/W1-1 已经提交，渠道确认拒收.*T28/)
+has('current',/拒收/);lacks('attempts',/没有本期检查|未提交|本期没有提交/)
+click('desk-undo');assert(!get('run').disabled);click('run','skip')
+has('attempts',/W1-1 已经提交.*第 2 版/)
+click('next','skip');has('current',/跳过本期.*没有本期检查/)
+stamps(0,0);committed(0)
+ack();click('lost','stop');set('reply','no');click('audit')
+has('send-note',/不补发/);stamps(0,0);committed(0);assert(get('run').disabled)
+click('stop','run','check','post');has('send-note',/个人草稿/)
+set('mode','whole');click('run','check','post')
+has('current-slip',/W1-2/);has('attempts',/W1-1.*未接收的最终记录.*W1-2/);click('hit');stamps(1,1);committed(1)
+ack('part','none');click('hit','next','run')
+has('file',/补录 C17。/);lacks('file',/T28/)
+ack();click('lost','next','run');set('reply','no');click('audit')
+has('send-note',/旧期不再投递/);stamps(0,0);has('file',/补录 C17、T28/)
+click('check','post','hit');stamps(2,2);committed(1)
+h.click('#qw-trail summary');assert(get('trail').open)
+click('delivery-reset')
+assert.equal(get('mode').value,'solo');assert.equal(words('file'),'')
+assert.equal(words('compare'),'');assert(!visible('channel'));assert(!visible('investigate'))
+assert(get('desk-undo').disabled&&get('delivery-undo').disabled)
+assert.equal(document.activeElement,get('mode'))
+
+for(const [scene,picks,job] of [['south',[1,2],'wait'],['west',[0],'note'],['east',[1,2,3],'post']]){
+ set('scene',scene)
+ assert(!visible('replay'))
+ assert(!words('difference'))
+ set('job',job);set('cite','slip')
+ click('judge');has('result',/交单处理方向可以保留/)
+ picks.reverse().forEach(i=>click('pick-'+i))
+ set('cite','report');click('judge');has('result',/归期和处理方向都对/)
+ set('cite','slip');set('job',job==='wait'?'note':'wait');click('judge');has('result',/两张记录也找对了/)
+ set('job',job);click('judge')
+ assert(visible('replay'));assert.equal(document.activeElement,get('result'))
+ for(const [alt,newJob] of [['clock',job],['notice',job],['expire',job==='post'?'ask':job],['paper',job==='wait'?'note':'wait']]){
+   set('swap',alt);assert.equal(get('revision').value,'')
+   for(const wrong of ['post','ask','note','wait'].filter(v=>v!==newJob)){
+     set('revision',wrong);click('again')
+     lacks('verdict',/这次需要改判|处理不变/)
+     if(alt==='expire')has('verdict',({east:/拒收终单.*补交许可.*撤销/,west:/84.*入库/,south:/D46.*旧件的查询/})[scene])
+   }
+   set('revision',newJob);click('again')
+   has('verdict',job===newJob?/处理不变/:/这次需要改判/)
+ }
+ const proof=words('revisions')
+ click('pick-'+picks[0]);assert(!visible('replay'));assert(!words('revisions'))
+ click('stage-undo');assert(visible('replay'));assert.equal(words('revisions'),proof)
+ inspect()
+}
+click('stage-reset')
+assert(!visible('replay'));assert.equal(get('scene').value,'south')
+assert(!all('#qw-tickets input:checked').length);assert(get('stage-undo').disabled)
+const anchors=all('a')
+for(const a of anchors){
+ const [kind,key,n,section]=a.hash.slice(1).split('/')
+ if(kind==='source'){
+  const raw=fs.readFileSync(path.join(__dirname,'../../site/library',key+'.js'),'utf8')
+  const parts=JSON.parse(raw.slice(raw.indexOf('=')+1).trim().replace(/;$/,'')).parts
+  assert(parts.some(p=>p.id===n||p.html.includes('id="'+n+'"')),a.hash)
+ }else{
+  const doc=fs.readFileSync(path.join(__dirname,'../../docs',key==='1'?'02-产品精要.md':'03-工程精要.md'),'utf8')
+  assert.equal(kind,'learn')
+  assert(new RegExp('^### '+(key==='1'?section.split('-').at(-1)+'\\.':section.slice(4).replace('-','\\.'))+' ','m').test(doc),a.hash)
+  if(key==='1')assert(doc.includes('id="'+section+'"'),a.hash)
+ }
+}
+h.close()
+console.log('1-8 · two weeks, 7 logs, '+configurations+' intake combinations, late confirmations, reversals, 3 tours and '+anchors.length+' links OK')

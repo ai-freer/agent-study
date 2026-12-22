@@ -1,0 +1,3940 @@
+# PDF Extract: MiniMax_Code_Technical_Report_ZH.pdf
+# Pages: 51
+# Metadata: {"format": "PDF 1.5", "title": "MiniMax Code：面向 Agent 效率的 Harness 工程", "author": "MiniMax Code", "subject": "", "keywords": "", "creator": "LaTeX with hyperref", "producer": "xdvipdfmx (0.1)", "creationDate": "D:20261208141138-00'00'", "modDate": "", "trapped": "", "encryption": null}
+
+=== PAGE 1 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+MiniMax Code1
+|
+MiniMax-AI/minimax-code
+Agent Harness 常被视作模型外的一层薄封装；然而在230 道任务上使用同一M4 检查点横向评测八款主流
+编码Harness 的结果表明，尽管第一梯队得分趋同，单任务Token 成本却相差近三倍。因为一个靠透支用户
+精力来节省算力的Agent 只是把账单转嫁成了人类注意力税，我们在非劣效质量门禁下将全系统效率定义为
+“单位稀缺资源所交付的有效工作量”，并沿三个以人为中心的层级展开建模：Token 效率（消除上下文的二次
+方级重复读取）、注意力效率（通过非对称模型协同将开发者从多窗口盯屏监工中解放出来）以及杠杆效率
+（将经过验证的工作流封装为跨任务复利增值的技能（Skills）、插件（Plugins）与轻应用（Mini Apps））。围绕
+三层协同工程化的MiniMax Code 位于帕累托前沿——以减少57% 的Token（不到单任务一半的Token 成
+本）对齐Claude Code 的前沿质量，且没有任何一款Harness 能在消耗更少Token 的同时取得更高得分——
+并以MIT 许可证开源。
+(a) Three-Layer Agent Efficiency
+Efficiency = accepted work / scarce resource
+1. Token Efficiency
+save compute
+Cut quadratic context re-reading every turn.
+Prefix Freeze
+Tool Search
+PTC
+CU/BU
+leaner context →longer autonomous runs
+2. Attention Efficiency
+save human focus
+One thread; step in only on key decisions.
+Coordinator
+Non-blocking
+Self-check
+freed focus →package proven workflows
+3. Leverage Efficiency
+compound reuse
+Build once; reuse across tasks at low tax.
+Skills
+Plugins
+Mini Apps Shared Context
+reuse cuts future cost
+Quality gate: non-inferior task quality required
+(b) Same M4 Across 8 Harnesses (230 Tasks)
+15
+20
+25
+30
+35
+40
+45
+50
+54
+55
+56
+57
+58
+59
+Tokens per assigned task (M, lower is better)
+Score (%, higher is better)
+−57% tokens vs. Claude Code
+20.7M vs. 48.2M per task
+pi
+Hermes
+Codex
+oh-my-pi
+DeepSeek Harness
+OpenCode
+Claude Code
+MiniMax Code
+Pareto frontier: none scores higher on fewer tokens
+图1 | MiniMax Code 的全系统效率。（a）围绕以人为中心的三个层级——Token、注意力与杠杆
+——系统性构建效率工程：前层节省向后层传导，封装后的工作流在后续任务中产生复利收益，且
+每一项收益均须通过非劣效质量门禁（第2 节）。（b）在230 道任务上使用同一M4 检查点评测八
+款主流编码Agent Harness，MiniMax Code 位于帕累托前沿，以单任务减少57% Token 的消耗对
+齐Claude Code 的前沿得分（第6.5 节）。
+1通讯请联系MiniMaxCode@minimax.io。
+通讯作者：MiniMax Code
+© 2026 MiniMax. All rights reserved
+
+
+=== PAGE 2 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+目录
+1
+引言
+3
+1.1
+为何聚焦效率而非能力. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3
+1.2
+三类稀缺资源. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+1.3
+Harness 与模型的协同调优
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+2
+效率建模
+6
+2.1
+基本定义
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+2.2
+三大层级：资源分母与核心指标. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+2.3
+跨层效率传导. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+2.4
+质量约束
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+3
+Token 效率
+10
+3.1
+问题：隐形的上下文税. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10
+3.2
+工具搜索（Tool Search）
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11
+3.3
+程序化工具调用（PTC）. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+14
+3.4
+前缀缓存友好的设计. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+14
+3.5
+上下文压缩与记忆
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+16
+3.6
+面向桌面操作与浏览器操作的高效感知. . . . . . . . . . . . . . . . . . . . . . . . . .
+16
+4
+注意力效率
+21
+4.1
+协调器架构与注意力机制
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+21
+4.2
+人机边界文本向注意力分钟数的折算. . . . . . . . . . . . . . . . . . . . . . . . . . .
+23
+4.3
+八组基准对比评测
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+23
+4.4
+高性价比模型配对与运行范式. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+26
+5
+杠杆效率
+28
+5.1
+轻应用（Mini Apps）：面向人类与Agent 的双界面封装. . . . . . . . . . . . . . . . .
+28
+5.2
+插件、插件市场与上下文持有成本
+. . . . . . . . . . . . . . . . . . . . . . . . . . . .
+29
+5.3
+盈亏平衡复用与测量边界
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+29
+5.4
+团队与产品案例研究. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+30
+6
+基准评测
+32
+6.1
+评测原则
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+32
+6.2
+公开基准评测. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+33
+6.3
+自建效率基准评测
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+33
+6.4
+跨模型代际与家族的Harness 收益
+. . . . . . . . . . . . . . . . . . . . . . . . . . . .
+34
+6.5
+与其他Harness 的横向对比. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+35
+7
+相关工作
+36
+8
+讨论
+37
+8.1
+跨层权衡
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+37
+8.2
+局限性. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+38
+8.3
+后续工作
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+38
+9
+结论
+38
+附录
+44
+2
+
+
+=== PAGE 3 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+1. 引言
+Agent Harness 常被视作前沿模型外围的一层薄封装——似乎真正的科学都发生在模型训练之中，
+而Harness 不过是凭直觉拼装的手艺活。然而，当我们在八款主流编码Agent Harness 中运行同一
+个M4 检查点（Checkpoint）并评测230 项任务时，排名前六的系统最终得分相差不超过1.31 个百
+分点（56.87%–58.18%），但单任务Token 消耗却相差高达2.3×（单任务20.68M 对比48.23M，在
+全部八款Harness 间更是相差2.8×；见第6.5 节）。模型训练决定了能力——即Agent 能否完成一
+项工作；而Harness 工程决定了Agent 效率——即每一项有效交付工作需要付出多少成本。此外，
+最终买单的是人而非机器：如果一个Agent 虽然削减了机器Token，却让开发者因时刻盯守窗口、
+反复重申指令而精疲力竭，那它只是将算力开销转嫁成了“人类注意力税”（Human Attention Tax）。
+因此，我们将“模型—Harness”组合作为一个完整的实验系统加以研究，在非劣效质量门禁约束下，
+围绕三个以人为中心的层级优化有效交付工作量除以所消耗稀缺资源（图1）：面向机器Token 的
+Token 效率、面向人类注意力的注意力效率，以及面向可复用能力的杠杆效率。
+1.1. 为何聚焦效率而非能力
+过去两年间，Agent 评测基准主要奖励能力上限：即模型能否独立解决更难的问题，或维持更长
+的任务跨度（Horizon）。在Kwa et al. (2025) 追踪的评测集上，自2019 年以来，前沿Agent 以
+50% 可靠性完成的任务时长大约每七个月翻一番。然而，日常开发任务上的能力趋同，暴露出不同
+Harness 之间悬殊的成本差异；这使得实际部署的瓶颈不再是前沿智能能否完成一项工作，而是每
+一项有效交付任务在算力消耗、人工监督与团队复用上是否足够经济，足以支撑整个工作日的持续
+运行。
+在构建MiniMax Code、并每天使用MiniMax Code 构建MiniMax Code 自身的过程中，我们遇到了
+三种形态的成本：
+• Token 与轮次开销高昂。一项成功的任务仍可能耗费上百次请求，每次请求都要重新读取不
+断增长的上下文。仅工具定义就可能主导早期轮次的开销：连接162 个MCP 工具时，尚未开
+始任何实质工作，每次请求就已占用约46k Token（第3.2 节）。
+• 耗费心力。Agent 固然能够完成任务，但人仍需反复重申约束、检查进度，并在不同会话之
+间搬运上下文。
+• 重复劳动。优质的工作流被困在单一会话之内；换一位团队成员或换一个代码仓库，一切又得
+从头开始。
+这些成本绝非细枝末节。在一项面向资深开源维护者的随机对照试验中，尽管参与者主观认为AI
+提升了开发速度，2025 年初的AI 工具实际上却使任务完成时间增加了19% (Becker et al., 2025)；
+OpenAI 对Agent 原生工程的总结同样将人类的时间与注意力指认为核心约束资源(Lopopolo,
+2026)。遵循Schwartz et al. (2020) 的理念，我们将成本与质量并列为一等结果指标，将效率分母
+从机器算力拓展至人类注意力与可复用能力，并通过验证器对完整系统——即运行在Harness 内的
+单模型或按角色分工的模型组合——进行端到端评测。
+本报告做出三项贡献（各层级的实证成熟度刻意保持不同梯度）：
+• 统一的效率建模框架（第2 节）：将价值与资源之比定义为评测集总量之比，建立各层级的资
+源分母（含多模型价格加权成本）、跨层传导方程，以及预先设定的非劣效质量门禁。
+• 受控的Token 层消融与跨Harness 实证（第3 节与第6 节）：针对重复上下文账单中的每
+一项开销设计对应机制——工具搜索（Tool Search）、程序化工具调用（PTC）、前缀缓存友
+好型窗口、上下文压缩（Compaction）与记忆机制，以及紧凑的浏览器操作（Browser Use）
+与桌面操作（Computer Use）感知——在M4 检查点及多款Flash 级模型（M3.1-Flash 与
+DeepSeek-V4.1-Flash-1017）上完成受控评估，并在230 项任务上对八款主流编码Harness 展
+开横向对比。
+3
+
+
+=== PAGE 4 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+效率层级
+稀缺资源（承担
+方）
+典型浪费
+指标与分母（第2 节）
+Token 效率
+机器Token（机
+器）
+未使用的工具定义；完整回填的工具
+输出；导致缓存未命中的前缀变更
+𝜂tok = 𝑊/𝜏，式(3)；
+𝜂cost = 𝑊/𝐶cost，式(4)
+注意力效率
+人类注意力（个
+人）
+反复重申约束；跨会话搬运信息；轮
+询进度；可避免的返工
+𝐸= 𝑊/𝐴，注意力分钟
+数𝐴，式(6)
+杠杆效率
+可复用能力（团
+队）
+经验留存于单一会话；每个已安装工
+具带来高昂的上下文持有成本
+Λ𝑐= Í Δ/(𝐵+ 𝑀)，构
+建与维护𝐵+ 𝑀，式(8)
+表1 | 三类稀缺资源与效率层级。Token 效率与注意力效率均以有效交付工作量𝑊（第2.1 节）除以
+当前资源消耗；杠杆效率Λ𝑐度量单位能力成本所带来的无量纲节省，在统一的质量门禁（第2.4 节）
+下降低未来任务的分母开销（第2.3 节）。
+Machine: tokens
+requests 𝑗= 1, . . . , 𝑁;
+each re-reads its context
+Human: attention
+agents run in parallel;
+the human is serial
+Team: reusable capability
+built once at cost 𝐵,
+reused 𝑛times
+Section 3
+Section 4
+Section 5
+input grows with
+history; static prefix
+is paid 𝑁times
+value judgment
+coordination
+Skill / Plugin
+task
+task
+task
+task
+each reuse saves tokens
+and attention Δ
+图2 | Agent 工作流在三类资源上的消耗分布（示意图；高度与长度非实测数值）。每次请求都会重
+新读取上下文，人类注意力一次只能串行处理一个会话，而可复用能力只需构建一次即可降低后续
+任务的成本。
+• 注意力与杠杆评测协议及高性价比模型配对（第4 节与第5 节）：提出注意力折算协议，在不
+同并发上限（𝐾∈{3, 5}）与45 组参数敏感性网格上开展八组对比评估；通过111 项任务的
+协调器—工作节点（Coordinator–Worker）实验证明，在API 定价场景下，将M4 协调器与
+M3.1-Flash 或DeepSeek-V4.1-Flash-1017 工作节点配对，相比M4 High + M4 Medium 可降
+低55%–77% 的价格加权成本，同时保持较高的协调器评分量表（Rubric）得分；并给出技能
+（Skills）、插件（Plugins）与轻应用（Mini Apps）的复用盈亏平衡分析。
+为支持对本文所研究Harness 机制的审阅与复现，MiniMax Code 的独立终端客户端、无头CLI
+（Headless CLI）及进程内运行时（In-Process Runtime）已基于MIT 许可证开源，仓库地址为
+https://github.com/MiniMax-AI/minimax-code。
+1.2. 三类稀缺资源
+表1 与图2 对比了这三类资源。机器Token 在每次请求时均会重新计费，因此静态前缀与累积的
+工具输出会被反复买单。人类注意力无法在多个并发会话之间无损并行，否则必然伴随切换开销
+（𝐴recap）与重复纠偏。可复用能力——技能（Skills）、插件（Plugins）与轻应用（Mini Apps）——
+既需要投入前置注意力来构建，又会在每次请求中附加持有成本，除非Harness 严格约束其上下文
+占用。“Token →注意力→杠杆”的顺序从最高频的机器开销一路延伸至团队层面的复利积累，恰与
+4
+
+
+=== PAGE 5 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+Token Layer Session Context & Execution Engine
+Section 3 · ∼90% of delegated tokens
+1. Prefix Freeze
+Freeze prompt, tools
+& catalog per
+window (−95.9%
+uncached).
+2. Tool Search
+Defer schemas &
+load on demand
+(−46.4% input on
+162 tools).
+3. PTC (run_code)
+Batch calls in JS;
+large intermediate
+outputs stay in
+sandbox.
+4. Compact CU/BU
+Compact DOM/GUI
+views + programs
+(−40% / −51%
+tokens).
+5. Async Compaction & Memory: rebuild context in background past 𝐿soft, keep ledger
+constraints intact, and retrieve archived transcript & memory on demand.
+cheaper, clean sessions enable longer autonomous runs & multi-task coordination
+Attention Layer Human–Coordinator Plane
+Section 4 · ∼10% of delegated tokens
+Human
+One persistent
+thread; steps in
+only on login,
+payment, or
+submission.
+Coordinator Agent (M4 High / Medium)
+Owns lifecycle & closure; 20-slot
+non-blocking queue; turn-boundary
+batching; 4k cap & pre-delivery check; no
+GUI/browser tools.
+External Working State
+Persistent ledger
+(≤500-tok active
+constraints), task graph,
+AGENTS.md.
+Routine & delegated regime: M4 coordinator +
+M3.1-Flash or DeepSeek-V4.1-Flash-1017 workers
+(55%–77% lower API cost, 111 tasks).
+Complex single-session regime:
+M4 solo for tightly coupled,
+long-horizon work.
+freed attention invests in 𝐵𝑐
+deferral bounds holding cost ℎ𝑐
+Leverage Layer Reusable Capability Plane
+Section 5 · built once, amortized across tasks
+Skills (mcode-stack)
+Portable SKILL.md
+engineering & review stacks;
+1 line until loaded.
+Plugins & Marketplaces
+Decoupled catalog; deferred
+MCP 285 →12 tok (23×
+lower 𝑟∗
+𝑐).
+Mini Apps (e.g., Video)
+Dual human UI + agent tools
+on shared persistent project
+state.
+Reuse
+Flywheel
+−Δtok
+skips repeated
+exploration
+−Δatt
+fewer steering
+& rework turns
+Packaged
+skills, plugins
+& Mini Apps
+Open-Source Runtime (@minimax/code 0.8.0)
+pi turn loop (MIT), sandbox-runtime (Apache-2.0),
+and host permission gate.
+System-Wide Quality Gate (𝑄≥𝑄0 −𝜀, Section 2.4)
+−57.1% raw tokens vs. Claude Code on M4 (230 tasks,
+−0.59 pt; Section 6.5).
+图3 | MiniMax Code 按三大效率层级（Token →注意力→杠杆）组织的全系统架构。在单会话
+内部，五项机制共同约束Token 与观测成本；在跨会话层面，M4 协调器（占委派任务总Token 的
+∼10%）统一管理单一人工交互线程与外部状态，在常规任务上与Flash 工作节点配对，而在强耦合
+任务上保留M4 单会话独立执行；在跨任务层面，封装后的可复用能力在全系统统一的质量门禁下
+实现成本节省的复利累积。
+效率增益的跨层传导路径一致（第2.3 节）。
+1.3. Harness 与模型的协同调优
+本报告从Harness 一侧展开论述。在MiniMax Code 中，开源终端界面与轮次循环（自研代码基
+于MIT 许可证发布，并保留上游版权声明）构建于MIT 许可的pi (pi-mono) (Zechner, 2026) 与
+Apache-2.0 许可的sandbox-runtime (Anthropic, 2026b) 之上，并在其上构建了上下文、工具发
+现、程序化调用、感知、协调与能力复用各层（图3）。由于交互界面与接口设计会改变同一模型的
+实际表现(Yang et al., 2024)，我们将效率视为“模型策略m 与Harness ℎ”二元组(m, ℎ) 的联合属
+性，并遵循四项工作准则：（1）每一项改动均须对照第2.4 节的质量门禁进行验证；（2）当模型迭
+代变更时，重新校准Harness 的各项阈值；（3）检验Harness 增益能否跨模型代际（从M3.1-Flash
+到M4）以及跨外部Flash 模型家族（DeepSeek-V4.1-Flash-1017，第6.4 节）迁移；（4）充分利用
+5
+
+
+=== PAGE 6 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+角色非对称性——委派的工作节点消耗约90% 的Token，而协调器仅消耗约10% 的Token，却主
+导着约束保持与交付验收——在常规及委派工作上将M4 协调器与Flash 级工作节点配对，而在复
+杂的单会话任务上保留M4 独立执行（第4.4 节）。我们将同样的效率准则运用于Harness 自身的
+工程研发：先利用轻量级终端构建版本，在经人工审阅的小规模诊断切片上快速迭代，再在全量基
+准与留出基准集上验证全局质量与成本收益（第6.1 节）。本文不探讨模型训练；所有结论均聚焦于
+给定模型检查点在特定Harness 下的运行表现。
+2. 效率建模
+本节对第3–6 节所共用的交付价值、各层级资源分母、跨层传导关系以及非劣效质量门禁进行形式
+化定义（完整符号汇总见附录B 中的表17）。
+2.1. 基本定义
+我们在任务集X 上评估系统𝑠= (𝑚, ℎ)——即运行在Harness ℎ内的单模型𝑚或多模型策略m。每
+项任务𝑥结束时均获得归一化验证器得分𝑞(𝑥; 𝑠) ∈[0, 1]，并由此导出二元采纳指标𝑎(𝑥; 𝑠) ∈{0, 1}
+（在二元评测集上为通过/失败，在部分得分评测集上则取严格满分标准𝑎(𝑥; 𝑠) = 1[𝑞(𝑥; 𝑠) = 1]；见
+附录B.2），同时配有任务权重𝑤(𝑥) > 0（例如专业人员的预期完成耗时(Kwa et al., 2025)；本文所
+有实验均取𝑤(𝑥) ≡1，并对全部计划运行轮次求和）。
+定义2.1 (效率). 设𝑐𝑘(𝑥; 𝑠) ≥0 为系统在任务𝑥上消耗的第𝑘类稀缺资源量（无论该任务是否被采
+纳），𝑐sh
+𝑘(𝑠) ≥0 为无法归属到单一任务的共享资源消耗（如跨任务切换开销𝐴recap 或全局协调器开
+销）。有效交付工作量与资源𝑘的效率定义为：
+𝑊(𝑠) =
+Õ
+𝑥∈X
+𝑤(𝑥) 𝑎(𝑥; 𝑠),
+𝜂𝑘(𝑠) =
+𝑊(𝑠)
+Í
+𝑥∈X 𝑐𝑘(𝑥; 𝑠) + 𝑐sh
+𝑘(𝑠)
+.
+(1)
+以下三项性质约束着本文后续的所有测量。第一，𝜂𝑘是总量之比，而非单任务比值的均值：未被采
+纳的运行对𝑊的贡献为零，但其全部成本仍计入分母，因此“低成本失败”绝不会显得高效；当𝑤≡1
+时，1/𝜂tok 即为每项有效交付任务的Token 消耗（对于无二元通过阈值的连续得分评测集，我们将
+平均质量𝑄(𝑠) =
+1
+|X|
+Í
+𝑥∈X 𝑞(𝑥; 𝑠) 与单任务平均开销𝐶𝑘(𝑠)/|X| 配对报告，通过(𝐶𝑘/|X|)/𝑄= 𝐶𝑘/𝑊𝑄
+与质量加权价值𝑊𝑄= |X|𝑄保持一致）。第二，Token 层与注意力层共享分子𝑊(𝑠)，而杠杆层则以
+单位能力成本所节省的Token 数或分钟数来度量可复用能力的无量纲回报Λ𝑐，使三个层级的效率
+增益得以在连续任务流上复合叠加（第2.3 节）。第三，固定模型𝑚、对比不同Harness ℎ1 与ℎ0，
+可定义Harness 增益比与跨模型交互项：
+𝐺𝑘(ℎ1 | ℎ0; 𝑚) = 𝜂𝑘(𝑚, ℎ1)
+𝜂𝑘(𝑚, ℎ0) ,
+𝐼𝑘= 𝐺𝑘(ℎ1 | ℎ0; 𝑚new)
+𝐺𝑘(ℎ1 | ℎ0; 𝑚old) ,
+(2)
+其中𝐺𝑘> 1 表示存在可迁移的Harness 增益，而𝐼𝑘度量该增益在更强模型或外部模型上是进一步
+放大还是有所收缩（第6.4 节）。
+2.2. 三大层级：资源分母与核心指标
+Token 层。在整个评测集的全部𝑁tot = Í
+𝑥∈X 𝑁𝑥次模型请求（包括所有共享协调器调用）中，第𝑗
+次请求读取𝐿𝑗个输入Token（其中𝜅𝑗个命中前缀缓存）并生成𝑜𝑗个输出Token。单模型加权Token
+成本将未命中缓存的输入权重归一化为𝛼u = 1：
+𝜏=
+𝑁tot
+Õ
+𝑗=1
+h
+𝛼u (𝐿𝑗−𝜅𝑗) + 𝛼c 𝜅𝑗+ 𝛼o 𝑜𝑗
+i
+,
+𝜂tok = 𝑊
+𝜏,
+(3)
+6
+
+
+=== PAGE 7 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+并与各项原始分量（Í 𝐿𝑗、Í 𝜅𝑗、Í 𝑜𝑗及单次运行请求数𝑁）一并报告，以便读者按不同权重重
+新换算。当工作流将不同价格与能力的模型配对使用时——例如以M4 协调器调度M3.1-Flash 或
+DeepSeek-V4.1-Flash-1017 工作节点（第3.5 节与第4.4 节）——设服务第𝑗次请求的模型为𝑚𝑗，
+其对应单价为(𝑝u
+𝑚, 𝑝c
+𝑚, 𝑝o
+𝑚)：
+𝐶cost =
+𝑁tot
+Õ
+𝑗=1
+h
+𝑝u
+𝑚𝑗(𝐿𝑗−𝜅𝑗) + 𝑝c
+𝑚𝑗𝜅𝑗+ 𝑝o
+𝑚𝑗𝑜𝑗
+i
+,
+𝜂cost =
+𝑊
+𝐶cost
+,
+(4)
+其倒数𝐶cost/𝑊即为每项有效交付任务的成本。跨模型对比在提供明确API 价目表与人民币（CNY）
+总额的同时，报告以全M4 配置为基准（1.00×，如第4.4 节中的M4 High + M4 Medium）归一化
+的无量纲成本比。
+在包含𝑁次请求的单次运行中，将第𝑗次请求拆解为系统提示词𝑆、工具声明𝐷𝑗、累积历史
+𝐻𝑗≈( 𝑗−1)𝑔以及当轮输入𝑢𝑗（图4）：
+𝐿𝑗= 𝑆+ 𝐷𝑗+ 𝐻𝑗+ 𝑢𝑗,
+𝑁
+Õ
+𝑗=1
+𝐿𝑗≈𝑁(𝑆+ ¯𝐷+ ¯𝑢) + 𝑔𝑁(𝑁−1)
+2
+.
+(5)
+静态前缀会被重复计费𝑁次，而历史记录则随𝑁呈二次方增长。第3 节中的每项机制分别针对其
+中一项：工具搜索（Tool Search）缩减𝐷𝑗，程序化工具调用（PTC）与动作批处理削减𝑁与𝑔，上下
+文压缩（Compaction）与紧凑感知约束𝑔，而压缩窗口冻结（窗口冻结）则保护前缀缓存命中量𝜅𝑗。
+𝑆: system prompt
+𝐷𝑗: tool declarations
+𝐻𝑗: accumulated history
+𝑢𝑗: turn input
+(a) Unbounded loop: context tax compounds
+Input tokens 𝐿𝑗
+Request 𝑗(𝑁turns)
+1
+2
+3
+4
+5
+6
+History snowballs (∝𝑔𝑁2)
+raw outputs re-read
+Inline schemas 𝐷𝑗
+re-billed each turn
+(b) MiniMax Code: bound each term
+Request 𝑗(reduced 𝑁)
+Unbounded peak (turn 6)
+1
+2
+3
+4
+5
+6
+1. Window freeze
+preserve prefix 𝜅𝑗
+2. Compact history
+PTC & perception bound 𝑔
+3. Tool Search
+defer schemas to shrink 𝐷𝑗
+4. Multi-step programs
+PTC & batches cut turns 𝑁
+图4 | 单次运行重复上下文账单的构成剖析（示意图），见式(5)。（a）未加约束时，内联工具声明
+𝐷𝑗在全部𝑁次请求中被重复计费，原始历史𝐻𝑗≈( 𝑗−1)𝑔呈二次方复利式增长。（b）第3 节对各
+项分别加以约束：压缩窗口冻结保留字节级完全一致的前缀缓存𝜅𝑗，PTC 与紧凑感知限制单步增长
+量𝑔，工具搜索缩减𝐷𝑗，而多步程序与批处理则直接减少请求次数𝑁。
+注意力层。人类注意力𝐴统计跨越|X| 项任务的主动目标分钟数——包括任务内阅读𝐴read,𝑖、任务
+内编写𝐴write,𝑖，以及任务间回顾𝐴recap（重新熟悉上下文、轮询进度、会话切换与跨任务查找）——
+不包含被动等待时间：
+𝐴=
+|X|
+Õ
+𝑖=1
+ 𝐴read,𝑖+ 𝐴write,𝑖
+ + 𝐴recap,
+𝛾= 1 −
+𝐴recap
+𝐴
+,
+𝑌=
+𝑊
+Í
+𝑖(𝐴read,𝑖+ 𝐴write,𝑖) ,
+𝐸= 𝜂att = 𝑊
+𝐴= 𝛾𝑌.
+(6)
+其中𝛾为任务内注意力占比，𝑌为任务内注意力回报率，𝐸为每分钟注意力对应的有效交付工作量
+（第4 节同时报告按小时计的吞吐率𝐸hr = 60 𝐸，单位为任务数/小时）。在相同工作节点模型𝑚下，
+7
+
+
+=== PAGE 8 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+将协调器Harness ℎ1 与单会话基线ℎ0 进行对比，注意力增益可分解为放大倍数与保持率之积：
+𝐺att(ℎ1 | ℎ0; 𝑚) = 𝐸1
+𝐸0
+=
+𝛾1
+𝛾0
+|{z}
+放大倍数
+×
+𝑌1
+𝑌0
+|{z}
+保持率
+≤
+1
+𝛾0
+· 𝑌1
+𝑌0
+,
+(7)
+当𝑌不变时，该增益以1/𝛾0 为上界，符合阿姆达尔定律（Amdahl’s Law）(Amdahl, 1967)。由于𝛾
+与𝑌存在交互作用——吸收会话切换能够提高𝛾，精炼汇报内容即便在𝛾下降时也能提高𝑌，而有
+损的信息转述则会降低𝑌——因此以𝐸作为核心主指标，并将(𝛾, 𝑌) 与质量指标结合起来共同解读。
+杠杆层。在单一资源账本内进行评估（统一采用加权Token 或统一采用注意力分钟数，不跨单位混
+加），对于一项构建成本为𝐵𝑐、累计维护成本为𝑀𝑐的可复用能力𝑐（技能、插件或轻应用），若其在
+非劣效质量下经过𝑛𝑐次复用、单次节省量为Δ𝑐,𝑖（均值为¯Δ𝑐），则其无量纲杠杆率、均摊单任务成
+本及盈亏平衡复用次数分别为：
+Λ𝑐=
+Í𝑛𝑐
+𝑖=1 Δ𝑐,𝑖
+𝐵𝑐+ 𝑀𝑐
+,
+¯𝑐(𝑛) = 𝑐0 −¯Δ𝑐+ 𝐵𝑐+ 𝑀𝑐
+𝑛
+,
+𝑛∗
+𝑐= 𝐵𝑐+ 𝑀𝑐
+¯Δ𝑐
+.
+(8)
+当𝑀𝑐仅由固定的修订维护成本𝑀upkeep
+𝑐
+构成时（如在注意力账本上，或对于零上下文占用的能力），
+越过有限的盈亏平衡点𝑛∗
+𝑐后，¯𝑐(𝑛) 将趋近于𝑐0 −¯Δ𝑐（图5）；而当𝑀𝑐还在无关轮次中持续产生按
+请求计费的Token 持有成本时，这一持续税负会移动渐近线位置，并要求达到最低单请求复用率方
+可实现盈亏平衡（第5.3 节）。
+reuses 𝑛
+cost per task
+4
+8
+12
+16
+20
+without capability: 𝑐0
+𝑐0 −¯Δ
+with capability: ¯𝑐(𝑛) = 𝑐0 −¯Δ + (𝐵+ 𝑀)/𝑛
+break-even
+𝑛∗= (𝐵+ 𝑀)/¯Δ
+net saving per task for 𝑛> 𝑛∗
+图5 | 固定构建与修订维护成本𝐵+ 𝑀下可复用能力的均摊单任务成本，见式(8)（持续性Token 持
+有成本对渐近线的偏移推导见第5.3 节）。越过盈亏平衡点𝑛∗后，每一次后续复用均可带来趋近于
+𝑐0 −¯Δ 的净节省。
+2.3. 跨层效率传导
+由于Token 层与注意力层共享同一分子𝑊，注意力效率可通过Token 效率进行因式分解（图6）：
+𝐸=
+𝑊
+𝜏
+|{z}
+𝜂tok
+×
+𝜏
+𝐴
+|{z}
+𝜌
+= 𝛾𝜂tok 𝜌task,
+𝐺att = 𝛾1
+𝛾0
+× 𝐺tok ×
+𝜌task
+1
+𝜌task
+0
+,
+(9)
+其中𝐴task = Í
+𝑖(𝐴read,𝑖+ 𝐴write,𝑖)，而𝜌task = 𝜏/𝐴task 度量每分钟任务内人工注意力所支撑的加权
+Agent Token 消耗。记人工干预次数为𝑛int、平均编写耗时为¯𝑤，会话切换次数为𝑛sw、单次切换恢
+8
+
+
+=== PAGE 9 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+复开销为¯𝑟，则有：
+Õ
+𝑖
+𝐴write,𝑖≈𝑛int ¯𝑤,
+𝐴recap ≈𝑛sw ¯𝑟.
+(10)
+更精简、更干净的上下文能够拉长自主运行跨度，并减轻“迷失在中间”（Lost-in-the-Middle）引发的
+约束漂移(Liu et al., 2024)，从而降低𝑛int；反之，若在𝑊不变的情况下单纯消耗更多Token，则
+只会等幅推高𝜌并压低𝜂tok，而不会改变𝐸。在注意力账本上，释放出的注意力分钟数可投入可复
+用能力的创建与修订维护（成本为𝐵𝑐+ 𝑀𝑐，注意力层回报为Λ𝑐），从而在总价值为𝑊𝑃、基线注意
+力为𝐴0
+𝑃的任务流上闭合整个效率循环：
+𝐸𝑃=
+𝑊𝑃
+𝐴0
+𝑃−Í
+𝑐(Λ𝑐−1) (𝐵𝑐+ 𝑀𝑐)
+.
+(11)
+满足Λ𝑐> 1 的可复用能力会在未来任务中形成效率复利；而未被充分复用的能力（Λ𝑐< 1）则会拉
+低整体效率。
+Token
+𝜂tok = 𝑊/𝜏
+value per weighted token
+Attention
+𝐸= 𝑊/𝐴= 𝛾𝑌
+value per human minute
+Leverage
+Λ = Í Δ/(𝐵+ 𝑀)
+savings per build cost
+clean, cheap context
+⇒longer runs
+without a person
+𝐸= 𝜂tok · 𝜌
+freed attention is
+invested in
+capabilities
+pays 𝐵and 𝑀
+reuse removes repeated tokens and attention (Δtok, Δatt) from later tasks: the loop closes
+Quality gate on every arrow: a gain counts only if 𝑄(𝑚, ℎ) ≥𝑄(𝑚, ℎ0) −𝜀(Section 2.4)
+图6 | 三大层级之间的串联传导关系，见式(9)–(11)。每一次跨层传导均须通过统一的质量门禁
+（第2.4 节）。
+2.4. 质量约束
+只要某类高难度、低于平均效率的子任务集𝐹满足下式，放弃这些任务就会人为虚增总体效率𝑊/𝐶：
+𝑊−𝑊𝐹
+𝐶−𝐶𝐹
+> 𝑊
+𝐶
+⇐⇒
+𝑊𝐹
+𝐶𝐹
+< 𝑊
+𝐶.
+(12)
+因此，每一项Harness 优化都必须在明确的质量门禁约束下求解：
+max
+ℎ
+𝜂𝑘(𝑚, ℎ)
+满足
+𝑄(𝑚, ℎ) ≥𝑄(𝑚, ℎ0) −𝜀,
+(13)
+其中非劣效裕度在原生0–1 量纲上取𝜀= 0.05——等价于100 分制评测集上的5 分以及通过率评测
+集上的5 个百分点——且必须在实验执行之前预先固定，并通过c
+Δ𝑄= 𝑄(𝑚, ℎ) −𝑄(𝑚, ℎ0) 的95%
+成对任务自助法（Paired Task-Bootstrap）置信区间[ℓ, 𝑢] 的下界ℓ进行检验(Efron, 1979)（单侧检
+验𝛼= 0.025；见表2 与图7）。未预先设定非劣效裕度的对比实验仅报告置信区间而不宣称正式的
+优化判定结论；若资源节省伴随得分下降，则将其单独作为“成本—质量权衡”予以报告。
+9
+
+
+=== PAGE 10 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+质量变化（c
+Δ𝑄及其95% 置信区
+间[ℓ, 𝑢]）
+目标资源（𝐶𝑘）
+判定结论
+优效（ℓ> 0）
+不高于基线
+有效优化
+非劣效（−𝜀< ℓ≤0）
+低于基线
+有效优化
+优效（ℓ> 0）
+高于基线
+质量—成本权衡；单独报告
+劣效（𝑢≤−𝜀）
+低于基线
+成本—质量权衡（非有效优化）；单独
+报告
+跨越裕度边界（ℓ≤−𝜀< 𝑢），或
+未预设固定𝜀时ℓ≤0
+低于基线
+门禁未决（不宣称为有效优化；补充运
+行轮次或按权衡报告）
+非优效（ℓ≤0）
+不低于基线
+不构成优化（成本持平/更高或质量退
+化）
+表2 | 本报告中针对各层级目标资源𝐶𝑘（𝜏、𝐶cost 或𝐴）的所有效率结论判定规则；同时一并报告任
+务得分、成功率、原始/未缓存/缓存命中/输出Token 数、请求次数、重试次数以及每项有效交付
+任务的Token 消耗。
+resource 𝐶𝑘(tokens, requests, minutes)
+quality 𝑄
+𝑄0
+𝑄0 −𝜀
+baseline 𝐶𝑘(ℎ0)
+valid optimization
+better or equal quality,
+fewer resources
+valid: non-inferior,
+cheaper
+trade-off
+better quality, more resources:
+report separately
+not an optimization
+cost–quality trade-off:
+quality outside margin
+regression
+non-inferior but costlier
+ℎ0
+ℎ1
+图7 | 受质量约束的决策平面（示意图）。仅当95% 置信区间保持在𝑄0 −𝜀之上时，资源节省才计
+为有效优化。
+3. Token 效率
+Token 效率旨在以更少的加权Token 数𝜏（式(3)）完成相同的有效交付工作量。第3.1 节剖析了
+Agent 循环中重复计费的上下文账单；第3.2–3.6 节依次介绍用于约束各项开销的五种Harness 机
+制——工具搜索（Tool Search）、程序化工具调用（PTC）、前缀缓存友好的窗口设计、上下文压
+缩（Compaction）与记忆，以及紧凑的浏览器与桌面感知。遵循第6.1 节的评测原则，每项机制在
+进入锁定评测之前，均先在小规模人工审阅的诊断轨迹上通过离线请求组装回放或轻量级终端构
+建进行快速迭代；锁定评测主要在M4 检查点上运行完整基准套件，并辅以确定性的技能目录回放
+（第3.4 节）以及在M3.1-Flash 上开展的长对话压缩阈值扫描（第3.5 节）。
+3.1. 问题：隐形的上下文税
+Agent 并非仅为上下文付费一次，而是在每次请求中都要为其买单。根据式(5)，系统指令、工具声
+明以及累积的工具输出会在一次运行的全部𝑁次请求中被反复计费——只要前缀保持字节级完全
+一致，就按缓存权重𝛼c 计费；一旦出现首个差异字节，其后内容均按完整的未缓存权重𝛼u 计费。
+10
+
+
+=== PAGE 11 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+其中有两项开销在不产生实际任务进展的情况下持续膨胀：工具定义随所连接的服务端数量而非
+用户目标扩展（接入162 个MCP 工具时，每次请求约占46,168 个估算Token），而冗长的中间工
+具输出则滞留在历史记录𝐻𝑗中，在此后的每一轮请求里被反复重读。短会话主要为静态前缀买单；
+长会话则因历史累积而承受二次方增长的开销。为此，工具搜索（Tool Search）用于约束声明项𝐷𝑗
+（第3.2 节），窗口冻结用于维持缓存前缀𝜅𝑗（第3.4 节），而程序化工具调用（PTC）、上下文压缩与
+紧凑感知则协同削减请求次数𝑁与单步历史增长率𝑔（第3.3、3.5 及3.6 节）。
+3.2. 工具搜索（Tool Search）
+工具搜索（Tool Search）针对交错式“推理—行动”循环(Schick et al., 2023; Yao et al., 2023) 中
+的工具声明项𝐷𝑗进行优化。尽管Harness 可以保持内置工具的精简，但用户连接的MCP 服务
+端(Anthropic and Model Context Protocol contributors, 2024) 与插件（Plugins）会在每一轮请求
+中注入完整的JSON Schema。在我们的工具使用评测套件所涵盖的32 个MCP 服务端（共162 个
+工具）中，内联声明在任务尚未开始前就已占据46,168 个估算Token（图9）。即便前缀缓存能够
+对重复读取打折，缓存输入也并非免费：在表3 的全量工具内联配置下，工具Schema 约占总输入
+Token 的60%，并且在𝛼c = 0.2 时依然是加权成本𝜏中占比最大的单一来源（约占40%）。
+延迟加载的范围。几乎每轮都会用到的核心文件、搜索与Shell 工具保持内联。来自MCP 服务端
+与插件的扩展工具，在其Schema 总量不超过27.5k 估算Token 且工具总数不超过64 个（以符合
+模型服务商的函数数量上限）时保持内联；一旦超出任一上限，所有扩展工具将一并转为延迟加载
+（在较小上下文窗口及PTC 轮次中则采用与窗口大小成比例的动态上限；见附录D.1）。
+工具发现、目录索引与无损参数修复。两个客户端发现工具可在任意模型API 上替代被延迟加
+载的工具声明（不同于特定服务商绑定的服务端搜索(Anthropic, 2025)）：tool_search 基于
+BM25 (Robertson and Zaragoza, 2009) 在工具名称、描述与参数上对延迟加载的Schema 进行相
+关性排序（有别于学习型API 检索器(Qin et al., 2024)），返回精确的单工具匹配结果或分页的
+mcp__<server> 列表；mcp_invoke 则在与直接调用完全一致的校验、钩子（Hooks）与权限门禁
+下执行延迟加载的工具。由于离线评测中针对英文Schema 的跨语言中文查询Recall@5 仅为0.111
+（而精确名称匹配可达24/24），每次请求都会附带一份≤2,000 Token、按服务端分组的工具目录
+（完整列出各服务端工具或折叠为单行工具计数，确保部分展示绝不会暗示工具缺失）。此外，由于
+延迟加载工具的参数在传输时没有内联JSON Schema 约束，mcp_invoke 会在Schema 校验前执
+行无损往返类型转换（如数字字符串或对象包裹的数组）；在M3.1-Flash 上，该修复机制将调用错
+误率从3.15% 降至0.46%，而M4 本身已处于0.41%–0.31% 的低错误率基线附近。
+压缩窗口内的前缀稳定性。若在会话中途每次连接或断开MCP 服务端时都重新规划工具列表，就
+会改变前缀并引发额外的(𝛼u −𝛼c) 𝜅缓存未命中开销——在150k 上下文、𝛼c = 0.2 的条件下，这
+大约相当于单轮缓存命中输入成本的4×。为此，工具搜索改为在每个压缩窗口内冻结内联工具声
+明与工具目录（图8）：通过tool_search 按需获取的Schema 保留在对话历史的工具返回结果中，
+而不修改顶层工具列表；已移除的工具在调用时返回明确的不可用提示；窗口中途的工具变更则作
+为用户消息通知追加在缓存前缀之后。
+评测结果与过程指标权衡。我们在M4 检查点上对工具搜索进行了评测（采用直接工具调用、5 轮
+重复运行及预设非劣效裕度(Piaggio et al., 2012)；详见附录B.3），评测涵盖基于32 个MCP-Atlas
+服务端(Bandi et al., 2026) 构建的42 任务中英双语主套件（非劣效裕度为−5 pt）以及横跨7 个
+25k–44k 工具池的16 任务阈值套件（非劣效裕度为−3 pt），加权成本𝜏按𝛼c = 0.2, 𝛼o = 4 计价
+（表3、图10）。在接入162 个工具时，延迟加载使输入Token 减半（从1,016k 降至545k），在通过率
+提升+4.5 pt 且满足非劣效检验的前提下，将估算成本𝜏降低了44% [26, 64]（点估计为−43.8%）：
+首次请求减少了43k 工具Token，而未缓存输入几乎不变，因为节省主要来自每次请求都会重读
+的缓存前缀。在阈值套件上，27.5k 预算在25k–44k 各工具池上整体节省了45% 的输入Token 与
+39.2% 的成本（各工具池规模下节省38%–64%）；1.3k Token 的工具目录将首次有效工具调用提前
+了39%（从第6.3 次请求提前至第3.8 次），从而将总输入进一步降低11%；窗口冻结则在54 组
+11
+
+
+=== PAGE 12 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+Turn 𝑡first request of the window
+System prompt
+Tool declarations
+frozen for the window
+Deferred-tool catalog
+request-only, frozen
+Conversation history
+User message 𝑡
+Between turns an MCP server is added, removed, or changes a tool: the tool list and catalog stay unchanged; new
+tools are only searchable, removed tools return “not available”, and the change is stated in the next user message.
+Turn 𝑡+ 1 after the change
+System prompt
+Tool declarations
+byte-identical
+Deferred-tool catalog
+byte-identical
+History incl.
+user message 𝑡
+Availability notice
++ user message 𝑡+ 1
+cached prefix: everything sent in turn 𝑡is reused
+new input
+Without the window, re-planning the tools would change the tool list or catalog and
+invalidate the cache from that point on, so the whole conversation history would be
+re-processed as uncached input. The window ends at the next compaction, which rewrites
+the history anyway; the following turn plans the tool set again from the current tools.
+图8 | 单个压缩窗口内的请求布局。会话中途的工具变更以尾部通知的形式追加，而非修改工具声
+明或目录字节，从而完整保留缓存前缀。
+10k
+20k
+30k
+40k
+50k
+0
+1
+(5)
+8
+(32)
+16
+(94)
+24
+(129)
+32
+(162)
+MCP servers connected (tools)
+Tool-definition tokens per request
+fixed budget 27.5k
+12th server: 66 tools exceed the 64-tool cap,
+so all MCP tools are deferred
+46.2k
+2.0k
+All tools inline (Tool Search off)
+Tool Search, 512k or 1M window
+图9 | 32 个MCP 服务端（共162 个工具）逐一接入时每次请求的工具定义Token 数变化（离线统
+计，不含核心工具）。在162 个工具全部接入时，内联声明增长至46.2k Token；在27.5k 固定预
+算（适用于512k/1M 窗口）下，64 个工具的数量上限会从第12 个服务端起（达66 个工具）将全
+部MCP 工具转为延迟加载，使每次请求的工具开销降至约2.0k Token（在128k 窗口下，0.15× 即
+19.2k 的预算上限会提前一个服务端触发）。
+12
+
+
+=== PAGE 13 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+配对会话中使工具变更后的前缀字节一致率从0% 提升至100%，将未缓存输入削减了95.9%（与
+M3.1-Flash 上−94.7% 的降幅一致）。延迟加载的额外开销体现在过程指标而非通过率上：搜索步骤
+使首次有效工具调用推迟了约1 次请求（主套件上为2.9 →3.9，阈值套件上为2.0 →2.8），平均每
+个会话增加3.5 次请求（13.3 →16.8，+26%），每会话调用错误数从0.13 次翻倍至0.26 次，并在
+30 个无需工具的会话中触发了2 次无害搜索——但由于每次请求都少重读43k 前缀Token，总输
+入消耗依然下降了一半。
+工具搜索（162 个工具）
+工具目录
+预算上限（25k–44k 集合）
+单会话均值
+全量内联
+开启
+无目录
+有目录
+全量内联
+27.5k
+通过率（%）
+88.5
+93.0
+92.0
+93.0
+84.7
+87.4
+Δ 通过率，pt [95% CI]
++4.5 [−0.5, +10.5]
++1.0 [−3.5, +5.5]
++2.7 [−1.1, +7.9]
+非劣效裕度，pt
+−5
+−5
+−3
+输入Token
+1,016k
+545k
+613k
+545k
+1,165k
+636k
+未缓存输入Token
+34.9k
+29.0k†
+35.5k
+29.0k
+38.2k
+30.3k
+请求次数
+13.3
+16.8
+18.0
+16.8†
+16.5
+15.1†
+单次通过输入Token
+1,148k
+586k
+666k
+586k
+1,376k
+727k
+相对估算成本[95% CI]
+−43.8% [−64.3, −25.8]
+−11.6% [−21.3, −2.5]
+−39.2% [−57.7, −23.0]
+𝐺tok，式(2)
+1.87
+1.14
+1.70
+表3 | M4 检查点上的工具搜索评测结果（直接工具调用，单会话均值；主套件包含40 个可判分任
+务共200 组配对运行，阈值套件包含555 组配对运行；详见附录B.3）。三组对比均通过预设的非
+劣效裕度检验；除† 标注项外，其余配对资源差异均具有统计显著性（95% CI 不包含0）。
+(a) Δ pass rate (pt)
+(b) Ratio to baseline (×)
+−4
+0
++4
++8
++12
+0
+0.2 0.4
+0.6
+0.8
+1
+1.2 1.4
+1.6
+Catalog and search
+vs. search without a catalog
+Deferral at 27.5k tokens
+vs. all tools inline, 25k–44k-token
+tool sets
+Deferral of 162 tools
+vs. tool discovery disabled
+Argument repair
+vs. deferral without repair
+Compaction-window freeze
+vs. tool set planned every turn
+Δ pass rate, 95% CI
+Pre-specified non-inferiority margin
+Input tokens
+Call-error rate
+Uncached input after a tool change
+Filled markers: interval excludes 1× (b) or lies above the margin (a); hollow: otherwise.
+Bars: 95% confidence intervals. All tools called one per request.
+图10 | M4 上的工具搜索受控消融评测。(a) 通过率变化及其95% CI 与预设非劣效裕度。(b) 实验
+组相对于基线的资源或错误率比值（1× 表示无变化）。五个子组件中有四项通过检验；参数修复则
+因M4 本身较低的基线错误率而被吸收。
+13
+
+
+=== PAGE 14 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+3.3. 程序化工具调用（PTC）
+工具搜索缩减了声明项𝐷𝑗，而程序化工具调用（PTC）则旨在同时削减式(5) 中的请求次数𝑁与
+历史增长项𝐻𝑗；该机制建立在可执行代码动作(Wang et al., 2024) 以及面向工具的类型化代码
+API (Anthropic, 2025; Jones and Kelly, 2025; Varda and Pai, 2025) 之上。
+基于工具的程序编排与缓存交互。启用PTC 后，模型为run_code 编写异步JavaScript 函数体，在
+无默认文件系统、网络或进程全局对象的沙箱工作线程中调用tools.*。每一次tools.* 调用都
+会经过宿主环境的标准Schema 校验、钩子（Hooks）与权限审批，并以结构化错误值代替异常
+抛出，确保单次调用失败不会丢弃同批次其他并发调用的结果。用户交互、会话控制、技能加载、
+tool_search 以及子Agent 派发工具仍保留在顶层，以便模型在生成程序前先加载延迟工具的
+Schema。在run_code 内部，工具以紧凑的TypeScript 类型签名形式呈现（原本占25k–44k Token
+的JSON Schema 可压缩至13k–17k Token，并将延迟加载阈值设为0.15 × window）；切换PTC 模
+式会开启一个新的压缩窗口（产生一次缓存未命中），但此后在JS 内部批量并发读取并过滤输出即
+可避免数十次对缓存上下文的重复读取——例如收集25 条产品记录仅需3 次程序请求（全程共14
+次请求），而单步收集则需要69 次请求（全程共93 次请求）。
+评测结果与GDPval 质量权衡。在开启最高推理强度的M4 检查点上，针对150 个任务的内部编码
+基准与63 个GDPval 任务(Patwardhan et al., 2026)（每任务运行3 次；表4、图11），PTC 将单
+次运行Token 消耗分别降低了23% 与44%（0.77× 与0.56×），将模型请求次数分别减少了28%
+与36%（0.72× 与0.64×），主要收益来自消除对缓存上下文的重复读取。内部编码基准得分提升了
++2.0 pt（49.1 →51.1，95% CI [−0.2, +4.7]，未预先注册非劣效裕度）。在GDPval 上，平均得分变化
+为−1.7 pt（81.9 →80.2，95% CI [−4.6, +0.7]）。超时及提前终止导致的零分运行（4 次对比2 次）
+构成了这一分差的主要来源（若剔除受影响配对，在其余184 组匹配运行上分差仅为−0.7 pt）；但
+事后剔除违反了第2.4 节的评测准则，且实验前未预先固定非劣效裕度：因此依据表2 的质量门禁
+判定规则，不能宣称PTC 在GDPval 上构成有效优化，本文将其单独作为节省成本的质量权衡予以
+报告。此前在同一批套件、相同构建版本下基于M3.1-Flash 开展的一轮评测中，PTC 同样在不引起
+显著得分变化的前提下，将Token 消耗分别降低了13% 与35%，将请求次数分别减少了11% 与
+31%（附录B.5，表18）。
+评测基准
+得分（0–100）单次运行Token（M）
+单次运行请求数
+内部编码基准（150 个任务）49.1 →51.1
+8.08 →6.24 (−23%)
+73.4 →52.8 (−28%)
+GDPval（63 个任务）
+81.9 →80.2
+14.92 →8.36 (−44%)
+93.9 →59.7 (−36%)
+表4 | M4 检查点（最高推理强度）上PTC 关闭→开启的对比结果（每任务运行3 次；得分覆盖
+全部计划运行，失败运行记0 分；Token 数含缓存读取，与请求数均在已完成运行上统计，分别为
+450/450 与189/188；不含裁判模型开销；详见附录B.5）。
+3.4. 前缀缓存友好的设计
+推理服务的前缀缓存(Gim et al., 2024) 仅能匹配至首个差异字节处；此后每一个Token 在式(3) 中
+都需额外支付(𝛼u −𝛼c) 的权重差价。MiniMax Code 强制执行一项请求布局不变量：会话期内可变
+字段绝不置于不可变前缀块之前；而对于必须前置的目录索引——包括MCP 工具列表（第3.2 节）
+与系统提示词中的<available_skills> 技能目录——均按压缩窗口予以冻结，窗口中途发生的
+变更一律作为尾部用户消息通知追加（附录D.1）。
+基于61 个已安装技能（17 个内置技能、44 个用户技能；512k 窗口，桩服务商；附录B.4）的请求
+组装回放表明：若不启用窗口冻结，修改技能会从第863–4,531 个Token 处起改变长达6.8k 的系
+统提示词，并导致整段对话历史的缓存全部失效——在150k 历史上下文、𝛼c = 0.2 条件下单轮即
+额外增加∼120k 加权Token；而启用窗口冻结后，所有变更场景下系统提示词均保持字节级完全
+一致，仅需在单轮追加一条140–296 Token 的变更通知（表5）。为在用户安装数百个技能（Skills）
+14
+
+
+=== PAGE 15 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+Each square is one model request, in call order; color = main action of the request.
+Read / search
+Edit / write
+Run command
+Other
+Final reply
+Program combining ≥2 tool calls
+(a) Coding: add “Delete topic” to the topic action sheet (zulip-mobile; hidden tests)
+PTC off
+134 req.
+PTC on
+64 req.
+34 of 63 programs combine ≥2 tool calls
+Median of 3 runs per mode: 134 →64 requests, 11.34M →7.18M tokens, 17.6 →19.5 min of agent time; hidden tests
+passed in all 6 runs.
+Requests per run: off 141/134/109; on 64/94/64. Rows show the run with the median request count in each mode.
+(b) Office document: write a change-control SOP (GDPval; DOCX, rubric-scored)
+PTC off
+96 req.
+PTC on
+44 req.
+25 of 42 programs combine ≥2 tool calls
+Median of 3 runs per mode: 96 →44 requests, 10.75M →4.93M tokens, 21.0 →13.9 min of agent time; scores
+0.92/0.84/0.87 →0.82/0.85/0.87.
+Requests per run: off 115/84/96; on 51/43/44. Rows show the run with the median request count in each mode.
+图11 | M4 检查点上两个代表性编码任务与GDPval 任务在中位请求运行上的请求时间线示意：在
+Zulip Mobile 编码任务上，中位请求次数从134 次降至64 次（6/6 全部通过）；在某GDPval 流程
+任务上，中位请求次数从96 次降至44 次（三次运行平均得分0.875 →0.845；图中所绘中位请求
+运行得分0.87 →0.87）。
+时依然约束目录体积，所有已启用技能均按名称列出，而完整描述则按30 天时间衰减的使用频率
+排序，填入上限为min(2% of window, 5,000) Token 的预算内：当技能数量从25 个扩展至2,000 个
+时，技能目录在128k 窗口下仅从3.1k 增长至9.6k Token（在1M 窗口下从3.3k 增长至12.6k），
+从而将单个技能的边际持有成本严格限制为其名称本身（第5 节）。
+关闭窗口冻结
+开启窗口冻结
+相邻两轮间的变更
+前缀一致
+首个差异Token 位置
+其后系统提示词长度
+前缀一致
+通知长度
+新增1 个技能
+否
+1,068
+5,737
+是
+142
+移除1 个技能
+否
+4,352
+2,404
+是
+140
+编辑1 条技能描述
+否
+4,531
+2,257
+是
+296
+安装含5 个技能的插件
+否
+863
+5,934
+是
+245
+无变更
+是
+—
+0
+是
+0
+表5 | 技能变更后的请求组装回放结果（61 个技能，512k 窗口，单位为估算Token）。窗口冻结使
+系统提示词保持字节级完全一致，仅在缓存前缀之后追加一条变更通知。
+15
+
+
+=== PAGE 16 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+3.5. 上下文压缩与记忆
+针对长程会话，MiniMax Code 在多Agent 委派(Wu et al., 2023) 与分页上下文记忆(Packer et al.,
+2023) 的基础上，从两个层级约束历史项𝐻𝑗：其一是将具体执行拆分为相互隔离的任务会话，使
+常驻协调器（Bunny，第4.1 节）无需摄入原始工具输出；其二是对协调器进行异步上下文压缩
+（Compaction），并配合按需历史记录检索（图12）。
+协调器—工作节点交接与双模型路由。协调器负责解析请求、派发项目作用域的任务会话（运行时
+限制委派深度为1），并审阅结构化完成报告（含目标、验收标准、状态及首尾摘要片段）；向下派发
+时，协调器会将用户的原话以及≤500 Token 的活跃台账约束作为非持久化提醒一并下发，而共享
+的工作区规范则存放在AGENTS.md 中。由于协调器与工作节点（Worker）的上下文彼此隔离，二
+者可独立绑定模型：由M4 承担协调工作（占总Token 的∼10%），同时将边界明确的工作节点执
+行任务（占总Token 的∼90%）路由至M3.1-Flash 或DeepSeek-V4.1-Flash-1017，即可将优化目标
+从单模型加权Token 𝜏转向多模型实际价格成本𝐶cost（式(4)，评测见第4.4 节），以每个工作节点
+的静态前缀冷启动开销换取协调器历史长度的严格受控（第8.1 节）。
+异步上下文压缩、按需检索与长期记忆。当协调器输入超过软阈值𝐿soft = 0.6 𝐿max 时，运行时会在
+后台对已覆盖轮次生成摘要（控制在≤min(0.2 𝐿soft, 25k) Token），并在下一轮开始前替换历史头
+部而无需重写约束台账；与此同时，更早的历史细节仍支持按需检索，跨会话的长期记忆笔记则
+在空闲或归档窗口期内自动提取。在经人工核验的BEAM 1M 级别子集（含8 段对话、144 个问
+题(Tavakoli et al., 2025)）上使用M3.1-Flash 进行评测（附录B.4；表6、图13）表明：在开启
+按需检索的情况下，将压缩触发线从0.95 𝐿max 下调至0.6 𝐿max 可在得分保持不变（+0.033，95%
+CI [−0.03, +0.09]）的前提下，将主请求成本降低28%（1.03× →0.74×，较默认压缩降低−26%）；
+而一旦关闭按需检索，得分便从0.65 跌回0.47。主请求成本不含后台压缩调用：尽管将触发线
+从0.95 𝐿max 下调至0.6 𝐿max 会使每段对话的平均压缩次数从4.25 次（默认压缩）增至7.9 次，但
+每次调用所需摘要的片段也相应更短（累计压缩器输入Token 为1.55M–1.62M，对比默认压缩的
+1.40M），使得按未缓存计价的压缩器开销上限在四个阈值下基本持平（每段对话$0.23–$0.27，在
+0.6 𝐿max 下占主请求成本的11%–12%），合并回放与后台压缩后的总成本为0.77×（较默认压缩降低
+−23%）。
+配置
+压缩触发线
+按需检索
+主请求成本
+单轮上下文
+平均得分（95% CI）
+默认压缩
+0.95 𝐿max
+无
+1.00×
+185k
+0.47 (0.41–0.52)
+协调器
+0.95 𝐿max
+开启
+1.03×
+181k
+0.62 (0.53–0.69)
+协调器
+0.8 𝐿max
+开启
+0.92×
+164k
+0.66 (0.59–0.71)
+协调器
+0.7 𝐿max
+开启
+0.83×
+148k
+0.65 (0.58–0.72)
+协调器
+0.6 𝐿max
+开启
+0.74×
+130k
+0.65 (0.59–0.71)
+协调器
+0.6 𝐿max
+关闭
+0.74×†
+130k†
+0.47 (0.43–0.52)
+表6 | 不可与公开BEAM 榜单直接横向对比。适配版BEAM 上的压缩触发线扫描结果（M3.1-Flash；
+得分与单轮上下文在8 段对话上统计，影子计费的主请求成本在3 段对话上统计，不含后台压缩与
+空闲记忆提取开销；详见附录B.4）。† 与“按需检索：开启”共享同一条0.6 𝐿max 回放轨迹，仅在回
+放结束后的提问探测阶段切换检索开关。
+3.6. 面向桌面操作与浏览器操作的高效感知
+浏览器操作（Browser Use）与桌面操作（Computer Use）Agent 将第3.1 节所述的上下文税暴露
+得最为突出。若Agent 几乎在每次点击后都要通过DOM、无障碍树（Accessibility Tree）或屏幕截
+图来检视页面或窗口，就会同时推高式(5) 中的两项开销：其一是请求次数𝑁，因为每次观察与动
+作都要消耗一次往返请求；其二是单步历史增长率𝑔，因为原始状态转储会滞留在历史记录𝐻𝑗中，
+在此后的每次请求里被反复重读。在MiniMax Code 的三种产品形态——桌面端应用内置浏览器、
+TUI 无头Chrome 以及用户侧Chrome 浏览器扩展——中，所有浏览器任务均共享统一的Browser
+16
+
+
+=== PAGE 17 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+(a) Message flow
+User
+one long-lived
+conversation
+Coordinator
+understands the user,
+dispatches, reviews,
+reports; no browser,
+computer or phone
+tools; frontier model
+(M4 High / Medium)
+Task session
+(one per assignment)
+ordinary agent sessions
+in a project or space;
+load project rules; routed
+worker model (e.g.,
+Flash High); depth-1 cap
+assignment_create: goal,
+done_when, user_words
+(verbatim user request)
+<task-report>: status, goal,
+final reply (≤4k tokens,
+else head + tail preview)
+State held outside any context window
+Task graph
+who dispatched,
+goal, rounds, closure
+Working-state ledger
+corrections, constraints,
+open questions
+Space context
+goal and conventions
+of a workspace
+Conversation log
+full transcript,
+searchable
+full snapshot at segment start,
+deltas every turn
+execution reminder
+every request
+(b) Coordinator context (one segment)
+system prompt
++ tools
+memory
+hand-off
+header
+segment: deltas + turns
+(append-only, cache hits)
+growth room
+soft line 𝐿soft = 0.6 𝐿max
+hard line ≈0.95 𝐿max
+Background compactor
+summary + ledger delta
+past 𝐿soft: rebuild in background,
+prefix-replace at next turn
+𝐿max = window −min(max output, window/4).
+Header budget: min(0.2 𝐿soft, 25k) tokens.
+Older detail is retrieved from the log on demand.
+(c) Properties
+Isolation
+A task sees its brief, the user’s
+words and shared state,
+not the coordinator’s turns.
+Hand-off up
+Only the final reply returns;
+the full transcript stays in
+the task session for review.
+Long horizon
+Constraints live in the ledger,
+not in summaries, so rebuilding
+a segment does not drop them.
+图12 | MiniMax Code 中的协调器与任务会话架构。任务会话从不继承协调器的对话历史；协调器
+仅接收结构化完成报告，而不摄入中间工具调用轨迹。
+Core，而桌面操作任务则运行在我们的无障碍树与截图驱动层之上。
+在这两类底层底座上，我们均通过多步执行来削减𝑁，并通过面向决策裁剪的观测来压缩𝑔。图14
+在两个代表性任务上展示了由此带来的转变：原本由单步动作与全量状态读取交替组成的冗长调用
+链，被折叠为简短的页面程序或动作批处理序列。下文将详细阐述支撑这一转变的三项机制：面向
+浏览器操作的浏览器程序与紧凑页面观测，以及面向桌面操作的动作批处理与语义变更反馈。
+浏览器程序。仅将单步浏览器工具调用包裹在外层run_code 程序（第3.3 节）中并未能削减𝑁：
+一旦点击触发页面跳转或重新渲染，快照中的元素引用便会失效，且自然语言形式的执行回执无法
+在循环中直接遍历，导致大多数程序最终仍只发起单次浏览器调用。启用PTC 后，浏览器工具的
+run_script 转而在隔离工作线程中针对一套Playwright 风格的API 执行JavaScript；该API 基于
+角色（role）、标签（label）与文本的定位器会在每一步针对实时页面动态解析，并内置自动等待机
+制。由于模型本身熟稔Playwright 编程惯例，它无需预先检视页面即可按子目标编写一段完整程序
+17
+
+
+=== PAGE 18 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+0.70
+0.75
+0.80
+0.85
+0.90
+0.95
+1.00
+1.05
+1.10
+Main-request cost per conversation, relative to default compaction
+0.40
+0.45
+0.50
+0.55
+0.60
+0.65
+0.70
+0.75
+Mean score (95% CI)
+0.6Lmax
+0.7Lmax
+0.8Lmax
+Hard line (0.95
+)
+Lmax
+Default compaction (0.95
+)
+Lmax
+Asynchronous compaction with on-demand retrieval
+Default single-session compaction
+图13 | 适配版BEAM 上不同压缩触发线下的主请求成本与平均得分关系（M3.1-Flash；表6）。
+(a) Browser use: fork every repository of a GitLab user
+Single steps, PTC off
+132 requests, 15.9M tokens
+Browser programs, PTC on
+26 requests, 1.43M tokens
+one program forks four repositories (Figure 15)
+(b) Computer use: pick the best run in a tracking dashboard and complete a paper on Overleaf
+Original interfaces
+439 requests, 129.7M tokens
+Optimized interfaces
+79 requests, 16.9M tokens
+one batch: nine clicks, each followed by a wait
+Observation: page query or inspect, window state, screenshot
+Single action: navigate, click, type, key, scroll
+Other tool or final answer
+Program or batch
+program with a loop
+图14 | 感知优化前后的请求轨迹对比。(a) 浏览器操作（派生GitLab 仓库）：单步调用对比浏览器
+程序（M3.1-Flash，两者均通过）。(b) 桌面操作（看板筛选与Overleaf 编辑）：原始桌面操作接口
+对比优化后桌面操作接口（M4 检查点，两者均获满分）。
+18
+
+
+=== PAGE 19 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+——依次完成定位、交互与结果回读。中间读取的数据全部留在工作线程内部，仅有最终返回值或
+失败断点信息会进入𝐻𝑗（图15）。
+const page = await browser.page();
+const results = [];
+for (const p of ["nvidia-patch", "SimCache", "viewgrades-scraper", "dots"]) {
+await page.goto("/aklsh/" + p + "/-/forks/new");
+await page.getByRole("button", { name: "Select a namespace" }).click();
+await page.getByRole("menuitem", { name: "byteblaze", exact: true }).click();
+const slug = await page.getByRole("textbox", { name: "Project slug" })
+.inputValue();
+await page.getByRole("button", { name: "Fork project", exact: true }).click();
+await page.waitFor({ url: /byteblaze/ });
+results.push({ project: p, slug, url: await page.url() });
+}
+return results; // four summaries enter history; form pages stay in worker
+图15 | 图14(a) 所示GitLab 任务中连续派生四个仓库步骤的M4 浏览器程序节选，在单个模型轮
+次内即完成全部四个仓库的派生。
+紧凑观测。当页面观测确需写入𝐻𝑗时，全量浏览器转储会输出每个可交互元素的全部属性、几何
+坐标及子节点结构。我们的紧凑格式则为每个可操作元素仅输出单行记录——包含引用标识、角
+色、名称、仅与决策相关的状态（禁用、选中、展开、当前值）以及链接目标(Yang et al., 2025)
+——在WA60 上将单次inspect 输出压缩至0.10×（从40.5k →4.2k 字符；图16a 所示单行元素从
+7,035 →925 字符），并将累计inspect 字符数压缩至0.18×（配合简短指令时为0.10×，因为更轻
+量的读取会被更频繁地调用）。将链接目标（href）内联保留使模型能够一步直接跳转至目标URL，
+而无需退化为截屏加坐标点击；同时，被截断的页面会报告剩余元素数量，并在Browser Core 中保
+留完整元素记录以供后续定向查询。
+(a) Browser use: one table row returned by inspect
+Full output
+7,035 characters
+{ "role": "combobox", "name": "Status user37",
+"state": { "focusable": true, "expanded": false },
+"ref": "browser-element:2-837d…",
+"frame": "browser-frame:e81c…", "actionable": true,
+"rect": { "x": 89, "y": 15, "width": 86, "height": 19 },
+"children": [ { "role": "option", "name": "Active", …},
+{ "role": "option", "name": "Suspended", …} ] },
+{ "role": "button", "name": "Delete user37",
+"state": { "invalid": "false", "focusable": true }, …},
+…
+e1 checkbox Select user37 [checked]
+e2 link user37 [href=/users/37]
+e3 combobox Status user37 [expanded=false]
+e4 button Delete user37
+e5 button Export [disabled] [not-actionable]
+Compact output
+925 characters
+References are shortened to e1–e5 here. The
+selected option of the status box is not in the
+compact line; reading it takes one more query.
+(b) Computer use: the result of one click carries what changed
+Clicked at (1070.4, 30.2) × 1 (delivery_mode=foreground, …)
+Window screenshot: 1433x802 pixels. …
+Changes in this window since the previous read:
+~ e1: label "LoanHub - Application Dashboard - Google Chrome" -> "ADP Workforce Now - Login - Google Chrome"
+~ e39: selected true -> false
++ e93 document web "ADP Workforce Now - Login" [actions=[doDefault,showContextMenu]]
++ e98 entry "User ID" [actions=[activate,showContextMenu]]
++ e99 password text "Password" [actions=[activate,showContextMenu]]
+…
+图16 | 写入𝐻𝑗的紧凑感知载荷：(a) 浏览器操作单行元素的全量转储与紧凑观测对比；(b) 桌面操
+作点击后的语义差分，使模型无需额外读取窗口即可立即填写表单。
+桌面操作：动作批处理与变更反馈。桌面操作（Computer Use）Agent 面向无障碍树与像素而非
+DOM 进行操作。computer_batch 可在单次请求中执行一连串GUI 动作与等待步骤，遇到首个失
+败动作时立即停止并记录已完成进度。对于此前已读取过的窗口，任何动作执行后不再仅返回迫使
+19
+
+
+=== PAGE 20 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+模型额外发起窗口读取的未验证回执，而是自动重读窗口并返回变更反馈（语义差分）——即基于
+动作前后无障碍树快照（而非底层驱动事件或像素(Wang et al., 2026)）计算出的新增、移除与变
+更元素，并以e12 等短引用标识作为索引（图16b）。为在包含数千个节点的复杂窗口（如电子表
+格或IDE）上约束𝑔，默认窗口读取会对节点数封顶并附带明确的截断提示；当控件缺少无障碍标
+签或位于密集布局中时，computer_zoom 仅裁剪并放大目标局部区域，同时将坐标映射回原窗口，
+从而避免重复全屏截图与误点重试。
+资源消耗
+评测套件
+配置
+得分
+Token (M)
+请求数
+单次成功
+Token (M)
+WebArena Verified
+关闭浏览器程序
+81.0
+1.974
+31.8
+2.44
+困难子集，210 × 1
+开启浏览器程序
+82.9
+1.192
+17.5
+1.44
+变化
++1.9
+−40%
+−45%
+−41%
+OSWorld 2.1
+原始桌面操作接口
+62.8
+64.56
+299.1
+201.75
+108 个任务× 2
+优化后桌面操作接口
+69.2
+31.45
+165.0
+101.92
+变化
++6.4
+−51%
+−45%
+−49%
+表7 | M4 检查点上浏览器操作与桌面操作感知优化的端到端评测结果。“得分”覆盖全部计划运行
+（210 个WebArena 任务，通过数170 →174；216 次OSWorld 2.1 运行，失败执行记0 分），而“资源
+消耗”各列覆盖两组均有完整用量记录的运行（全部210 个WebArena 任务；OSWorld 2.1 涵盖93
+个任务的175 组配对运行，其中按式(18) 严格满分运行𝑧𝑖= 1[𝑞𝑖= 1] 的次数为56 →54，而部分
+得分的提升推高了整体平均得分；详见附录B.5）。
+评测结果。表7 与图17 报告了M4 检查点上的端到端评测与固定构建消融实验结果（完整实验
+台账见附录E）。在210 任务的WebArena Verified 困难子集(El Hattami et al., 2025; Zhou et al.,
+2024) 上，浏览器程序将通过率从81.0% 提升至82.9%，同时将单次运行Token 消耗降低40%、
+请求次数减少45%（单次通过Token 降低−41%）。在OSWorld 2.1 (Xie et al., 2024; Yuan et al.,
+2026)（108 个任务× 2）上，优化后的桌面操作接口将平均得分从62.8 提升至69.2，同时将单次
+运行Token 消耗降低51%、请求次数减少45%（单次满分运行Token 降低−49%）。
+将上述端到端运行与M4 上的两组固定构建消融实验——WA60 上的2 × 2 双因素实验（观测格式
+与指令长度交叉，60 × 2 次运行）以及24 任务桌面操作消融实验（24 × 2 次运行）——结合分析，
+可以分离出式(5) 中两个正交的优化杠杆（图17）：浏览器程序尽管使单次请求Token 上升9.6%，
+但大幅削减了请求次数；桌面操作动作批处理在单次请求体积几乎不变（相差3% 以内）的情况下
+显著减少了请求次数；而紧凑观测则在请求次数不变（1.01×，两组均为98/120 次通过）的前提下
+将总Token 压缩至0.73×。通过在WA60 与24 个诊断任务上进行轨迹检视(Yang et al., 2024) 筛选
+出的接口改进，在完整基准套件与互不重叠的留出集(Kapoor et al., 2025) 上依然保持了其Token
+节省效果——并在桌面操作上提升了任务得分——具体体现了第6.1 节所述的双速迭代闭环（附
+录C.1）。
+20
+
+
+=== PAGE 21 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+tokens −25%
+−50%
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+1.2
+0.7
+0.8
+0.9
+1.0
+1.1
+←fewer requests
+Requests per run, relative to reference (log scale)
+←smaller requests
+Tokens per request (log)
+reference
+Browser programs (0.60)
+Compact
+observations (0.73)
+Action batches (0.65)
+All computer-use
+changes (0.49)
+Browser use
+Computer use
+Total-token ratio in parentheses; dotted lines: equal total tokens
+图17 | M4 在WebArena Verified（210 个任务）、WA60 双因素实验、24 任务桌面操作消融实验以
+及OSWorld 2.1（175 组配对运行）上的请求次数比值与单次请求Token 比值对比。虚线表示等总
+Token 比值曲线。
+4. 注意力效率
+注意力效率关注的是人类稀缺的注意力资源，而非模型内部的注意力机制。第2.2 节界定了效率公
+式的分母：在用户为达成某一目标所投入的𝐴分钟里，𝐴read,𝑖与𝐴write,𝑖分别用于任务𝑖的任务内阅
+读与任务内输入，而𝐴recap 则消耗在跨任务复盘切换开销上——包括重新理清上下文、轮询进度、
+调度任务与跨会话传话——这部分开销可由更完善的Harness 予以吸收，从而给出𝐸= 𝑊/𝐴= 𝛾𝑌。
+传统的单会话编程Agent 每次只能推进单一任务，将多任务切换的负担留给人类；围绕这一瓶颈，
+本章从四个方面展开阐述：协调器（Bunny）运行时如何作用于𝐴的各个分项（第4.1 节），如何在参
+数化速率网格上将运行轨迹转化为折算注意力分钟数（第4.2 节），在该评测协议下覆盖𝐾∈{3, 5}
+的八组基准实验（共384 次任务运行）呈现何种结果（第4.3 节），以及如何通过M4 协调器搭配
+Flash 级工作节点（Worker）消除多会话协调带来的货币化Token 成本溢价（第4.4 节）。
+4.1. 协调器架构与注意力机制
+Bunny 位于单个用户与多个相互隔离的Agent 会话之间。用户无需手动在𝐾个独立的聊天标签页
+之间来回切换，也无需记忆每个会话已知的上下文，只需与单一持久化的主会话交互；Bunny 则负
+责将需求拆解为边界清晰的子任务，将每个任务派发至隔离的项目级任务会话中，并跟踪执行进度、
+审查交付物、汇报汇总结果。以下四项运行时机制直接对应式(6) 与式(10) 中的各个分项。
+主控角色、派发权限与持久化约束台账。Bunny 的职责边界通过工具可见性与状态路由在系统层面
+强制执行，而非依赖提示词约定。仅Bunny 持有任务生命周期工具——创建（create）、发送（send）、
+取消（cancel）、停止（stop）与汇总（summarize）——且仅Bunny 有权完结任务，并仅向其自
+身派发的任务发送后续指令。在主会话中，用户仅能看到Bunny 通过send_to_user 发出的内容，
+该接口会对载荷进行严格校验，而非静默丢弃格式异常的字段；反之，浏览器、手机端及桌面操作
+（Computer-Use）工具均从协调器的工具面中移除，确保所有环境交互始终在宿主权限门控下的委
+派任务会话内执行。为承载原本需要用户凭记忆维持的工作状态，每个任务空间均维护一份共享上
+21
+
+
+=== PAGE 22 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+下文文件（AGENTS.md），并配有一份跨上下文压缩持久保留的台账，用于记录用户纠偏、生效约束
+与待决问题——每条记录均附有失效条件、替代链路与关闭原因。台账中处于生效状态的全局约束
+（上限为500 Token）会自动注入Bunny 派发的每一个任务中。对应到式(6)，每个空间仅需支付一
+次工作区与规则配置成本，即可缩短𝐴write,𝑖并提升任务内产出率𝑌；而与单一协调器主线程对话替
+代同𝐾个独立会话交互，则消除了跨会话切换开销𝐴recap 并提升了任务专注占比𝛾。这一间接层具
+有明确的下限成本：当仅有一个活跃任务（𝐾= 1）时，协调器纯属额外的Token 与轮次开销（表9）。
+选择性打断与高风险上报。协调器唯有避免将每一次后台事件都转化为新的打断，才能真正节省人
+类注意力。Bunny 仅在任务推进受阻于必须由用户本人做出的决策时才会打断用户；其余一切事项
+均留待下一个自然汇报节点统一呈现。在Bunny 每一轮次开始时，有序状态块会将等待审批或答
+复、已失败、已停止或未通过审查的任务排在运行中任务之前优先展示，使子任务的提问随Bunny
+的下一次汇总报告一并送达用户，而非单独触发异步提醒。停滞状态——如重复出现相同错误、长
+期无进展或命令挂起——会标记在任务记录上，供下一轮状态块检视，而不会唤醒Bunny 或打断用
+户；新到达的子任务报告绝不会抢占正在执行中的协调器轮次，并在60 秒滑动窗口内受速率限制；
+派发子任务无需用户额外点击审批；用户在子会话内直接发起的交互轮次也不会重新进入队列等待
+Bunny 审批。对于委派执行的浏览器与桌面操作任务，人工介入上报被严格限定在三类高风险边界：
+登录（由用户私密输入凭据，Agent 绝不索要密码或验证码）、支付与提交（任何不可逆或对外可见
+的提交动作，如发布、发送、购买或删除），而页面导航、内容读取与可逆的表单填写则在已授予的
+权限范围内自主推进。对应到式(10)，每避免一次打断至少可省去一次输入耗时¯𝑤，而将不可避免
+的提问并入用户本就在阅读的汇总报告中，则可省去一次上下文恢复延迟¯𝑟。
+非阻塞执行、轮次边界批处理与崩溃恢复。在常规单会话Agent 中，用户要么在阻塞式工具循环前
+被动等待，要么需要凭脑力记挂何时回头查看后台任务。非阻塞执行通过四项运行时保障消除了这
+两重负担：（1）准入控制与自动排队支持单用户跨空间最多并发运行20 个任务，并在槽位释放时
+按先进先出（FIFO）顺序出队等待中的任务，同时等待人工输入的任务会主动释放其并发槽位，使
+新工作绝不会因待决提问而阻塞（代价是人工待决事项可能会累积）；（2）轮次边界报告合并会暂
+存轮次中途到达的子任务完成事件，待Bunny 当前轮次结束后将同一时间窗口内的所有报告合并
+为单次交付；（3）持久化重启恢复在磁盘上记录交付水位线，确保重启前尚未汇报的完成结果在重
+启后精确投递一次，被中断的轮次作为失败精确汇报一次而不会静默重跑，且排队中的任务能够干
+净地恢复执行；（4）无重叠交接确保在替代任务启动前，先停止并关闭被取代的旧任务。在式(10)
+中，即便阅读比例𝜙趋近于零，上述机制仍能直接压缩𝐴recap，由此预测当并发度𝐾从3 升至5 时，
+Bunny 的折算注意力将保持近似平坦（第4.3 节对此进行了实证检验）。
+交付前自检与完结权限。在交付物呈现给用户之前，每项任务完成事件均按固定结构送达Bunny
+——包含任务标识、发起方、状态、目标、逐项验收标准、最终回复及交付产物路径——超过4,000
+Token 的回复会被截断为首尾各800 Token，并附带指向完整轨迹的指针，使Bunny 可按需查阅细
+节而不会撑满其上下文窗口。当Bunny 派发独立审查任务时，运行时直接从被检轮次的持久化状态
+中拷贝目标、验收标准、回复内容与产物引用，而非依赖协调器重新转述，从而确保审查方绝不会
+基于过时或走样的输出进行评判；当存在活跃的前台辅助检查时，任务关闭将等待检查完成后方可
+执行。任务完结权限完全归属于Bunny：仅当接收到汇报的协调器轮次显式宣告完结时，任务才会
+正式关闭。约束面向用户的交付文本篇幅能够降低𝐴read,𝑖，而在交付给用户前拦截缺失文件或未达
+标项则能减少纠偏干预次数𝑛int；表9 始终将折算注意力与验证器质量成对报告，确保精炼的回复
+绝不会掩盖未完成的工作。
+22
+
+
+=== PAGE 23 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+4.2. 人机边界文本向注意力分钟数的折算
+本报告并未直接对真人受试者进行秒表计时，而是基于参数化的人因工程速率，将跨越人机边界的
+文本量及模拟用户的会话切换返回次数折算为注意力分钟数（图18、表8）：
+𝐴read,𝑖= 𝜙
+𝜆𝑂vis
+𝑖
+𝜈𝑟
+,
+𝐴write,𝑖= 𝜆𝜇𝑖
+𝜈𝑤
+,
+𝐴recap = 𝜙𝜆𝑂rec
+𝜈𝑟
++ 𝑛sw ¯𝑟,
+𝑎𝑖= 𝐴read,𝑖+ 𝐴write,𝑖,
+𝐴=
+Õ
+𝑖
+𝑎𝑖+ 𝐴recap.
+(14)
+所有文本计数均使用tiktoken 0.12.0（o200k_base）从运行记录中分词统计。
+符号
+含义
+𝑎𝑖
+任务𝑖的任务内注意力，𝐴read,𝑖+ 𝐴write,𝑖，以分钟计，见式(14)
+𝑂vis
+𝑖
+首次呈现给用户的任务𝑖相关文本Token 数（o200k_base），含每任务4
+个文件的检视配额（跨提交按内容哈希去重）
+𝑂rec
+同时覆盖多个任务的展示文本Token 数（如状态汇总），计入𝐴recap
+𝜇𝑖
+在共享初始任务提示词之后，模拟用户发送的后续消息Token 数
+𝜆, 𝜙
+每Token 折算词数（示例A 采用Token 速率单位，取𝜆= 1）与阅读比例
+（𝜙∈[0, 1]；主分析取𝜙= 1）
+𝜈𝑟, 𝜈𝑤, ¯𝑟
+阅读速率与输入速率（tok/min），以及以分钟计的单次切换恢复时间（示
+例A：分别为300 与30 tok/min；¯𝑟= 5 s = 1/12 min）
+𝐴, 𝐸hr
+总折算注意力（全部24 个任务的累计分钟数）与小时吞吐率（小时注意
+力效率）𝐸hr = 60 𝐸= 𝑊/(𝐴/60)（二元通过任务数/小时；由式(6) 按60
+倍缩放换算）
+𝜏raw
+原始求解器Token 总量（取单位权重的式(3)），为未命中缓存输入、缓
+存写入、缓存读取与输出之和
+𝐺att −1
+实验组相对于对照组的𝐸（等价于𝐸hr）百分比变化，即
+(𝐸cand/𝐸ctrl −1) × 100%
+表8 | 注意力折算所使用的符号说明；𝐴read,𝑖、𝐴write,𝑖、𝐴recap、𝛾、𝑌、𝐸、𝐺att、𝐾、𝑛sw、𝑊、𝑄、𝑛int、
+¯𝑤与¯𝑟沿用第2 节的定义。
+计数规则与45 点敏感性网格。首次接触阅读量𝑂vis
+𝑖
+汇总了面向用户的会话（Bunny 主线程、共享
+批处理会话或各独立任务会话）中展示的公开助手消息，外加每任务最多四个文件的交付产物检视
+配额（跨提交按内容哈希去重，使未变更文件绝不重复计费）。由于所有实验组的初始任务提示词
+完全一致，𝜇𝑖仅统计初始派发之后发送的后续用户消息。在Bunny 组与批处理组中，主线程的所有
+消息均计入𝑂vis（𝑂rec = 0），且在会话返回计数规则下，始终停留在单一面向用户的会话线程内使
+得𝑛sw = 0（尽管产品界面允许按需打开侧边栏查看详情；见第8.2 节）。由于GDPval 任务在[0, 1]
+区间上连续计分、无二元通过阈值，而共享协调器线程与批处理线程贯穿整套评测集，因此有效交
+付工作量𝑊统计16 个二元任务中的验收通过数，而𝐴与𝜏raw 则在全部24 个任务上累加（这使
+得小时吞吐率𝐸hr 成为保守的全套任务二元吞吐率，而非仅针对16 个任务的速率）；成对比值𝐺att
+在完全相同的24 任务组合上对比各实验组，并在每一行中与GDPval 平均得分𝑄并列解读。我们
+的主基准代理配置（示例A）设定𝜈𝑟= 300 tokens/min、𝜈𝑤= 30 tokens/min，以及每次会话返回
+的恢复时间¯𝑟= 5 s（合1/12 min；取𝜆= 𝜙= 1，文献参数范围见附录F.1）。为确保结论不依赖于
+单一速率选择，每组配对比较均在𝜈𝑟∈{200, 300, 500} tokens/min × 𝜈𝑤∈{20, 30, 60} tokens/min
+× ¯𝑟∈{0, 5, 15, 30, 60} s（代入式(14) 时折算为0–1 min；见表26）的全部45 种参数组合下进行评
+估，且仅当全部45 个网格点均满足𝐴cand/𝐴ctrl < 1 时，才称该注意力节省具有方向稳健性。
+4.3. 八组基准对比评测
+实验设计、模型配置与测量控制。我们在MiniMax Code 0.8.0 中使用M4 检查点（Medium 与High
+两档推理强度）及固定版本的M3.1-Flash 端点（Medium 与High 两档推理强度），在𝐾= 3 与𝐾= 5
+23
+
+
+=== PAGE 24 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+Task 1
+𝐴read,1
+results, evidence,
+questions of this task
+𝐴write,1
+instructions, answers,
+corrections, approvals
+Task 2
+𝐴read,2
+results, evidence,
+questions of this task
+𝐴write,2
+instructions, answers,
+corrections, approvals
+Task |X|
+𝐴read,|X|
+results, evidence,
+questions of this task
+𝐴write,|X|
+instructions, answers,
+corrections, approvals
+· · ·
+Relay between tasks: finding, reading and copying in source task 1 is 𝐴recap; composing and sending the
+message in target task 2 is 𝐴write,2.
+𝐴recap: booked once for the run
+rebuilding context after switching back · polling who is done or stuck
+deciding which task to look at next · the source-task side of a relay
+𝐴= Í
+𝑖
+ 𝐴read,𝑖+ 𝐴write,𝑖
+ + 𝐴recap
+𝐸= 𝑊/𝐴
+𝛾= 1 −𝐴recap/𝐴(on-task share)
+𝑌= 𝑊 Í
+𝑖
+ 𝐴read,𝑖+ 𝐴write,𝑖
+
+𝐸= 𝛾𝑌
+Illustrative diagram: box sizes are schematic, not durations. Waiting for the system and idle time are not part
+of 𝐴.
+图18 | 式(6) 的分母构成。任务内阅读与任务内输入计入其所服务的具体任务；跨任务复盘切换不
+归属于任何单一任务，在整次运行中统一计入；一次跨任务传话则拆分为源任务侧的复盘切换与目
+标任务侧的输入（示意图；方框大小不代表实际时长）。
+两种并发上限下开展了八组对比评测（共16 个实验条件，分别独立报告而不做跨𝐾合并）。每个实
+验条件均执行同一套24 任务评测集——包含16 个二元验收任务（选自Terminal-Bench 2.1 (Merrill
+et al., 2026)、SWE-bench Verified (Chowdhury et al., 2024)、LiveSQLBench (BIRD Team, 2025) 以及
+OfficeQA Pro 中的OfficeQA (Opsahl-Ong et al., 2026)）与8 个连续计分的GDPval 任务(Patwardhan
+et al., 2026)——共计384 次原生任务评估（图19）。单任务对照组为G1（Flash Medium）、G2
+（Flash High）、G3（M4 Medium）与G4（M4 High）；Bunny 协调器实验组为G5（Flash 协调器+
+Flash 工作节点，配对比较G2）、G6（M4 协调器+ M4 工作节点，配对比较G4）与G7（Flash 协
+调器+ M4 High 工作节点，配对比较G4 与G6）；G8 则将𝐾个任务批处理合并至同一个共享上下
+文的M4 会话中（配对比较G3）。全部16 个实验条件统一执行四项测量控制：将协调器预览路径
+还原至挂载隔离沙箱文件的GDPval 产物解析机制、在全部128 次GDPval 运行中锁定静态评分量
+表分母并采用确定性Python 脚本判分、每任务4 个文件的观察者检视配额与内容哈希去重，以及
+针对瞬时基础设施故障的单任务重试机制（全部16 个条件下求解器用量记录缺失调用数为0；每
+个条件在固定模拟用户下执行单轮运行，未预设非劣效性界值）。
+实验结果（𝐾= 3 与𝐾= 5 分别独立报告）。图20 与表9 报告了全部16 个实验条件的结果（完整
+45 点敏感性网格见附录F.1 表26）。第一，Bunny 带来的注意力削减在全部45 组敏感性参数设置下
+均成立，且零符号反转：在示例A 参数与𝐾= 3 下，G5/G2 的折算注意力降至0.352×（60.01 对比
+170.71 min，𝐺att −1 = +164.2%），G6/G4 降至0.803×（152.75 对比190.33 min，+15.7%），G7/G4
+降至0.600×（114.15 对比190.33 min，+66.7%）；在𝐾= 5 下，降幅进一步扩大，G5/G2 降至0.316×
+（78.04 对比246.68 min，+193.5%），G6/G4 降至0.667×（136.34 对比204.43 min，+29.9%），G7/G4
+降至0.509×（104.06 对比204.43 min，+70.3%），同时G7 的注意力消耗也低于全M4 配置的G6（在
+两档并发下分别为0.747× 与0.763×）。相比之下，共享会话批处理组G8 受非结构化回复合并影响
+而剧烈波动——当逐任务输出冗长拼接时，其注意力膨胀至G3 的2.055×（𝐾= 3 下首次阅读Token
+数为78,781 对比35,927）；而当五个任务被压缩进同一份共享摘要时，又骤降至0.364×（𝐾= 5 下
+为33,413 Token）。
+第二，Bunny 下的跨𝐾扩展保持平坦：将并发度从𝐾= 3 提升至𝐾= 5 时，测得𝐴𝐾=5/𝐴𝐾=3 分别为
+24
+
+
+=== PAGE 25 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+(a) Single task arm:
+the person is the scheduler
+(b) Bunny arm: the coordinator
+takes over scheduling
+Person
+same attention budget
+Session 1
+task 1
+Session 2
+task 2
+Session 3
+task 3
+read / write
+The person switches among 𝐾sessions: rebuilding
+context after switching back, polling each one,
+relaying results from one session to another
+Person
+same attention budget
+Bunny coordinator
+dispatch · follow up
+carry constraints · merge reports
+reply:
+write𝑖or recap
+read report:
+read𝑖or recap
+Task 1
+Task 2
+Task 3
+The coordinator carries polling and
+switching; the person reads bounded
+reports in one conversation and replies.
+Converted attention uses simulated-user
+logs rather than direct human timing.
+图19 | 𝐾个独立任务会话（左）与Bunny 单一协调器主会话（右；示意图）下的注意力路由对比。
+Bunny coordinator (Example A and 45-setting range)
+Shared-session batch (G8)
+(a) 𝐾= 3
+Ex. A
+0.0×
+0.5×
+1.0×
+1.5×
+2.0×
+G2 →G5
+0.352
+G4 →G6
+0.803
+G4 →G7
+0.600
+G6 →G7
+0.747
+G3 →G8
+2.055
+(b) 𝐾= 5
+Ex. A
+0.0×
+0.5×
+1.0×
+1.5×
+2.0×
+G2 →G5
+0.316
+G4 →G6
+0.667
+G4 →G7
+0.509
+G6 →G7
+0.763
+G3 →G8
+0.364
+Converted attention ratio 𝐴cand/𝐴ctrl (< 1.0× favors candidate)
+图20 | 24 任务评测集（MiniMax Code 0.8.0，M4 与M3.1-Flash）在𝐴cand/𝐴ctrl（< 1 表示实验组
+更优）指标下𝐾= 3（左）与𝐾= 5（右）的预设成对注意力比值，图中展示了示例A 点估计及45
+组参数敏感性区间。
+1.300×（G5）、0.893×（G6）与0.912×（G7），而单任务对照组G2 与G3 则攀升至1.445× 与2.392×。
+第三，交付质量保持接近，而原始求解器Token 消耗揭示了角色非对称性：二元任务总通过数为
+217/256（84.8%），全部128 次GDPval 运行的平均得分为0.8136（在𝐾= 3 下，G7 以14/16 的二元
+通过数追平G4，GDPval 为0.8380 对比0.8571；G6 在单轮8 任务上的GDPval 波动至0.7804 反映
+了无配对区间下的小样本方差，并在𝐾= 5 时恢复至0.8124，此时所有Bunny 实验组均取得13/16
+的二元通过数与0.8028–0.8138 的GDPval 得分）。然而，纯Flash 配置的Bunny 组G5 消耗了G2
+求解器Token 的2.00×–2.27×；而G7（Flash 协调器+ M4 High 工作节点）虽缩短了面向用户的汇
+总文本，却将∼90% 的多会话Token 留在了M4 High 上，不仅未能降低货币化成本𝐶cost，还存在
+协调器对细微约束判断力下降的风险——这直接引出了第4.4 节中角色对调的配对评估。
+25
+
+
+=== PAGE 26 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+𝐾
+实验组
+二元𝑊
+GDPval 𝑄
+示例𝐴
+输入+ 切换
+𝐸hr
+首次阅读原始𝜏raw
+𝜏raw/𝑊
+（架构/ 模型）
+（共16 题）（8 题）
+(min)
+(min)
+(tasks/h)
+(tokens)
+(Mtok)
+(Mtok)
+𝐾= 3（最高3 任务并发，每条件24 个任务）
+3
+G1 (单会话, Flash Med)
+12
+0.7127
+206.73
+12.84
+3.483
+58,168
+42.31
+3.53
+3
+G2 (单会话, Flash High)
+14
+0.8409
+170.71
+15.08
+4.921
+46,688
+46.55
+3.33
+3
+G3 (单会话, M4 Med)
+15
+0.8200
+127.79
+8.03
+7.043
+35,927
+33.61
+2.24
+3
+G4 (单会话, M4 High)
+14
+0.8571
+190.33
+14.50
+4.413
+52,748
+52.55
+3.75
+3
+G5 (Bunny, Flash)
+13
+0.8280
+60.01
+0.00
+12.998
+18,003
+93.23
+7.17
+3
+G6 (Bunny, M4)
+13
+0.7804
+152.75
+0.00
+5.106
+45,825
+58.75
+4.52
+3
+G7 (Bunny, Flash+M4 High)
+14
+0.8380
+114.15
+0.00
+7.359
+34,246
+63.64
+4.55
+3
+G8 (批处理, M4)
+15
+0.7886
+262.60
+0.00
+3.427
+78,781
+39.49
+2.63
+𝐾= 5（最高5 任务并发，每条件24 个任务）
+5
+G1 (单会话, Flash Med)
+11
+0.8195
+176.12
+13.37
+3.747
+48,825
+52.32
+4.76
+5
+G2 (单会话, Flash High)
+14
+0.8408
+246.68
+16.83
+3.405
+68,954
+67.58
+4.83
+5
+G3 (单会话, M4 Med)
+15
+0.8191
+305.67
+11.70
+2.944
+88,191
+33.26
+2.22
+5
+G4 (单会话, M4 High)
+15
+0.8321
+204.43
+9.75
+4.402
+58,404
+49.27
+3.28
+5
+G5 (Bunny, Flash)
+13
+0.8138
+78.04
+3.60
+9.995
+22,333
+153.12
+11.78
+5
+G6 (Bunny, M4)
+13
+0.8124
+136.34
+0.00
+5.721
+40,902
+70.66
+5.44
+5
+G7 (Bunny, Flash+M4 High)
+13
+0.8028
+104.06
+0.00
+7.496
+31,219
+53.95
+4.15
+5
+G8 (批处理, M4)
+13
+0.8110
+111.38
+0.00
+7.003
+33,413
+33.17
+2.55
+表9 | 24 任务评测集（16 个二元任务+ 8 个GDPval 任务；MiniMax Code 0.8.0，M4 检查点与固
+定M3.1-Flash 端点；全部16 个条件下缺失用量调用数为0）在𝐾= 3 与𝐾= 5 下的八组基准结果。
+示例𝐴采用300 tok/min 阅读速率、30 tok/min 输入速率与5 s 切换返回耗时；“输入+ 切换”列为
+𝐴−𝑂vis/300。
+4.4. 高性价比模型配对与运行范式
+在委派式工作流中，工作节点（Worker）在有界探索与执行上消耗了约90% 的总Token，而协调器
+仅消耗约10% 的Token，却主导着隐含约束识别、无歧义任务拆解、对照验收标准的交付物核验，
+以及将已验证结果与待决问题清晰区分的状态汇报。由于这些跨任务判断无法再向下委派，其质量
+直接取决于协调器模型自身的能力上限。
+协调器评估与选型。在包含59 个任务的产品评测集与三维行为量表上对协调器选型进行的评估印
+证了这一敏感性（图21）。在相同运行时、模拟用户与裁判设置下，固定以DeepSeek-V4.1-Flash-1017
+High 作为工作节点完成68 组配对评估时，M4 Medium 在总分（73.2 对比69.6 与65.1）及全部三
+个行为维度上均领先于DeepSeek-V4.1-Flash-1017 High 与M3.1-Flash High：需求理解（75.3 对比
+71.7 与67.9）、委派与核验（75.6 对比70.8 与64.3）以及状态汇报（68.4 对比66.1 与62.6）。改用
+自研M3.1-Flash High 固定作为工作节点，在69 组配对评估上复现该单因素对比，同样呈现出一致
+的非对称效应：M4 High（73.1）与M4 Medium（72.9）在总分上领先M3.1-Flash High（65.3）达
++7.6 至+7.8 分，优势主要来自需求理解（78.7 与76.5 对比68.6）以及委派与核验（72.0 与74.3 对
+比61.1；状态汇报为67.8 与67.5 对比65.8），其中M4 Medium 在所有维度上均紧随M4 High（差
+距在2.3 pt 以内），且成本更低。
+工作节点评估与成本—质量权衡对比。图22 与表10 在MiniMax Code 0.8.0 中覆盖111 个工程
+与知识工作任务（每任务预设四轮交互；评测协议见附录F.2），对六组Bunny“协调器—工作节点”
+配对方案进行了对比。在保留M4 担任协调器的同时，将约90% 的委派Token 迁移至Flash 工作节
+点，按官方API 刊例价及DeepSeek 高峰时段费率计算，可将价格加权成本𝐶cost（式(4)）在搭配
+DeepSeek-V4.1-Flash-1017 时降至M4 High + M4 Medium 组合的0.23×–0.28×，在搭配M3.1-Flash
+时降至0.37×–0.45×（成本降低55%–77%），同时在69 组工作节点评估队列上保持了较高的协调
+器行为量表得分（四组M4 + Flash 方案为72.9–73.9，而M4 High + M4 Medium 为72.6）。采用
+M4 High 担任协调器时，基准测试均分为0.688–0.689（M4 Medium 协调器下为0.676–0.681），对
+比M4 High + M4 Medium 的0.700；上述点估计并不构成统计等价性结论。DeepSeek + DeepSeek
+数据点保留了其原始在线评测得分0.658，未执行其他配对组所采用的BrowseComp 交付提取重跑
+26
+
+
+=== PAGE 27 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+Fixed worker: DeepSeek-V4.1-Flash-1017 High
+Coordinator:
+M4 Medium
+DeepSeek-V4.1-Flash-1017 High
+M3.1-Flash High
+Requirements interpretation
+(𝑛= 25)
+75.3
+71.7
+67.9
+Delegation and verification
+(𝑛= 21)
+75.6
+70.8
+64.3
+Status reporting
+(𝑛= 22)
+68.4
+66.1
+62.6
+Overall (68 evaluations)
+73.2
+69.6
+65.1
+0
+20
+40
+60
+80
+100
+Behavioral rubric score (0–100)
+图21 | 固定DeepSeek-V4.1-Flash-1017 High 为工作节点时，在68 组配对评估（需求理解25 组、
+委派与核验21 组、状态汇报22 组）上的单因素协调器行为量表对比（0–100 分制）。
+（附录F.2）。
+Bunny: M4 + DeepSeek-V4.1-f-1017
+Bunny: M4 + M3.1-f
+Pareto frontier
+𝑄= 0.700
+0
+0.2×
+0.4×
+0.6×
+0.8×
+1.0×
+0.65
+0.66
+0.67
+0.68
+0.69
+0.70
+0.71
+Relative price-weighted cost 𝐶cost
+Benchmark mean 𝑄(𝑛= 111)
+DS-V4.1-f + DS-V4.1-f
+(0.18×, 0.658)
+M4 Medium + DS-V4.1-f
+(0.23×, 0.681)
+M4 High + DS-V4.1-f
+(0.28×, 0.688)
+M4 Medium + M3.1-f
+(0.37×, 0.676)
+M4 High + M3.1-f
+(0.45×, 0.689)
+M4 High + M4 Medium
+(1.00×, 0.700)
+图22 | 六组Bunny 配对方案的API 价格加权成本与基准均分𝑄对比，成本以M4 High + M4
+Medium = 1.00× 归一化。标签按“协调器+ 工作节点”顺序排列；f 为Flash 的缩写，DS 代表
+DeepSeek-V4.1-Flash-1017，所有Flash 模型均采用High 推理强度。折线标示上凸包边界；其下
+方的M4 High + M3.1-f 仍属非支配解。连线仅作视觉引导，不代表实测配置或统计占优声明。
+DeepSeek + DeepSeek 保留原始在线得分，未执行其他配对组采用的BrowseComp 交付提取重跑，
+因此其分数未完全对齐。
+若将角色反置——即与G7 方向类似，由DeepSeek-V4.1-Flash-1017 High 担任协调器、M4 High 负
+责工作节点执行——会导致超过94% 的Token 落在M4 High 上，不仅使总成本反超M4 High +
+M4 Medium（达1.08×），还会同时拉低基准任务质量（0.654）与行为量表得分（68.0）。在第2.3 节
+的效率传导链中，由M4 镇守根级协调能够保障意图保真度与交付物核验质量（即任务内产出率
+27
+
+
+=== PAGE 28 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+协调器
+工作节点
+相对𝐶cost
+元/ 任务
+𝑄
+DeepSeek-V4.1-Flash-1017 High
+DeepSeek-V4.1-Flash-1017 High
+0.18×
+2.28
+0.658
+M4 Medium
+DeepSeek-V4.1-Flash-1017 High
+0.23×
+2.97
+0.681
+M4 High
+DeepSeek-V4.1-Flash-1017 High
+0.28×
+3.63
+0.688
+M4 Medium
+M3.1-Flash High
+0.37×
+4.73
+0.676
+M4 High
+M3.1-Flash High
+0.45×
+5.73
+0.689
+M4 High
+M4 Medium
+1.00×
+12.87
+0.700
+表10 | 与图22 相同API 定价场景下的六组Bunny 配对结果。成本按每百万Token 的常规输入/缓
+存读取/输出人民币费率计算：M4 为5/0.30/20 元，M3.1-Flash 为1/0.10/4 元，DeepSeek 高峰费
+率为2/0.04/8 元。相对成本以M4 High + M4 Medium 为分母，未计入任何MPlan 套餐折扣。
+𝑌），而Flash 级工作节点则消除了多会话Token 膨胀带来的货币化成本溢价。结合单任务协调下
+限成本（第4.1 节中𝐾= 1 时独立协调器仅带来纯轮次与前缀开销）以及MiniMax Code 低单模型
+Token 占用特性（第6.5 节），上述结果支撑起两种互补的运行范式，而无需维护脆弱的任务专用模
+型矩阵：在多任务或可委派工作流中，M4 + Flash 配对模式以比全M4 委派低55%–77% 的API 成
+本承担常规代码库探索与有界子任务执行（表10）；而在无法从多会话扇出中获益的紧耦合、需求
+模糊或单线程长程任务上，M4 单机直连模式（M4 solo）可避免协调间接层开销，完整保留前沿模
+型的能力上限。
+5. 杠杆效率
+前两层效率所节省的机器Token 与人类注意力分钟数仅作用于当前单次任务。而一项封装好的可复
+用能力——无论是编码了高效工作流的技能（Skill）、插件（Plugin）还是轻应用（Mini App）——
+只需支付一次构建与维护成本（𝐵𝑐+ 𝑀𝑐），即可在其后续服务的每一个任务上持续产生净节省Δ𝑐,𝑖，
+见式(8)。在实践中，有两种结构性阻力会削弱这种复利效应：其一，用户或Agent 无法发现的能
+力永远不会被复用（𝑛𝑐≈0）；其二，已安装的能力若在每次请求中都注入冗长的工具Schema 或指
+令说明，便会对大量根本用不到该能力的轮次征收隐性税负。本章将依次剖析MiniMax Code 中的
+能力封装载体（第5.1–5.2 节），推导约束上下文持有成本如何将盈亏平衡复用阈值降低23 倍并阐
+明反事实杠杆比Λ𝑐为何仍属开放测量问题（第5.3 节），最后对照式(8) 追踪两个已上线交付的团
+队与产品级工作流案例（第5.4 节）。
+5.1. 轻应用（Mini Apps）：面向人类与Agent 的双界面封装
+轻应用（Mini App）将行之有效的领域解决方案封装为MiniMax Code 内部可安装的应用程序。每
+个轻应用本质上是一个带版本管理的插件，其清单文件声明了由宿主渲染的交互式Web 视图以及
+在独立进程中托管的Node 后端，并可在同一分发单元内打包技能（Skills）、子Agent 定义与MCP
+服务端工具。用户可通过/miniapp-creator 从一段任务描述或具体工作流出发，以对话方式创
+作轻应用：本地发布可立即安装软件包并启动运行时，而通过公共社区仓库与官方插件市场进行共
+享，则将本地原型验证与团队级或公开分发清晰解耦。
+安装完成后，宿主会将轻应用自带的技能注册至<available_skills>，将其MCP 工具注册至
+Agent 的工具列表，同时将应用后端对宿主或Agent 能力的反向调用置于用户可随时撤销的权限门
+控之下。由此，可复用产物不再是一次性的聊天记录或静态导出文件，而是一个已安装的双界面软
+件包：人类可在图形界面上直观操作，Agent 则可在后续会话中以编程方式调用。对应到式(8)，开
+发创作、运行时维护与市场审核计入𝐵𝑐+ 𝑀upkeep
+𝑐
+，而已注册技能与MCP 工具占用的提示词开销则
+计入下文所述的单次请求持有成本ℎ𝑐（有别于操作系统进程内存占用）。由于安装量与工具调用日
+志反映的是分发触达面与调用频次，而非反事实的单任务净节省Δ𝑐,𝑖，因此我们从结构机制层面评
+估轻应用的杠杆效应，而不宣称未经实测的Λ𝑐比值。
+28
+
+
+=== PAGE 29 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+5.2. 插件、插件市场与上下文持有成本
+插件（Plugin）是MiniMax Code 的原子分发单元：单个带版本管理的软件包即可整合技能（Skills）、
+MCP 服务、托管应用连接器、生命周期钩子（Hooks）、子Agent 以及轻应用（Mini App），并直接
+通过国内与海外官方目录仓库发布，无需等待客户端二进制版本更新。式(8) 中的每一项均对应着
+具体的Harness 机制。
+降低构建成本𝐵𝑐与分摊维护成本𝑀upkeep
+𝑐
+。开发者遵循统一的声明式软件包契约进行编写，提交审
+核前由确定性校验器完成检查；合入目录分支后，所有客户端在下一次同步时即可获取该软件包。
+外部社区贡献遵循同一契约流经准入流水线——包括确定性Schema 与安全卫生检查、自动化预审
+及人工合并请求（MR）审核——而内置的创作类技能（Creator Skills）则允许Agent 自行生成插件
+与轻应用脚手架，将部分构建成本𝐵𝑐从人类注意力转移至机器Token。同样地，一次缺陷修复或工
+作流优化发布后会自动更新所有已安装用户：例如，当内部评审人员发现使用我们的数据分析插件
+生成的两份产品埋点分析报告难以快速提炼核心结论时，仅需将该插件的报告生成技能更新一次，
+把核心结论前置到附录查询语句与数据表之前，这一结构规范便自动同步至后续所有分析任务中，
+无需对用户逐一重新培训。
+约束上下文持有成本与提升能力发现率。在式(8) 的Token 账本上——我们将人类编写与修订所耗
+费的分钟数严格保留在独立的注意力层账本中，绝不混用量纲——每一项已安装能力除搭建或更新
+所消耗的机器Token（𝐵𝑐+ 𝑀upkeep
+𝑐
+）外，还附带一项隐性的上下文持有成本。若能力𝑐在其持有者
+发出的累计𝑁𝑃次请求（包括绝大多数根本未调用𝑐的交互轮次）中，每次向请求前缀增加ℎ𝑐个
+Token，则Token 层的累计维护成本为
+𝑀𝑐= 𝑀upkeep
+𝑐
++ 𝛼c ℎ𝑐𝑁𝑃,
+(15)
+在前缀保持缓存命中的情况下，按式(3) 中的缓存输入权重𝛼c 计费。若缺乏Harness 层面的约束，
+丰富的生态反而会自我反噬：一个ℎ𝑐较大的能力在大量请求前缀中空转所消耗的加权Token，可
+能超过它在少数实际运行场合所节省的开销。MiniMax Code 通过第3 节的Token 层机制严格约束
+ℎ𝑐：工具搜索（Tool Search）将162 个工具评测集中的平均单MCP 工具单次请求占用从285 Token
+（全量内联共46,168 Token）压缩至约12 Token（总计∼2.0k Token，且与服务端数量无关）；技能
+描述预算机制对技能描述总长度设限，使超出预算的新增技能仅消耗其名称长度；压缩窗口冻结机
+制则确保会话中途安装插件实现零前缀缓存未命中。在分子端（𝑛𝑐），能力发现同时覆盖插件市场界
+面与活跃会话内联场景：当任务需要某项尚未安装的集成能力时，Agent 会自动检索官方目录并弹
+出非阻塞式配置卡片。
+5.3. 盈亏平衡复用与测量边界
+在Token 账本上结合式(8) 与式(15)（其中𝐵𝑐、𝑀upkeep
+𝑐
+与¯Δ𝑐均以加权Token 𝜏计量），一项能力
+实现净正Token 杠杆（Λ𝑐> 1）的条件为
+𝑛𝑐¯Δ𝑐> 𝐵𝑐+ 𝑀upkeep
+𝑐
++ 𝛼c ℎ𝑐𝑁𝑃.
+(16)
+在持续的单次请求复用率𝑟𝑐= 𝑛𝑐/𝑁𝑃下（此时𝑁𝑃= 𝑛𝑐/𝑟𝑐随𝑛𝑐线性增长），每次实际复用需分摊
+𝛼cℎ𝑐/𝑟𝑐的后台持有税负，从而将式(8) 的摊销单任务成本渐近线从𝑐0 −¯Δ𝑐推高至𝑐0 −(¯Δ𝑐−𝛼cℎ𝑐/𝑟𝑐)，
+并将有限盈亏平衡复用次数变为𝑛∗
+𝑐= (𝐵𝑐+ 𝑀upkeep
+𝑐
+)/(¯Δ𝑐−𝛼cℎ𝑐/𝑟𝑐)。由于𝐵𝑐仅支付一次、𝑀upkeep
+𝑐
+每次版本修订支付一次，而𝛼cℎ𝑐𝑁𝑃随每次请求持续累加，因此要想实现盈亏平衡，复用率必须首
+先越过渐近盈亏平衡复用率阈值：
+𝑟𝑐> 𝑟∗
+𝑐= 𝛼c ℎ𝑐
+¯Δ𝑐
+.
+(17)
+由于𝑟∗
+𝑐与ℎ𝑐呈线性正比关系，将ℎ𝑐压缩𝑘倍（在¯Δ𝑐不变的前提下）即可将该能力收回自身持有成
+本所需的复用频率降低𝑘倍。对于MCP 工具而言，将Schema 延迟加载从而把占用从∼285 Token
+29
+
+
+=== PAGE 30 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+降至∼12 Token，可将𝑟∗
+𝑐降低约23 倍：在𝛼c = 0.2 下，假设某工具每次使用可节省1,000 加权
+Token，内联声明时需在约1 / 18 的请求中被调用方能回本，而延迟加载后仅需在约1 / 400 的请求
+中被调用（扣除¯Δ𝑐中一次工具搜索往返开销，见第3.2 节）。表11 总结了Harness 对各分项的作
+用机制以及尚待测量的开放指标。
+分项
+Harness 改进机制
+本报告实证依据
+开放测量项
+𝐵𝑐
+声明式契约、校验器、与客户
+端解耦的目录发布、准入流水
+线、创作类技能
+国内与海外官方目录无需等待
+客户端发版即可持续扩充
+单项能力的开发耗时
+𝑀upkeep
+𝑐
+单次目录合入即可在下次同步
+时更新全部持有者
+多版本插件更新在全量安装实
+例间自动共享
+单次修订的维护投入
+𝛼cℎ𝑐𝑁𝑃
+工具搜索延迟加载；技能描述
+预算；压缩窗口冻结
+单MCP 工具∼285 →12 tok
+（23× 幅度降低𝑟∗
+𝑐）；边际技能
+仅占名称长度；安装零缓存未
+命中
+单项能力的活跃请求
+量𝑁𝑃
+𝑛𝑐
+插件市场检索与会话内联配置
+卡片
+安装覆盖度记录
+已完成的任务级复用
+次数
+¯Δ𝑐
+—
+—
+成对反事实Token 与
+注意力净节省
+表11 | MiniMax Code 对式(8) 各分项的作用机制。持有成本基于请求组装过程离线测算；本报告
+不对任何具体能力宣称实测Λ𝑐值。
+出于三项方法学原因，我们不报告经验实测的Λ𝑐数值。第一，¯Δ𝑐本质上是反事实量：对安装插件
+的用户做简单的安装前后对比，会将能力本身的价值与任务选择偏差、用户熟练度以及同期的模型
+或Harness 更新混杂在一起，因此有效估计必须在固定质量或成本边界下进行有无能力𝑐的成对评
+估（第2.4 节与第4.2 节）。第二，线上遥测记录的是安装量（覆盖度）与原始工具调用次数，而非
+已完成的独立任务级复用次数𝑛𝑐。第三，人类开发创作所耗费的分钟数（注意力账本上的𝐵𝑐）并未
+按软件包粒度采集埋点。
+5.4. 团队与产品案例研究
+以下两个已上线交付的产物展示了能力封装如何在工程研发习惯与多模态编辑场景中作用于式(8)
+（此处不宣称实测Λ𝑐值）。
+MiniMax Code Stack：将工程研发习惯沉淀为可移植技能。MiniMax Code Stack2将我们团队构建
+MiniMax Code 所使用的日常工作流——何时委派给子Agent、后台命令等待多长时间、何时压缩
+上下文以及如何审查Agent 编写的代码变更（diff）——封装为面向贡献者的技能栈（Stacks），内
+含SKILL.md 技能文件、纯文本检查清单与日常WORKFLOW.md 指南。该仓库随附四套技能栈：包
+含19 项技能的日常工程研发栈、基于证据的合并请求（MR）代码审查栈（其通过/未通过判定由
+每周根据团队MR 调优的确定性脚本强制执行；在一次合并请求中，该脚本成功捕获了一条截断工
+具输入预览的批量更新路径，并促成补充了回归测试）、需求管理栈，以及架构走查幻灯片生成技
+能；其中多项技能直接将第3 节的机制（上下文账单审计、前缀缓存检视与压缩策略选择）落地为
+可执行流程，并配有工程实践笔记文章。标准化模板与官方插件校验器的CI 流水线约束了构建成
+本𝐵𝑐；受版本门控的插件市场更新机制在分摊𝑀𝑐的同时，使每项技能在按需加载前仅占用一行目
+录索引；而严禁包含内部主机名、项目代号、业务指标或密钥的安全卫生检查，则使复用次数𝑛𝑐得
+以从单一作者扩展至整个团队、外部开发者以及其他兼容SKILL.md 规范的Agent。
+MiniMax Video：在持久化项目界面上协同编辑。MiniMax Video3展示了轻应用（Mini App）如何
+通过跨轮次保留可编辑的多轨时间线，重塑人与Agent 之间的返工协作模式（图23）。与文字已被
+2https://github.com/MiniMax-AI/mcode-stack，基于MIT 许可证开源发布。
+3MiniMax Video 1.1.6，位于国内官方插件市场目录plugins/minimax-video。
+30
+
+
+=== PAGE 31 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+Human
+Agent
+Graphical interface
+inspect, select, edit,
+undo, and continue
+Tools and scripts
+batch edits, code, and
+project operations
+Persistent project state
+saved timeline and
+editable objects
+Visual preview
+inspect the current edit
+Exported video
+edit
+call
+direct edits
+same project
+targeted check
+re-inspect
+图23 | MiniMax Video 中的共享工作界面：图形化编辑器与Agent 工具在同一个持久化时间线上协
+同操作，且双方均可在导出前检视预览画面。
+烘焙进像素的导出MP4 文件不同，动态图形标题卡将文案措辞、字体排印与配色保留为对象级属
+性：用户可在播放过程中直接微调（支持撤销），而Agent 则可读取这些属性、通过edit_item 批
+量更新，并在用户批准方案前逐帧预览效果。
+(a) Review an export in chat
+Human
+Agent
+(b) Edit the shared project
+Human
+Agent
+Describe the
+opening title edit
+Include style request
+for the other five
+Edit opening title and
+style the other five
+Check all six titles
+Edit the opening
+title during playback
+Request matching
+style for the other five
+Style the other
+five titles
+Check all six titles
+图24 | 修改一张片头标题卡并将其样式同步至后续五张卡片的两种路径对比：（a）纯聊天导出审阅
+模式需要用自然语言描述局部微调需求；（b）共享项目协同编辑模式允许用户在播放时直接调整片
+头卡片，再将批量样式同步委派给Agent（示意图；色块宽度不代表实测耗时）。
+图24 对比了在纯聊天导出模式与共享项目界面下修改一组六张标题序列的流程差异。在纯聊天审
+阅模式下，即便只是对片头卡片做微小的措辞与节奏调整，也必须先将其转化为自然语言坐标描
+述，由Agent 在新一轮交互中执行修改，并重新导出视频文件逐一核验后，才能确认样式同步是否
+准确。而在打开共享项目界面的情况下，用户无需经历Agent 往返交互即可在播放过程中直接调好
+片头卡片，随后只需指示Agent 在一份可审阅的草稿中将匹配的字体排印与配色同步至其余五张卡
+片。对应到式(8)，封装好的视频编辑器即能力𝑐，保存下来的时间线则是具体任务产物：重新打开
+昨天的时间线以完成同一项作业计为单个任务，而为另一项独立作业剪辑新成片时，即便基于现有
+模板起步，也会使复用次数𝑛𝑐增加1。编辑器的封装与维护计入𝐵𝑐+ 𝑀𝑐，而量化其净Token 与注
+意力节省量¯Δ𝑐，则需在对齐输出质量的前提下开展成对多任务计时评估。
+31
+
+
+=== PAGE 32 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+6. 基准评测
+本章介绍全系统评测方法与跨评测集结果，涵盖双速迭代闭环与判定准则（第6.1 节）、基于同一
+M4 检查点的公开基准评测（第6.2 节）、包含79 项任务的自建通用工作评测集与核心算子回归评
+测（第6.3 节）、Harness 收益在跨代际与跨模型家族间的迁移特性（第6.4 节），以及在230 项任
+务上开展的八款Harness 横向对比（第6.5 节）。
+6.1. 评测原则
+前沿Agent 基准评测由高难度、长程任务组成，全量运行一次往往消耗数十亿Token 并需数小时
+的沙箱执行，因此对持续演进的Harness 进行多轮试错时，频繁重跑全量评测集并不现实。为此，
+我们将同样的效率准则应用于Harness 自身的研发过程，构建了双速迭代闭环（图25）。由于终端
+（TUI）与桌面客户端共享同一套核心Agent 运行时、提示词组装逻辑与工具层，日常迭代会将轻量
+级TUI 构建产物打包进容器以实现快速执行——仅在涉及GUI 专属路径时才启用较重的桌面虚拟
+机镜像——并在经人工审校的高价值小规模诊断切片上快速迭代；这些诊断用例旨在暴露提示词、
+工具契约、上下文或运行时层面的共性缺陷，而非特定基准集上的偶发特例。仅当某项机制在该诊
+断切片上收敛后，我们才会将该构建版本推进至全量基准评测集以及互不重叠的留出集（held-out
+splits），并采用版本化验证器进行核验（附录B.1）；在浏览器、桌面及工具调用等各类评测集中，
+依托小规模人工审校切片打磨出的通用修复方案，均稳定转化为全集得分与Token 效率的同步提升
+（第3 节及第6.2–6.5 节）。启用程序化工具调用（PTC）时，验证器会深入检查run_code 内部实
+际执行的工具操作，而非仅核对顶层工具名称；除Agent 能力评测外，每次发版还会针对50 个客
+户端场景对桌面端与CLI 的响应性能——包括冷启动耗时、空闲CPU/RSS 占用、长历史会话滚动、
+流式输出延迟以及数小时长稳压测——设立门禁，防止运行时性能退化潜伏在未变的任务得分背后
+上线。
+质量得分𝑄对所有计划运行轮次的归一化验证器得分取均值（执行失败计零分），并配对统计每次
+有效交付运行的原始Token 数、模型请求次数与重试次数（式(18)；附录B.2）。依据表2，一项优
+化必须在不增加资源消耗的前提下提升质量，或在预先设定的非劣效裕度𝜀内降低资源消耗；凡未
+Curated diagnostic slice
+Small human-reviewed
+high-value
+cases targeting
+core failure modes
+Lightweight TUI build
+Shared core runtime
+in container
+sandboxes; fast,
+low-cost runs
+Diagnose & refine
+Audit trajectories
+and token ledgers;
+fix tool contract,
+prompt, or runtime
+multi-round iteration at low build and token cost until mechanism converges
+Full & held-out suites
+Versioned
+benchmarks, disjoint
+held-out splits,
+frozen verifiers
+Full-scale sandbox run
+Evaluate terminal
+or desktop build
+across isolated
+container/VM pools
+Suite-wide gains
+Verify generalized
+score 𝑄and
+token/request
+savings (Table 2)
+curate small
+diagnostic slice
+promote converged build
+Fast inner
+iteration
+Full-suite
+validation
+Verifier calibration: replay archived trajectories and inspect changed verdicts.
+Publish a new verifier version to the task store; earlier results are never overwritten.
+图25 | 双速Harness 迭代与全量评测集验证。快速内环迭代将共享核心运行时的轻量级TUI 构建
+版本与经人工审校的小规模诊断切片相结合；收敛后的机制将在冻结验证器下推进至全量评测集与
+留出集进行验证（验证器更新会在归档轨迹上重放校验，且绝不覆盖历史判定结果）。
+32
+
+
+=== PAGE 33 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+预先注册非劣效裕度的对比实验，仅报告配对自助法置信区间，而不宣称正式的优化达标判定。
+6.2. 公开基准评测
+表12 汇总了集成至MiniMax Code 的12 项公开基准评测集的端到端得分，覆盖软件工程、网页深
+度调研、专业知识工作与GUI 操作。其中，软件工程类基准、BrowseComp、DRACO 与GDPval 均
+基于同一M4 检查点并以最高推理强度运行MiniMax Code 0.8.0；WebArena Verified 报告表7 中
+启用浏览器程序实验组的结果；APEX-Agents、AutomationBench 与OSWorld 2.1 则采用各评测集
+专属配置。这套评测矩阵既涵盖成熟的Agent 基准，也纳入了近期尚未饱和的CLI 与科学工作流评
+测集（Terminal-Bench 4.0 CPU 与Terminal-Bench-Science 0.1），以锚定不同难度区间下的前沿能
+力边界；由于各行的任务跨度、评分规则及评测集专属运行配置各不相同，此处不作跨行Token 总
+量合并，配对资源账本详见第3–4 节与第6.3–6.5 节。
+基准评测集
+评测规模
+得分（0–100）
+软件工程与终端执行
+DeepSWE (Datacurve, 2026)
+113 × 4
+68.14
+ProgramBench (Yang et al., 2026)
+200 × 1
+74.81
+Terminal-Bench 2.1 (Merrill et al., 2026)
+89 × 5
+92.13
+Terminal-Bench 4.0 CPU (Marten, 2026)
+63 × 3
+35.98
+Terminal-Bench-Science 0.1 (Terminal-Bench-Science Team,
+2026)
+70 × 3
+15.24
+网页调研与专业知识工作
+BrowseComp (Wei et al., 2025)
+1266 × 1
+87.44
+DRACO (Zhong et al., 2026)
+100 × 1
+69.36
+GDPval (Patwardhan et al., 2026)
+220 × 1
+88.33
+APEX-Agents (Vidgen et al., 2026)
+480 × 1
+48.33
+AutomationBench (Shepard and Salimans, 2026)
+600 × 1
+46.17
+桌面操作与浏览器操作
+OSWorld 2.1 (Xie et al., 2024; Yuan et al., 2026)
+108 × 2
+69.21
+WebArena Verified (El Hattami et al., 2025; Zhou et al., 2024)
+210 × 1（困难子集）
+82.86
+表12 | 基于同一M4 检查点对集成至MiniMax Code 的公开基准评测集的内部评测结果（任务数×
+重复轮次；执行失败计零分；BrowseComp 与DRACO 采用M4 裁判模型评分）。
+6.3. 自建效率基准评测
+为了在专项机制评测集之外检验端到端交付物质量，我们维护了一套包含79 项任务的内部通用工
+作回归评测集，涵盖软件构建、代码调试、数据分析，以及商业、科研与法律文档生产（每项任务
+综合考察三种能力并至少包含一种非显见失效模式；协议见附录C.1）。每项任务对执行前锁定的
+等权重二值量规检查项取均值计分，并以𝜀= 5 pt 的配对自助法非劣效裕度作为版本发布质量门禁
+（第2.4 节）。表13 按目标产物类型报告了同一M4 检查点在最高推理强度下的质量得分与Token
+账本；其中电子表格类任务占79 项中的52 项，占全集总加权成本𝜏的71.6%，全评测集整体缓存
+命中率达98.1%。针对在小规模人工审校诊断轨迹中识别出的通用编辑与截断失效模式，我们在定
+向打磨后于M4 上固定的核心算子专项评测集（表19）中进行了量化测量：文件编辑内核的累计改
+进在93 项任务上将通过率从0.925 提升至0.978，而融合截断恢复引导的结果处理机制则将检索准
+确率从0.706 提升至0.754。
+33
+
+
+=== PAGE 34 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+产物类型（任务数）
+得分
+单次运行原始
+单次运行
+缓存命
+占全集
+(%)
+Token (M)
+𝜏(M)
+中率
+𝜏比例
+电子表格（52）
+77.51
+26.53
+6.90
+98.2%
+71.6%
+文档（20）
+80.76
+15.14
+4.16
+97.9%
+17.1%
+工程工作区（4）
+92.45
+32.60
+9.06
+97.7%
+7.5%
+网页或幻灯片（3）
+80.96
+22.04
+6.16
+97.1%
+3.8%
+全评测集汇总（79）
+79.22
+23.72
+6.28
+98.1%
+100%
+表13 | 基于同一M4 检查点（最高推理强度）的79 任务通用工作评测集分产物类型结果（每
+任务运行3 轮，共237 轮计划运行；5 轮执行失败计零分；资源统计覆盖232 轮用量完整记录，
+𝛼c = 0.2, 𝛼o = 4；附录C.1）。
+6.4. 跨模型代际与家族的Harness 收益
+针对单一模型调优的Harness 机制，在迁移至更强模型或第三方模型时，其收益可能持续留存、有
+所收敛，或被模型自身能力的演进所吸收（式(2)）。表14 对比了五项Token 层机制在M3.1-Flash、
+DeepSeek-V4.1-Flash-1017 与M4 检查点上的表现（M3.1-Flash 历史构建版本说明及0.8.0 跨模
+型家族评测协议见附录B.3 与附录E.1）。
+机制组件
+度量指标
+M3.1-Flash
+DeepSeek-V4.1-
+Flash-1017
+M4
+结论解读
+工具搜索延迟加
+载（§3.2）
+𝐺tok，162 工具主评测集
+2.02
+1.85
+1.87
+跨代际持续
+留存
+无损参数修复
+（§3.2）
+调用错误率，无修复→启
+用修复
+3.15% →
+0.46%
+0.45% →0.51%
+(n.s.)
+0.41% →
+0.31% (n.s.)
+被新模型吸
+收
+窗口冻结（§3.2）工具变更后字节级一致前
+缀占比；未缓存输入变化
+Δ
+2% →98%;
+−94.7%
+0% →100%;
+−95.9%
+0% →
+100%;
+−95.9%
+与模型无关
+紧凑浏览器观测
+（§3.6）
+WA60 上的𝐺raw
+1.63
+1.38
+1.59
+持续留存
+紧凑观测+ 浏览
+器程序（§3.6）
+WA60 上的𝐺raw
+3.58
+2.37
+3.31
+跨模型家族
+留存
+表14 | Token 层机制在M3.1-Flash、DeepSeek-V4.1-Flash-1017 与M4 上的效率收益对比（𝐺tok 基
+于加权成本𝜏，见式(3)；𝐺raw 基于等权原始Token 效率𝜂raw，见式(18)；实验协议见附录B.3 与
+附录E.1）。
+表中各行清晰呈现了式(2) 所刻画的三类演化形态。约束上下文规模的机制持续有效：在MiniMax
+Code 0.8.0 中，162 项工具延迟加载在M3.1-Flash 上取得了𝐺tok = 2.02（95% CI [1.58, 2.57]；通过
+率由87.8% →94.9%，提升+7.1 pt [+1.0, +14.5]；输入Token 减少−36.6%，加权成本降低−46.6%），
+在DeepSeek-V4.1-Flash-1017 上取得𝐺tok = 1.85（[1.48, 2.30]；通过率由83.0% →91.0%，提升
++8.0 pt [+2.0, +15.0]；输入Token 减少−42.9%，加权成本降低−40.7%），与M4 上的1.87 高度一
+致。在0.8.0 的WA60 评测中——其单步基线已通过工具搜索延迟加载浏览器工具Schema——
+紧凑观测在DeepSeek-V4.1-Flash-1017 上实现𝐺raw = 1.38（95% CI [1.17, 1.64]；通过次数96/120
+对比基线100/120，原始Token 为0.694×，请求数为0.998×；加权𝐺tok = 1.38），叠加浏览器程序
+后进一步达到𝐺raw = 2.37（[1.94, 2.89]；通过101/120，原始Token 为0.427×，请求数为0.622×；
+加权𝐺tok = 2.10），其保留趋势与M4 相对M3.1-Flash 的𝐺raw 比值（0.98 与0.92）一致。修补
+模型局部错误的垫片机制会被模型演进所吸收：无损参数修复在M3.1-Flash 上将工具调用错误率
+降低了近七倍（3.15% →0.46%），而DeepSeek-V4.1-Flash-1017（0.45% →0.51%，即33/7,324
+34
+
+
+=== PAGE 35 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+对比40/7,858 次调用；通过率变化−0.9 pt [−4.7, +2.7]）与M4（0.41% →0.31%）本身的原生错
+误率均已收敛至0.4%–0.5% 的底线水平。纯粹的运行时不变量与具体模型无关：压缩窗口冻结在
+DeepSeek-V4.1-Flash-1017 的54 组工具变更配对测试中，使字节级一致前缀比例从0% →100%，
+未缓存输入减少−95.9%（[−96.3, −95.3]），且通过率变化为+0.0 pt，其效果与M4 完全一致。
+6.5. 与其他Harness 的横向对比
+鉴于许多公开基准主要测试孤立的模型智力而非“模型+ Harness”的联合系统能力，我们从软件工
+程、终端与协作工作流、桌面与产物操作、网络安全、深度网页搜索、工具辅助推理以及多模态
+理解等领域的公开评测集中，精选出230 项高强度考验Harness 能力的任务（下文简称230 任务
+基准集）。我们在该230 任务基准集上，使用同一M4 检查点与冻结验证器，将MiniMax Code 与
+七款外部主流Harness——Claude Code (Anthropic, 2026a)、oh-my-pi (omp) (Stencil Labs, 2026)、
+OpenCode (OpenCode contributors, 2026)、Codex (OpenAI, 2026)、DeepSeek Harness (DeepSeek-
+AI, 2026)、独立版pi (Zechner, 2026) 以及Hermes Agent (Nous Research, 2026)——在各自原生
+默认配置下进行对比评测（附录D.2；表15 与图26）。
+原始候选Token
+加权成本
+Harness
+版本
+得分(%)
+总计(B)
+单任务(M)
+单任务𝜏(M)
+claude-code
+2.1.280
+58.18
+11.092
+48.23
+11.16
+omp
+18.2.7
+57.64
+5.478
+23.82
+6.14
+minimax-code
+0.8.0
+57.59
+4.755
+20.68
+5.01
+opencode
+1.18.32
+56.96
+5.911
+25.70
+6.04
+codex
+0.153.4
+56.90
+4.901
+21.31
+5.03
+deepseek-harness
+0.2.0-rc.2
+56.87
+5.522
+24.01
+6.03
+pi
+0.80.7
+54.19
+3.991
+17.35
+4.21
+hermes
+0.18.2
+53.89
+5.433
+23.62
+5.62
+表15 | 八款Harness 基于同一M4 检查点在230 任务基准集上的评测对比（单次快照；执行失败
+计零分，快照采集时minimax-code 与pi 各有1 项末尾运行中任务未计入得分统计[229/230；附
+录D.2]，而单任务Token 各列均将M4 网关统计的未缓存输入、缓存读取与输出总和除以全部230
+项分配任务；𝜏采用𝛼c = 0.2, 𝛼o = 4）。
+排名前六的Harness 得分差距仅1.31 个百分点（58.18% 对比56.87%），而单任务候选Token 消耗在
+各系统间相差近三倍（每任务17.35M 至48.23M）。MiniMax Code 取得57.59% 的得分——与每一款
+第一梯队竞品的任务簇配对95% 自助法置信区间均跨越零点（相对Claude Code 为Δ𝑄= −0.59 pt
+[−3.65, +2.46]，相对oh-my-pi 为−0.05 pt [−3.93, +3.76]，相对OpenCode 为+0.62 pt [−3.27, +4.56]，
+相对Codex 为+0.69 pt [−3.39, +4.73]，相对DeepSeek Harness 为+0.71 pt [−3.26, +4.63]；附录D.2）
+——同时其原始候选Token 消耗比Claude Code 减少57.1%，比OpenCode 减少19.6%，比DeepSeek
+Harness 减少13.9%，比oh-my-pi 减少13.2%，比Hermes 减少12.5%，比Codex 减少3.0%；独立
+版pi 虽然少用16.1% 的原始Token（𝜏低16.0%），但得分落后3.40 pt（[−0.45, +7.46]；相对Hermes
+领先+3.70 pt [−0.22, +7.60]），因此没有任何一款Harness 能在消耗更少原始或加权候选Token 的同
+时取得比MiniMax Code 更高的得分。在全部八款Harness 中，网关缓存读取占候选Token 总量的
+94.5%（oh-my-pi）至97.7%（Claude Code）不等（MiniMax Code 为96.4%：含4.582B 缓存读取、
+152.73M 未缓存输入与20.75M 输出，𝜏≈1.15B，即每任务5.01M），因此加权成本𝜏同样保持这一
+优势：即便对比缓存命中率高达97.7% 的Claude Code，MiniMax Code 仍将𝜏降低了55.1%（每任
+务5.01M 对比11.16M），并分别比oh-my-pi（6.14M）低18.5%、比OpenCode（6.04M）低17.0%、
+比DeepSeek Harness（6.03M）低16.9%、比Hermes（5.62M）低10.8%、比Codex（5.03M）低
+0.4%。由于Claude Code、MiniMax Code、DeepSeek Harness、Hermes、OpenCode 与Codex 均
+将子Agent 路由至同一M4 检查点，而按角色路由的Harness 未将非M4 辅助调用计入候选总量，
+因此MiniMax Code 相对于角色路由方案的Token 优势属于保守估计。结合第4.4 节的结论，每项
+35
+
+
+=== PAGE 36 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+15
+20
+25
+30
+35
+40
+45
+50
+Candidate tokens per assigned task (M), lower is better
+54
+55
+56
+57
+58
+59
+Score (%), higher is better
+MiniMax Code
+Other harnesses
+Observed Pareto frontier (guide only)
+Claude Code
+oh-my-pi (omp)
+MiniMax Code
+OpenCode
+Codex
+DeepSeek Harness
+pi
+Hermes
+MiniMax Code vs. Claude Code
+Tokens: 4.755 B vs. 11.092 B (57.13% fewer)
+Score: 57.59% vs. 58.18% (0.59 pt lower)
+图26 | 同一M4 检查点下八款Harness 的得分与单分配任务候选Token 消耗对比（230 项任务，单
+轮运行）。虚线连接实测非支配点。
+有效交付任务的全系统成本（𝐶cost/𝑊）通过两根相乘叠加的杠杆协同下降：MiniMax Code 削减了
+M4 上的单模型Token 总量，而“M4 + Flash”分层配对则压低了委派执行过程中的单Token 价格。
+7. 相关工作
+Agent 的成本感知评测。Schwartz et al. (2020) 倡导在报告准确率的同时披露计算成本；在Agent
+评测领域，Kapoor et al. (2025) 与Holistic Agent Leaderboard (Kapoor et al., 2026) 揭示了成本与
+准确率之间的权衡关系，FrugalGPT 探索了跨模型级联的查询路由机制(Chen et al., 2023)，而任
+务时间跨度与开发者生产力研究则量化了能力增长规律及人类引导开销(Becker et al., 2025; Kwa
+et al., 2025)。本文沿此脉络进一步拓展：在单位有效交付任务的多模型成本度量（式(4)）下，跨模
+型代际与模型家族对(m, ℎ) 组合开展联合评测（式(2)），将人类注意力与可复用能力同机器Token
+一并纳入资源核算体系，并以预先设定的非劣效裕度作为一切效率宣称的质量门禁(Piaggio et al.,
+2012)。
+Agent 循环中的工具与上下文成本。交错式工具调用循环(Schick et al., 2023; Yao et al., 2023) 会
+因不断膨胀的工具Schema 与交互历史而在每轮请求中重复支付开销。学习式工具检索(Patil et al.,
+2024; Qin et al., 2024)、服务端工具搜索(Anthropic, 2025) 以及代码动作接口(Jones and Kelly,
+2025; Varda and Pai, 2025; Wang et al., 2024) 致力于缩减Schema 体积或交互往返轮次；提示词
+与上下文压缩(Jiang et al., 2023; Kang et al., 2026)、轨迹精简(Xiao et al., 2026)、分页式记忆管
+理(Packer et al., 2023) 及推理服务前缀缓存(Gim et al., 2024; Zheng et al., 2024) 旨在降低单次请
+求的计算开销；紧凑的浏览器操作（Browser Use）与桌面操作（Computer Use）动作空间则有效
+36
+
+
+=== PAGE 37 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+提升了GUI Agent 的运行效率(Wang et al., 2026; Yang et al., 2024, 2025)。我们将上述机制统一
+建模为作用于上下文税方程（式(5)）的定向优化杠杆，在跨压缩窗口间强制维持字节级一致前缀
+（第3.4 节），并在统一质量门禁下基于同一M4 检查点对每项杠杆逐一进行实证评测。
+人类注意力与多会话协调。混合主动权交互设计(Horvitz, 1999) 与任务中断研究(Altmann and
+Trafton, 2004; Iqbal and Horvitz, 2007; Mark et al., 2005; Parnin and Rugaber, 2011) 量化了上下
+文切换与任务恢复成本，而多Agent 与人在回路系统(Mozannar et al., 2025; Wu et al., 2023) 及主
+观工作负荷量表(Hart, 2006) 则探讨了人类监督开销。与此同时，DeepSeek Harness 团队提出的
+Super-agent 架构同样指出了多任务工程场景下人类同时监管3 至5 个会话时的注意力瓶颈，并将
+持久化路由会话与隔离的工作节点（Worker）会话相解耦(DeepSeek Harness Team, 2026)。我们
+在架构解耦的基础上补充了定量建模与实证支撑：将人类注意力定量分解为阅读、撰写与回顾三部
+分（𝐸= 𝛾𝑌，式(7)），建立了覆盖45 点速率网格的时间折算协议，并通过涵盖111 项任务的成本
+—质量联合研究表明，以旗舰模型担任协调器并驱动Flash 级工作节点可消除多会话架构的成本溢
+价（第4.4 节）。
+可复用能力与插件组合。具备技能积累机制的Agent 能够显著提升基准评测中的经验复用率(Wang
+et al., 2023, 2025)，而Shi et al. (2026) 则在DeepSeek Harness (DeepSeek-AI, 2026) 底层的Cordis
+框架中，借助可逆效应与响应式余效应形式化刻画了插件的时空可组合性。Cordis 从运行时层面保
+障了插件的干净挂载与卸载，而本文第5 节则为已安装能力在每一个无关轮次中持续占用的模型上
+下文定价（𝛼cℎ𝑐𝑁𝑃，式(15)），并证明工具搜索（Tool Search）与技能预算管控能够将盈亏平衡复
+用率门槛降低23 倍（式(17)）。
+8. 讨论
+8.1. 跨层权衡
+第2 节建立的效率模型之所以具有指导意义，重要原因之一在于它清晰揭示了三个效率层之间彼此
+牵制的张力（表16）。在交付前投入Token 进行验证，仅当首次通过率𝜌的增幅足以覆盖加权成本
+𝜏的支出时才具净收益；省去验证虽能暂时节约机器Token，却极易诱发人类返工，从而推高任务
+内注意力𝐴task 并拉低任务内回报率𝑌。将工作委派给隔离的任务会话虽能约束协调器的上下文膨
+胀并降低人类切换回顾开销𝐴recap，但每个工作节点（Worker）首轮均无法命中协调器缓存且需独
+立支付静态前缀开销——除非将工作节点流量路由至Flash 级模型（第4.4 节）。压减向用户提问的
+频次固然能提升专注占比𝛾，却伴随着意图漂移的风险（导致𝑌下降），因此式(7) 中的两个因子必
+须联立审视；此外，由于庞大的指令文件与插件在缺乏维护时会逐渐“腐化” (Lopopolo, 2026)，任
+何杠杆率Λ𝑐< 1 的能力都会拉低式(11) 中的组合总效率。
+调控杠杆
+正向收益
+潜在代价
+需配对报告的指标
+减少交付前验证
+𝜏下降
+返工增加：𝐴task 上升，
+𝑌下降
+在Token 节省旁同步报告首
+次通过率与干预次数
+委派至独立任务会
+话
+协调器上下文下降
+总输入Í 𝐿𝑗上升（各
+会话独立支付静态前
+缀）
+全部会话的总Token，而非仅
+统计协调器会话
+将工作节点路由至
+Flash
+𝐶cost 下降（式(4)）紧耦合任务上质量下
+降
+资费表、相对全量M4 的
+𝐶cost 以及Δ𝑄
+减少向用户提问
+𝐴recap 下降，𝛾上升
+意图漂移：𝑌下降
+式(7) 的两个因子，而非仅报
+告𝛾
+构建可复用能力
+后续𝑐tok、𝑐att 下降
+前期投入𝐵+ 𝑀；低频
+复用时Λ < 1
+按单项能力报告Λ𝑐与盈亏平
+衡次数𝑛∗
+𝑐
+表16 | 跨效率层的权衡关系及确保各项调控杠杆评估客观诚实所需的配对指标。
+37
+
+
+=== PAGE 38 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+8.2. 局限性
+本文模型与实证结论的解读受以下六项边界条件约束：
+• 验证器与价值代理变量。𝑊统计的是验证器验收通过的任务数量（取𝑤≡1），而非实际经济价
+值或人类基线完成耗时（不同维护者与承包商之间存在5–18× 的耗时方差(Kwa et al., 2025)），
+且式(13) 会继承验证器本身的任何盲区；端到端挂钟延迟仅通过人类注意力项间接体现。
+• 基于折算而非真人实测计时的注意力。第4 节在45 点速率网格上对边界文本与模拟用户回
+访记录进行时间折算，而非对真人受试者计时（单纯依赖主观自报并不可靠(Becker et al.,
+2025)）；表9 中的𝑊统计16 项二值任务并与连续评分的GDPval 质量𝑄并列呈现；此外，
+第4.4 节对“M4 + Flash”配对的评测聚焦于单轮成本与质量，尚未开展多轮注意力联合计时。
+• 观测性的杠杆效率评估。表11 离线界定了上下文持有成本的压缩幅度（每项工具由285 →12
+Token）并追踪了目录覆盖率，但尚未对单次复用净节省¯Δ𝑐或已完成任务复用次数𝑛𝑐开展配
+对反事实估计。
+• 预设非劣效裕度与事后置信区间。仅工具搜索（Tool Search）评测集（以及79 任务发版门禁）
+在执行前固定了𝜀；程序化工具调用（PTC）、感知层消融、BEAM、单轮注意力与八款Harness
+横向评测，以及111 任务配对研究均报告点差值或配对置信区间，而不宣称预先注册的非劣
+效正式判定（表2）。
+• 开发集重叠与汇总统计口径。WebArena Verified 的部分任务（210 项中有92 项与WA60 模
+板重叠）及OSWorld 2.1 的部分任务（108 项中有24 项诊断任务）曾参与迭代分析，但留出
+子集同样保持了显著的Token 节省（附录C.1）；表18、BEAM 及文件编辑/检索核心算子数
+据引自评测汇总记录；八款Harness 快照则反映单轮运行结果，其中各系统均保留原生默认
+配置，且任务级网关总量包含自动触发的重试尝试（附录D.2）。
+• 资费标准与构建版本演进。多模型𝐶cost（式(4)）反映特定时间点的API 公开刊例价场景
+（DeepSeek 采用峰值时段费率，且未计入MPlan 订阅折扣），因此在报告𝐶cost 时均同步列出
+显式百万Token 费率表；第6.4 节中的M3.1-Flash 历史对照行亦跨越了较早的客户端构建版
+本（附录B.3）。
+8.3. 后续工作
+弥合上述差距需要在同一质量门禁下推进五项具体扩展：（1）将分层效率指标（表1）与表2 的判
+定规则直接接入每一次客户端发版门禁；（2）通过多轮次重复运行，利用埋点采集的真人停留时长
+与跨任务焦点切换记录对折算注意力进行标定；（3）记录单项能力的构建成本并开展配对反事实实
+验，以直接测量Λ𝑐；（4）在同一共享评测集上跨M3.1-Flash、DeepSeek-V4.1-Flash-1017 与M4 冻
+结两个Harness 构建版本，以估计交叉交互项𝐼𝑘（式(2)）并探索“M4 + Flash”与“M4 单会话”之间
+的学习式复杂度路由；（5）在真实场景研究中串联多会话返工链路，确保中途失败的短会话绝不会
+被误计为单位有效交付任务的更低成本。
+9. 结论
+能力决定了Agent 能否完成一项任务；而效率——即在非劣效质量门禁约束下，单位机器Token、
+人类注意力与可复用能力所能产出的有效交付工作量——决定了每一项已完成任务的真实代价。纵
+观本文的全系统评测，三条核心经验定律支配着Agent 全系统效率的运行机理与扩展规律：
+1. Harness 成本差距与跨模型持久机制。一旦多款系统均能解决任务，底层模型便设定了能力上
+限，而Harness 则主导着高达2×–3× 的成本差距：基于同一M4 检查点在230 项任务上的评
+测显示，排名前六的Harness 得分落在1.31 pt 的极窄区间内（56.87%–58.18%），单任务候选
+Token 消耗却高达20.68M 至48.23M；其中MiniMax Code 相较Claude Code 将原始Token
+消耗降低了57.1%（加权成本𝜏降低55.1%），且没有任何一款Harness 能在消耗更少Token
+38
+
+
+=== PAGE 39 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+的前提下取得更高得分（第6.5 节）。横跨M3.1-Flash、DeepSeek-V4.1-Flash-1017 与M4 的
+跨量级、跨模型家族消融实验揭示了哪些工程投入能够持久生效：修补模型局部失误的垫片机
+制（如无损参数修复）会随模型能力提升而被自然吸收；反之，凡是约束二次方上下文账单的
+结构性机制——包括前缀窗口冻结（工具更新后保持100% 字节级一致前缀，未缓存输入减少
+−95.9%）、工具搜索（Tool Search，跨162 项MCP 工具减少−46.4% 输入，𝐺tok = 1.85–2.02）、
+浏览器程序与桌面操作接口（在取得更高得分的同时，于WebArena Verified 上减少−40%
+Token、于OSWorld 2.1 上减少−51% Token）以及程序化工具调用（PTC）——均能跨越模型
+代际与家族持续留存（第3 节与第6.4 节）。
+2. 多Agent 协调的90/10 角色非对称定律。在委派式多任务执行中，工作节点（Worker）消耗
+约90% 的Token，而协调器仅消耗约10% 的Token，却把控着约束保持、结果核验与人类打
+断控制的关键职责。将多任务并发监管收束至单一协调器（Bunny）主线程后，在𝐾∈{3, 5}
+下，全部45 组阅读、撰写与会话切换参数配置中的折算人类注意力均一致下降（第4.3 节）；
+与此同时，在111 项任务上将M4 部署于占10% 流量的协调器角色，并将M3.1-Flash 或
+DeepSeek-V4.1-Flash-1017 部署于占90% 流量的工作节点负载，可将API 公开刊例价成本压
+缩至“M4 High + M4 Medium”的0.23×–0.45×（降幅达−55% 至−77%；M4 High + Flash 的
+质量得分为𝑄= 0.688–0.689，对比基准0.700，此处作为点估计报告而不作正式等价性宣称；
+第4.4 节）。一旦颠倒这一角色分配——以Flash 担任协调器统领M4 High 工作节点——超过
+94% 的Token 仍将滞留于M4，不仅将成本推高至基准的1.08×，更使质量跌至0.654；而M4
+单会话（solo）模式则依然是紧耦合单线程前沿攻坚任务的互补范式。
+3. 可复用能力的持有成本悖论。技能（Skills）、插件（Plugins）与轻应用（Mini Apps）唯有在
+累计复用节省超越初始构建成本以及在大量未调用轮次中持续支付的上下文持有税（𝛼cℎ𝑐𝑁𝑃）
+之和时，才能实现团队效率复利（Λ𝑐> 1）。将162 项MCP 工具直接内联声明，会在工作尚未
+开始前便对每一次请求征收约46k Token 的上下文税，使低频工具无法获得净正收益；通过
+将每项工具的常驻Schema 从∼285 Token 延迟加载压缩至∼12 Token，并结合技能描述预算
+管控与窗口冻结，可将盈亏平衡复用率门槛大幅降低约23 倍（在参考算例中由∼1/18 次请求
+复用一次降至∼1/400 次请求复用一次；第5.3 节），从而使构建广泛的长尾能力生态在经济
+学上切实可行；而真人实测计时的注意力标定与配对反事实的Λ𝑐测量，则是尚待推进的下一
+步方向（第8 节）。
+在机器Token、人类分钟数与可复用工程经验三个维度上同步降低每项有效交付任务的综合成本，
+正是将前沿模型能力转化为日常工程实践的核心所在。MiniMax Code 的开源终端客户端、无头CLI
+与进程内运行时现已发布于https://github.com/MiniMax-AI/minimax-code。
+参考文献
+Erik M. Altmann and J. Gregory Trafton. Task interruption: Resumption lag and the role of cues. In
+Proceedings of the 26th Annual Conference of the Cognitive Science Society, 2004.
+Gene M. Amdahl. Validity of the single processor approach to achieving large scale computing
+capabilities. In Proceedings of the April 18–20, 1967, Spring Joint Computer Conference (AFIPS ’67
+Spring), pages 483–485, 1967.
+Anthropic. Introducing advanced tool use on the Claude developer platform. Anthropic
+engineering blog, 2025. https://www.anthropic.com/engineering/advanced-tool-use.
+Published 24 November 2025.
+Anthropic. Claude Code. Software, version 2.1.280, 2026a.
+https://github.com/anthropics/claude-code.
+39
+
+
+=== PAGE 40 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+Anthropic. Sandbox Runtime. Software, version 0.0.74, 2026b.
+https://github.com/anthropic-experimental/sandbox-runtime.
+Anthropic and Model Context Protocol contributors. Model Context Protocol (MCP). Specification
+/ documentation, 2024. https://modelcontextprotocol.io/introduction.
+Chaithanya Bandi et al. MCP-Atlas: A large-scale benchmark for tool-use competency with real
+MCP servers. arXiv preprint arXiv:2602.00933, 2026.
+Joel Becker, Nate Rush, Elizabeth Barnes, and David Rein. Measuring the impact of early-2025 AI
+on experienced open-source developer productivity. arXiv preprint arXiv:2507.09089, 2025.
+BIRD Team. LiveSQLBench: A dynamic and contamination-free benchmark for evaluating LLMs on
+real-world text-to-SQL tasks. Public benchmark repository, 2025.
+https://github.com/bird-bench/livesqlbench.
+Marc Brysbaert. How many words do we read per minute? A review and meta-analysis of reading
+rate. Journal of Memory and Language, 109:104047, 2019.
+Lingjiao Chen, Matei Zaharia, and James Zou. FrugalGPT: How to use large language models
+while reducing cost and improving performance. arXiv preprint arXiv:2305.05176, 2023.
+Neil Chowdhury et al. Introducing SWE-bench Verified, 2024.
+https://openai.com/index/introducing-swe-bench-verified/.
+Datacurve. DeepSWE. Public benchmark repository, 2026.
+https://github.com/datacurve-ai/deep-swe. Accessed 2026-11-23.
+DeepSeek-AI. DeepSeek Harness. Software, version 0.2.0-rc.2, 2026.
+https://github.com/deepseek-ai/deepseek-harness.
+DeepSeek Harness Team. Exploring super-agent design: Towards a more autonomous agent
+system. DeepSeek Technical Article and Open-Source Prototype, 2026.
+https://github.com/deepseek-ai/dsh-superagent-prototype.
+Vivek Dhakal, Anna Maria Feit, Per Ola Kristensson, and Antti Oulasvirta. Observations on typing
+from 136 million keystrokes. In Proceedings of the 2018 CHI Conference on Human Factors in
+Computing Systems, 2018.
+Bradley Efron. Bootstrap methods: Another look at the jackknife. The Annals of Statistics, 7(1):
+1–26, 1979.
+Amine El Hattami, Megh Thakkar, Nicolas Chapados, and Chris Pal. WebArena Verified: Reliable
+evaluation for web agents. NeurIPS 2025 Workshop on Scaling Environments for Agents, 2025.
+https://openreview.net/forum?id=94tlGxmqkN.
+In Gim, Guojun Chen, Seung-seob Lee, Nikhil Sarda, Anurag Khandelwal, and Lin Zhong. Prompt
+cache: Modular attention reuse for low-latency inference. In Proceedings of Machine Learning and
+Systems, volume 6, 2024.
+Sandra G. Hart. NASA-Task Load Index (NASA-TLX); 20 years later. In Proceedings of the Human
+Factors and Ergonomics Society Annual Meeting, volume 50, pages 904–908, 2006.
+Eric Horvitz. Principles of mixed-initiative user interfaces. In Proceedings of the SIGCHI Conference
+on Human Factors in Computing Systems, pages 159–166, 1999.
+40
+
+
+=== PAGE 41 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+Shamsi T. Iqbal and Eric Horvitz. Disruption and recovery of computing tasks: Field study, analysis,
+and directions. In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems,
+pages 677–686, 2007.
+Huiqiang Jiang, Qianhui Wu, Chin-Yew Lin, Yuqing Yang, and Lili Qiu. LLMLingua: Compressing
+prompts for accelerated inference of large language models. In Proceedings of the 2023
+Conference on Empirical Methods in Natural Language Processing, 2023.
+Adam Jones and Conor Kelly. Code execution with MCP: Building more efficient agents. Anthropic
+Engineering Blog, November 2025.
+https://www.anthropic.com/engineering/code-execution-with-mcp.
+Minki Kang, Wei-Ning Chen, Dongge Han, Huseyin A. Inan, Lukas Wutschitz, Yanzhi Chen, Robert
+Sim, and Saravan Rajmohan. ACON: Optimizing context compression for long-horizon LLM
+agents. In Proceedings of the 43rd International Conference on Machine Learning, volume 306 of
+Proceedings of Machine Learning Research, pages 55321–55375. PMLR, 2026.
+Sayash Kapoor, Benedikt Stroebl, Zachary S. Siegel, Nitya Nadgir, and Arvind Narayanan. AI
+agents that matter. Transactions on Machine Learning Research, 2025.
+Sayash Kapoor et al. Holistic agent leaderboard: The missing infrastructure for AI agent
+evaluation. In International Conference on Learning Representations, pages 98778–98849, 2026.
+Thomas Kwa et al. Measuring AI ability to complete long tasks. arXiv preprint arXiv:2503.14499,
+2025.
+Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, and
+Percy Liang. Lost in the middle: How language models use long contexts. Transactions of the
+Association for Computational Linguistics, 12:157–173, 2024.
+Ryan Lopopolo. Harness engineering: Leveraging Codex in an agent-first world. OpenAI blog,
+2026. https://openai.com/index/harness-engineering/. Published 11 February 2026.
+Gloria Mark, Victor M. Gonzalez, and Justin Harris. No task left behind? Examining the nature of
+fragmented work. In Proceedings of the SIGCHI Conference on Human Factors in Computing
+Systems, pages 321–330, 2005.
+Ryan Marten. Terminal-Bench 4.0, 2026.
+https://www.tbench.ai/news/terminal-bench-4-0. Release v4.0.0; the CPU-only subset
+contains 63 tasks.
+Mike A. Merrill et al. Terminal-Bench: Benchmarking agents on hard, realistic tasks in command
+line interfaces. In The Fourteenth International Conference on Learning Representations, 2026.
+Hussein Mozannar et al. Magentic-UI: Towards human-in-the-loop agentic systems. arXiv preprint
+arXiv:2507.22358, 2025.
+Nous Research. Hermes Agent. Software, version 0.18.2, 2026.
+https://github.com/NousResearch/hermes-agent.
+OpenAI. Codex CLI. Software, version 0.153.4, 2026. https://github.com/openai/codex.
+OpenCode contributors. OpenCode. Software, version 1.18.32, 2026.
+https://github.com/anomalyco/opencode.
+41
+
+
+=== PAGE 42 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+Krista Opsahl-Ong et al. OfficeQA Pro: An enterprise benchmark for end-to-end grounded
+reasoning. arXiv preprint arXiv:2603.08655, 2026.
+Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir G. Patil, Ion Stoica, and Joseph E.
+Gonzalez. MemGPT: Towards LLMs as operating systems. arXiv preprint arXiv:2310.08560,
+2023.
+Chris Parnin and Spencer Rugaber. Resumption strategies for interrupted programming tasks.
+Software Quality Journal, 19(1):5–34, 2011.
+Shishir G. Patil, Tianjun Zhang, Xin Wang, and Joseph E. Gonzalez. Gorilla: Large language model
+connected with massive APIs. In Advances in Neural Information Processing Systems, 2024.
+Tejal Patwardhan et al. GDPval: Evaluating AI model performance on real-world economically
+valuable tasks. In The Fourteenth International Conference on Learning Representations, 2026.
+Gilda Piaggio, Diana R. Elbourne, Stuart J. Pocock, Stephen J. W. Evans, Douglas G. Altman, and
+CONSORT Group. Reporting of noninferiority and equivalence randomized trials: Extension of
+the CONSORT 2010 statement. JAMA, 308(24):2594–2604, 2012.
+Yujia Qin et al. ToolLLM: Facilitating large language models to master 16000+ real-world APIs. In
+International Conference on Learning Representations, 2024.
+Stephen Robertson and Hugo Zaragoza. The probabilistic relevance framework: BM25 and
+beyond. Foundations and Trends in Information Retrieval, 2009.
+Timo Schick, Jane Dwivedi-Yu, Roberto Dessí, Roberta Raileanu, Maria Lomeli, Luke Zettlemoyer,
+Nicola Cancedda, and Thomas Scialom. Toolformer: Language models can teach themselves to
+use tools. In Advances in Neural Information Processing Systems, volume 36, 2023.
+Roy Schwartz, Jesse Dodge, Noah A. Smith, and Oren Etzioni. Green AI. Communications of the
+ACM, 63(12):54–63, 2020.
+Daniel Shepard and Robin Salimans. AutomationBench. arXiv preprint arXiv:2604.18934, 2026.
+Yifan Shi, Wei Zhang, and Tianyi Cui. A programming paradigm for spatiotemporal composability.
+arXiv preprint arXiv:2608.25512, 2026.
+Stencil Labs. oh-my-pi (omp). Software, version 18.2.7, 2026.
+https://github.com/can1357/oh-my-pi.
+Mohammad Tavakoli, Alireza Salemi, Carrie Ye, Mohamed Abdalla, Hamed Zamani, and J. Ross
+Mitchell. Beyond a million tokens: Benchmarking and enhancing long-term memory in LLMs.
+arXiv preprint arXiv:2510.27246, 2025.
+Terminal-Bench-Science Team. Terminal-Bench-Science: Evaluating AI agents on research
+workflows across scientific domains, 2026.
+https://github.com/harbor-framework/terminal-bench-science. Version v0.1.0.
+Kenton Varda and Sunil Pai. Code mode: the better way to use MCP. Cloudflare Blog, September
+2025. https://blog.cloudflare.com/code-mode/.
+Bertie Vidgen et al. APEX-Agents. arXiv preprint arXiv:2601.14242, 2026.
+42
+
+
+=== PAGE 43 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+Guanzhi Wang, Yuqi Xie, Yunfan Jiang, Ajay Mandlekar, Chaowei Xiao, Yuke Zhu, Linxi Fan, and
+Anima Anandkumar. Voyager: An open-ended embodied agent with large language models.
+arXiv preprint arXiv:2305.16291, 2023.
+Haoqing Wang, Xiaoyi Zhang, Sicheng Fan, Zhexin Zhang, Xinjie Zhang, Jiahao Li, Bin Li, and Yan
+Lu. Hybrid Computer Use: A unified programmatic, semantic, and visual interface for general
+agents. arXiv preprint arXiv:2610.41432, 2026.
+Xingyao Wang, Yangyi Chen, Lifan Yuan, Yizhe Zhang, Yunzhu Li, Hao Peng, and Heng Ji.
+Executable code actions elicit better LLM agents. In International Conference on Machine
+Learning, 2024.
+Zora Zhiruo Wang, Jiayuan Mao, Daniel Fried, and Graham Neubig. Agent workflow memory. In
+Proceedings of the 42nd International Conference on Machine Learning, 2025.
+Jason Wei, Zhiqing Sun, Spencer Papay, Scott McKinney, Jeffrey Han, Isa Fulford, Hyung Won
+Chung, Alex Tachard Passos, William Fedus, and Amelia Glaese. BrowseComp: A simple yet
+challenging benchmark for browsing agents. arXiv preprint arXiv:2504.12516, 2025.
+Qingyun Wu et al. AutoGen: Enabling next-gen LLM applications via multi-agent conversation.
+arXiv preprint arXiv:2308.08155, 2023.
+Yuan-An Xiao, Pengfei Gao, Chao Peng, and Yingfei Xiong. Reducing cost of LLM agents with
+trajectory reduction. Proceedings of the ACM on Software Engineering, 3(FSE):1241–1263, 2026.
+Tianbao Xie et al. OSWorld: Benchmarking multimodal agents for open-ended tasks in real
+computer environments. In The Thirty-eighth Conference on Neural Information Processing
+Systems Datasets and Benchmarks Track, 2024.
+John Yang, Carlos E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao, Karthik Narasimhan,
+and Ofir Press. SWE-agent: Agent-computer interfaces enable automated software engineering.
+In Advances in Neural Information Processing Systems, volume 37, pages 50528–50652, 2024.
+John Yang et al. ProgramBench: Can language models rebuild programs from scratch? arXiv
+preprint arXiv:2605.03546, 2026.
+Ke Yang, Yao Liu, Sapana Chaudhary, Rasool Fakoor, Pratik Chaudhari, George Karypis, and Huzefa
+Rangwala. AgentOccam: A simple yet strong baseline for LLM-based web agents. In
+International Conference on Learning Representations, pages 97533–97565, 2025.
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao.
+ReAct: Synergizing reasoning and acting in language models. In International Conference on
+Learning Representations, 2023.
+Mengqi Yuan et al. OSWorld 2.0: Benchmarking computer use agents on long-horizon real-world
+tasks. arXiv preprint arXiv:2606.29537, 2026.
+Mario Zechner. Pi coding agent. Software, version 0.80.7, 2026.
+https://github.com/earendil-works/pi.
+Lianmin Zheng et al. SGLang: Efficient execution of structured language model programs. In
+Advances in Neural Information Processing Systems, 2024.
+Joey Zhong, Hao Zhang, Clare Southern, Jeremy Yang, Thomas Wang, Kate Jung, Shu Zhang,
+Denis Yarats, Johnny Ho, and Jerry Ma. DRACO: A cross-domain benchmark for deep research
+accuracy, completeness, and objectivity. arXiv preprint arXiv:2602.11685, 2026.
+43
+
+
+=== PAGE 44 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+Shuyan Zhou et al. WebArena: A realistic web environment for building autonomous agents. In
+The Twelfth International Conference on Learning Representations, 2024.
+附录
+A. 贡献者
+本报告贡献者按英文字母顺序排列如下：
+Bowen Mao, Canyu Cai, Chenhao Zhang, Chunfu Zhou, Dian Li, Dongyang Lian, Fanjing Luo, Guang
+Zheng, Hanyu Wang, Haotian Long, Hezijian Xiao, Honglin Wang, Hongyan Li, Jiachen Yu, Jiahao
+Zheng, Jue Dong, Junjie Yan, Kewei Li, Li Xiong, Lirui Wang, Minlong Zhou, Peng Yu, Qihua Han,
+Qiyue Sun, Shijie Xie, Shuangyuan Wang, Sijie Tong, Tao He, Wenhui Gu, Xiaojie Wu, Xiaoyu Que,
+Xihao Song, Yan Zhang, Yixuan Diao, Yonghong Duan, Yuan He, Yuan Li, Yuping Guo, Yuting Tao,
+Zhen Wang, Zhixuan Li, Zijie Han.
+B. 实验设置
+表17 汇总了第2–8 节通用的符号定义。
+符号
+含义
+𝑠= (𝑚, ℎ), (m, ℎ)
+Harness ℎ内的单模型𝑚或多模型路由策略m（ℎ0：参考基线Harness）
+𝑥∈X, 𝑞(𝑥; 𝑠), 𝑎(𝑥; 𝑠), 𝑤(𝑥)
+评测集X 中的任务、[0, 1] 归一化质量得分、{0, 1} 二值验收结果及任务权重（本
+文取𝑤≡1）
+𝑊(𝑠), 𝐶𝑘(𝑠), 𝜂𝑘(𝑠)
+有效交付工作量Í
+𝑥𝑤(𝑥)𝑎(𝑥; 𝑠)、第𝑘类资源总成本（含分摊共享开销𝑐sh
+𝑘）及资源
+效率𝑊/𝐶𝑘
+𝑁tot, 𝑁, 𝐿𝑗, 𝜅𝑗, 𝑜𝑗
+全集总请求数与单次运行模型请求数；第𝑗次请求的总输入、缓存命中输入及输出
+Token 数
+𝜏, 𝐶cost
+全集单模型加权Token 成本（式(3)）与多模型价格加权成本（式(4)）
+𝐴read,𝑖, 𝐴write,𝑖, 𝐴recap, 𝐴
+任务内阅读/撰写分钟数、跨任务切换回顾分钟数（含𝑛int 次干预、𝑛sw 次切换）
+及总注意力（式(6)、(10)）
+𝛾, 𝑌, 𝐸, 𝐸hr, 𝐺att
+任务内专注占比1 −𝐴recap/𝐴、任务内回报率、注意力效率𝛾𝑌（任务/分钟）、小时
+效率60𝐸（任务/小时）及收益比（式(7)）
+𝐵𝑐, 𝑀𝑐, Δ𝑐,𝑖, Λ𝑐
+同量纲能力构建成本、维护与持有成本（Token 账本下为𝑀upkeep
+𝑐
++ 𝛼cℎ𝑐𝑁𝑃）、单次
+复用净节省及无量纲杠杆率（式(8)、(15)）
+𝑄(𝑠), 𝜀
+评测集质量得分与预先设定的非劣效裕度（默认𝜀= 0.05）
+表17 | 第2–8 节通用符号汇总。
+B.1. 评测平台体系（第6.1 节）
+所有实验均在同一内部评测平台上运行，平台统一托管版本化任务仓库、容器与虚拟机沙箱镜像
+（Linux、Windows、macOS）以及冻结验证器。在同一套版本化任务仓库之上，平台将快速内环运
+行——在容器沙箱内的小规模精选诊断切片上执行轻量级TUI 构建产物——与全量及跨平台评测相
+解耦；后者在完成环境就绪性检查后，于完全一致的任务镜像上跨数百个并发沙箱统一调度执行。
+修订后的验证器绝不覆盖历史判定结果，并通过历史归档重放进行校验（一次覆盖1,687 条历史轨
+迹的重放仅改变了2 条判定结果）。
+44
+
+
+=== PAGE 45 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+B.2. 指标定义、统计方法与报告规范（第6.1 节）
+对于运行轮次𝑖∈P，记归一化得分为𝑞𝑖(ℎ) ∈[0, 1]、二值验收结果为𝑧𝑖(ℎ) ∈{0, 1}（在部分给分评
+测集上取𝑧𝑖= 1[𝑞𝑖= 1]）、原始Token 数为𝜏raw,𝑖(ℎ)、请求数为𝑁𝑖(ℎ)、重试次数为𝑟𝑖(ℎ)：
+𝑄(ℎ) =
+1
+|P|
+Õ
+𝑖∈P
+𝑞𝑖(ℎ),
+TPS(ℎ) =
+Í
+𝑖𝜏raw,𝑖(ℎ)
+Í
+𝑖𝑧𝑖(ℎ)
+,
+RPS(ℎ) =
+Í
+𝑖𝑁𝑖(ℎ)
+Í
+𝑖𝑧𝑖(ℎ) ,
+RtPS(ℎ) =
+Í
+𝑖𝑟𝑖(ℎ)
+Í
+𝑖𝑧𝑖(ℎ) .
+(18)
+当𝑤≡1 时，等权原始Token 收益比为𝐺raw = 𝜂raw(ℎ1)/𝜂raw(ℎ0) = TPS(ℎ0)/TPS(ℎ1)（𝛼u = 𝛼c =
+𝛼o = 1），而式(2) 中的𝐺tok 则采用式(3) 定义的加权成本𝜏。质量指标对全部计划运行轮次取均值
+（执行失败计零分）；资源均值覆盖各对比实验组中用量记录完整的运行轮次（剔除裁判模型与模拟
+用户调用）。置信区间采用95% 任务簇自助法分位数区间(Efron, 1979)。预先设定的非劣效裕度为
+𝜀= 0.05（5 pt；工具搜索阈值评测集上为−3 pt），且绝不在事后逆向重构。
+B.3. 工具搜索评测设置（第3.2 节）
+主评测集、阈值评测集与窗口冻结评测集均在MCP-Atlas 沙箱(Bandi et al., 2026) 中使用同一M4
+检查点（1M 窗口、Anthropic 兼容API、直接工具调用、禁用网页搜索），所有M4 实验组并发执
+行，并由M4 量规裁判模型评分（各核查点按1/0.5/0 计分，≥0.5 判定通过；窗口冻结评测集采
+用精确文件匹配）。参数修复与窗口冻结两组实验将正式发版构建与紧邻该特性引入前的构建版
+本配对对比；其余实验组仅切换配置开关（内联上限109 对比延迟加载上限1）。加权成本采用
+𝛼u = 1, 𝛼c = 0.2, 𝛼o = 4，基于10,000 次任务级自助法重采样计算。主评测集剔除2 项沙箱内无法获
+取比特币价格的任务后保留40 项任务（跨5 个轮次共200 组配对；含36 项全量162 工具任务与
+4 项中等工具池任务）；全部2,439 个M4 会话均执行完毕，全部2,295 个经裁判评分的会话均在首
+次尝试中获得有效判定。对于表14，八个跨模型家族实验组（共2,094 个计划会话，2,089 个到达
+终态：其中M3.1-Flash 延迟加载两组分别完成210 个中的207 与209 个[196 组配对]，DeepSeek-
+V4.1-Flash-1017 延迟加载两组均完成全部210 个[200 组配对]，DeepSeek-V4.1-Flash-1017 参数
+修复两组分别完成555 个中的554 与555 个[554 组配对]，DeepSeek-V4.1-Flash-1017 窗口冻结
+两组均完成全部72 个[54 组工具变更配对与18 组工具未变更配对]；1,945/1,945 均获有效M4 裁
+判判定）均在MiniMax Code 0.8.0 的1M 上下文下基于M3.1-Flash 与DeepSeek-V4.1-Flash-1017
+运行（高推理强度，128k 输出上限）；较早的M3.1-Flash 阈值/参数修复/窗口冻结数据来自512k
+窗口开发轮次。
+B.4. 技能目录重放与BEAM 记忆实验设置（第3.4–3.5 节）
+技能目录重放实验调用生产环境的本地配置构建器与窗口钩子对接桩模型服务端，在61 项真实技
+能（17 项内置、44 项用户自定义；512k 窗口，每次变更运行3 轮）及25–2,000 项合成技能（128k
+与1M 窗口）上测试，按每4 个ASCII 字符折算1 个估计Token。记忆机制扫描实验在对∼20% 的
+参考量规进行人工审计后，基于M3.1-Flash 在BEAM 1M 量级子集(Tavakoli et al., 2025) 的8 段
+对话（144 个问题）上开展；脚本化助手重放从上方界定了缓存命中率上界，协调器实验组在重放
+后探测阶段切换检索工具开关，影子计费主请求成本覆盖3 段对话，且不含后台压缩与空闲记忆抽
+取调用（第3.5 节）。
+B.5. 基准评测队列与历史轮次
+桌面操作与浏览器操作队列。OSWorld 2.1 在同一M4 检查点上计划运行108 × 2 轮（步数上限800
+步，超时上限16 h）：原始组与优化组的完成/失败轮次分别为191/25 与204/12，跨93 项任务
+形成175 组用量完整的最终轨迹配对（单次运行Token 由64.56M →31.45M，降幅−51%，95%
+CI [−57.9, −43.7]%，20,000 次任务级自助法抽样）。WebArena Verified 在两组实验中均调度完成了
+全部210 项困难子集任务且保留完整最终账本，分别通过170 项与174 项任务（+1.9 pp，95% CI
+[−2.4, 6.7]）。
+45
+
+
+=== PAGE 46 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+PTC 历史M3.1-Flash 轮次与汇总统计。表18 记录了第3.3 节引用的同构建版本M3.1-Flash 程序化
+工具调用（PTC）评测结果（与BEAM 及核心算子评测集一样整理自评测汇总记录；表4 则基于单
+次运行明细记录进行10,000 次任务簇配对自助法重采样）。
+基准评测集
+得分（0–100）单次运行Token (M)
+单次运行请求数
+内部编码基准集（150 项任务× 3）45.1 →46.0
+10.96 →9.54 (−13%)
+104.3 →92.6 (−11%)
+GDPval（63 项任务× 3）
+70.5 →69.2
+12.55 →8.18 (−35%)
+101.8 →70.1 (−31%)
+表18 | 固定Harness 构建版本下基于M3.1-Flash 的历史PTC 关闭→开启对比轮次（得分覆盖全部
+450 轮与189 轮运行；资源均值覆盖配对完成的448 轮与114 轮首次尝试运行，不含验证器开销）。
+C. 评测任务集
+表19 索引了未在表12 中详列的各项评测任务集。
+任务集
+规模
+来源
+使用章节
+内部编码基准集
+150 项任务
+内部构建
+§3.3
+GDPval
+63 / 8 / 25 / 220 项
+任务
+公开数据集(Patwardhan
+et al., 2026)
+§3.3, §4.3, §4.4,
+§6.2
+BEAM（1M 量级子
+集）
+8 段对话，144 题
+改编自BEAM (Tavakoli
+et al., 2025)
+§3.5
+WA60 / WebArena
+Verified
+60 / 210 项任务
+公开数据集(El Hattami
+et al., 2025; Zhou et al.,
+2024)
+§3.6, §6.2
+OSWorld 2.1 / 诊断
+子集
+108 / 24 项任务
+公开数据集(Xie et al.,
+2024; Yuan et al., 2026)
+§3.6, §6.2
+八组注意力评测集
+24 项任务（16 二值
++ 8 GDPval）
+公开数据集(BIRD Team,
+2025; Chowdhury et al.,
+2024; Merrill et al., 2026;
+Opsahl-Ong et al., 2026;
+Patwardhan et al., 2026)
+§4.3
+产品协调行为评测集
+59 项任务
+内部量规
+§4.4
+协调器—工作节点配
+对集
+111 项任务
+9 个评测集组合（附录F.2）
+§4.4
+文件编辑/ 检索算子
+集
+93 项/ 内部任务
+内部构建
+§6.3
+230 任务基准集
+230 项任务
+精选自多个公开评测集
+§6.5
+表19 | 第3–6 节所使用的评测任务集汇总。
+C.1. 工具搜索、感知留出集与79 任务通用工作评测集
+工具搜索评测集。包含42 项任务的中英双语主评测集横跨32 个MCP-Atlas 服务端的七个任务组
+（162 项工具，含核心工具在内∼48k Token）；16 项任务的阈值评测集交叉覆盖七个嵌套工具池
+（25k–44k Token，≤64 项工具，111 条记录× 5 轮）；24 条记录的三轮窗口冻结评测集在第2 轮与
+第3 轮之间变更本地桩服务端；120 条查询的离线检索集则等比例划分中英文精确名称与关键词查
+询。
+感知层开发集与留出集划分。在WebArena Verified（210 项任务）中，92 项任务与WA60 共享任
+务模板，其余118 项使用互不重叠的留出模板；在OSWorld 2.1（108 项任务）中，24 项诊断任务
+参与了迭代调优，其余84 项在筛选阶段严格留出。表20 证实，两个留出子集上均同样实现了显著
+的请求数与Token 缩减，且无统计学显著的得分下降。
+46
+
+
+=== PAGE 47 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+子集划分
+任务数
+请求数比值
+Token 比值
+得分（差值）
+浏览器操作，210 任务集（M3.1-Flash）
+全部任务
+210
+0.54 [0.51, 0.58]
+0.38 [0.34, 0.41]
+170 →166 (−1.9 [−7.1, 3.3])
+共享WA60 模板任
+务
+92
+0.57 [0.52, 0.62]
+0.41 [0.36, 0.47]
+74 →76 (+2.2 [−6.5, 10.9])
+留出模板任务
+118
+0.53 [0.48, 0.58]
+0.35 [0.31, 0.41]
+96 →90 (−5.1 [−11.0, 0.8])
+桌面操作，OSWorld 2.1（M4，任务数/ 运行轮数）
+全部任务
+101 (189)
+0.57 [0.51, 0.64]
+0.51 [0.44, 0.58]
+70.8 →73.7 (+2.9 [−1.1, 7.3])
+诊断子集
+24 (45)
+0.46 [0.37, 0.56]
+0.36 [0.28, 0.47]
+77.4 →81.7 (+4.2 [−6.4, 15.8])
+留出任务集
+77 (144)
+0.61 [0.53, 0.69]
+0.56 [0.47, 0.65]
+68.6 →71.2 (+2.5 [−1.5, 7.0])
+表20 | 开发重叠子集与留出子集上优化组相对参考基线组的请求数与Token 比值（< 1 表示节省资
+源）及95% 任务簇自助法置信区间（涵盖202 项用量完整的M3.1-Flash 浏览器操作任务；189 轮
+具备完整逐请求记录的M4 桌面操作运行，统计口径区别于附录B.5 中的175 组配对）。
+79 任务通用工作评测协议。任务覆盖11 类工作流家族与9 类能力标签，任务目标、输入材料、交
+付物契约及可执行脚本/量规二值检查项（𝑞𝑖= Í𝑚𝑖
+𝑗=1 𝑏𝑖𝑗/𝑚𝑖）均在Agent 执行前锁定；评测脚本自身
+故障与Agent 执行失败严格分离。表13 中的基线快照记录于同一M4 检查点（最高推理强度）上
+的MiniMax Code 0.8.0。
+D. 实现细节
+D.1. 工具搜索与技能目录（第3.2 节与第3.4 节）
+在直接调用轮次中，当用户级、项目级与插件级MCP 工具数量> 64 或估计Schema Token 数超过
+min(27,500, 0.15 × window) 时（在PTC 轮次中阈值为0.15 × window），系统将这些MCP 工具整
+体转为延迟加载；原生核心工具保持内联，而内置按需工具始终保持延迟加载。MCP 工具列表/目
+录与<available_skills> 均自每个压缩窗口首个已获响应的请求起冻结其字节序列，直至发生
+上下文压缩或模型/前缀变更触发窗口重建；窗口中途发生的工具或技能更新以累积式用户消息通
+知形式注入，并在同一窗口内取代早先的旧通知。在<available_skills> 中，两项核心引导技能
+保留完整描述，所有已启用技能均列出名称，其余完整描述（单条≤1,024 字符）按30 天半衰期使
+用得分优先级依次填充min(2% of window, 5,000) Token 的预算空间。
+D.2. 八款Harness 评测配置（第6.5 节）
+表15 中的全部八款Harness 共享同一M4 检查点、230 任务规范、任务超时阈值、冻结验证器以
+及250 并发的调度器配置。上下文窗口为1M Token（pi 在客户端侧声明为1.5M）；输出上限为
+128k（Codex 未设上限）。Claude Code 将子Agent 绑定至M4；DeepSeek Harness、MiniMax Code、
+Hermes、OpenCode 与Codex 默认继承父会话的M4 模型；oh-my-pi 按角色路由；pi 则通过扩展机
+制运行。各系统配置的压缩触发阈值分别为：800k（DeepSeek Harness）、850k–872k（oh-my-pi）、
+828.4k（MiniMax Code、Hermes）、872k（OpenCode、Codex 及Claude Code 覆盖配置），pi 则采
+用溢出重试压缩机制。候选Token 汇总了每款Harness 在所有任务尝试中由M4 网关统计的未缓存
+输入、缓存读取与输出总量（不含裁判模型及非M4 辅助模型）。第6.5 节中的得分差值Δ𝑄报告
+基于230 项任务进行10,000 次任务簇配对自助法重采样所得的95% 分位数置信区间；快照采集
+时刻，MiniMax Code 与pi 各有1 项末尾任务仍在运行（已完成229/230；待两者全部完成后，完
+整的230 任务最终得分分别为57.75% 与53.99%，此时相对Claude Code 的差值为Δ𝑄= −0.43 pt
+[−3.47, +2.61]）。
+47
+
+
+=== PAGE 48 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+观测模式
+指令长度
+𝑊/120
+通过率变化Δ (pp)
+原始Token 比值
+𝜂raw 收益比
+完整（Full）
+长（Long）
+98
+参考基线
+1.000
+1.000
+紧凑（Compact）长（Long）
+98
++0.00 [−5.00, 5.00]
+0.730 [0.644, 0.830]
+1.371 [1.179, 1.595]
+完整（Full）
+短（Short）
+95
+−2.50 [−8.33, 3.33]
+0.815 [0.643, 1.020]
+1.189 [0.942, 1.495]
+紧凑（Compact）短（Short）
+100
++1.67 [−3.33, 6.67]
+0.597 [0.514, 0.674]
+1.710 [1.459, 2.046]
+表21 | 同一M4 检查点上的WA60 2 × 2 浏览器感知双因素消融实验（每组120 轮运行，报告95%
+任务级自助法置信区间）。
+度量指标
+完整组
+无批处理无自动反馈
+无批处理/ 完整
+无自动反馈/ 完整
+平台二值通过数（满分
+48）/ 部分得分
+27 / 0.789 23 / 0.784
+27 / 0.814
+−4 [−10, 2]
+0 [−4, 4]
+模型请求数𝑁
+8,204
+12,410
+9,155
+1.513 [1.320, 1.738]
+1.116 [1.018, 1.235]
+原始Token 总量(M)
+1,455.54
+2,249.98
+1,685.43
+1.546 [1.298, 1.888]
+1.158 [1.018, 1.344]
+𝜂raw（每109 Token 的
+𝑊）
+18.55
+10.22
+16.02
+0.551 [0.403, 0.726]
+0.864 [0.674, 1.098]
+表22 | 同一M4 检查点上的24 任务桌面操作消融实验（每组48 轮运行；二值通过数差值与资源
+比值均附95% 置信区间）。
+浏览器操作，相对完整/长指令组的比值（每组120 轮）
+紧凑/长指令
+紧凑/短指令
+模型请求数𝑁
+1.010 [0.941, 1.079]
+0.932 [0.854, 1.008]
+单次请求平均输入¯𝐿
+0.722 [0.671, 0.786]
+0.640 [0.592, 0.679]
+inspect 累计输出字符数
+0.179 [0.149, 0.215]
+0.104 [0.084, 0.126]
+浏览器结果累计总字符数
+0.385 [0.338, 0.438]
+0.365 [0.320, 0.414]
+桌面操作，相对完整组的比值（19 项轨迹完整任务）
+无批处理
+无自动反馈
+单次模型请求执行的GUI 动作数
+0.527 [0.460, 0.595]
+0.998 [0.846, 1.151]
+单位GUI 动作触发的app_state 读取数
+3.154 [2.519, 4.156]
+2.004 [1.459, 2.817]
+显式图像请求数
+0.850 [0.743, 0.998]
+1.274 [1.067, 1.537]
+表23 | 机制层指标比值及95% 任务簇自助法置信区间。
+E. 感知层实验细节
+E.1. 冻结构建版本消融表、机制指标与跨模型家族轮次
+两组消融实验均基于同一冻结构建版本，在同一M4 检查点上以最高推理强度运行所有实验组，且
+关闭PTC（10,000 次任务簇自助法抽样，随机种子20261112；各项比值均覆盖含失败轮次在内的
+全部运行）。在WA60 评测集上（每组60×2 轮；表21），从完整/长指令（Full/Long）切换为紧凑/长
+指令（Compact/Long）可在通过轮数完全一致（98/120）的前提下将原始Token 压缩至0.730×，而
+紧凑/短指令（Compact/Short）进一步压缩至0.597×（通过100/120 轮）。在24 任务桌面操作诊断
+集上（每组24×2 轮；完整组与无自动反馈组包含39 项工具，无批处理组移除computer_batch 后
+包含38 项工具；表22），移除批处理会使请求数膨胀51.3%、原始Token 膨胀54.6%，而移除动作
+后语义差分反馈则会使请求数增加11.6%、Token 增加15.8%。表23 印证了底层的机制迁移：紧凑
+浏览器观测将单次inspect 调用输出从40.5k 字符缩减至4.2k 字符（0.104×），并将inspect 累计
+输出字符数降至0.179×（配合短指令降至0.104×）；而移除桌面操作批处理则会使单次请求的GUI
+动作数减半（0.527×），并使单位动作触发的显式app_state 读取次数增加至三倍以上（3.154×）。
+表24 记录了支撑表14 中M3.1-Flash 与M4 浏览器实验项的WA60 历史开发轮次（第7 轮与
+第8 轮中浏览器程序组相对完整观测组的累计Token 比值分别为0.285 与0.302）。对于表14 的
+48
+
+
+=== PAGE 49 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+轮次
+模型
+完整观测
+紧凑观测
+浏览器程序
+紧凑/ 完整Token 比值
+5 / 6
+M3.1-Flash
+47 / 50
+51 / 44
+50 / 51
+0.650 / 0.841
+7
+M3.1-Flash
+50
+49
+51
+0.602
+8
+M4
+49
+50
+49
+0.641
+表24 | WA60 开发轮次（满分60 项任务的通过数；第7–8 轮提供了表14 中M3.1-Flash 与M4 的
+浏览器𝐺raw 单元格数据）。
+实验配置
+𝑁
+未缓存输入𝑈
+缓存读取𝑅
+输出𝑂
+原始Token 总计
+浏览器：完整/长指令
+（Full/Long）
+3,985
+8,658,012
+325,216,888
+1,141,186
+335,016,086
+浏览器：紧凑/长指令
+（Compact/Long）
+4,023
+4,732,656
+238,547,148
+1,115,568
+244,395,372
+浏览器：完整/短指令
+（Full/Short）
+3,593
+8,903,804
+263,106,128
+1,015,549
+273,025,481
+浏览器：紧凑/短指令
+（Compact/Short）
+3,713
+4,404,554
+194,527,760
+944,641
+199,876,955
+浏览器：完整观测
+（DeepSeek-V4.1-Flash-1017）
+3,407
+8,139,754
+239,883,904
+981,667
+249,005,325
+浏览器：紧凑观测
+（DeepSeek-V4.1-Flash-1017）
+3,401
+4,599,140
+167,224,820
+948,418
+172,772,378
+浏览器：浏览器程序
+（DeepSeek-V4.1-Flash-1017）
+2,119
+4,861,382
+100,472,576
+984,478
+106,318,436
+桌面操作：完整组（Full）
+8,204
+25,435,356
+1,425,700,616
+4,406,713
+1,455,542,685
+桌面操作：无批处理（No batch）12,410
+22,418,518
+2,223,464,764
+4,096,406
+2,249,979,688
+桌面操作：无自动反馈（No
+auto-feedback）
+9,155
+23,375,114
+1,657,702,040
+4,356,282
+1,685,433,436
+表25 | 感知层实验在M4 与DeepSeek-V4.1-Flash-1017 上的精确累计Token 账本（包含失败/超时
+轮次；已剔除验证器调用）。
+DeepSeek-V4.1-Flash-1017 列，在MiniMax Code 0.8.0 中执行的配对60 × 2 轮WA60 运行（全部
+360 轮均正常完成）分别通过100/120 轮（完整单步基线）、96/120 轮（紧凑单步；−3.3 pt，95% CI
+[−9.2, 1.7]；原始Token 比值0.694 [0.596, 0.805]，请求数比值0.998，𝐺raw = 1.38 [1.17, 1.64]）以
+及101/120 轮（紧凑+ 浏览器程序；+0.8 pt [−5.0, 6.7]；原始Token 比值0.427 [0.362, 0.507]，请
+求数比值0.622，𝐺raw = 2.37 [1.94, 2.89]）。
+E.2. 精确Token 汇总账本
+表25 报告了WA60 M4 双因素实验、WA60 DeepSeek-V4.1-Flash-1017 跨模型家族评测以及24 任
+务M4 桌面消融实验在全部计划运行轮次上的精确累计请求数与分项Token 组成（𝑈：未缓存输入，
+𝑅：缓存读取，𝑂：输出；缓存写入计数为零；占比< 0.01% 的验证器调用已剔除）。
+F. 注意力敏感性分析、参考速率与配对协议
+F.1. 敏感性网格、参考速率与日志记录字段（第4.2–4.3 节）
+表26 在包含45 种组合的会话切换敏感性网格（𝜈𝑟∈{200, 300, 500} tok/min × 𝜈𝑤∈{20, 30, 60}
+tok/min × ¯𝑟∈{0, 5, 15, 30, 60} s，即式(14) 中的0–1 min）上，对表9 中的全部10 组预设成对比较
+进行了评估。在𝐾= 3 与𝐾= 5 下，每一组核心协调器（Bunny）对比（G5/G2、G6/G4、G7/G4、
+49
+
+
+=== PAGE 50 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+G7/G6）在全部45 种参数设置下的比值均严格低于1.0；六个Bunny 实验单元中有五个的非阅读
+开销为0.00 min（𝐾= 5 时的G5 为3.60 min），而单任务对照组则为8.03–16.83 min。表27 与表28
+记录了支撑式(14) 的人因工程学文献速率与运行日志精确统计字段。
+𝐾
+对照组→候选组
+算例A 下
+会话切换敏感性
+Δ𝑊
+GDPval
+𝐺att −1
+方向是否
+𝐴比值
+范围（45 点）
+（满分16）
+Δ𝑄
+(%)
+稳健？
+3
+G2 →G5（Flash Bunny）
+0.352
+0.131–0.386
+−1
+−0.0129
++164.2
+是（< 1）
+3
+G4 →G6（M4 Bunny）
+0.803
+0.328–0.869
+−1
+−0.0767
++15.7
+是（< 1）
+3
+G4 →G7（Flash+M4 Bunny）
+0.600
+0.245–0.649
+0
+−0.0191
++66.7
+是（< 1）
+3
+G6 →G7（混合对比纯M4）
+0.747
+0.747–0.747
++1
++0.0576
++44.1
+是（< 1）
+3
+G3 →G8（M4 批处理）
+2.055
+0.958–2.191
+0
+−0.0314
+−51.3
+否（跨越1）
+5
+G2 →G5（Flash Bunny）
+0.316
+0.137–0.363
+−1
+−0.0270
++193.5
+是（< 1）
+5
+G4 →G6（M4 Bunny）
+0.667
+0.350–0.700
+−2
+−0.0197
++29.9
+是（< 1）
+5
+G4 →G7（Flash+M4 Bunny）
+0.509
+0.267–0.535
+−2
+−0.0293
++70.3
+是（< 1）
+5
+G6 →G7（混合对比纯M4）
+0.763
+0.763–0.763
+0
+−0.0096
++31.0
+是（< 1）
+5
+G3 →G8（M4 批处理）
+0.364
+0.228–0.378
+−2
+−0.0081
++137.8
+是（< 1）
+表26 | 𝐾= 3 与𝐾= 5 下的成对注意力比值（𝐴cand/𝐴ctrl，< 1 表示候选组更优）及45 组合敏感性
+区间。
+行为类别
+模型项
+算例A 取值[网格/ 文献范围]
+文献依据
+阅读结果/ 交付产物
+𝐴read,𝑖
+300 tok/min [200–500；
+175–300 wpm]
+成人非虚构文本默读元分析（238 wpm）
+(Brysbaert, 2019)
+构思并撰写指令
+𝐴write,𝑖
+30 tok/min [20–60；15–35
+wpm]
+168,960 名用户抄写打字均值52
+wpm (Dhakal et al., 2018)；自主构思取击键
+速率之半
+会话回访切换
+𝐴recap
+5 s（1/12 min）[0–60 s；文献
+3.8 s–5 min]
+实验室任务恢复延迟(Altmann and Trafton,
+2004) 至IDE 编程任务恢复耗时(Parnin and
+Rugaber, 2011)
+表27 | 支撑算例A 与45 点敏感性网格的人因文献参考速率。
+模型项
+统计内容
+日志来源/ 评分器
+𝐴read,𝑖, 𝐴write,𝑖
+首次展示的可见文本+ 4 份文件配额
+（按哈希去重）；初始提示词之后的后续
+用户追问消息
+用户侧会话线程与观察者日志，tiktoken
+0.12.0（o200k_base）
+𝐴recap
+会话回访切换次数× ¯𝑟（遍历45 点网
+格；Bunny 与批处理模式下𝑂rec = 0）
+模拟用户观察日志
+𝑊, 𝑄, 𝜏raw
+二值通过数（满分16）；确定性
+GDPval 均值（8 项任务）；全部24 项
+任务的等权求解侧Token
+原生评分器、Python GDPval 评分脚本及服务
+商用量日志（0 缺失调用）
+表28 | 八组注意力评测中运行日志记录字段与模型各项的映射关系。
+F.2. 协调器—工作节点配对协议（第4.4 节）
+包含111 项任务的评测集覆盖DeepSWE（25）、GDPval（25）、DRACO（14）、BrowseComp（14）、
+𝜋-Bench（14）、Terminal-Bench 2.1（10）、ProgramBench（5）、GAIA2（3）与Async（1）(Datacurve,
+2026; Merrill et al., 2026; Patwardhan et al., 2026; Wei et al., 2025)，在MiniMax Code 0.8.0 中
+基于同一M4 检查点、M3.1-Flash 与DeepSeek-V4.1-Flash-1017 按每项任务计划运行4 轮、等任
+务权重进行评估（执行失败计零分，平台自身故障剔除：每组在444 个总任务轮次中保留434–442
+个有效任务轮次；完整用量资源均值剔除模拟用户与评分器调用）。单轮Bunny 运行将协调器
+send_to_user 投递的内容投影至基准评分器，唯角色反转对照组与“DeepSeek + DeepSeek”配对
+50
+
+
+=== PAGE 51 / 51 ===
+MiniMax Code：面向Agent 效率的Harness 工程
+组保留原始运行结果。后者尚未补跑BrowseComp 交付提取重评测，因此其报告的𝑄= 0.6582 与
+图中其他配对组尚未完全统一口径；评测全程不施加任何离线子串匹配投影或估计偏差修正。行
+为量规抽取自动忽略投影标记。行为量规研究采用包含69 次评测的跨厂商工作节点队列（在M4
+Medium + DeepSeek-V4.1-Flash-1017 High 上得分为73.9，而在图21 的68 次评测三协调器交集
+上为73.2）以及包含69 次评测的自研M3.1-Flash 队列；两个队列的65 次评测共同交集在所有实
+验组上的差异均在1.3 分以内（角色反转组使用了独立的M4 裁判端点）。
+51

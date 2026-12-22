@@ -1,0 +1,217 @@
+[
+  "[data-v4=\"guess-more\"]",
+  "[data-v4=\"cache-again\"]",
+  [
+    "[data-v4=\"hit\"]",
+    "8063"
+  ],
+  "[data-v4=\"guess-more\"]",
+  "[data-v4=\"cache-back\"]",
+  [
+    "[data-v4=\"hit\"]",
+    "8447"
+  ],
+  [
+    "[data-v4=\"policy\"]",
+    "p256"
+  ],
+  "[data-v4=\"guess-less\"]",
+  [
+    "[data-v4=\"policy\"]",
+    "p2048"
+  ],
+  "[data-v4=\"guess-less\"]",
+  [
+    "[data-v4=\"policy\"]",
+    "full"
+  ],
+  [
+    "[data-v4=\"hit\"]",
+    "8192"
+  ],
+  "[data-v4=\"guess-same\"]",
+  [
+    "[data-v4=\"policy\"]",
+    "zero"
+  ],
+  "[data-v4=\"guess-less\"]",
+  [
+    "[data-v4=\"model\"]",
+    "flash"
+  ],
+  "[data-v4=\"guess-same\"]",
+  "[data-v4-fold=\"log-cache\"] > summary",
+  "[data-v4-fold=\"log-cache\"] > summary",
+  "[data-v4=\"cache-back\"]",
+  "[data-v4=\"cache-back\"]",
+  "[data-v4-fold=\"hca\"] > summary",
+  "[data-v4-fold=\"hca\"] > summary",
+  "[data-v4-fold=\"train\"] > summary",
+  "[data-v4-fold=\"train\"] > summary",
+  "[data-v4=\"end-one\"]",
+  "[data-v4=\"end-a\"]",
+  "[data-v4=\"trim\"]",
+  "[data-v4=\"end-a\"]",
+  "[data-v4=\"end-one\"]",
+  [
+    "[data-v4=\"copy\"]",
+    "cold"
+  ],
+  "[data-v4=\"end-three\"]",
+  "[data-v4=\"end-none\"]",
+  "[data-v4=\"fork-back\"]",
+  [
+    "[data-v4=\"copy\"]",
+    "hot"
+  ],
+  [
+    "[data-v4=\"route\"]",
+    "chat"
+  ],
+  "[data-v4=\"end-g\"]",
+  "[data-v4=\"end-u\"]",
+  [
+    "[data-v4=\"route\"]",
+    "sim"
+  ],
+  "[data-v4=\"end-u\"]",
+  "[data-v4=\"end-unknown\"]",
+  [
+    "[data-v4=\"copy\"]",
+    "cold"
+  ],
+  "[data-v4=\"end-none\"]",
+  [
+    "[data-v4=\"copy\"]",
+    "hot"
+  ],
+  "[data-v4=\"inspect\"]",
+  "[data-v4=\"end-t2\"]",
+  "[data-v4=\"fork-back\"]",
+  "[data-v4=\"fork-back\"]",
+  "[data-v4=\"inspect\"]",
+  "[data-v4=\"end-a\"]",
+  "[data-v4=\"end-t2\"]",
+  "[data-v4-fold=\"log-fork\"] > summary",
+  "[data-v4-fold=\"log-fork\"] > summary",
+  "[data-v4-fold=\"turns\"] > summary",
+  "[data-v4-fold=\"turns\"] > summary",
+  "[data-v4=\"plan-both\"]",
+  "[data-v4=\"plan-pro\"]",
+  [
+    "[data-v4=\"line\"]",
+    "780"
+  ],
+  "[data-v4=\"plan-both\"]",
+  [
+    "[data-v4=\"line\"]",
+    "800"
+  ],
+  "[data-v4=\"plan-pro\"]",
+  [
+    "[data-v4=\"floor\"]",
+    "60"
+  ],
+  "[data-v4=\"plan-both\"]",
+  "[data-v4=\"plan-none\"]",
+  "[data-v4=\"bucket-7\"]",
+  "[data-v4=\"bucket-7\"]",
+  "[data-v4=\"bucket-7\"]",
+  "[data-v4=\"bucket-4\"]",
+  "[data-v4=\"plan-both\"]",
+  "[data-v4=\"mix-back\"]",
+  "[data-v4=\"mix-back\"]",
+  "[data-v4=\"bucket-0\"]",
+  "[data-v4=\"mix-short\"]",
+  [
+    "[data-v4=\"line\"]",
+    "900"
+  ],
+  "[data-v4=\"plan-pro\"]",
+  "[data-v4=\"plan-flash\"]",
+  "[data-v4=\"mix-long\"]",
+  "[data-v4=\"plan-none\"]",
+  "[data-v4-fold=\"log-mix\"] > summary",
+  "[data-v4-fold=\"log-mix\"] > summary",
+  "[data-v4-fold=\"office\"] > summary",
+  "[data-v4-fold=\"office\"] > summary",
+  "[data-v4-fold=\"internal\"] > summary",
+  "[data-v4-fold=\"internal\"] > summary",
+  "[data-v4=\"run\"]",
+  [
+    "[data-v4=\"basis\"]",
+    "confound"
+  ],
+  "[data-v4=\"decide-keep\"]",
+  "[data-v4=\"row-0\"]",
+  "[data-v4=\"decide-pair\"]",
+  "[data-v4=\"row-0\"]",
+  "[data-v4=\"decide-pair\"]",
+  [
+    "[data-v4=\"variant\"]",
+    "shared"
+  ],
+  "[data-v4=\"run\"]",
+  "[data-v4=\"row-0\"]",
+  [
+    "[data-v4=\"basis\"]",
+    "exact"
+  ],
+  "[data-v4=\"decide-keep\"]",
+  "[data-v4=\"row-0\"]",
+  "[data-v4=\"row-2\"]",
+  "[data-v4=\"decide-recheck\"]",
+  "[data-v4=\"row-6\"]",
+  "[data-v4=\"decide-recheck\"]",
+  [
+    "[data-v4=\"mode\"]",
+    "v41"
+  ],
+  "[data-v4=\"run\"]",
+  "[data-v4=\"row-2\"]",
+  "[data-v4=\"row-4\"]",
+  "[data-v4=\"row-6\"]",
+  [
+    "[data-v4=\"basis\"]",
+    "approx"
+  ],
+  "[data-v4=\"decide-recheck\"]",
+  [
+    "[data-v4=\"mode\"]",
+    "v4"
+  ],
+  [
+    "[data-v4=\"variant\"]",
+    "guide"
+  ],
+  "[data-v4=\"run\"]",
+  [
+    "[data-v4=\"basis\"]",
+    "single"
+  ],
+  "[data-v4=\"decide-keep\"]",
+  [
+    "[data-v4=\"folder\"]",
+    "b"
+  ],
+  "[data-v4=\"run\"]",
+  [
+    "[data-v4=\"basis\"]",
+    "single"
+  ],
+  "[data-v4=\"decide-keep\"]",
+  "[data-v4=\"row-4\"]",
+  [
+    "[data-v4=\"basis\"]",
+    "partial"
+  ],
+  "[data-v4=\"decide-recheck\"]",
+  "[data-v4-fold=\"log-wall\"] > summary",
+  "[data-v4-fold=\"log-wall\"] > summary",
+  "[data-v4=\"wall-back\"]",
+  "[data-v4=\"wall-back\"]",
+  "[data-v4=\"wall-reset\"]",
+  "[data-v4=\"mix-reset\"]",
+  "[data-v4=\"fork-reset\"]",
+  "[data-v4=\"cache-reset\"]"
+]

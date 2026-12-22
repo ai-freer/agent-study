@@ -1,0 +1,31 @@
+name: Validate Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate diagrams
+        run: python3 scripts/check_diagrams.py
+
+      - name: Validate checkpoints
+        run: python3 scripts/check_checkpoints.py --built
+
+      - name: Validate experiments
+        run: node scripts/check_experiments.cjs

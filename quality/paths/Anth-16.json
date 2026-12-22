@@ -1,0 +1,119 @@
+[
+  "[data-folio=\"guess-no\"]",
+  "[data-folio=\"deny\"]",
+  "[data-folio=\"again\"]",
+  [
+    "[data-folio=\"timing\"]",
+    "late"
+  ],
+  "[data-folio=\"guess-yes\"]",
+  "[data-folio=\"deny\"]",
+  "[data-folio-lab=\"paper\"] .folio-log summary",
+  "[data-folio-lab=\"paper\"] .folio-log summary",
+  "[data-folio=\"again\"]",
+  "[data-folio=\"fold-api\"]",
+  "[data-folio=\"guess-no\"]",
+  [
+    "[data-folio=\"review\"]",
+    "gap"
+  ],
+  "[data-folio=\"agree\"]",
+  "[data-folio=\"stop\"]",
+  "[data-folio=\"paper-undo\"]",
+  "[data-folio=\"reject\"]",
+  "[data-folio-lab=\"paper\"] .folio-log summary",
+  "[data-folio-lab=\"paper\"] .folio-log summary",
+  "[data-folio=\"paper-undo\"]",
+  "[data-folio=\"finish\"]",
+  "[data-folio=\"again\"]",
+  [
+    "[data-folio=\"timing\"]",
+    "early"
+  ],
+  "[data-folio=\"guess-yes\"]",
+  "[data-folio=\"agree\"]",
+  "[data-folio=\"stop\"]",
+  "[data-folio-lab=\"paper\"] .folio-log summary",
+  "[data-folio-lab=\"paper\"] .folio-log summary",
+  "[data-folio=\"paper-undo\"]",
+  "[data-folio=\"finish\"]",
+  "[data-folio=\"again\"]",
+  "[data-folio=\"fold-desk\"]",
+  [
+    "[data-folio=\"timing\"]",
+    "late"
+  ],
+  "[data-folio=\"guess-no\"]",
+  [
+    "[data-folio=\"review\"]",
+    "ready"
+  ],
+  "[data-folio=\"agree\"]",
+  "[data-folio=\"again\"]",
+  "[data-folio=\"fold-show\"]",
+  [
+    "[data-folio=\"timing\"]",
+    "early"
+  ],
+  "[data-folio=\"guess-no\"]",
+  "[data-folio=\"stop\"]",
+  "[data-folio=\"paper-undo\"]",
+  "[data-folio=\"agree\"]",
+  "[data-folio-lab=\"paper\"] .folio-log summary",
+  "[data-folio-lab=\"paper\"] .folio-log summary",
+  "[data-folio=\"case-keep\"]",
+  "[data-folio=\"case-raw\"]",
+  "[data-folio=\"judge-opened\"]",
+  "[data-folio=\"case-keep\"]",
+  "[data-folio=\"case-raw\"]",
+  "[data-folio=\"case-sealed\"]",
+  "[data-folio=\"judge-closed\"]",
+  "[data-folio=\"case-read\"]",
+  "[data-folio=\"judge-opened\"]",
+  "[data-folio=\"judge-unknown\"]",
+  [
+    "[data-folio=\"caseId\"]",
+    "previous"
+  ],
+  "[data-folio=\"air-public\"]",
+  "[data-folio=\"call-opened\"]",
+  "[data-folio=\"reviewCase\"]",
+  [
+    "[data-folio=\"caseId\"]",
+    "notice"
+  ],
+  "[data-folio=\"call-unknown\"]",
+  "[data-folio=\"air-public\"]",
+  "[data-folio=\"reviewCase\"]",
+  [
+    "[data-folio=\"caseId\"]",
+    "proof"
+  ],
+  "[data-folio=\"air-public\"]",
+  "[data-folio=\"call-opened\"]",
+  "[data-folio=\"reviewCase\"]",
+  "[data-folio=\"air-private\"]",
+  "[data-folio=\"reviewCase\"]",
+  [
+    "[data-folio=\"caseId\"]",
+    "later"
+  ],
+  "[data-folio=\"call-unknown\"]",
+  "[data-folio=\"air-private\"]",
+  "[data-folio=\"reviewCase\"]",
+  [
+    "[data-folio=\"caseId\"]",
+    "carried"
+  ],
+  "[data-folio=\"call-opened\"]",
+  "[data-folio=\"air-private\"]",
+  "[data-folio=\"reviewCase\"]",
+  "[data-folio=\"call-closed\"]",
+  "[data-folio=\"reviewCase\"]",
+  "[data-folio-lab=\"story\"] .folio-log summary",
+  "[data-folio-lab=\"story\"] .folio-log summary",
+  "[data-folio=\"reopen\"]",
+  "[data-folio=\"story-undo\"]",
+  "[data-folio=\"story-reset\"]",
+  "[data-folio=\"paper-reset\"]"
+]

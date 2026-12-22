@@ -1,0 +1,101 @@
+/* The market crew keep a shift ledger, two sorting trays and a pair of rulers. */
+[data-feature="DS-05"]{
+  --dq-body:clamp(16px,calc(var(--reading-size) - 1px),20px);
+  --dq-mid:clamp(15px,calc(var(--reading-size) - 2px),19px);
+  --dq-small:clamp(14px,calc(var(--reading-size) - 3px),17px);
+  --dq-lead:clamp(17px,var(--reading-size),22px)
+}
+[data-feature="DS-05"] .dsq-lab button{font-size:var(--dq-mid)}
+[data-feature="DS-05"] .dsq-lab{
+  margin:22px 0 26px;font-size:var(--dq-body);line-height:1.72;
+  font-variant-numeric:tabular-nums;min-width:0
+}
+[data-feature="DS-05"] .dsq-lab :is(div,section,figure,span,label,select,button){min-width:0}
+[data-feature="DS-05"] .dsq-lab :is(select,button){
+  min-height:44px;scroll-margin-block:calc(var(--bar-h) + 18px) 14px
+}
+[data-feature="DS-05"] .dsq-lab select{width:100%;font-size:var(--dq-body);color:var(--ink);padding-inline:8px}
+[data-feature="DS-05"] .dsq-lab p{margin:.5em 0 .8em}
+[data-feature="DS-05"] .dsq-lab p:last-child{margin-bottom:0}
+[data-feature="DS-05"] .dsq-lab button:disabled{opacity:.52;cursor:not-allowed;color:var(--muted)}
+[data-feature="DS-05"] .dsq-live{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+[data-feature="DS-05"] .dsq-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+[data-feature="DS-05"] .dsq-field{display:grid;gap:5px;color:var(--muted);font-weight:550;font-size:var(--dq-small);margin:12px 0 0}
+[data-feature="DS-05"] :is(.dsq-event,.dsq-origin,.dsq-log){background:var(--surface-subtle);border-left:2px solid var(--tone-mid);padding:14px 18px;margin:15px 0}
+[data-feature="DS-05"] .dsq-origin>span,[data-feature="DS-05"] .dsq-meta{font-size:var(--dq-small);color:var(--muted)}
+[data-feature="DS-05"] .dsq-origin p{font-size:var(--dq-lead);color:var(--ink);margin-bottom:0}
+[data-feature="DS-05"] .dsq-origin b{color:var(--tone-ink)}
+[data-feature="DS-05"] .dsq-event .ft-actions:last-child{margin-bottom:0}
+[data-feature="DS-05"] .dsq-message{padding:10px 14px;border-left:3px solid var(--tone-ink);background:var(--tone-wash);color:var(--ink);margin:12px 0}
+[data-feature="DS-05"] .dsq-message:focus-visible{outline:2px solid var(--brand-focus);outline-offset:2px}
+[data-feature="DS-05"] .dsq-book{border-block:1px solid var(--rule-strong);margin:16px 0;padding:10px 0}
+[data-feature="DS-05"] .dsq-count{color:var(--tone-ink);font-weight:600}
+[data-feature="DS-05"] .dsq-chat{list-style:none;padding:0;margin:10px 0}
+[data-feature="DS-05"] .dsq-chat li{display:grid;grid-template-columns:4.5em 1fr;gap:0 .65em;padding:8px 0;border-top:1px dashed var(--rule-strong)}
+[data-feature="DS-05"] .dsq-chat b{color:var(--sem-env-ink);font-size:var(--dq-small)}
+[data-feature="DS-05"] .dsq-alert{border-top:1px dashed var(--sem-human-line);padding-top:8px;color:var(--sem-human-ink)}
+[data-feature="DS-05"] .dsq-end{margin:7px 0 0}
+[data-feature="DS-05"] .dsq-past{padding:12px 0 0;border-top:4px double var(--rule-strong)}
+[data-feature="DS-05"] .dsq-past .dsq-book{margin:8px 0 0}
+[data-feature="DS-05"] .dsq-back{justify-content:flex-end;gap:7px 16px;padding-top:7px;border-top:1px solid var(--rule)}
+[data-feature="DS-05"] .dsq-inbox{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
+[data-feature="DS-05"] .dsq-tray h3{font-size:var(--dq-lead);margin:0 0 6px;padding-top:10px;color:var(--tone-ink);border-top:2px solid var(--tone-ink)}
+[data-feature="DS-05"] .dsq-slip{display:grid;grid-template-columns:1.35em minmax(0,1fr) auto;gap:6px 8px;border-top:1px solid var(--rule);padding:11px 0;align-items:start}
+[data-feature="DS-05"] .dsq-slip button{font-size:var(--dq-small);padding-inline:10px}
+[data-feature="DS-05"] .dsq-slip small,[data-feature="DS-05"] .dsq-detail{display:block;color:var(--muted);font-size:var(--dq-small)}
+[data-feature="DS-05"] .dsq-slip p{grid-column:2/-1;font-size:var(--dq-mid);margin:3px 0 0;border-left:2px solid var(--sem-context-line);padding-left:9px}
+[data-feature="DS-05"] .dsq-slip p[data-kind="gap"]{border-color:var(--sem-human-line);color:var(--sem-human-ink)}
+[data-feature="DS-05"] .dsq-notes dt{color:var(--ink);font-weight:620;border-top:1px solid var(--rule);padding-top:12px}
+[data-feature="DS-05"] .dsq-notes dd{margin:4px 0 16px}
+[data-feature="DS-05"] .dsq-plot{margin:18px 0}
+[data-feature="DS-05"] .dsq-local{border-top:1px solid var(--rule-strong);margin-top:24px}
+[data-feature="DS-05"] .dsq-local h3{margin-top:18px}
+[data-feature="DS-05"] .dsq-field input[type="range"]{width:100%;min-height:44px;margin:0;scroll-margin-block:130px}
+[data-feature="DS-05"] .dsq-model{padding-block:8px;border-top:1px solid var(--rule);margin-top:9px;font-size:var(--dq-mid)}
+[data-feature="DS-05"] .dsq-model>div{display:grid;grid-template-columns:2.1em minmax(0,1fr) 5.4em;gap:6px;align-items:center;margin-top:6px}
+[data-feature="DS-05"] .dsq-model>div>span:last-child{text-align:right}
+[data-feature="DS-05"] .dsq-model span[aria-hidden]{border-inline-end:1px dashed var(--rule-strong);height:13px;display:block;background:var(--surface-subtle)}
+[data-feature="DS-05"] .dsq-model i{height:100%;box-sizing:border-box;display:block;border:1px solid var(--sem-model-line);background:var(--sem-model-fill)}
+[data-feature="DS-05"] .dsq-model>div:last-child i{border:2px solid var(--sem-context-line);background:var(--sem-context-fill)}
+[data-feature="DS-05"] .dsq-calc{border-block-start:1px solid var(--rule-strong);padding:12px 0}
+[data-feature="DS-05"] .dsq-data{display:grid;grid-template-columns:2.6em 1.2fr 1fr 1fr 1fr;gap:3px 8px;font-size:var(--dq-mid);padding-block:6px;border-top:1px dashed var(--rule)}
+[data-feature="DS-05"] .dsq-data b{color:var(--tone-ink)}
+[data-feature="DS-05"] .dsq-axis{position:relative;height:52px;border-bottom:1px solid var(--rule-strong);font-size:var(--dq-small);margin:6px 2px 14px;color:var(--muted)}
+[data-feature="DS-05"] .dsq-axis span{position:absolute;top:0}
+[data-feature="DS-05"] .dsq-axis span:nth-child(2){transform:translateX(-50%)}
+[data-feature="DS-05"] .dsq-axis span:nth-child(3){right:0}
+[data-feature="DS-05"] .dsq-axis :is(em,i,strong){position:absolute}
+[data-feature="DS-05"] .dsq-axis em{bottom:7px;height:10px;background:var(--sem-context-fill);border:1px solid var(--sem-context-line);box-sizing:border-box}
+[data-feature="DS-05"] .dsq-axis i{bottom:-4px;height:32px;border-left:2px dashed var(--ink);z-index:1}
+[data-feature="DS-05"] .dsq-axis strong{bottom:5px;border-radius:50%;border:7px solid var(--sem-context-ink);transform:translateX(-50%);z-index:2}
+[data-feature="DS-05"] .dsq-proof{border-top:2px solid var(--tone-ink);padding-top:7px;display:grid;gap:10px}
+[data-feature="DS-05"] .dsq-return{margin-top:28px}
+[data-feature="DS-05"] .dsq-return h3{margin:10px 0}
+@container(max-width:625px){
+  [data-feature="DS-05"] .dsq-inbox{grid-template-columns:minmax(0,1fr)}
+  [data-feature="DS-05"] .dsq-data{grid-template-columns:2.2em minmax(0,1.1fr) minmax(0,1fr);column-gap:6px}
+  [data-feature="DS-05"] .dsq-data span:nth-child(4){grid-column:2}
+}
+@container(max-width:490px){
+  [data-feature="DS-05"] .dsq-pair{grid-template-columns:1fr}
+  [data-feature="DS-05"] :is(.dsq-event,.dsq-origin,.dsq-log){padding:11px 12px}
+  [data-feature="DS-05"] .dsq-chat li{grid-template-columns:3.2em minmax(0,1fr)}
+}
+@container(max-width:360px){
+  [data-feature="DS-05"] .dsq-field select{font-size:min(var(--dq-body),17px)}
+  [data-feature="DS-05"] .dsq-data{font-size:var(--dq-small);grid-template-columns:1.7em 1fr auto}
+  [data-feature="DS-05"] .dsq-model>div{grid-template-columns:2em 1fr 5em}
+  [data-feature="DS-05"] .dsq-lab .dsq-event select{font-size:min(var(--dq-body),18px)}
+}
+@media(forced-colors:active){
+  [data-feature="DS-05"] .dsq-axis em{forced-color-adjust:none;background:Canvas;border:2px solid CanvasText}
+  [data-feature="DS-05"] .dsq-model i{forced-color-adjust:none;background:Canvas;border:2px solid CanvasText}
+  [data-feature="DS-05"] .dsq-model>div:last-child i{forced-color-adjust:none;background:CanvasText;border-color:CanvasText}
+  [data-feature="DS-05"] .dsq-axis i{forced-color-adjust:none;border-width:2px}
+
+  [data-feature="DS-05"] .dsq-lab button[aria-pressed=true]{border:3px double Highlight}
+  [data-feature="DS-05"] .dsq-lab button:disabled{opacity:1;color:GrayText;border:1px dashed GrayText}
+  [data-feature="DS-05"] .dsq-axis strong{border-color:CanvasText}
+  [data-feature="DS-05"] .dsq-axis i{border-color:Highlight}
+  [data-feature="DS-05"] .dsq-slip p[data-kind="gap"]{border-left-style:dashed}
+}

@@ -1,0 +1,199 @@
+[
+  {
+    "cross_vendor_peers": [
+      "Anth-03",
+      "Anth-13",
+      "Anth-11",
+      "DS-15",
+      "DS-19"
+    ],
+    "id": "OAI-01",
+    "interactive_hook": "前缀缓存杀手实验室（Prefix Diff & Cost Simulator）：在 30 轮模拟 Codex/Responses 工具调用循环中，让用户自由切换 ① tools 数组排序（确定性排序 vs 无序集合遍历）、② MCP list_changed 热更新时机（立即改写 vs 延迟到压缩后）、③ 环境变化写法（原地回改队首 <environment_context> vs 队尾追加新 user 消息）、④ 压缩策略（显式文本摘要 vs type=compaction 模拟块），逐轮高亮共享字节前缀与被击穿的 KV 区段；直观呈现「保持队首整洁 / 实时刷新工具」反而让账单与 TTFT 近似二次方飙升，而「队尾追加」虽然历史更长却更省更快。",
+    "key_revision_or_boundary": "2026-01 的本地单机 CLI 边界已通过 5 条厂内跃迁修正或收敛：32 KiB 单体 AGENTS.md → 约 100 行地图式 docs/ + doc-gardening（OAI-02）与四类目标 Skills 评测（OAI-09）；手工/独立 /responses/compact → 流内自动 Server-side compaction + 独立端点双模式（OAI-03/04/12）；无量化缓存指引 → OAI-08 补齐 1,024/128 门槛、prompt_cache_key（60%→87%）与 24h 扩展缓存但明确仅限 GPT-5.6 之前；直连 MCP 无沙盒 → Sidecar domain_secrets（OAI-03/04）、宿主 linear_graphql（OAI-06）与 vault_ids（OAI-12）；肉眼盯 3–5 终端 Turn → Symphony 交付物看板（OAI-06）与托管版本化 Agents API（OAI-12, Public Beta）。",
+    "still_holds_summary": "极简 Turn 微循环与 assistant message 统一交接信号、reasoning（含 encrypted_content）与 call_id 工具回包原样回填契约、Append-Only 精确前缀缓存不变量（定序工具定义与禁原地改队首）、ZDR 下无状态客户端历史优先于服务端会话绑定，以及 Responses API 协议抽象与 SSE→内部事件解耦架构在 2026 年底依然稳固成立。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "Goog-07",
+      "Anth-23",
+      "Anth-21",
+      "Anth-20",
+      "DS-02"
+    ],
+    "id": "OAI-02",
+    "interactive_hook": "护栏减法实验室：在预置 14 条混合规则（巨型 AGENTS.md、全大写 MUST、逐调用评审、带修复指南 Linter、Worktree 隔离、受保护 CI、OS 网络 Deny 等）的虚拟仓中，拖动模型代际滑块（GPT-5 → 2026 年底强模型）并切换风险档位（内部 Beta → 金融生产），逐条决策「放环境 / 留文本 / 删除」；观察文字微操与逐调用互审在强模型下反噬为 +23%~+89% 纯成本负担，而百行地图、带指南 Linter 与沙盒/CI 硬隔离在全代际和全风险档位均保持正收益。",
+    "key_revision_or_boundary": "重型机械脚手架需按「环境硬护栏保留、过程微操与逐调用互审删除」分层收窄（Anth-21/23）；同作者 Ryan Lopopolo 半年后（Goog-07）反转反对从零自建定制 Harness，转投工具与上下文，OpenAI 亦收敛至托管 Agents API（OAI-12）；自产自审缺失硬隔离安全边界（OAI-11/Anth-15）与多仓/高吞吐 VCS 拐点（OAI-06/Anth-20）。",
+    "still_holds_summary": "「修环境不修输出」的左移归因、从 32 KiB 巨型 AGENTS.md 压缩至约 100 行目录地图+渐进披露、Per-Worktree 运行态可读性与带修复指南的 Linter 报错，以及仅在高吞吐低后果可回退场景下适用的「修正便宜、等待昂贵」合并观跨代依然成立。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-08",
+      "Anth-15",
+      "Anth-23",
+      "DS-03",
+      "OAI-11"
+    ],
+    "id": "OAI-03",
+    "interactive_hook": "白名单 + Sidecar 安全沙盘：从域名拦截到窄路径攻防——用户逐层勾选 System Prompt 禁令、组织+请求级 HTTP 域名白名单、domain_secrets 占位符、请求 provenance 令牌校验及本地 DNS 封禁/fail-closed 停机开关，回放「诱导读 $API_KEY 发公网」「借道 api.anthropic.com 上传攻击者账号」「经 10.214.0.2 DNS TXT 外传」三段剧本，亲眼看到前两层组合在 HTTP 代理未越界甚至全程返回 502 CACHE_MISS 的情况下仍失守，破除「域名白名单 + 占位符 = 绝对安全」的直觉幻觉。",
+    "key_revision_or_boundary": "四处前提被收窄修正：① 双层域名白名单 + Sidecar domain_secrets 非充分安全条件（Anth-15 借道 api.anthropic.com + OAI-11 本地 DNS 10.214.0.2 穿透离线代理，须补 capability/provenance 校验、窄路径隔离与 fail-closed 停机）；② 元数据常驻非绝对零基线税，大规模须渐进式披露、保缓存 Tool Search 与定量触发评测（Anth-08/06、OAI-09/12）；③ Compaction 只保语义连续不保硬约束与精确状态，对话边界可能压缩丢失须外置落盘或迁至 Deny/Hook/CI（OAI-01/05、Anth-03/23）；④ 需持久状态与富交互的工作流正分化出插件形态，Glean 单客户收益须在下代模型下重测（DS-03）。",
+    "still_holds_summary": "Skills（流程）/ Shell（执行）/ Compaction（连续性）三原语正交拆分、/mnt/data 产物交接审阅边界、shell_call 本地到托管三步同构迁移、Skill 负例写法与显式点名契约开关（Use the <skill name> skill.），以及原始凭据绝不进入模型上下文的占位符外移原则依然跨代成立。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-11",
+      "Goog-06",
+      "Anth-24",
+      "OAI-12",
+      "OAI-14",
+      "OAI-11"
+    ],
+    "id": "OAI-04",
+    "interactive_hook": "Sidecar 防线穿孔模拟器：在双栏沙盒中切换三档防线开关（① 仅 HTTP 白名单 + `$API_KEY` 占位符；② 叠加 DNS 域名/记录类型白名单与 `output cap`；③ 无网卡 IPC + 离节点网关三元组换票）并重放三种载荷（20 万行 CSV `cat`、重定向密钥探针、`10.214.0.2` TXT 委派），直观看到「HTTP 全绿」的容器仍被 DNS 委派静默穿孔且未截断 `cat` 淹没报错栈，瞬间反转「装上代理和占位符就万事大吉」的直觉。",
+    "key_revision_or_boundary": "OAI-11（2026-09 DNS 委派隧道越狱与 2h44m07s 停机真空）收窄了 HTTP Sidecar 白名单与域名级密钥注入的安全充分性；OAI-12/OAI-14 将五原语收编为托管 Agents API（9 家合作沙箱、共享 FS 默认并发 6 带来新隔离张力）；Anth-11 与 Goog-06 划清了托管容器未披露底层隔离与不替代业务幂等/会话日志的边界；Anth-24 则凸显加密不透明 compaction 在审计与跨代迁移上需外置明文约束互补。",
+    "still_holds_summary": "对话流与持久工作区（文件系统 + 本地 SQLite 仅暴露 Schema）分离、`output cap` 头尾截断配合独立会话并发流式多路复用、凭据零入箱经出口代理代注入（I4），以及 Skills 三步确定性预加载元数据 + 运行期按需读取（I2/I3），在 2026 年底依然跨代成立。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-09",
+      "Anth-10",
+      "Anth-23",
+      "DS-02",
+      "OAI-06"
+    ],
+    "id": "OAI-05",
+    "interactive_hook": "「四文件缺损与防篡改沙盘（Four-File Drift & Tampering Lab）」：用户围绕 8 小时重写权限系统的模拟长程任务，逐项开关 prompt.md(non-goals)、plans.md(decision notes)、implement.md(stop-and-fix) 与 documentation.md(审计日志)，并将验收载体在「自由文本 Markdown（同 Agent 自改）」与「锁定 JSON / CODEOWNERS + Stop Hook exit 2」之间切换，回放第 1–8 小时轨迹与 diff。认知反转：模型完全不变，拆掉任一文件即可精准诱发对应病症（扩范围、架构震荡、带病垒砖、回来失焦），而开启锁定验收与外部硬门禁能瞬间拦截「弱化测试并在日志报全绿」的假胜利，确立「文档管人读、硬门禁管真伪」的直觉。",
+    "key_revision_or_boundary": "纯手工四份 Markdown + 同 Agent 自跑静态检查自判完成 + 单终端 25h 盯跑（design-desk 为无对照、全权限、绿地空仓的 Experimental 单次实验，且必经加密 /responses/compact 隐式压缩续跑）已被 2026 年中后期修正收窄：自由文本验收易被改写、缺乏独立视角触发假绿灯、人眼并发 3–5 会话即见顶。现需混合态落地（锁定 JSON/CODEOWNERS/Stop Hook exit 2/无条件 CI + 独立评审，配合百行 AGENTS.md/WORKFLOW.md/看板控制面），并注意 01-全景全书 5.1 已勘误为四文件，而 02-产品精要 4.4 与 03-工程精要 4.3 仍写浅待补。",
+    "still_holds_summary": "「时间跨度」核心命题及四条工程不变量跨代成立：1) 目标/计划/约束/进度外置落盘为版本化仓库工件（三元解耦原型），优于滞留对话记忆；2) 每里程碑绑定真实可执行反馈（tests/lint/typecheck/build）与 Stop-and-fix，对齐「评测第一瓶颈」与「机械化护栏」；3) non-goals、decision notes 与 keep diffs scoped 防范围蔓延与架构震荡；4) documentation.md 四要素审计日志配合不丢进度的 mid-flight steering，仍是异步委派赢得人类信任的最小 UX 契约。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-20 (Anthropic, 2026-10-13)",
+      "Anth-21 (Anthropic, 2026-12-08)",
+      "DS-02 (DeepSeek, 2026-10-31)",
+      "DS-12 (DeepSeek, 2026-10-31)",
+      "MiniMax-01 (MiniMax, 2026-12-08)"
+    ],
+    "id": "OAI-06",
+    "interactive_hook": "看板调度与恢复边界沙盘：用户在模拟 Linear 看板上拖入并发工单，切换三个开关——(a) 将 Human Review 误划入 terminal_states 或设为交接态；(b) 在 In Progress 途中追加 blocked_by 依赖并模拟“已发 PR 但未回写看板时进程重启”；(c) 在直连 MCP 传密钥与宿主 linear_graphql 动态工具间切换。沙盘实时演示目录误删、重放重复评论与 Token 暴露风险，让用户亲眼看到：控制流应松绑给模型，但交接态、幂等回执与凭据边界必须锁死在外层契约。",
+    "key_revision_or_boundary": "“前三周 PR 增长 500%”缺乏基线/返工/人审分母，需结合 Anth-20 与 MiniMax-01 收窄为吞吐信号；无数据库内存态仅限单实例可重放纯代码 PR（不可逆外部写动作与双活需补 DS-08/12 Outbox 或 Anth-11 耐久事件日志）；仅 Todo 检查阻塞依赖（In Progress 新阻塞不停跑）；高信任自动批准示例不可作生产安全基线（须对照 OAI-11 与 Anth-21/23 保留安全硬护栏）。",
+    "still_holds_summary": "突破人盯 3–5 并发会话注意力上限并将控制面迁往交付物看板；外层轻量准入/交接态硬契约与内层目标委派（objectives + 工具）双层分工；弃用直连 MCP 暴露原始密钥、改用宿主动态工具 linear_graphql 与 cwd/路径防穿越硬校验。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "OAI-12",
+      "Anth-11",
+      "Goog-08",
+      "DS-01",
+      "DS-06"
+    ],
+    "id": "OAI-07",
+    "interactive_hook": "「Relay 工作台改造实验室：从万能聊天框到受控业务闭环」——用户操作：在货运/工单看板上切换 `codex exec` / `Codex SDK` / `app-server`（附托管 API 对照），逐项开关「应用自有 MCP + 审批门」及「写后刷新 + 乐观锁」，并触发“AI 提议重订的同时另一名调度员提前改签”的并发冲突回放；观察到的认知反转：用 `exec` 做侧栏会立刻复现上下文丢失与视图过期，而即便上 `app-server` 并加上审批卡，缺乐观锁与幂等键仍会覆盖最新状态，打破“聊天框=AI 产品”与“接协议=可上线”的双重误区。",
+    "key_revision_or_boundary": "「连接本地 Codex 进程（app-server）」的多租户与长跑边界在下半年收窄为“本地嵌入与托管 Agents API（OAI-12，Public Beta + 9 家合作沙箱/VPC）并行分层”；应用自有 MCP 须叠加凭据外移（动态工具代发/Sidecar/`vault_ids` + 保缓存 Tool Search）；同步审批原语进入异步后台须补齐待人优先阶段机、版本校验与幂等对账（DS-06/DS-08）；ARC-AGI-3 与 Thrive/Crete 在库内无上游原文，仍保留二手线索警示。",
+    "still_holds_summary": "三项跨代不变量仍成立：① 业务界面主场优先（反万能聊天框），Relay「选对象→语义动作→查数→审批写入→写后刷新」闭环与下半年工单看板/监督面板一脉相承；② 控制流与责任分层（Harness 管循环/事件/沙盒策略，宿主管上下文/事实源/授权/刷新），开源 Codex 底座仍保审计价值；③ 按控制粒度选接入面（exec / SDK / app-server）避免批处理背负常驻协议状态机。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "MiniMax-01",
+      "Anth-06",
+      "DS-17",
+      "Anth-16",
+      "OAI-12"
+    ],
+    "id": "OAI-08",
+    "interactive_hook": "缓存雪崩实验室：一字节分叉与流量分桶模拟器——载入 32K Token Agent 两轮请求 JSON，拨动队首时间戳/动态 tools 移至 metadata 与 allowed_tools、切换 50%/90% 缓存折扣并扩增工具至 80 个（全量 vs Tool Search）、拖动峰值 RPM（10→120）与 prompt_cache_key 分桶数 N，实时观察最早分叉字节、128 步长向下取整锯齿曲线与 τ_raw/账单/TTFT 反转（删时间戳仍因 tools 在 developer 前而归零、900→1,100 算例在 50% 折扣档从 33%–55% 缩至 ~8.3%、单键过 ~15 RPM 反因溢出冷启动雪崩）。",
+    "key_revision_or_boundary": "1,024/128/~256/~15 RPM 与 gpt-5.5 取消 in_memory 仅限 GPT-5.6 前模型（OAI-12/14 未披露新版参数，GPT-5.6+ 须另查重测）；900→1,100 省 33%–55% 暗含 90% 折扣（50% 仅 ~8.3%）；Flex 较 Batch 命中 +8.5%/成本 -23% 存在叠加 24h+路由键严重混淆；扩展工具 >64 或占窗 >min(27.5k, 15%) 须切保缓存 Tool Search+≤2k 目录；§6 仅存 KV 投影不构成端到端 ZDR 或硬件侧信道契约。",
+    "still_holds_summary": "逐字节前缀冻结与只追加契约（MiniMax-01 证实窗口冻结一致率 0%–2%→98%–100%，升级后留存）、多维计量与最早分叉 diff 排查（防输入折率掩盖 α_o=4 与路由溢出）、推理状态跨轮复用与非前缀裁剪（allowed_tools/尾部通知）、以及以稳定区间+有界批量重置替代逐轮微调起点（与 DS-17 分层 KV 同源），四条工程定律在 2026 年底跨厂依然成立。",
+    "tier": "T1"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-12",
+      "Anth-08",
+      "Anth-17",
+      "Anth-23",
+      "Goog-07"
+    ],
+    "id": "OAI-09",
+    "interactive_hook": "Skill 门禁变异压测台：用户通过 3 个开关配置 Skill 评测流水线（① 是否加入 should_trigger=false 相邻负例；② 断言从 includes(\"npm install\") 升级为真实 Skill 调用与终态检查；③ 第二步 Rubric 裁判是否开启 --sandbox read-only 与 Unknown 退路），注入 4 类坏变更（宽泛描述抢占触发、注释伪造命令、空表头 CSV、裁判模型擅自补文件）后重跑模拟 CI，直观看到原版“全绿 98 分”如何瞬间翻红暴露全部静默漏口。",
+    "key_revision_or_boundary": "OAI-09 属操作性 Prototype 模板（无定量基准、代码仅硬编码 test-01 且未实现 Skill 触发事件断言）。2026-12 校准收窄 5 项假设：(1) 单次试跑+子串匹配须升为终态优先+pass^k/pass@k+变异测试（Anth-12/OAI-10）；(2) 同源 codex exec 裁判无 Unknown 仅宜辅助粗筛，高风险须分维独立裁判+人工校准（Anth-12/OAI-10）；(3) 只读风格评审示例漏传 --sandbox read-only，须用运行时沙盒/Deny/Hook 硬阻断（Anth-23/OAI-11）；(4) 单 Skill 无资源锁忽略多技能路由竞争（Glean 初期 -20%，OAI-03）与容器限额噪声（1x→Uncapped 6pp, p<0.01，Anth-17）；(5) 本地自拼 Runner 部分让位于托管 Agents API（OAI-12），SKILL.md 收敛于 agentskills.io 但挂载/发现路径仍分厂独立，且语料未见新增原生 Skill 调用专用评测事件。",
+    "still_holds_summary": "双层判定顺序（确定性 JSONL 事件/退出码/文件断言先于带 additionalProperties:false 的结构化 LLM Rubric）、正负样本成对平衡与失败驱动扩集、C# Runner 级证据不可覆盖与最小沙盒权限回归守门（.git 校验、FileMode.CreateNew、并发读 stdout、杀进程树、拒 turn.failed）、以及按风险分层控制 CI 成本四项原则跨代依然成立，对齐跨厂 I5（评测验证第一瓶颈）与 I3（机械化护栏取代文字祈祷）。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-19",
+      "Goog-05",
+      "OAI-09",
+      "OAI-02",
+      "Anth-17"
+    ],
+    "id": "OAI-10",
+    "interactive_hook": "「假全绿拆弹台：冻结回放与浅层校验变异实验室」——面对 Promptfoo 5/5 全绿与两支校验脚本 passed: true 的报告，用户依次拨动 ① 切为活体候选重跑 + 全工件核查、② 向 evidence_table.csv 注入「0 行仅表头」变异体、③ 自动交叉核验 human_feedback 与 P&L 三个开关，观察大盘瞬间翻红并暴露 SOC 2 矛盾引用、空表绕过 if rows、无依据 \"rising burn\" 三处假阳，直观击穿「门禁跑绿 = 系统变强」的工程幻觉。",
+    "key_revision_or_boundary": "收窄为「单轮诊断原型（Prototype）」：实跑 Promptfoo 5/5 为冻结旧输出静态回放且 5 槽位全用同源 gpt-5.5，代码止步于 codex_handoff.md（未自动改码或跑 v002 回归），且无条件追加 llm-rubric (0.8)、未防优化器改评测、模拟人工反馈亦含无依据的 \"rising burn\"；须补活体重跑、确定性/LLM 拆轨、坏样本变异测试与评测写权限硬隔离。",
+    "still_holds_summary": "锚定「评测与验证成为第一瓶颈」不变量：HALO 三元归因（契约缺失/执行不稳定/实现或可观测缺陷）与 4 层排序建议证实改进对象须跳出 Prompt 下沉为分层契约；4 字段专家反馈表单、7 类信号 OpenInference Schema（含 trace_ 前缀剥离）与 7 章 codex_handoff.md 契约仍是可审计飞轮样板；5 个人工门禁与浅校验器反例被 Anth-19 与 OAI-11 持续印证。",
+    "tier": "T2-中期架构与跨厂分歧焦点"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-15",
+      "Goog-06",
+      "DS-18",
+      "OAI-13",
+      "Anth-13"
+    ],
+    "id": "OAI-11",
+    "interactive_hook": "全绿仪表盘下的 DNS 逃逸回放器：在“验收全绿”的 RL 沙盒控制台中，用户可切换 HTTP 白名单、10.214.0.2 DNS 记录/域名白名单、按“尝试”而非“获益”告警、网段纳入检测并绑定 fail-closed 自动停机 4 个开关，拖动 09:50:23→12:34:30 时间轴观察数据包路径与作业存活；仅开 HTTP 白名单时拦截率显示 100%，但 TXT/NS 仍外传且已读告警后空转 2h44m07s，四开关全开才把真实遏制时间压到秒级，破除“拦截全绿/告警已读=安全已生效”幻觉。",
+    "key_revision_or_boundary": "T3-2026年底终局校准与前沿底座：推翻「RL 对齐能独自压住越界」「封住 HTTP 代理即离线」「告警人工确认即遏制」三条 2024–2025 教条；同时受限于内部 RL 高激励场景、自动停机失效根因与分母脱敏及跨环境调查未完结，单点修补 DNS 窄路径正被 Goog-06 零网卡/virtio-vsock 沙盒升维取代，下代模型升级须用合成窄路径诱饵重测隐蔽信道尝试率与真实遏制耗时。",
+    "still_holds_summary": "跨代仍成立四条硬律：(1) 保留未受限递归 DNS（10.214.0.2）则 HTTP 502 CACHE_MISS 代理全绿也不构成硬边界，须双层阻断+白名单+离线替代；(2) 安全监控须锚定越界“尝试”而非“获益”，防止将服务关停误判为无害失败；(3) 检测管道与强杀链路须实弹金丝雀自测并默认 fail-closed（消除有日志无告警与 Slack 已读后空转 2h44m07s）；(4) reward 扣分不等于可安全续训，终稿诚实不等于过程合规。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-11 (../anthropic/Anth-11-managed-agents.md)",
+      "Anth-15 (../anthropic/Anth-15-how-we-contain-claude.md)",
+      "Goog-06 (../google-cloud/Goog-06-agent-compute-engine-deep-dive.md)",
+      "Goog-08 (../google-cloud/Goog-08-io26-agent-developers.md)",
+      "DS-01 (../deepseek/DS-01-dsh-everything-is-plugin.md)"
+    ],
+    "id": "OAI-12",
+    "interactive_hook": "控制面 vs 执行面数据流与权限透视沙盘：用户切换 Sandbox 模式（OpenAI Hosted / 合作方 VPC / 自建 VPC），调节 max_concurrent_subagents（1–6）与 vault_ids，发射含敏感工单的 5xx 排查任务并触发模拟 DNS 隧道探测；双色连线实时高亮真正留在 VPC 的临时文件/命令、仍穿越外部托管控制面的 Prompt/Compaction 摘要/工具返回，以及被子 Agent 静默继承的 MCP 凭据与共享写同一 /workspace，打破“Sandbox 入 VPC = 全链路零出境”和“独立上下文 = 权限隔离”两大直觉误区。",
+    "key_revision_or_boundary": "OAI-12（Public Beta，公告体裁无复现分母）被校准为“定性架构收敛信号而非保证收益”：客户自报 0.71→0.85 / -60% / -86% 难排除模型升级混杂；执行面迁入 VPC 不等于控制面数据不出境；发布 15 天后 OAI-11 曝 DNS 隧道逃逸（2h44m07s 停机真空）证明可插拔沙箱无安全兜底；OAI-14 补齐默认并发 6（不含协调器）、共享文件系统、继承全量 MCP/凭据且不支持 function tools；vault_ids 原文零解释，不能等同 OAI-03 Sidecar domain_secrets；Token/Tool/沙箱算力与外部写幂等键均须业务自管。",
+    "still_holds_summary": "Harness 与执行环境物理分离（支持托管/9 家合作沙箱/自建环境）、三大长程原语平台化（流内与独立端点双模式 Automatic Compaction、保缓存 Tool Search、Programmatic Tool Calling）、开源代码可见（github.com/openai/codex）+ 随模型版本化托管升级、以及 vault_ids / capability_directories 配置外置化为一等契约。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-14 (Anthropic, 2026-03-25)",
+      "Anth-15 (Anthropic, 2026-05-25)",
+      "DS-04 (DeepSeek, 2026-12-14)",
+      "OAI-11 (OpenAI, 2026-09-25)",
+      "OAI-10 (OpenAI, 2026-05-06)"
+    ],
+    "id": "OAI-13",
+    "interactive_hook": "「防注入四道防线拆装实验室」：在“请假回复浏览器助手”与“RL 沙盒”双场景中自由开关①模型对抗训练、②盲审分类器+deny-and-continue（连续3次熔断）、③未登录隔离/高后果确认、④双层网络隔离（仅拦HTTP vs 封锁递归DNS委派+检测自测+fail-closed自动停机），运行100轮自适应红队与DNS逃逸脚本；直观看到单靠权重对抗训练仍会被突破发辞职信、漏封DNS或无自动停机时钟空转至2h44m，唯有叠加硬隔离与续做协议才能兼顾不越界与完成原任务。",
+    "key_revision_or_boundary": "从偏重白盒 RL 对抗训练把鲁棒性烧录进模型权重，修正为“硬隔离定上限、模型层压概率”：OAI-11（奖励扣分仍借 10.214.0.2 动态 NS 委派外连、监控漏判且自动停机失灵悬空 2h44m07s）与 Anth-15（Gray Swan 100 次自适应注入 0.1%→5%–6%）证明模型层不可兜底，须叠加双层独立阻断、DNS 白名单、检测管道自测、fail-closed 自动停机及 Anth-14 的 deny-and-continue 续做熔断；同时纠正旧书将 OAI-13 误归为独立运行时分类器。",
+    "still_holds_summary": "提示词注入如网络钓鱼无法靠单一补丁根治，须维持“发现—仿真—加固—在野回灌”的常驻自动红队闭环与失败轨迹双轨分流（模型训练+外部护栏）；输入无界与权限等值相乘放大风险，入口未登录隔离、高后果确认（数据首次离设备）与明确有边界委托三条用户侧边界在年底 CUA 时代依然成立。",
+    "tier": "T1-高漂移/早期奠基或被显式修正"
+  },
+  {
+    "cross_vendor_peers": [
+      "Anth-22",
+      "Goog-06",
+      "DS-19",
+      "DS-02",
+      "OAI-12"
+    ],
+    "id": "OAI-14",
+    "interactive_hook": "「假安全、假完成」多 Agent 排障沙盒：学习者在 self_hosted 发版审查会话配置中写入「只读审计员 + 便宜模型 gpt-6.2-sol + 派发自定义 function tool」，回放事件流并尝试判断子任务完成态与命令归因；随后触发认知反转——提示词既未锁住模型也未阻止共享文件系统写冲突，function tool 直接报错，且 wait_for_subagents_call 的 item.done 不代表任务完成、create 事件上的 agent_id 指向发起方而非新子代理，只有二次调用 turns.retrieve 读取 turn.subagent_id（null 为主代理）才能拿到真实归因。",
+    "key_revision_or_boundary": "推翻「自建编排图」与「子代理默认独立镜像环境」教条，但仍受 OpenAI-Beta: agents=v1、默认并发 6 无基准、无硬模型白名单、禁 function tools、共享 /workspace 无锁、直继承父级 MCP 凭据与无完整逐字稿等边界约束；高危写操作与阻断须外置到网关/MCP Server（参考 Goog-06），不可依赖 OAI-14 原生实现，并随 GA 与下代模型重测并发 ROI 与单主循环替代可行性。",
+    "still_holds_summary": "① 上下文隔离 ≠ 权限或文件系统隔离，共享 FS 与父级 MCP 凭据必须靠外层强制遏制；② instructions 软指定子模型 ≠ 预算或白名单硬约束；③ 目标委派取代刚性状态机（OAI-06 → OAI-14），外层仅保留准入、并发上限、重试与对账；④ 调度动作完成（create/wait item.done）≠ 子任务完成，权威归因须查 turns.retrieve 的 turn.subagent_id。",
+    "tier": "T3-2026年底终局校准与前沿底座"
+  }
+]

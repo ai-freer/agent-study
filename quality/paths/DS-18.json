@@ -1,0 +1,253 @@
+[
+  "[data-dg-kit=\"batch\"] [data-dg=\"vote-blue\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"pin\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"minute-5\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"gauge-rate\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"pin\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"vote-red\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"gauge-volume\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"minute-35\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"pin\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"vote-unknown\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"gauge-alive\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"pin\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"minute-5\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"vote-blue\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"gauge-layers\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"minute-50\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"vote-unknown\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"vote-red\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"gauge-alive\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"minute-35\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"vote-red\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"minute-50\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"gauge-volume\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"gauge-layers\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"minute-20\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"minute-50\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"minute-80\"]",
+  "[data-dg-kit=\"batch\"] details > summary",
+  "[data-dg-kit=\"batch\"] details > summary",
+  "[data-dg-kit=\"batch\"] [data-dg=\"undo\"]",
+  ".dg18-check:not(.dg18-check-11):not(.dg18-check-pack) > summary",
+  ".dg18-check:not(.dg18-check-11):not(.dg18-check-pack) > summary",
+  ".dg18-check-11 > summary",
+  ".dg18-check-11 > summary",
+  "[data-dg-kit=\"files\"] [data-dg=\"guess-py\"]",
+  "[data-dg-kit=\"files\"] [data-dg=\"guess-js\"]",
+  "[data-dg-kit=\"files\"] [data-dg=\"sample-cpp\"]",
+  "[data-dg-kit=\"files\"] [data-dg=\"sample-py\"]",
+  "[data-dg-kit=\"files\"] [data-dg=\"sample-java\"]",
+  "[data-dg-kit=\"files\"] [data-dg=\"sample-go\"]",
+  "[data-dg-kit=\"files\"] [data-dg=\"reset\"]",
+  "[data-dg-kit=\"packs\"] [data-dg=\"patch-A\"]",
+  "[data-dg-kit=\"packs\"] [data-dg=\"full-2\"]",
+  "[data-dg-kit=\"packs\"] [data-dg=\"pred-1\"]",
+  "[data-dg-kit=\"packs\"] [data-dg=\"check\"]",
+  "[data-dg-kit=\"packs\"] [data-dg=\"patch-T2\"]",
+  "[data-dg-kit=\"packs\"] [data-dg=\"full-3\"]",
+  "[data-dg-kit=\"packs\"] [data-dg=\"pred-2\"]",
+  "[data-dg-kit=\"packs\"] [data-dg=\"check\"]",
+  "[data-dg-kit=\"packs\"] [data-dg=\"patch-B\"]",
+  "[data-dg-kit=\"packs\"] [data-dg=\"full-5\"]",
+  "[data-dg-kit=\"packs\"] [data-dg=\"pred-3\"]",
+  "[data-dg-kit=\"packs\"] [data-dg=\"check\"]",
+  "[data-dg-kit=\"packs\"] [data-dg=\"undo\"]",
+  "[data-dg-kit=\"packs\"] [data-dg=\"reset\"]",
+  "[data-dg-kit=\"mem\"] [data-dg=\"store\"]",
+  "[data-dg-kit=\"mem\"] [data-dg=\"give\"]",
+  "[data-dg-kit=\"mem\"] [data-dg=\"tick-2\"]",
+  "[data-dg-kit=\"mem\"] [data-dg=\"tick-4\"]",
+  "[data-dg-kit=\"mem\"] [data-dg=\"share\"]",
+  "[data-dg-kit=\"mem\"] [data-dg=\"tick-6\"]",
+  [
+    "[data-dg-kit=\"mem\"] [data-dg=\"reserve\"]",
+    "5"
+  ],
+  "[data-dg-kit=\"mem\"] [data-dg=\"give\"]",
+  [
+    "[data-dg-kit=\"mem\"] [data-dg=\"reserve\"]",
+    "4"
+  ],
+  "[data-dg-kit=\"mem\"] [data-dg=\"store\"]",
+  "[data-dg-kit=\"mem\"] [data-dg=\"share\"]",
+  "[data-dg-kit=\"mem\"] [data-dg=\"clear\"]",
+  "[data-dg-kit=\"mem\"] [data-dg=\"undo\"]",
+  "[data-dg-kit=\"mem\"] [data-dg=\"reset\"]",
+  "[data-dg-kit=\"study\"] [data-dg=\"pane-cpu\"]",
+  "[data-dg-kit=\"study\"] [data-dg=\"pane-mem\"]",
+  "[data-dg-kit=\"study\"] [data-dg=\"arm-fpr\"]",
+  "[data-dg-kit=\"study\"] [data-dg=\"sched-core\"]",
+  "[data-dg-kit=\"study\"] [data-dg=\"eval\"]",
+  [
+    "[data-dg-kit=\"study\"] [data-dg=\"goal\"]",
+    "peak"
+  ],
+  "[data-dg-kit=\"study\"] [data-dg=\"arm-pm\"]",
+  "[data-dg-kit=\"study\"] [data-dg=\"sched-core\"]",
+  "[data-dg-kit=\"study\"] [data-dg=\"eval\"]",
+  [
+    "[data-dg-kit=\"study\"] [data-dg=\"headroom\"]",
+    "ok"
+  ],
+  [
+    "[data-dg-kit=\"study\"] [data-dg=\"budget\"]",
+    "250"
+  ],
+  "[data-dg-kit=\"study\"] [data-dg=\"arm-together\"]",
+  "[data-dg-kit=\"study\"] [data-dg=\"sched-core\"]",
+  "[data-dg-kit=\"study\"] [data-dg=\"eval\"]",
+  [
+    "[data-dg-kit=\"study\"] [data-dg=\"load\"]",
+    "30"
+  ],
+  "[data-dg-kit=\"study\"] [data-dg=\"arm-together\"]",
+  "[data-dg-kit=\"study\"] [data-dg=\"sched-core\"]",
+  "[data-dg-kit=\"study\"] [data-dg=\"eval\"]",
+  "[data-dg-kit=\"study\"] [data-dg=\"undo\"]",
+  "[data-dg-kit=\"study\"] [data-dg=\"reset\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"engine-fn\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"engine-co\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"preempt\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"pause\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"new\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"reopen\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"another\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"engine-co\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"preempt\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"expire\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"reopen\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"another\"]",
+  [
+    "[data-dg-kit=\"stop\"] [data-dg=\"wait\"]",
+    "short"
+  ],
+  "[data-dg-kit=\"stop\"] [data-dg=\"engine-co\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"preempt\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"hold\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"reopen\"]",
+  [
+    "[data-dg-kit=\"stop\"] [data-dg=\"wait\"]",
+    "over"
+  ],
+  "[data-dg-kit=\"stop\"] [data-dg=\"hold\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"new\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"reopen\"]",
+  [
+    "[data-dg-kit=\"stop\"] [data-dg=\"case\"]",
+    "vm"
+  ],
+  [
+    "[data-dg-kit=\"stop\"] [data-dg=\"wait\"]",
+    "short"
+  ],
+  "[data-dg-kit=\"stop\"] [data-dg=\"engine-vm\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"preempt\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"hold\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"new\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"reopen\"]",
+  [
+    "[data-dg-kit=\"stop\"] [data-dg=\"wait\"]",
+    "over"
+  ],
+  "[data-dg-kit=\"stop\"] [data-dg=\"hold\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"new\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"reopen\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"another\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"engine-vm\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"preempt\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"pause\"]",
+  "[data-dg-kit=\"stop\"] [data-dg=\"reopen\"]",
+  [
+    "[data-dg-kit=\"stop\"] [data-dg=\"case\"]",
+    "full"
+  ],
+  "[data-dg-kit=\"stop\"] [data-dg=\"engine-full\"]",
+  [
+    "[data-dg-kit=\"stop\"] [data-dg=\"case\"]",
+    "fn"
+  ],
+  "[data-dg-kit=\"stop\"] [data-dg=\"engine-fn\"]",
+  "[data-dg-kit=\"stop\"] details > summary",
+  "[data-dg-kit=\"stop\"] details > summary",
+  "[data-dg-kit=\"stop\"] [data-dg=\"reset\"]",
+  "[data-dg-kit=\"sky\"] [data-dg=\"choice-b\"]",
+  [
+    "[data-dg-kit=\"sky\"] [data-dg=\"basis\"]",
+    "total"
+  ],
+  [
+    "[data-dg-kit=\"sky\"] [data-dg=\"flip\"]",
+    "eitherChange"
+  ],
+  "[data-dg-kit=\"sky\"] [data-dg=\"submit\"]",
+  "[data-dg-kit=\"sky\"] [data-dg=\"stamp-1\"]",
+  "[data-dg-kit=\"sky\"] [data-dg=\"stamp-sum\"]",
+  "[data-dg-kit=\"sky\"] [data-dg=\"submit\"]",
+  [
+    "[data-dg-kit=\"sky\"] [data-dg=\"basis\"]",
+    "peak"
+  ],
+  "[data-dg-kit=\"sky\"] [data-dg=\"submit\"]",
+  [
+    "[data-dg-kit=\"sky\"] [data-dg=\"hold\"]",
+    "keep"
+  ],
+  "[data-dg-kit=\"sky\"] [data-dg=\"stamp-1\"]",
+  "[data-dg-kit=\"sky\"] [data-dg=\"stamp-sum\"]",
+  "[data-dg-kit=\"sky\"] [data-dg=\"choice-b\"]",
+  [
+    "[data-dg-kit=\"sky\"] [data-dg=\"basis\"]",
+    "peak"
+  ],
+  [
+    "[data-dg-kit=\"sky\"] [data-dg=\"flip\"]",
+    "eitherChange"
+  ],
+  "[data-dg-kit=\"sky\"] [data-dg=\"submit\"]",
+  "[data-dg-kit=\"sky\"] [data-dg=\"choice-none\"]",
+  [
+    "[data-dg-kit=\"sky\"] [data-dg=\"basis\"]",
+    "separate"
+  ],
+  "[data-dg-kit=\"sky\"] [data-dg=\"submit\"]",
+  [
+    "[data-dg-kit=\"sky\"] [data-dg=\"machine\"]",
+    "9"
+  ],
+  "[data-dg-kit=\"sky\"] [data-dg=\"stamp-1\"]",
+  "[data-dg-kit=\"sky\"] [data-dg=\"stamp-sum\"]",
+  "[data-dg-kit=\"sky\"] [data-dg=\"choice-a\"]",
+  [
+    "[data-dg-kit=\"sky\"] [data-dg=\"basis\"]",
+    "total"
+  ],
+  [
+    "[data-dg-kit=\"sky\"] [data-dg=\"flip\"]",
+    "capOnly"
+  ],
+  "[data-dg-kit=\"sky\"] [data-dg=\"submit\"]",
+  [
+    "[data-dg-kit=\"sky\"] [data-dg=\"hold\"]",
+    "clear"
+  ],
+  "[data-dg-kit=\"sky\"] [data-dg=\"stamp-1\"]",
+  "[data-dg-kit=\"sky\"] [data-dg=\"stamp-sum\"]",
+  "[data-dg-kit=\"sky\"] [data-dg=\"choice-b\"]",
+  [
+    "[data-dg-kit=\"sky\"] [data-dg=\"basis\"]",
+    "cheaper"
+  ],
+  [
+    "[data-dg-kit=\"sky\"] [data-dg=\"flip\"]",
+    "capOnly"
+  ],
+  "[data-dg-kit=\"sky\"] [data-dg=\"submit\"]",
+  "[data-dg-kit=\"sky\"] [data-dg=\"choice-a\"]",
+  "[data-dg-kit=\"sky\"] [data-dg=\"submit\"]",
+  "[data-dg-kit=\"sky\"] details > summary",
+  "[data-dg-kit=\"sky\"] details > summary",
+  "[data-dg-kit=\"sky\"] [data-dg=\"undo\"]",
+  "[data-dg-kit=\"sky\"] [data-dg=\"reset\"]",
+  "[data-dg-kit=\"batch\"] [data-dg=\"reset\"]"
+]

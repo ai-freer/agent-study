@@ -1,0 +1,194 @@
+[
+  "[data-rs-unit=\"pack\"] [data-rs=\"guess-3\"]",
+  "[data-rs-unit=\"pack\"] [data-rs-details=\"originals\"] summary",
+  [
+    "[data-rs-unit=\"pack\"] [data-rs=\"order\"]",
+    "cba"
+  ],
+  "[data-rs-unit=\"pack\"] [data-rs=\"guess-1\"]",
+  [
+    "[data-rs-unit=\"pack\"] [data-rs=\"a\"]",
+    "say"
+  ],
+  [
+    "[data-rs-unit=\"pack\"] [data-rs=\"b\"]",
+    "say"
+  ],
+  [
+    "[data-rs-unit=\"pack\"] [data-rs=\"c\"]",
+    "say"
+  ],
+  "[data-rs-unit=\"pack\"] [data-rs=\"guess-3\"]",
+  [
+    "[data-rs-unit=\"pack\"] [data-rs=\"a\"]",
+    "file"
+  ],
+  [
+    "[data-rs-unit=\"pack\"] [data-rs=\"b\"]",
+    "file"
+  ],
+  [
+    "[data-rs-unit=\"pack\"] [data-rs=\"c\"]",
+    "file"
+  ],
+  "[data-rs-unit=\"pack\"] [data-rs=\"guess-3\"]",
+  [
+    "[data-rs-unit=\"pack\"] [data-rs=\"route\"]",
+    "broad"
+  ],
+  [
+    "[data-rs-unit=\"pack\"] [data-rs=\"slots\"]",
+    "12"
+  ],
+  "[data-rs-unit=\"pack\"] [data-rs=\"guess-2\"]",
+  "[data-rs-unit=\"pack\"] [data-rs-details=\"log\"] summary",
+  "[data-rs-unit=\"pack\"] [data-rs=\"undo\"]",
+  "[data-rs-unit=\"pack\"] [data-rs=\"undo\"]",
+  [
+    "[data-rs-unit=\"pack\"] [data-rs=\"route\"]",
+    "named"
+  ],
+  [
+    "[data-rs-unit=\"pack\"] [data-rs=\"slots\"]",
+    "3"
+  ],
+  "[data-rs-unit=\"pack\"] [data-rs=\"guess-3\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"early\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"collect\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"handoff\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"receipt\"]",
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"word\"]",
+    "supply"
+  ],
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"cite\"]",
+    "none"
+  ],
+  "[data-rs-unit=\"follow\"] [data-rs=\"check\"]",
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"word\"]",
+    "unsure"
+  ],
+  "[data-rs-unit=\"follow\"] [data-rs=\"check\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"undo\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"undo\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"index\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"load\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"receipt\"]",
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"word\"]",
+    "supply"
+  ],
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"cite\"]",
+    "receipt"
+  ],
+  "[data-rs-unit=\"follow\"] [data-rs=\"check\"]",
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"word\"]",
+    "unsure"
+  ],
+  "[data-rs-unit=\"follow\"] [data-rs=\"check\"]",
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"word\"]",
+    "road"
+  ],
+  "[data-rs-unit=\"follow\"] [data-rs=\"check\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"stock\"]",
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"word\"]",
+    "road"
+  ],
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"cite\"]",
+    "load"
+  ],
+  "[data-rs-unit=\"follow\"] [data-rs=\"check\"]",
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"cite\"]",
+    "receipt"
+  ],
+  "[data-rs-unit=\"follow\"] [data-rs=\"check\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"index\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"check\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"undo\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"undo\"]",
+  "[data-rs-unit=\"follow\"] [data-rs-details=\"log\"] summary",
+  "[data-rs-unit=\"follow\"] [data-rs=\"reset\"]",
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"carrier\"]",
+    "short"
+  ],
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"saved\"]",
+    "docs"
+  ],
+  "[data-rs-unit=\"follow\"] [data-rs=\"collect\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"handoff\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"task\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"receipt\"]",
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"word\"]",
+    "road"
+  ],
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"cite\"]",
+    "receipt"
+  ],
+  "[data-rs-unit=\"follow\"] [data-rs=\"check\"]",
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"word\"]",
+    "unsure"
+  ],
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"cite\"]",
+    "none"
+  ],
+  "[data-rs-unit=\"follow\"] [data-rs=\"check\"]",
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"cite\"]",
+    "receipt"
+  ],
+  "[data-rs-unit=\"follow\"] [data-rs=\"check\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"undo\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"undo\"]",
+  [
+    "[data-rs-unit=\"follow\"] [data-rs=\"cite\"]",
+    "receipt"
+  ],
+  "[data-rs-unit=\"follow\"] [data-rs=\"check\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"pick-e-1\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"pick-w-0\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"review-stay\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"ledger-e\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"review-hold\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"ledger-w\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"review-stay\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"pick-e-0\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"pick-w-1\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"review-more\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"review-stay\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"trial-name\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"pick-e-0\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"pick-w-1\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"review-stay\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"trial-errata\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"review-stay\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"pick-e-0\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"review-more\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"pick-e-0\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"review-more\"]",
+  "[data-rs-unit=\"fair\"] [data-rs-details=\"log\"] summary",
+  "[data-rs-unit=\"fair\"] [data-rs=\"undo\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"undo\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"trial-alias\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"pick-e-0\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"pick-w-1\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"review-stay\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"trial-errata\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"review-more\"]",
+  "[data-rs-unit=\"fair\"] [data-rs=\"reset\"]",
+  "[data-rs-unit=\"follow\"] [data-rs=\"reset\"]",
+  "[data-rs-unit=\"pack\"] [data-rs=\"reset\"]"
+]

@@ -1,0 +1,1055 @@
+[
+  {
+    "bytes_written": 38746,
+    "core_thesis": "DeepSeek Harness（DSH）v0.1 以 MIT 协议开源，采用基于 Cordis 元框架的「一切皆插件」架构，将模型、工具、技能、会话、沙箱、存储、循环、调度与 UI 全部拆解为可配置组合的插件；通过切换默认插件集合提供标准、PTC（TypeScript Code Mode SDK）、极简（持久 bash + str_replace_editor）与创造（cordis_inspect 只读自省 + cordis_mount 临时挂载）四种模式，并以单一仅追加（append-only）会话事件流统一支撑 Trajectory 可观测、恢复、分叉、检索与回放。",
+    "domains": [
+      "D1-编排与控制流",
+      "D2-循环与上下文工程",
+      "D4-工具与技能接口",
+      "D5-长程框架与运行时"
+    ],
+    "external_links_count": 2,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "仅引用 DS-01 的极简模式，未收录官方截图披露的 PTC 模式（TypeScript Code Mode SDK）与创造模式（cordis_inspect 只读自省 + cordis_mount 临时插件分区）精确机制，也未注明极简模式原始双工具为持久 bash 与 str_replace_editor。",
+        "suggested_section": "§4.1 / §4.2"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "索引仅标注「运行模式与插件组合」，未收录 DS-01 的第三大核心支柱——仅追加（append-only）会话事件流与 Trajectory 双层可观测契约（Duration/Turns/Calls 三泳道、5 类日志来源标签、Summary/Payload/Result/Schema/Timing 检查器与 CONTEXT 快照覆盖语义）。",
+        "suggested_section": "§5.5（或运行时与日志章节）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "索引映射 ≈10.4 但正文零直接引用 DS-01，遗漏其工作区/模式/权限/模型四控件解耦布局、对话内轻量上下文注入徽章（@deepseek-ai/dsh-system-prompt）与 Trajectory 一键切换双层透明披露、调用 cordis_inspect 如实回答能力边界，以及 132 个技术化插件平铺对非开发者用户的认知过载权衡。",
+        "suggested_section": "§10.4"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§5.3 虽已指出 DS-01 与 DS-17 同名极简模式工具表差异，但可补入 DS-01 截图中的原始工具名与 CONTEXT 快照覆盖语句作为落盘样例；§7.2 第 14 项可补充 DS-01 默认停用 hmr 热重载插件及 cordis_inspect（只读）与 cordis_mount（可变临时挂载）分离验收的工程细节。",
+        "suggested_section": "§5.3 / §7.2"
+      }
+    ],
+    "id": "DS-01",
+    "key_metrics": [
+      "已安装插件列表总数：132（图 2 实证；首屏 18 项中 hmr 默认已停用）",
+      "标准模式单轮演示遥测（DeepSeek-V4-Flash High）：1 轮·1 步，LLM 5.1s，TTFT 0.3s，120 tok/s，缓存命中 100%，输入 7.7K tok，输出 570 tok（仅 UI 演示，非基准）",
+      "创造模式多轮演示遥测（DeepSeek-V4-Pro Max）：5 轮·10 步，LLM 2m1s，工具调用 4.9s，TTFT 0.7s，70 tok/s，缓存命中 86%，输入 241K tok，cordis_inspect 单次耗时 11 ms（仅 UI 演示，非基准）",
+      "定量基准跑分 / 对照实验：原文未报告（v0.1 开发者预览版公告）"
+    ],
+    "open_questions_for_pass2": [
+      "DS-01（2026-08）极简模式为「持久 bash + str_replace_editor」，需与 DS-17（V4.1 Flash 技术报告）对照同名模式工具表与系统提示词漂移及其对横向评测可比性的影响。",
+      "DS-01 动图中标准模式已自带 JS 脚本「工作流」能力、PTC 主打 TypeScript Code Mode SDK，需结合 DS-03 与 DS-19 追踪内置 workflow 与 PTC 的后续保留、合并或退役路径。",
+      "需与 Cordis 论文（DS-16）交叉核对插件卸载、异步资源清理、服务依赖冲突仲裁及 cordis_mount 内存临时插件的安全隔离保证。",
+      "需将 DS-01 的「Cordis 微内核 + 四模式 preset + append-only Trajectory」与 Anthropic Managed Agents、OpenAI Agents API、Google Cloud ADK/ACE 做跨厂商分层与运维复杂度横向校准。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-01-dsh-everything-is-plugin.md"
+  },
+  {
+    "bytes_written": 38497,
+    "core_thesis": "面对多任务并行下“单任务上限取决于模型能力、多任务上限取决于人的注意力（单人仅能跟进 3–5 个活跃 Session）”的新瓶颈，DeepSeek 将经典计算机系统思想迁入 Agent 架构，提出双层架构（常驻轻模型 Router + 隔离强模型 Worker）、两级过滤与订阅直通（Fast/Slow Path）、Inline & Spill 与链式召回、投机执行、异步 ReAct Loop 与多信道交互、计算/状态/环境两层分离（BYOM 无状态 daemon）以及外部语义 Watchdog Control Loop，并用合成负载实验初步证明结构化双层分工以更高读缓存 Token（3.84× 于中性单会话）换取更低且更稳定的 P95 完成时间，订阅直通则将双层内部的 Router 决策减少约 30%、读缓存降低约 27%（去直通增约 37%）。",
+    "domains": [
+      "D1-编排与控制流",
+      "D2-循环与上下文工程",
+      "D5-长程框架与运行时",
+      "D8-规模并发与无人值守"
+    ],
+    "external_links_count": 0,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "未展开 Router 不配 Bash 的硬边界、Router 与紧耦合 Agent Team Lead 的概念区分，以及单 Router Prefill 批处理（Batching）机制与延后 Sharding 权衡。",
+        "suggested_section": "1.4 架构复核：何时把 Subagents 折叠回单主循环"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "仅一句话提及 Inline & Spill，缺失三步局部性渐进规则（最少 ID+摘要 → 内联关联 ID 与时空相邻如前 50 字 → 超限 Spill 截断留续读）与链式召回引用图工具契约（read_trigger/read_thread/read_worker）。",
+        "suggested_section": "2.4 长程任务的上下文治理与「缓存 vs 动态裁剪」的平衡术"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "§6.4 缺失 §7.1 四方案完整量化表（2323万/3177万/605万/1082万读缓存 Token、全部 P50、优先委派紫线 ~50 分钟长尾及去直通 Router 决定 +30%），且完全遗漏 §7.2 Router 批处理压测（1→40 条/分，batch 1.0→2.8，单次 2.5→3.9s，单决定 6.4→1.6s）。",
+        "suggested_section": "6.4 工业级验证闭环：Oracle 差分、三层嵌套环与自动化改进飞轮"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "总表 L1132 标第 8 章但正文第 8 章零引用 DS-02；第 5 章遗漏异步 ReAct Loop（start/stop）、BYOM 端侧无状态 daemon 与语义 Watchdog Control Loop；第 7 章遗漏 §8.4 云端失陷波及全部端侧设备的信任假设与凭据不入上下文；第 8 章遗漏单人 3–5 活跃 Session 上限、投机执行静默原则与 IM ≤ 100 词规范。",
+        "suggested_section": "第 5/7/8 章（及 L1132 总表映射核对）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "缺失“Session 是系统实现细节而非用户认知负担”、领域特化界面（Issue/PR）替代聊天框路径依赖、IM 单次 ≤ 100 词硬规范、投机执行“有把握且简单才交付否则静默”以及单人 3–5 活跃 Session 注意力上限基准。",
+        "suggested_section": "4.1 / 9.2"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "缺失 DS-02 量化工程账本（§7.1 四组读缓存 Token 与 §7.2 Router Prefill 批处理摊薄延迟）、多对多订阅免点对点通信解决共享环境冲突、Inline & Spill + 链式召回、异步 ReAct Loop start/stop、BYOM 无状态 daemon 与外部语义 Watchdog。",
+        "suggested_section": "4.1 / 4.2（及运行时与事件处理相关章节）"
+      }
+    ],
+    "id": "DS-02",
+    "key_metrics": [
+      "单人通常同时跟进活跃 Session 上限：3–5 个（§1 正文观察）",
+      "§7.1 Super-Agent（完整版）：P50 12.4 分钟 / P95 15.7 分钟，读缓存 2323 万 Token（5 次重复，1/4 时间缩放合成负载）",
+      "§7.1 Super-Agent（去掉直通）：P50 12.6 分钟 / P95 15.5 分钟，读缓存 3177 万 Token（较完整版 +36.8% ≈ +37%，Router 决定 +30%）",
+      "§7.1 单 Session + Subagent（中性提示）：P50 20.4 分钟 / P95 29.5 分钟，读缓存 605 万 Token（0/5 次委派）",
+      "§7.1 单 Session + Subagent（提示优先委派）：P50 13.8 分钟 / P95 29.0 分钟，读缓存 1082 万 Token（4/5 次委派，1 次长尾至 ~50 分钟）",
+      "§7.2 Router 批处理（Trigger 速率 ~1→~40 条/分，Worker Mock）：平均 batch 1.0→2.8，单次请求耗时 2.5s→3.9s，单决定分摊推理时间 6.4s→1.6s",
+      "§3.3 Inline 示例长度上限：前 50 字；§4.2 IM 信道单次回复硬性上限：100 词"
+    ],
+    "open_questions_for_pass2": [
+      "与 DeepSeek 内部原型及后续报告（DS-05–13、DS-17、DS-19）的演进一致性：哪些机制已固化、哪些修正，以及“多任务并发”与 DS-17“同题协作”如何统一评估？",
+      "与 Anthropic Managed Agents“脑手分离”（Anth-11）及 Google ACE（Goog-06）在无状态 Harness、外置日志、BYOM 间歇在线与 §8.4 凭据隔离（代理换票）上的边界对照。",
+      "与 OpenAI Symphony（OAI-06）与 Agents API 多代理（OAI-14）在“非结构化群聊动态路由 vs 看板显式立项”上的组织规模与 2.15×–3.84× 读缓存成本权衡。",
+      "“Router 轻模型 + Worker 强模型”与“协调器强模型 + 执行端便宜模型”两种跨厂商搭配的适用分水岭：究竟取决于“错误最难在哪一步被发现”。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-02-super-agent-architecture.md"
+  },
+  {
+    "bytes_written": 33878,
+    "core_thesis": "DeepSeek Harness 将自身定位为“Agent 时代的操作系统”，官方维护稳定基础能力与面向大众的通用功能，而将行业流程与个性化体验交给可替换内置模块的社区插件生态。本文结合三张官方统计图与四款插件 GIF 实机界面帧，揭示了从无状态 Skill 向带状态/可视化/可观测插件的形态跃迁、桌面端放量期的 DAU/Token 增速背离（+545% vs +306%）与渗透率口径微差（58.94% 用户创建或使用 vs 约 60% 活跃用户制作或安装），以及 3.49 万公开插件在缺少官方市场、API 兼容契约与完备安全机制阶段所积累的治理债务。",
+    "domains": [
+      "D4-工具与技能接口",
+      "D5-长程框架与运行时",
+      "D7-安全沙盒与授权遏制",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 0,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "将 DS-01 与 DS-03 合并表述为“将通用能力乃至 Agent Loop 纳入插件体系”，但 DS-03 原文仅表述“一切皆插件”及“内置功能可被第三方插件替换”，并未提及 Agent Loop（来自 DS-01/DS-19），联合引用归因偏宽。",
+        "suggested_section": "5.5 模型升级时的检查：Unhobbling（line 622）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "仅引用 DS-03“约 60%”做复用成本提醒，漏掉了 dsh-guizang-design 展示的“无状态 Skill → 带持久化状态/工作流/渲染器插件”的跃迁证据，也未记录完整统计图表、GitHub/npm 去重重合度、58.94% vs 约 60% 口径微差及规划中的安全机制缺口。",
+        "suggested_section": "4.3 Agent Skills 工程（line 482–487）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "仅用 1 句引用 60% 口径，遗漏了“极简通用底座 + 可替换内置模块”的平台分工策略、四款插件展现的非对话 UX 模式（全工作台接管/侧栏资产沉淀/白盒观测/双栏共创），以及 DAU +545% vs Token +306% 的新用户均值稀释趋势。",
+        "suggested_section": "10.4 从原型验收到试点决策（line 507 及新增生态/工作台小节）"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "仅引用 60% 口径，遗漏了 dsh-context 实机 GIF 揭示的可观测性模式（Token 与五维耗时拆解、DNA 模式跨步/跨轮 diff、估算 219.7k vs 实际 256.9k 并显、多 Agent 编队泳道与成本归因）及无市场直装场景的 API 兼容与供应链安全债务。",
+        "suggested_section": "3.3 Skill 应该何时出现，何时保持安静（line 218）及第 2/6 章可观测性相关小节"
+      }
+    ],
+    "id": "DS-03",
+    "key_metrics": [
+      "DAU（仅官方 API 范围，2026-11-04 单日）：154 万（对比 9/29 桌面端发布 +545%；9/30 起 7 日均值 27.1 万→10/28 起 140 万）",
+      "MAU（截至 2026-11-04）：548 万（11/4 单日 DAU/MAU ≈ 28.1%）",
+      "日均 Token 用量（仅官方 API 范围，11/4 单日）：92.1T（正文约 92 万亿，对比 9/29 +306%；未拆分缓存命中/输入/输出/推理 Token）",
+      "人均每日请求数量（2026-11-04）：261 次/人·日（按图推算人均日 Token 由 9/30 窗约 89.3M 稀释至 11/4 单日约 59.8M）",
+      "公开第三方插件（8/13–11/4 公开资料估算去重）：总数 3.49 万（正文约 3.5 万），GitHub 2.94 万，npm 1.85 万（反推重合约 1.30 万）",
+      "自定义/第三方插件渗透率：图 3 标注 58.94% 的用户创建或使用自定义插件；正文写约 60% 的活跃用户制作或安装了至少一款第三方插件（分母未明确为 DAU 或 MAU）",
+      "实机 GIF 观测指标：dsh-context 演示估算合计 ≈ 219.7k vs 实际 256.9k、缓存 99.93%、5 成员编队 109–118 步；agentero-dsh 演示缓存命中 96%、208 tok/s"
+    ],
+    "open_questions_for_pass2": [
+      "“一切皆插件”的底层边界核查（联动 DS-01、DS-16、DS-19）：确认 11 月之后官方是否落地 API 稳定性保障、权限隔离与卸载清理机制。",
+      "跨模型版本曲线对增长归因的真实权重（联动 DS-17、DS-04）：复核 10/17 V4.1-Flash-1017 发布究竟哪些能力/成本变化驱动了插件爆发。",
+      "跨厂商扩展生态对比（联动 Anthropic Skills/Plugins、OpenAI Codex/Agents API、Google Cloud MCP/A2A）：比较纯 Skill、带状态 GUI 插件与托管市场安全治理三条路线的收敛与分化。",
+      "92.1T Token/日与“均值稀释”的行业可比性（联动 DS-02、MiniMax 效率研究）：拆清高请求量中 Subagent 并发与高缓存命中重复前缀读取的占比，避免跨口径误读。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-03-dsh-plugin-community.md"
+  },
+  {
+    "bytes_written": 35720,
+    "core_thesis": "DeepSeek V4.1-Flash-1214 通过英伟达 GPU 与昇腾 950DT 联合训练实现原地 API 兼容迭代，在总输出长度相近的条件下以并行工具调用大幅前推性能—墙钟耗时帕累托前沿，并将 CUA 电脑操作能力解耦适配至 4 套 Agent 框架与多类后端，同时披露了面向递归自我改进（RSI）与昇腾算子编写的双轴内部评测进展，并坦诚保留了与海外顶尖模型仍有差距的定位。",
+    "domains": [
+      "D4-工具与技能接口",
+      "D6-评测与自进化飞轮",
+      "D7-安全沙盒与授权遏制",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 3,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "索引 L1134 仅概括为“电脑操作与提交边界”，且自动映射挂在 7.5 机密推理下易误导；同时漏收 OSWorld V2.1 无网 82 题防污染注脚及 MiniMax M4/K3.1 Pro 未标星号的口径不齐实证，以及 Internal-RSI-Infra-Bench / Internal-Ascend-Kernel-Bench 双轴 RSI 评测。",
+        "suggested_section": "第 6 章（评测基准与污染治理）与第 7 章（§7.4/§7.5 索引修正）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "未收录 V4.1-Flash-1214 的并行工具调用时间—性能帕累托数据（DeepSWE v1.1 与 Terminal-Bench 4.1 的 Low/High/Max 档位对比）及 4 框架（DSH 0.3.0-rc2/Codex/Claude Code/OpenCode）× 3 类 CUA 后端（DSH CUA/Trycua/Codex CUA）的解耦生态。",
+        "suggested_section": "第 2 章（效率与帕累托）或第 4 章（工具与 CUA 接口）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "虽已提取付款前确认 vs 简历上传的外流边界，但缺少并行工具调用将长任务压缩至近交互等待对默认档位（含 High→Max 非单调拐点）的 UX 启示，以及主动沟通客服/自动注册第三方账号的外部身份代理边界。",
+        "suggested_section": "§6.3（审批卡）及新增延迟档位 / CUA 后台接管小节"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "正文未提及 DS-04；§4.1 L271 仅讨论程序侧已知依赖并行只读查询，漏掉了模型原生并行工具调用需要宿主执行器真并发配套才能缩短墙钟时间；§4.2 L285 仍引用 1017 版成本质量对比未补注 1214 帕累托变化；且缺少 Ascend 算子“解决率+加速比”双轴评测与分母防坑提示。",
+        "suggested_section": "§4.1（单主循环并发工具）、§4.2（时间账）及第 6 章评测"
+      }
+    ],
+    "id": "DS-04",
+    "key_metrics": [
+      "Terminal Bench 4.1: 61.1 (vs 1017: 39.2, K3.1 Pro: 68.2, GPT 6.2 Sol: 61.5, Claude Opus 5.5: 66.4)",
+      "Terminal Bench Science 0.1: 46.5 (vs 1017: 11.3, GPT 6.2 Sol: 67.1, Claude Opus 5.5: 63.3)",
+      "SWE-sweep: 13.1 表内最高 (vs 1017: 4.9, GPT 6.2 Sol: 11.6, Claude Opus 5.5: 10.1)",
+      "OSWorld V2.1 无网 82 题子集(*): 83.3* (vs 1017: 74.9*, GPT 6.2 Sol: 75.5*, Claude Opus 5.5: 87.2*; MiniMax M4 80.0 与 K3.1 Pro 79.6 未标*)",
+      "THU-ResearchMath (清华 65 道私有研究级数学题): 65.7 (vs 1017: 42.7, GPT 6.2 Sol: 86.2, Claude Opus 5.5: 81.3)",
+      "DeepSWE v1.1 帕累托图面估读: 1214 Low ~0.24h/~80.5%, High ~0.32h/~83.2%, Max ~0.36h/~82.9% vs 1017 Max ~0.79h/~80.6%",
+      "Terminal-Bench 4.1 帕累托图面估读: 1214 Low ~0.66h/~47.7%, High ~0.84h/~51.4%, Max ~0.97h/61.1% vs 1017 Max ~1.46h/39.2%",
+      "Internal-RSI-Infra-Bench: 48.1% (vs 1017: 41.5%, V4-Pro: 28.8%)",
+      "Internal-Ascend-Kernel-Bench: 65.3% / 3.57x 加速比 (vs 1017: 50.0% / 1.00x, V4-Pro: 6.7% / 0.73x)"
+    ],
+    "open_questions_for_pass2": [
+      "跨篇核对 DS-17 表 4 中 1017 版 DeepSWE v1.1 得分（72.6/70.5/67.6）与 DS-04 帕累托曲线区间（~80.5%–83.2%）的评测框架与档位口径差异",
+      "跨篇对齐 DS-01/DS-19/DS-07，核实 DSH 0.3.0-rc2 + DSH CUA 中简历上传、注册账号与付款确认分别落入哪层运行时审批与沙盒拦截",
+      "结合 OAI-13、Anth-13/14 校准“跨框架 CUA 模型”（DSH/Codex/Claude Code/OpenCode × Trycua/Codex CUA/DSH CUA）的安全责任归属边界",
+      "核查 DS-15/DS-18 是否披露了英伟达 GPU + 昇腾 950DT 联合训练基础设施、评测污染治理或 Internal-RSI-Infra-Bench 复现细节"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-04-deepseek-v4.1-flash-1214.md"
+  },
+  {
+    "bytes_written": 34221,
+    "core_thesis": "《000 Philosophy》以「最小化人类注意力消耗、最大化交付价值」作为唯一准入公理，将消息、通知、提问、配置项、面板元素与文档段落全部视为注意力成本，并据此推导出 Agent 的五条行为契约（直接请求/允许名单或书面规则+观察模式起步、单次确认且执行期静默并原会话短回复、一次一个结构化问题、按影响而非工作量停机、诚实汇报且绝不为避免提问绕过限制）、系统的四条极简设计约束（少概念、少配置、健康态不占空间的极简面板、顺序阅读零前向引用文档）以及运营者对日常可见账号言行的四条责任纪律（窄范围起步、降噪靠收紧或暂停而非补发解释消息、禁止制造批量PR/广播量、亲自审阅并回写提示词）。",
+    "domains": [
+      "D1-编排与控制流",
+      "D7-安全沙盒与授权遏制",
+      "D8-规模并发与无人值守",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 0,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "§8.4（L959）将 DS-05 与 DS-10 并列概括为「把待人决定的事排在健康状态和历史之前」，仅摘录了 L21 一条子条款，漏掉了六类注意力成本载体（L7）、按影响而非工作量停机（L14）、单次确认/静默执行/原会话短回复/一次一结构化问题（L12–L13）、绝不为避免提问绕过限制（L15）以及日常账号归责与禁止补发解释消息降噪（L26–L31）。此外总账 L1135 将标题简写为「000 产品理念」，建议注明英文原题 000 Philosophy 及「主动型 Agent 的设计理念」。",
+        "suggested_section": "8.4 待办、通知与交接各自解决什么（及 10.2 总账 L1135）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "§9.1（L428）同样仅引用了「待人决定置顶」这一句，未展开 DS-05 面向异步委托 UX 的核心设计准则（执行期静默、三态发言、一次一结构化问题避免埋入长报告）、运营者信任爬坡（窄名单+仅记录模式+降噪靠暂停而非解释消息+禁刷量），且未显式点出该节「抓取失败必须说明最后检查时间、不能用无新增保持安静」恰是对 DS-05「健康态不占空间」原则的关键边界修正。",
+        "suggested_section": "9.1 从盯住一个任务，到决定先看哪一个"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "索引将 DS-05 映射至 ≈7.3，但正文检索 DS-05 / 000-philosophy 为零命中，§7.3（L520）实际仅引用了 (DS-07，MiniMax §4.1)。未将 DS-05 的三条强工程治理原则（默认值与提示词优先于概念/配置项膨胀、降噪靠收紧或暂停且禁止补发元通知、严禁为避免打扰而绕过限制）写入正文，且索引映射与正文引用不一致。",
+        "suggested_section": "7.3 回到开头的重复通知（并校正索引映射）"
+      }
+    ],
+    "id": "DS-05",
+    "key_metrics": [
+      "原文为纯设计哲学与规范总纲（33 行 / 3,251 B / 0 图片 / 0 外链），不包含任何定量实验、基准跑分、对照组数字或时延统计",
+      "定性契约锚点 1：六类注意力成本载体（message、notification、question、setting、panel element、paragraph of documentation）价值须大于成本否则移除",
+      "定性契约锚点 2：停机分界为 impact vs effort（局部改动直推至可审阅结果；涉及设计决策立即停机提问）",
+      "定性契约锚点 3：降噪反模式判定（吵闹时收紧提示词或暂停，严禁增加解释性消息掩盖噪声）"
+    ],
+    "open_questions_for_pass2": [
+      "与 DS-06 至 DS-13 及 DS-19 的一致性核查：「少概念」「少配置」「行为进提示词」与「观察模式起步」在后续原型规范中如何落地，到 2026-12 独立版本 DS-19 中哪些原则被保留、哪些被迫引入显式概念或硬配置？",
+      "「健康态不占空间」与「静默失效可观测性」如何兼容：对照 Anth-26、MiniMax §4.1 与 DS-10/DS-13，各家如何区分「无新增且健康」与「采集/进程故障导致沉默」？",
+      "「绝不为避免提问而绕过限制」在纯提示词下是否可靠：对照 Anth-13/14/15/23、OAI-11/13 及 DS-18/DS-19 的越界/绕过案例，该底线最终需要哪一层运行时硬边界来强制？",
+      "注意力经济学的量化实证对照：对比 DS-02 的合成消息调度数据与 MiniMax Code 报告的注意力负担敏感度分析，区分启发式哲学、受控实验证据与尚缺真人计时的部分。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-05-proto-000-philosophy.md"
+  },
+  {
+    "bytes_written": 35046,
+    "core_thesis": "以 5 个核心概念（Source、Thread、Eval、Mandate、Subscription）与 6 个支撑概念（Trigger、Correlation、Channel、Policy、Ticket、Assignment）构建 dsh-superagent 的极简领域契约：将消息摄取、串行评估/免评估订阅直通、不可变授权、工单所有权与可替换执行绑定正交解耦，并刻意将「人」及跨来源身份映射、执行器 Session/目录排除在领域核心之外。",
+    "domains": [
+      "D1-编排与控制流",
+      "D5-长程框架与运行时",
+      "D7-安全沙盒与授权遏制",
+      "D8-规模并发与无人值守"
+    ],
+    "external_links_count": 1,
+    "gaps_in_existing_books": [
+      {
+        "book": "02-产品精要",
+        "gap": "L200 写「改口重算或重连都应收在同一张卡下」，未区分同范围重试/修正（沿用 Ticket 换 Assignment）与扩权改口（DS-06 第 34 行硬性规定 Mandate 不可变，更宽范围须开新 Ticket）",
+        "suggested_section": "§4.2 用户改口，哪些工作要作废"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "遗漏三项直接 UX 规则：面板单语 + (?) 双语术语表且对外禁用领域黑话（L75）；禁止从自由文本推断「在等人」而须用结构化 Attention 与 Report 六态（L60、L112）；普通 ended 与被人 stop 的不对称恢复及故障时不锁死全部工具（L37、L59）；且 L175「归错时用户能否直接纠正」需注明属产品推演而非原型原文语义",
+        "suggested_section": "§4.1 / §4.3"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "L390 将「防单次『先别发』固化为长期偏好」归于 DS-06/DS-07，但 DS-06 本身不讨论长期记忆，只提供执行域内的作用域隔离结构（上下文订阅不赋权、多 Ticket 共存同 Thread、Mandate 绑定单单），需澄清归因边界",
+        "suggested_section": "§3.3 跨会话长期记忆系统的完整架构与「梦境整合（Dreaming）」"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "附录 L1136 仅将 DS-06 映射到第 1、3、8 章，漏标第 5 章（Ticket/Assignment 解耦、三大聚合、Source 游标）与第 7 章（两层 Eval、Mandate 不可变、无跨端映射、策略变更不取消在途工单），且未收入极具价值的 12 项 Rejected concepts 反例清单",
+        "suggested_section": "第 5 章 / 第 7 章 / 附录 L1136"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "正文 0 次直接引用 DS-06，却在 §1.5 直接使用 Ticket 与 Assignment 概念；缺失 DS-06 作为契约源头及 Trigger 幂等、Thread 串行 Eval 批合并、Policy 变动丢弃运行中 Eval、等待条件做成 Source、仅 Eval 可判 stop 强度等工程不变量",
+        "suggested_section": "§1.1 / §1.2 / §1.5 / §4 / §6"
+      }
+    ],
+    "id": "DS-06",
+    "key_metrics": [
+      "无定量基准实验（prototype-spec，全文 112 行 / 12,442 B，不含延迟/召回/准确率/成本数值）",
+      "核心领域 5 个概念 + 支撑 6 个概念 + 3 个聚合根（Source / Thread / Ticket）",
+      "12 项显式 Rejected concepts 反向约束与 27 条中英双语术语表",
+      "4 组封闭枚举：Decision（4值）、Strength（2值）、Assignment（3值）、Report（6值）",
+      "具体仓库实现：2 类 Source（Feishu / GitHub）、1 类 Executor（DSH Session + 独立目录）、3 类 Channel（飞书话题回复 / GitHub 评论 / 评审线程回复）"
+    ],
+    "open_questions_for_pass2": [
+      "已结束 Ticket 恢复前重验 Mandate 若失败（L34 vs L37）、上下文订阅 vs 可恢复订阅的显式字段表示、以及 Policy 变更只通知不取消的安全红线窗口，是否在 DS-07 / DS-08 / DS-12 中闭合？",
+      "DS-06 的无状态两层 Eval、Subscription 免 Eval 直通及 Ticket/Assignment 解耦，在 DS-02 对外博文中是否对应一致模块或存在命名精简？",
+      "横向对照 OAI-06（Symphony 看板+Workspace）与 Anth-11（Session Log+Harness+Sandbox），DS-06 的 Ticket/Assignment/Mandate 三分法在权威状态归属与外部事件去重上各有哪些盲区与互补？",
+      "DS-06 将「人」排除出领域、跨来源身份映射放进 Prompt text、拒绝 Eval waiting 状态的极简设计，在 2026 年底企业审计合规场景（如 DS-11 / DS-19）下是否被迫补回显式实体？"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-06-proto-001-domain.md"
+  },
+  {
+    "bytes_written": 38592,
+    "core_thesis": "DS-07（002 Authorization）规定允许名单、规则与 Mandate 全部由宿主强制执行，消息、评论与引用文档只是决策输入而不能改变权限；通过双路径（Eval 决定是否开工 vs Subscriptions 仅投递上下文不扩权）、人类 follow-up 所有权锁与全员交回重评、三档强度与 Admission 表、off/observe/auto 模式与 Policy version、以及仅三种变更方式与恢复前 5 类重验矩阵，把“看到消息”“有权发起”“持续持有”“恢复重验”彻底拆解。",
+    "domains": [
+      "D1-编排与控制流",
+      "D5-长程框架与运行时",
+      "D7-安全沙盒与授权遏制",
+      "D8-规模并发与无人值守"
+    ],
+    "external_links_count": 0,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "§7.5 仅概括“策略收紧不立即撤销运行中 Ticket”，遗漏 Policy version 变更会丢弃在途 Eval 并向受影响存活 Ticket 发 policy-changed Input、Mandate 仅允许三种变更（accept/人工 stop/重验失败）、以及恢复前重验的 5 类来源矩阵与重验失败静默分流语义。",
+        "suggested_section": "§7.5"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "未收录 Admission table（3 单元格×接收范围、Feishu/GitHub 差异、CI 仅末列、名单外 explicit 单元格覆盖 follow-up 规则）及“使用普通账号的自动化评审员在宿主眼中等同人类、需靠 team prompt 标识”的陷阱。",
+        "suggested_section": "§7.5 / §8.4"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "§3.3 写浅了所有权细节，未覆盖多 Ticket 共享所有权须全员交回才进入新 Eval、Ticket 结束释放未读 follow-up、移除 Subscription 不解除所有权以及 Context-only subscription 不唤醒已结束 Ticket。",
+        "suggested_section": "§3.3"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "§8.4 遗漏 ignoredFromCard 捷径、Eval 送达主会话才起算的计时起点与 3 次超时记 unavailable、1h evals 健康窗 vs 面板 24h 四条件注意力漏斗，以及 Eval never waits 原则。",
+        "suggested_section": "§8.4"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "§6.3 引用 DS-07 推导发送按钮前的动作级重验，但未说明原文明确区分“谁能授权工作（Policy/Mandate）”与“Executor 怎么处理自身产出（如何时可合并，属指令非 Policy）”，建议标注原型范围与产品外延。",
+        "suggested_section": "§6.3"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "§6.5 遗漏线程内说 stop（普通 Trigger 经 Eval，Executor 无权自宣）vs 面板 Stop（直接 manual stop 命令）、重验失败后静默退回 Eval 且拒绝 attach 的状态、以及 Source 关闭排队等待 vs 停听直接丢弃 Reply 的差异。",
+        "suggested_section": "§6.5"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§7.2 第 16 项将 DS-07 与“策略更新后在办旧授权被网关当场阻断”并列，容易引发误读：DS-07 原文明确不立即撤销在办 Mandate（只发 policy-changed Input 并在恢复前重验），建议显式标注第 16 项是高于 DS-07 原型语义的生产网关加严要求。",
+        "suggested_section": "§7.2 第 16 项"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§7.2 第 14 项（更换轮询插件/退役工具与目录冻结窗口）与 DS-07 核心主题关联较弱；§7.3 引用 DS-07 支撑“合并日常进展汇报”归属偏 DS-05/DS-10，建议补入 DS-07 真正支撑的 ignoredFromCard 区分统计、1h evals 健康窗（scripts/dsh-superagent status）与 24h 四条件漏斗。",
+        "suggested_section": "§7.2 第 14 项 / §7.3"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§6.1 缺少 DS-07 可直接写成测试用例的宿主契约：orchestrator_route 批处理单项独立失败语义、Eval 排除排队耗时的计时起点、Eval never waits、取消订阅后所有权延续、以及 Source 停听导致 Reply 丢弃。",
+        "suggested_section": "§6.1"
+      }
+    ],
+    "id": "DS-07",
+    "key_metrics": [
+      "原型规格文档（prototype-spec），原文无定量 benchmark 或线上统计实验",
+      "Eval 超时连续重试 2 次后，第 3 次超时记录 unavailable（仅在候选到达主会话后起算，未披露具体秒数）",
+      "evals 健康检查项与 scripts/dsh-superagent status 报告最近 1 小时内未解决的 unavailable Decision",
+      "面板人工关注过滤须同时满足 4 条件：年龄 < 24 小时、为所在 Thread 最新 Decision、未 dismissed、且 Thread 未在排队或评估中",
+      "Accept mode 默认值为 observe；准入表默认仅“名单内、未直接找 Agent”为 inferred，其余两单元格默认为 ignore",
+      "Mandate 仅存在 3 种变更操作：accept 创建、人工 stop 撤回、恢复前重验失败撤销；恢复前重验覆盖 5 类来源分支"
+    ],
+    "open_questions_for_pass2": [
+      "与 DS-06（001 领域模型）及 DS-08（003 执行）核对 Mandate、Ticket、Report、processing pause 与未读跟进释放的持久化字段及“重验失败 vs 执行尝试重启”的时序闭环。",
+      "对照 DS-09（004 提示词）、DS-10（005 监督面板）、DS-11（006 部署）及 DS-19（中文架构手册），核查后续演进是否补强了“不立即撤销在办 Mandate”的执行层守卫，以及普通账号自动化评审员是否脱离纯提示词标识。",
+      "跨厂商对比 DeepSeek 原型的“消息所有权 + Admission 表 + 恢复前重验”与 Anthropic（Anth-13~15）、OpenAI（OAI-11/13）、Google Cloud（Goog-06）在入站接单授权 vs 出站执行授权上的分工。",
+      "在 Phase 3 审计中确定 03-工程精要 §7.2 第 14、16 项的口径修订：区分 DS-07 原型语义与更严格的生产网关立即撤权要求。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-07-proto-002-authorization.md"
+  },
+  {
+    "bytes_written": 39886,
+    "core_thesis": "DS-08（003 Execution）把已接受 Ticket 的长程执行拆为 7 态首条匹配优先级状态机、Shell 与子代理不对称生命周期、+1 人工优先并发槽位、先存后做的 Stored work 分层重试/队头放行、崩溃窗口输入去重（写入历史先于模型调用 + 重投前清理残留副本），并坦诚划定 Prompt 软防线（禁用命令与 auto-merge）并非 OS 或 GitHub 安全边界。",
+    "domains": [
+      "D5-长程框架与运行时",
+      "D1-编排与控制流",
+      "D8-规模并发与无人值守",
+      "D7-安全沙盒与授权遏制"
+    ],
+    "external_links_count": 0,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "仅在 5.3 重启对比表占 1 格（约 60 字），遗漏 7 阶段首条匹配状态机、+1 人工优先并发槽位、Shell(5s/60s/30m/handoff豁免)与子代理不对称生命周期、PR 分支末段归属/多 PR 关闭/dropped 静默终止规则，以及禁用命令与 auto-merge 的非安全边界声明。",
+        "suggested_section": "5.3（或第 8 章调度与监督）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "缺失 7 阶段面板标签优先级（Input undelivered 置顶）、+1 人工优先槽位防饥饿、被丢弃确认消息标为 dropped 而非 sent、PR 仅发 1 次终态通知与交接后保留预览服务进程，以及 Retry 不切换旧 Session 模型/preset 和 Pause 顺延 Eval 截止时间的交互语义。",
+        "suggested_section": "4.4 及第 8 章监督面板相关节"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "1.5 表格 L88 将 DS-08/DS-12/DS-19 混写需拆分边界；缺失「模型调用前写入历史」与「重投前移除旧 Session 残留副本」的崩溃去重机制；缺失三套重试/退避与队头放行对比（408/429/5xx 3次不含 prepare；relay/delivery 2s→60s 严格保序；Channel 5s→300s 3次后放行）；缺失 GitHub 404 私库歧义重试+1天丢弃保留游标及禁用命令可被绝对路径绕过的警示。",
+        "suggested_section": "1.5（及 Outbox / 重试相关节）"
+      }
+    ],
+    "id": "DS-08",
+    "key_metrics": [
+      "无定量基准测试或 A/B 实验（prototype-spec 原型规格文档）",
+      "前台 Shell 自动转后台阈值：router/worker 5s，嵌套 standard 子代理 60s",
+      "回合后后台工作上限：30 min（超时杀 Shell 作业、允许子代理继续；handoff 给人工后的 Shell 作业豁免上限）",
+      "插件内停止/重启优雅关闭等待：每 Worker 最多 10s；目录 prepare 超时：10 min（不适用瞬时自动重试）",
+      "并发槽位：配置上限 + 1 个额外槽位专供人工消息/状态请求（优先于新 launch）",
+      "默认 auto-merge 护栏：additions + deletions < 200 行且需覆盖 head commit 的必需审批（仅 Prompt 约束）",
+      "订阅 Thread 轮询 TTL：max(最后 Trigger, 订阅 Ticket 结束) + 2 周",
+      "瞬时模型/网络错误（HTTP 408/429/5xx 或连接异常）递增退避重试 3 次",
+      "Stored work relay/delivery 退避：2s 起翻倍至 60s，单条连败 3 次报系统问题（严格保序阻塞）",
+      "GitHub Source 连续 3 次轮询失败报错；404 重试，首次失败满 1 天丢弃且游标不前移（明确删除立即丢弃）",
+      "Channel 出向消息退避：5s 起翻倍至 300s；按 (Ticket, conversation) 保序，队头连败 3 次后放行后续消息"
+    ],
+    "open_questions_for_pass2": [
+      "与 DS-06/DS-07/DS-12 对照：Stored work 在 007 架构文档中的存储表设计、事务边界及与 Outbox 语义的对应关系，区分 003 规格与 007 落地契约。",
+      "与 DS-19（DSH 中文架构手册）对照：003 崩溃窗口去重、子代理 60s 预设与 job/settled 结算事件的层级关系，以及后续是否补上工具层去重协议。",
+      "与 OAI-06（Symphony）、Anth-11（Managed Agents）、Goog-06（Agent Compute Engine）横向对比：升级至 microVM + 持久化会话日志 + 外部凭据网关后，DS-08 中哪些机制依然不可替代。",
+      "与 DS-04（V4.1 Flash 自主执行）及 DS-11（006-deployment.md）对照：003 无 OS 隔离与绝对路径绕过禁用命令的缺口在部署文档与后续版本中如何补齐。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-08-proto-003-execution.md"
+  },
+  {
+    "bytes_written": 38228,
+    "core_thesis": "DS-09 将 Super-agent 的提示词体系严格切分为「团队可配置/可覆盖的工作约定」与「代码层锁死不可改的执行事实」：支持 3 个团队小节、按需技能与 15 个内置覆盖键（含 3 个带强制占位符的动态模板），但工具描述、notices、cards 及 gate/Mandates/权限/参数校验全部由代码强制；通过 8 层系统提示组装（主会话末段每次请求重建 runtime/policy，Executor 独享编码提示/AGENTS.md 且剔除交互工具）、5 级规则优先级（宿主事实最高、外部文本永为数据）、13 条内置低打扰/自治/诚实交付准则，以及全量不可变版本、base revision 乐观锁、零静默截断与热读无副作用唤醒，构建可审计、防冲突、面向无人值守协作的提示词契约。",
+    "domains": [
+      "D1-编排与控制流",
+      "D2-循环与上下文工程",
+      "D4-工具与技能接口",
+      "D7-安全沙盒与授权遏制"
+    ],
+    "external_links_count": 2,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "仅在 §2.4/§4.1/§7.5 点到 Policy 末段重建与提示词不代替运行时检查，未收录 8 层系统提示组装顺序、主会话与 Executor 的上下文隔离（admission/policy 仅主会话，AGENTS.md/DSH 编码提示/推断限定仅 Executor）、完整 5 级优先级（含第 3 级主动 Ticket 匹配规则 > 第 4 级团队小节）及外部文本永为数据。",
+        "suggested_section": "§2.4 / §7.5"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "未收录 15 个内置覆盖键与 3 个动态模板强制占位符、工具描述/notices/cards 锁死在代码的边界，以及无人值守 Executor 排除 ask_user_question/present/plugin_manager 的工具裁剪细节。",
+        "suggested_section": "§4.1 或 §4.3"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "索引虽映射 ≈§6.3，但正文 0 处直接引用 DS-09，遗漏默认机器人身份声明（This is by an automated agent, not a human）、升级 Default updated 并排 Diff 与冗余覆盖自动清除、human_action 单问原样转发与回源路由、显式引用挂载与 orchestrator_thread_unrelated、UI 缺改动前截图不算就绪、人工暂停跨重启保持及重复 PR 1 句话让步等协作 UX 规则。",
+        "suggested_section": "§6.3 及扩展小节"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§2.2 L126 口径可进一步精确：runtime/policy 位于主会话系统提示第 8 层末段、对话历史/Trigger cards 之前，保护的是前 7 层前缀而非历史段；且 Executor 系统提示根本不包含 runtime/policy，接单策略更新不影响 Executor 缓存。",
+        "suggested_section": "§2.2"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "遗漏提示词版本与校验工程契约（不可变全量版本、base revision 乐观锁拒冲突保草稿、零静默截断、同 turn 热读但不重启/唤醒会话、每会话消费版本审计）及主会话非阻塞守卫硬阈值（禁 sleep、Shell 超时 >30s 拒、作业等待 >5s 拒）。",
+        "suggested_section": "§6.1 或 §7.2"
+      }
+    ],
+    "id": "DS-09",
+    "key_metrics": [
+      "原型架构规范无定量跑分/A/B 对照实验（已明确标注）",
+      "3 个团队小节 + Team skills；5 组 15 个内置覆盖键（含 3 个动态模板）",
+      "8 层系统提示组装顺序；5 级规则优先级（宿主事实 #1 → 外部文本 #5）",
+      "主会话路由附注 ≤ 30 words；对外聊天默认 1 句 / 硬上限 100 words；跨 Ticket 便签 ≤ 100 words",
+      "主会话阻塞守卫：禁止 sleep、Shell 超时 > 30 秒拒执、作业等待 > 5 秒拒执",
+      "自动评审机器人：单张 PR 最多交互 3 轮"
+    ],
+    "open_questions_for_pass2": [
+      "与 DS-06 / DS-07 / DS-08 / DS-12 交叉核对：同 turn 提示词热更新与在办 Ticket 授权不自动撤销的精确一致性语义是否闭环。",
+      "与 DS-19（DSH 中文架构手册）及 DS-02 交叉核对：DS-09 系统提示末段重建 Policy 与 DS-19 历史尾部追加动态快照机制如何叠加，以及替换 DSH 原生 job-notification 说明的细节。",
+      "跨厂商对照（Anthropic / OpenAI / Google Cloud）：工具/卡片锁死代码 + 15 个覆盖槽位 + 零静默截断 vs CLAUDE.md/Hooks/Deny、精简 AGENTS.md 与冻结窗口缓存权衡。",
+      "机器人披露（This is by an automated agent, not a human）放在可编辑团队小节而非代码层强制字段，在跨厂商治理语境下的风险与取舍。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-09-proto-004-prompts.md"
+  },
+  {
+    "bytes_written": 34558,
+    "core_thesis": "DS-10（005-panel.md）将后台持续运行的 Superagent 监督面板严格按「现在是否需要我→系统是否健康且做对了事→单件工作从 Trigger 经 Eval 到 Ticket 的历史」三问排序，通过六大工作流标签页（Overview/Source/Trigger/Eval/Execution/Settings）、无有效判定与人工恢复路径（Delivered to Ticket/Evaluate again/Retry）、准入表三维解耦、提示词升级冲突合并（Default updated / 默认内容已更新）及七条可验收设计原则（Honest state、Quiet by default、One place per concept 等），构建了一个以人类监督注意力为中心的控制台规范。",
+    "domains": [
+      "D9-效率与注意力经济学",
+      "D8-规模并发与无人值守",
+      "D7-安全沙盒与授权遏制",
+      "D5-长程框架与运行时"
+    ],
+    "external_links_count": 0,
+    "gaps_in_existing_books": [
+      {
+        "book": "02-产品精要",
+        "gap": "仅引用「待人决定先于健康和历史」一句结论，未收入六标签页信息架构、三问准入闸门、Quiet by default、行动标签替代内部状态码、保存栏按需显隐及冷启动缺配直链规范。",
+        "suggested_section": "9.1 从盯住一个任务，到决定先看哪一个（#sec-9-1）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "完全遗漏提示词升级冲突 UX（Default updated / 默认内容已更新）：有/无旧默认记录时的两档 Diff、Keep my text / Use the new default 二选一及已移除部件覆盖项清理机制；且当前将 DS-05 与 DS-10 捆绑引用，未区分 DS-10 独有的 Honest state（count == len(linked list)）与 Anth-26 失败不伪装为无异常的互补边界。",
+        "suggested_section": "9.1（#sec-9-1）或第 10 章（#sec-10-1）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "8.4 节仅用一句话提及 DS-05、10 的排序原则，缺失完整六标签页职责、One place per concept、Ticket 五阶段 MECE 分区、Settings → Eval 准入表三维解耦，以及 Delivered to Ticket / Evaluate again（三类无有效判定条件）/ Retry 恢复机制。",
+        "suggested_section": "8.4 当每天合并的改动超过三万次，人还要审什么（#sec-8-4）"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "正文对 DS-10 零直接引用，遗漏了跨页统一 24h 窗口、Honest state 计数严格等于列表长度、dropped message 双原因归因、已投递但无 non-stop Decision 且无 Executor ack 的灰色丢单态、五组配置 save history、Deployment 限制免重启热生效与飞书缺失链接进程生命周期内可搜的索引边界。",
+        "suggested_section": "6.3 定时任务最危险的状态是看起来一切正常（#sec-6-3）及 7.2 十二项验收记录（#sec-7-2）"
+      }
+    ],
+    "id": "DS-10",
+    "key_metrics": [
+      "纯规范文档（prototype-spec），无定量基准实验、A/B 测试或真人注意力耗时实测数据",
+      "Overview 与 Source 强制共用同一 24 小时时间窗统计 Filtered Triggers 与 dropped messages",
+      "Honest state 不变量：任意统计数字必须严格等于其链接列表长度（count == len(linked list)），且状态间不得矛盾",
+      "GitHub Source 提供 4 类 receive-all 开关（新 Issues、PR、评论、默认分支 CI）",
+      "Execution 含 5 档互斥且完备的 Ticket 状态筛选（Open、Pending、Working、Waiting for a Trigger、Ended）",
+      "Settings 含 5 组配置（Sources、Eval、Execution、Prompts、Deployment），每组均保留 save history",
+      "Evaluate again 覆盖 3 类无有效判定 Trigger（被 Source 过滤、Eval 不可用、已投递但既无 non-stop Decision 也无 Executor ack）以及 Delivered to Ticket 人工跟进"
+    ],
+    "open_questions_for_pass2": [
+      "与 DS-05–DS-09（000–004）及 DS-12（007-architecture.md）对齐 Ticket 五阶段、Subscription（含 context-only）、Assignment、Input、Report、Policy 版本与 accept mode 的精确状态机与持久化保证。",
+      "对照 DS-02（Super-agent 设计探索）与 DS-19（2026-12 DSH 中文架构手册），核查 2026-10 快照的六标签页监督面板、Default updated 合并机制与 Plugin Manager 复用是否继续沿用或已演进收缩。",
+      "跨厂商（DeepSeek / Anthropic / OpenAI / MiniMax）校准 Quiet by default（单次偶发错误不报警）与 Anth-26「缺口/失败绝不伪装成无异常」之间的告警阈值分界。",
+      "跨厂商复核是否存在针对「监督面板排序策略」的真人注意力耗时对照实验，以界定 DS-10 七条原则中哪些仍属设计假设而非实证结论。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-10-proto-005-panel.md"
+  },
+  {
+    "bytes_written": 38597,
+    "core_thesis": "dsh-superagent 的两个角色预设默认以 danger-full-access 和操作者 OS 账号运行，gh-agent/lark-bot 包装器与 worker-bin 垫片只切换默认凭据而不隔离进程；真正隔离必须使用只含 Agent 凭据的专用 OS 账号，同时通过环境净化、worker-gitconfig 全替换、Bot 严格模式硬拒检、分离式小时巡检（退出码 0/1/2/3 与 stop marker）以及管理 API 与主会话工具之间的权限边界收束运维与误用风险。",
+    "domains": [
+      "D7-安全沙盒与授权遏制",
+      "D5-长程框架与运行时",
+      "D8-规模并发与无人值守",
+      "D4-工具与技能接口"
+    ],
+    "external_links_count": 0,
+    "gaps_in_existing_books": [
+      {
+        "book": "03-工程精要",
+        "gap": "仅提及 DS-11 以操作者系统身份运行，缺失 worker-bin 防递归与未知文件阻断、worker-gitconfig 全替换（SSH→HTTPS、禁交互、清 GH_TOKEN/GITHUB_TOKEN）、Ticket 仓库 .git/config 夹带凭据/extraheader 拒绝，以及 lark-cli strict-mode bot 硬拒检与共享 keychain 删错陷阱等工程细节。",
+        "suggested_section": "6.1 把能力边界画在真正有执行权的地方"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "未指出本地 Management API 拥有面板级权限（可改执行环境与账号字段）却仅靠 127.0.0.1 + x-orchestrator-request: 1 + Origin 防跨站而无鉴权 token；在默认 danger-full-access 同账号下，Worker 可直接 curl 绕过「主会话工具禁改执行环境」的限制。",
+        "suggested_section": "6.1 / 7.2 加验 16"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "未收录 DS-11 的守护与巡检解耦模式：巡检须建在被监控服务外部的独立 profile、四态退出码 0/1/2/3 区分重启可修与重启无用，以及仅 stop 写 manually_stopped marker 而 restart 不写的设计。",
+        "suggested_section": "6.3 定时任务最危险的状态是看起来一切正常"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "正文未直接引用 DS-11，可补入其坦诚披露默认不隔离（不营造伪沙盒错觉）、零噪音四态退出码告警与去重、升级后未覆盖提示词标记 Default updated 及 GitHub 编辑正文不触发 @mention 的显性提示等 UX 范例。",
+        "suggested_section": "6.1（或第六章新增运维告警小节）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "7.5 仅一句带过 DS-11 沿用操作者权限，缺少「账号包装（Credential Wrapper）≠ 进程隔离（OS Isolation）」分层概念，以及 Setup 变量剥离、面板/工具权限不对称、SQLite 单向迁移与 5 分钟优雅停机等原型取舍；索引仅标第 7 章，可同步关联第 8 章运维内容。",
+        "suggested_section": "7.5 与第 8 章运维/部署小节"
+      }
+    ],
+    "id": "DS-11",
+    "key_metrics": [
+      "默认预设 danger-full-access + 操作者 OS 账号（无进程隔离，Worker 可读取 $HOME 与按绝对路径执行程序）",
+      "Shell 命令转后台阈值：5 秒",
+      "start 等待就绪上限：1 分钟；stop/restart 优雅等待 Executor 上限：5 分钟（永不强杀）；CLI 超时：90 秒",
+      "GitHub 默认轮询间隔：1 分钟；启动日志保留最新 20 份；evals 健康告警窗口：1 小时",
+      "四态退出码：0 正常 / 1 重启可修 / 2 模块错误重启无用 / 3 等待 Setup 重启无用",
+      "本地 Management API 含 10 组路由、14 个 health 命名键、21 条 Troubleshooting 故障条目；缺头/跨站 Origin 返回 403，版本冲突返回 409",
+      "依赖下限：Node.js 22.19+/24+、git 2.32+、Python 3.8+、gh 2.48+、@deepseek-ai/dsh@0.2.1-rc.3、lark-cli 已测 1.0.90（仅支持 github.com，不支持 GHES）"
+    ],
+    "open_questions_for_pass2": [
+      "「默认无沙盒 + 凭据包装」在 E4 四家厂商谱系（Anth-13/15/23、Goog-06、DS-19）中是早期原型简化还是开源自托管框架的共性折中？",
+      "本地无鉴权控制面 API 仅防浏览器 CSRF 未防同机被注入 Worker 调用，需与 DS-12、DS-19 及 Goog-06 离节点网关换票架构交叉核对。",
+      "四态退出码、manually_stopped marker 与 5 分钟无强杀优雅停机同 DS-08、DS-10、DS-16（Cordis 卸载清理子进程边界）是否存在状态语义缝隙或互补关系？",
+      "DS-11 因读取 Notifications 禁止使用 GitHub App 并限制为普通用户账号，需结合 DS-13 核对接入新来源时是否隐含拟人化收件箱假设及其与企业最小权限治理的张力。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-11-proto-006-deployment.md"
+  },
+  {
+    "bytes_written": 54750,
+    "core_thesis": "DS-12（007-architecture.md）是 dsh-superagent-prototype 的开发者实现架构手册，确立了「纯内存同步单写者 Engine + 角色化 Pick 接口切片 + SQLite 9 表与 JSON 生成列索引 + 同事务写入 Outbox 回执与 Effects 持久副作用队列 + 双层模型工具面与 noWait 防阻塞守卫」的五支柱单机可靠性架构；同时坦诚记录了 Outbox 不独自保证外部端到端 Exactly-Once、8 处 Source 硬编码耦合、表与 KV 只增不删、易失 TextCache 及信任边界与部署隔离两个开放问题。",
+    "domains": [
+      "D5-长程框架与运行时",
+      "D1-编排与控制流",
+      "D4-工具与技能接口",
+      "D8-规模并发与无人值守"
+    ],
+    "external_links_count": 0,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "仅在对比表一句话提到 DS-12 的 Outbox 边界，漏掉了 Engine 纯同步核心、单写者矩阵、5 个角色 Pick 接口切片、afterCommit、SQLite 9 表 + 生成列索引（及只增不删局限）、Effects 6 类副作用并发/退避/队头阻塞契约与 inputsDelivered vs inputsRead 区分。",
+        "suggested_section": "5.3 元框架解耦（或新增原型架构小节）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "未收录 DS-12 的 4 个 CI 机械化护栏守护测试实例（tests/model-surface.spec.ts、tests/docs.spec.ts、tests/store.spec.ts、tests/class-docs.spec.ts）及运行时 noWait 硬守卫。",
+        "suggested_section": "5.4 Harness Engineering"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "8.3 未显式引注 DS-12，也未提炼 4 类 Panel-only 动作边界、Settings origin 与 SETUP_FIELDS 保护、Prompts base 默认变更提示及人类追问突破 maxWorkers 多占 1 槽位的体验设计。",
+        "suggested_section": "8.3 及 9.1"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "1.3 未显式引注 DS-12，漏掉了 receipts.behind（同 Ticket 同会话前序失败 < 3 次）、channelGone/channelIgnored 撤回语义及 reply 在无远端幂等时按 5s→300s 重试的风险；1.5 将 DS-08、12、19 合并概述，易误导读者以为 DS-12 本身已具备完整会话回放与远端幂等对账能力（实际 TextCache 重启即失）。",
+        "suggested_section": "1.3 与 1.5"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "未收录 DS-12 的具体模型接口与预算常量模板（主会话 14 / Executor 6 工具切分、noWait 5s/30s、评估窗口 400/1200 字符与 50 字符存根、RESOURCES 4000/8000 UTF-16 码元分页上限）。",
+        "suggested_section": "第 2 章 / 第 4 章"
+      }
+    ],
+    "id": "DS-12",
+    "key_metrics": [
+      "无经验性基准实验（纯实现架构规范），以下均为系统硬编码契约与阈值",
+      "Passes 调度间隔 2s；SCHEMA_VERSION=11（单步迁移 schema 10，拒绝更旧/更新）",
+      "Effects 6 类副作用：assessment/delivery 并发 4（退避 2s→60s），relay/notice 并发 1 严格保序（退避 2s→60s），reply 并发 1（退避 5s→300s），launch 按空闲槽位（瞬态退避 5s→300s，失败 turn 续跑 15s/30s/60s）；连续失败 3 次报 health error（delivery 挂 Ticket）",
+      "Evals 连续超时 2 次重排、第 3 次记录 unavailable；暂停期顺延截止时间",
+      "WorkerSlots 人类消息可突破 maxWorkers 多占 1 槽位且唤醒优先于新启动",
+      "主会话 14 应用工具（orchestrator_route 1–20 条/批）+ noWait 守卫（ROUTER_PRESET 默认 5s，禁 sleep、shell timeoutMs > 30s、job_output > 5s；contrast standard 默认 60s/30s）；Executor 6 应用工具",
+      "模型阅读预算：eval Trigger ≤4,000 字符、关联 Ticket ≤8、首 5 + 前后各 5 消息（常规 400 / 紧邻 1,200 字符、存根 50 字符）；确认 ≤100 词；worker_report 摘要 ≤600 字符；assignment 内联 ≤1,500 字符；RESOURCES 分页 4,000 默认/8,000 最大 UTF-16 码元、列表 20 默认/50 最大"
+    ],
+    "open_questions_for_pass2": [
+      "与 DS-08、DS-16、DS-19 的精确分工核对：划清哪些恢复/回放/卸载机制由宿主 DSH 提供，哪些由原型 dsh-superagent 自己实现。",
+      "与 DS-13（008-cookbook.md）的耦合债对照：核查通用层残留的 8 处 GitHub/Feishu 硬编码耦合在接入新 Source 时的实际影响。",
+      "跨厂商横向对比（Anthropic Managed Agents、OpenAI Symphony 与 DS-12）：比较故障域半径、水平扩展上限与外部副作用幂等性取舍。",
+      "原型 Open questions（Trust 可信/不可信字段边界与 Deployment isolation 独立锁定 DSH 安装）在后续 E4 晚期资料（如 DS-04、DS-19）中是否已收口。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-12-proto-007-architecture.md"
+  },
+  {
+    "bytes_written": 43057,
+    "core_thesis": "008-cookbook.md 以虚构的 webhook/hookq CLI 为载体、复用 dsh-superagent 真实框架契约，通过 11 个步骤定义新消息源接入的四大工程职责：稳定的领域标识映射与不可信数据隔离、默认零接收与纯 meta 的 scope 过滤（保留 filtered 原因）、基于幂等键与 sent/gone(410)/指数退避(5s→300s) 的 Outbox 发送及 threadContext 上下文供给，以及由 AbortSignal 保护、逐条容错（unreadable 跳过但游标推进）且先入库后推游标的持久化轮询循环。",
+    "domains": [
+      "D4-工具与技能接口",
+      "D5-长程框架与运行时",
+      "D7-安全沙盒与授权遏制",
+      "D8-规模并发与无人值守"
+    ],
+    "external_links_count": 0,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "§8.4 仅用半句话提及 DS-13「给来源定义稳定的消息和讨论标识」，缺少先入库后推游标、unreadable 毒丸推进权衡、scope 纯 meta 过滤保留 reason、channel.send 三态契约（sent/gone/throw 退避）、channel.thread 失败 3 次放行、meta/text 不可信及 tests/store.spec.ts 与 tests/docs.spec.ts 门禁。",
+        "suggested_section": "§8.4（或 §8.1 与第 5 章运行时契约处）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "正文零直接引用 DS-13（§8.2 仅引用 Anth-26），漏掉了默认零接收、filtered 保留原因可解释、健康态分层与连续 3 次失败才报 error、gone(410) 永久失效目标归档展示，以及声明式表单（fields/advanced/explicit/unnamed）降低配置认知负担等实践。",
+        "suggested_section": "§8.2（及 §8.1 规则确认卡附近）"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "正文零直接引用 DS-13（§6.3 仅引用 Anth-26），缺少毒丸消息（unreadable > 0）时 watch 仍报 ready 且游标前移的隐性丢数据风险、gone(410) 与 5s→300s 退避区分、同工单失败 3 次放行、policy.sync 1m→1h 退避、cursorAt 减 5 秒与 pollThreads 终态后 2 周窗口、AbortSignal/防 unhandled rejection 崩进程、Commands.withSignal 测试 Mock 陷阱及无幂等键时缺少 Unknown 态的口径提示。",
+        "suggested_section": "§6.3（及第 1 章 Outbox / §7.2 验收项 8、14）"
+      }
+    ],
+    "id": "DS-13",
+    "key_metrics": [
+      "pollSeconds 范围 10–3600s（默认 30s）；连续失败 >=3 次才上报 error (pollFailures) 并触发状态脚本 exit 2 与每小时巡检",
+      "Outbox 异常重试从 5s 指数退避至 300s；同 Ticket channel.thread 后续消息在前一条失败 3 次后放行",
+      "policy.sync 失败挂载 sync:<id>，从 1m 指数退避至 1h",
+      "cursorAt(started) 时间戳游标回溯 5s；pollThreads 保留活跃订阅及最后 Trigger/Ticket 结束较晚者之后 2 周窗口",
+      "pollQueue 单元示例：首轮 read=3, unreadable=1（m1→stored/explicit, m2→filtered, cursor 0→3），次轮 m1→duplicate",
+      "原文含 0 条外部 http(s) URL、3 条仓库内相对文档链接、11 步 Checklist 与 7 类必测单测覆盖项"
+    ],
+    "open_questions_for_pass2": [
+      "与 DS-06/07/08/12 闭合核对：channel.send 未定义 Unknown 态且 receive/describe/state.set 非单事务，需核对 DS-12 Outbox 与 DS-08 重启模型是否在更高层补齐无幂等键对账与 unreadable 告警。",
+      "与 DS-16（Cordis 论文）及 DS-19（12 月手册）对照：热卸载、ctx.effect 副作用回收及 DSH 对 unhandled rejection 退出进程的运行时机制是否演进。",
+      "与 Anth-26 和 OAI-06 横向对比：来源插件自带游标翻译 Trigger vs 定时批处理水位线 vs 工单看板派单在漏报检测与多租户隔离上的取舍。",
+      "跟踪 Phase 3 合并情况：默认零接收、filtered 可解释性、gone vs 退避及 unreadable 静默推进风险是否已正式进入三书对应章节。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-13-proto-008-cookbook.md"
+  },
+  {
+    "bytes_written": 51433,
+    "core_thesis": "DeepSeek-V3.2 通过三项协同突破缩小开源与闭源前沿模型差距：(1) 在 MLA-MQA 模式下引入 DeepSeek Sparse Attention（DSA，2.1B 预热 + 943.7B 稀疏持续预训练），将主注意力复杂度降至 O(Lk) 并显著压低 128K 推理成本；(2) 以超过预训练成本 10% 的算力配合四项 GRPO 稳定化技巧（Unbiased KL、Off-Policy Sequence Masking、Keep Routing、Keep Sampling Mask）扩张混合 RL，使 V3.2 逼近 GPT-5、V3.2-Speciale 在四大奥赛达金牌线；(3) 建立「仅遇新 user 消息才清空历史思考、tool 回包期间保留思考」的协议契约，结合 85,267 条 Agent RL 任务（含 1,827 个全自动合成通用环境与 pass@100 > 0 过滤），显著提升长尾工具调用泛化能力，并在 BrowseComp 搜索溢出测试中证实 Discard-all（67.6）在精度与步数效率上优于 Summary（60.2）。",
+    "domains": [
+      "D2-循环与上下文工程",
+      "D4-工具与技能接口",
+      "D6-评测与自进化飞轮",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 25,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "完全遗漏 DS-14 第一大核心架构突破 DSA 的两阶段持续预训练（2.1B + 943.7B tokens）与 H800（$2/GPU-hour）128K 推理降本实证（Prefill 约 3.5×、Decode 约 8× 降幅及短序列 masked MHA 交叉点）。",
+        "suggested_section": "2.4（或第 2 章新增注意力效率小节）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "正文未写入 DS-14 §3.2.1 的 Role 契约失配反模式与具体框架警示（Roo Code、Terminus 用 user 消息模拟工具回包会触发清空历史 thinking，官方建议改用 non-thinking；Terminus non-thinking 39.3 vs Claude Code thinking 46.4），该核心坑目前仅存于 00-核心资料索引.md。",
+        "suggested_section": "2.4（L288 附近）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "对 §4.4 BrowseComp 上下文管理实验交代过简：漏了无管理基线 51.4（20%+ 超 128K）、Discard-75%（图目测 54.3–57.6）、并行基线 Parallel-fewest-step（图目测需 ~610–875 步才达 ~67.3–68.5）及「仅报 Real Steps 未报真实 Token/API 费用」的方法学边界。",
+        "suggested_section": "2.4（L288 附近）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "完全遗漏大规模合成环境管线（Table 1 共 85,267 条任务、1,827 个 solution 禁直读数据库 + Python verification 的环境）及 Fig 5 核心否定结论（仅代码/搜索 RL 几乎无法迁移至通用工具基准），另缺 HLE 模板敏感性（1.2 分）与冗余自检撞 128K 的评测警示。",
+        "suggested_section": "第 6 章（评测与数据飞轮）及 L1144 索引"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "缺少 Appendix C Table 9 的 Non-thinking vs Thinking 分层实证（SWE 仅差 1.0–1.3 分，而 MCP-Mark/Tool-Decathlon 差 9.6–11.5 分）与 Table 3 中 V3.2-Speciale 低 token 密度警示（输出 token 为 Gemini-3.0-Pro 的 1.7×–3.5×）。",
+        "suggested_section": "第 4 章或第 6 章"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "正文 0 处直接提及 DS-14/V3.2；未将「角色误标导致思考上下文丢失 / 过度自检撞 128K」转为降级恢复约束，也未将 V3.2 vs Speciale 的精度-等待-总 token 权衡转为思考档位说明。",
+        "suggested_section": "≈4.4（或第 6/7 章档位与成本透明）"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "L157 表述「DS-14 §4.4 的搜索任务可以在提取线索后丢弃旧工具记录」略超原文披露边界（原文 Discard-all 未说明是否及如何保留提取的线索）；且同样漏掉了上线前检查 role: tool 与 role: user 协议契约的硬核单元测试项。",
+        "suggested_section": "2.4（L157 附近）"
+      }
+    ],
+    "id": "DS-14",
+    "key_metrics": [
+      "DSA 两阶段持续预训练：Dense Warm-up 1,000 步 / 2.1B tokens（lr=1e-3）+ Sparse Training 15,000 步 / 943.7B tokens（lr=7.3e-6，Top-k=2048）[P4 §2.1.1]",
+      "H800 推理成本（$2/GPU-hour，图目测近似值）：128K Prefill ~$0.66→~$0.18–0.19/M（约 3.5× 降幅），Decode ~$2.15–2.18→~$0.26–0.28/M（约 8× 降幅），短序列 ~10–12K 交叉 [P5 §2.3, P6 Fig 3]",
+      "Parity 评测：V3.2-Exp 在 AA-LCR 推理模式较 V3.1-Terminus +4 分，ChatbotArena（2025-11-10）Elo 接近 [P5 §2.2]",
+      "后训练算力预算：超预训练成本 10%，Agent RL 任务共 85,267 条（Code 24,667 / Search 50,275 / General 4,417 含 1,827 合成环境 / CI 5,908）[P2 §1, P10 Table 1, P13 §4.1]",
+      "主基准（T=1.0, 128K）：AIME 2025 93.1、HMMT Feb 92.5、HMMT Nov 90.2、IMOAnswerBench 78.3、LiveCodeBench 83.3、Codeforces 2386、MMLU-Pro 85.0、GPQA 82.4、HLE text-only 25.1（官方模板 23.9）[P13 Table 2]",
+      "Agent 主基准：Terminal Bench 2.0 46.4（Claude Code thinking；Terminus non-thinking 39.3）、SWE-Verified 73.1（跨框架稳健 72–74）、SWE Multilingual 70.2、BrowseComp 51.4/67.6*、BrowseCompZh 65.0、HLE+Search 40.8、τ2-bench 80.3（Airline 63.8 / Retail 81.1 / Telecom 96.2）、MCP-Universe 45.9、MCP-Mark 38.0、Tool-Decathlon 35.2 [P13 Table 2, P14 §4.1]",
+      "V3.2-Speciale 效率权衡：AIME 2025 96.0 (23k)、HMMT Feb 99.2 (27k)、HMMT Nov 94.4 (25k)、IMOAnswerBench 84.5 (45k)、Codeforces 2701 (77k)、HLE 30.6 (35k)；输出 token 普遍为 Gemini-3.0-Pro 的 1.7×–3.5× [P15 Table 3]",
+      "顶级学科竞赛金牌（128K 上限、无工具）：IMO 2025 35/42 Gold、CMO 2025 102/126 Gold、IOI 2025 492/600（第 10 名，采 500 过滤留最长 50 份）Gold、ICPC WF 2025 10/12（第 2 名，采 32 份）Gold [P15 Table 4, P22 Appendix D]",
+      "Non-thinking vs Thinking（Appendix C）：Terminal Bench 2.0 37.1 vs 46.4、SWE-Verified 72.1 vs 73.1、SWE Multilingual 68.9 vs 70.2、τ2-bench 77.2 vs 80.3、MCP-Universe 38.6 vs 45.9、MCP-Mark 26.5 vs 38.0、Tool-Decathlon 25.6 vs 35.2 [P22 Table 9]",
+      "合成通用任务难度（50 题 Pass@1/2/4）：V3.2-Exp 12%/18%/26%、Sonnet-4.5 34%/47%/62%、Gemini-3.0 Pro 51%/65%/74%、GPT-5-Thinking 62%/75%/82% [P16 Table 5]",
+      "BrowseComp 溢出扩展（>80% of 128K）：无管理 51.4（20%+ 溢出）；Summary 364 步→60.2；Discard-75%（图目测 100–160 步→54.3–57.6）；Discard-all 达 67.6（图目测峰值 ~405–410 步）；Parallel-fewest-step（图目测 ~610–875 步→~67.3–68.5）[P14 §4.1, P16–P17 Fig 6]"
+    ],
+    "open_questions_for_pass2": [
+      "「遇新 user 消息即清空历史思考」契约在 DeepSeek-V4（DS-15）及其他厂商（Anthropic interleaved thinking / OpenAI 加密推理项）中的演进与统一抽象。",
+      "Discard-all vs Summary 在有副作用、强约束或需跨会话交接的长程任务上的普适性，以及计入 KV Cache 命中率与重查 API 费用后的真实总账对比（对照 DS-15/19、Anth-03/09/10、OAI-01/08）。",
+      "纯合成环境 + pass@100 > 0 筛选 + 自造 Python 验证器在 DS-18（DSec）与 DS-17（V4.1 Flash）视角下的评测污染与奖励黑客边界。",
+      "DSA 降 8× 解码单价 vs Speciale 长思考增 1.7–3.5× token 的反向力，在 2026 生产效率经济学（含人工复核/返工成本）中如何合算。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-14-paper-deepseek-v3.2.md"
+  },
+  {
+    "bytes_written": 49761,
+    "core_thesis": "DeepSeek-V4 技术报告（预览版）通过 CSA+HCA 混合注意力、mHC 残差流、Muon 优化器及异构 KV/三档 SSD 落盘 SWA 策略，在 1M Token 上下文下把单 Token FLOPs 和累积 KV Cache 压降至 V3.2 的 27%/10%（Pro）与 10%/7%（Flash）；并在 Agent 协议与后训练底座侧引入三档推理强度、<|DSML|> XML 工具格式、工具模式跨用户轮保留思考、Quick Instruction KV 复用、多教师全词表 OPD、批不变确定性算子、Token 级 WAL 容错与 DSec 四底座轨迹日志快进沙盒。",
+    "domains": [
+      "D2-循环与上下文工程",
+      "D4-工具与技能接口",
+      "D5-长程框架与运行时",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 12,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "§2.4 L288 引用定位微偏（BrowseComp discard-all 实出 §5.3.1 p.37），遗漏 Terminus 等用 user 消息模拟工具无法触发工具思考路径的关键前提（§5.1.1 p.31–32），未收录 CSA/HCA 与 SWA 8× 体积及三档 SSD 落盘（§3.5.2）、Quick Instruction KV 复用（Table 5）与 MRCR 128K 后显著衰减曲线（Fig. 9）。",
+        "suggested_section": "§2.4 长程任务的上下文治理与「缓存 vs 动态裁剪」的平衡术"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "§6.4 与 §10.1 未补入附录 B Table 10 成本数据（Agentic Search 均值 16.2 并行工具调用 / 13,649 prefill / 1,526 output vs RAG 10,453 / 1,308），也缺少 TB 2.0 原始 vs Verified（67.9% vs ~72.0%）环境噪声说明、HLE w/ tools 垫底（48.2%）、Table 14 负于 Opus 4.5（45.9% vs 52.0%）、R&D 30 题（67%）/ N=85 调研、Token 级 WAL 防长度偏差与 DSec 轨迹快进。",
+        "suggested_section": "§6.4 / §10.1 工业级验证闭环与时效性实证基准汇总"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "索引标 ≈4.4 但正文零引用；缺失三档推理模式 UX 分流（Non-think=RAG / Think=Agentic Search）、Quick Instruction 降低 perceived TTFT、Table 11 弱项（对比/推荐）、以及中文白领（N=30）与研发调研（N=85）揭示的典型摩擦（格式约束略逊、长文摘要偏弱、小错误与过度思考）。",
+        "suggested_section": "§4.4 上下文中断后，任务究竟还剩下什么（及交互/证据章节）"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§2.4 L157 仅半句提及工具模式跨轮保留推理；遗漏 <|DSML|> XML 工具协议防转义失败（Table 4）、模拟工具消息踩坑警示（§5.1.1）、Quick Instruction 特殊 Token（Table 5）、SWA 三档 SSD 落盘与 lcm(m,m') 对齐（§3.5）、Token 级 WAL 防长度偏差（§5.2.3）、DSec 轨迹快进防非幂等重放（§5.2.5）及 MXFP4 QAT + Indexer BF16（2× top-k / 99.7% 召回）。",
+        "suggested_section": "§2.4 压缩前先做一次交接测试（及 §2.3 / §3.1 ACI / 沙盒恢复章节）"
+      }
+    ],
+    "id": "DS-15",
+    "key_metrics": [
+      "1M 上下文推理效率 vs DeepSeek-V3.2：V4-Pro FLOPs 27%（降 3.7×）/ KV Cache 10%（小 9.5×）；V4-Flash FLOPs 10%（降 9.8×）/ KV Cache 7%（小 13.7×）；vs BF16 GQA8 (d_head=128) KV Cache 约 2%（Fig.1 p.1, §1 p.5, §2.3.4 p.13）",
+      "预训练规模与模型配置：Pro 1.6T/49B 训 33T Token（61 层，CSA m=4/k=1024，HCA m'=128）；Flash 284B/13B 训 32T Token（43 层，k=512）（§4.2.1–4.2.2 p.24–25）",
+      "微观工程优化：EP Wave 融合理论加速 1.92×（vs Comet 1.42×）；TileLang Host Codegen CPU 校验 <1 μs/次；Indexer FP32→BF16 top-k 2× 提速 / 99.7% 召回；Anticipatory Routing 开启壁钟 +~20%；SWA KV 约占压缩 KV 8×（Fig.5 p.15, §3.2 p.17, §3.5.2 p.23, §4.2.3 p.26, §5.2.1 p.33）",
+      "1M 长上下文检索：MRCR 1M（MMR）Pro-Max 83.5% / Flash-Max 78.7%（vs Opus-4.6 92.9%, Gemini-3.1 76.3%）；CorpusQA 1M（ACC）Pro-Max 62.0%；MRCR 8-needle 曲线 Pro-Max 128k 0.92→256k 0.82→512k 0.66→1024k 0.59（Table 6–7, Fig.9 p.40）",
+      "标准 Agent 基准（Pro-Max）：Terminal Bench 2.0 原生 67.9%（Verified 子集约 72.0%），SWE Verified 80.6%，SWE Pro 55.4%，SWE Multilingual 76.2%，BrowseComp 83.4%，HLE w/ tools 48.2%（表内 6 模型最低），MCPAtlas 73.6%，Toolathlon 51.8%，GDPval-AA 1554 Elo（Table 6 p.38, §5.3.1 p.37）",
+      "推理与数学（Pro-Max）：SimpleQA-Verified 57.9%，Chinese-SimpleQA 84.4%，LiveCodeBench 93.5%，Codeforces 3206（14 场 Div1 114 题，人类第 23），Apex Shortlist 90.2%，Putnam-200 Pass@8 Flash-Max 81.00%，Putnam-2025 120/120（Table 6 p.38, Fig.8 p.40）",
+      "真实搜索（附录 B Table 9–11）：Agentic vs RAG（N=869）536/159/174（61.7%/18.3%/20.0%），Hard 主观 68.5% vs 14.7%；均值成本 Agentic 16.2 并行调用 / 13,649 prefill / 1,526 output vs RAG 10,453 / 1,308；RAG V4 vs V3.2（N=956）28.1%/10.4%/61.5%",
+      "中文写作、白领与内部研发：实用写作（N=3,170）62.65% vs Gemini 34.10%；创意文笔（N=2,837）77.48% vs 22.35%；高难多轮约束（N=196）45.9% vs Opus 4.5 52.0%；白领（N=30）对 Opus-4.6 不败率 63%（指令遵循 87.76 vs 88.88）；R&D 代码（N=30）67% vs Opus 4.6 Thinking 80%；工程师调研（N=85）52% 可作主力 / 39% 倾向可以 / <9% 否定（Table 8, 12–14, Fig.11–12）"
+    ],
+    "open_questions_for_pass2": [
+      "V4 预览版自述的架构冗余、多模态缺失、HLE w/ tools 垫底（48.2%）与指令遵循短板，在 DS-17（V4.1 Flash 技术报告）与 DS-04 中分别解决了多少？",
+      "DS-15 §5.2.5 对 DSec 的概览与 DS-18（DSec 专篇论文）在并发规模、冷启动延迟、隔离边界与评测污染案例上是否存在口径差异？",
+      "工具模式跨用户轮永久保留 <think> 在真实 DSH（DS-19）框架中与压缩/剪枝协同后，是否出现过度思考或过期指令复活的反例？",
+      "对照 OAI-01/08、Anth-03/06/11、Goog-06，DS-15 的 Quick Instruction KV 复用、<|DSML|> XML、异构 KV 三档落盘与 Token 级 WAL 哪些属闭环模型厂独有、哪些可沉淀为通用 Harness 标准？"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-15-paper-deepseek-v4.md"
+  },
+  {
+    "bytes_written": 60190,
+    "core_thesis": "Cordis 将静态效应与余效应提升为运行时一等机制（可逆效应 + 响应式余效应），经统一上下文 Γ∞ 与动态组合演算在元框架中实现运行期组件安全装卸、依赖联动与三阶段事务性 HMR；同时明确划出系统边界——可自动撤销的仅限于系统独占可控且已重化的边界内获取（acquisition），越界发射（emission）仍须另靠延迟提交（output commit）或业务补偿（Sagas），且逆函数可逆性与同键操作可交换性均属运行时不自动校验的作者契约。",
+    "domains": [
+      "D5-长程框架与运行时",
+      "D4-工具与技能接口",
+      "D7-安全沙盒与授权遏制",
+      "D1-编排与控制流"
+    ],
+    "external_links_count": 21,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "现文将“按依赖关系处理组件重载”笼统归于 DS-16 §5.2.2，存在章节错位：§5.2.2（HMR）依据的是静态 import 图做接受/拒绝分类与事务性缓存回滚，真正的运行期组件依赖响应式重载位于 §5.1.2–§5.1.3（Algorithms 2–5）；同时漏掉了核心形式框架（Γ∞、观测等价 ≃k）、运行时不校验逆/可交换性见证（§5.1.1）、有序中间件链等不可交换反例（§3.4.2），以及 Koishi 为 v3 观察而非 v4 受控基准、自演化 Agent Harness 仍属未来验证（§5.3、§8）。",
+        "suggested_section": "5.5 模型升级时的检查：Unhobbling（给 Harness 松绑与定期修剪）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "索引映射至 §4.3「停止」有三个时间点，但正文完全未点名 DS-16 或 Cordis，且缺失三类产品状态差异：热卸载免重启 vs 粗粒度全重启的试错成本、FAILED 禁止自动重试且不传染兄弟（与 INACTIVE 缺依赖等待、循环依赖永不激活、行政禁用 disabled 区分）、以及重载清空组件私有内存态（§7.3）的用户预期提示。",
+        "suggested_section": "4.3 「停止」有三个时间点"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§6.1 仅一句话提及子进程清理与已发通知不可收回，未覆盖 DS-16 §5.1.4 / §6.3 的语言级能力介导（inject + Proxy + 无感 intercept）防不住同进程不可信代码直访底层对象、须借助外部沙盒与 Bridge Fiber；也未补入 §6.6 名义键名导致的接口漂移与键名冲突风险。",
+        "suggested_section": "6.1 把能力边界画在真正有执行权的地方"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "加验项 14 虽列 DS-16，但故障注入缺少针对论文核心脆弱点的三项检查：dispose 幂等一次性执行与真可逆性断言（应对未校验见证）、原地覆写提供者不触发下游重载与有序链不可交换测试（及 Service Broker 滚动更新对照）、HMR 语法错误事务回滚与循环依赖退化为 declined。",
+        "suggested_section": "7.2 十二项验收记录（加验项 14）"
+      }
+    ],
+    "id": "DS-16",
+    "key_metrics": [
+      "VSCode Marketplace 前 100 名扩展（2026-06-09 采集，分母=100）：87/100 含可执行代码，运行时卸载必须重启整个 Extension Host（§1.2.1，PDF 第 5 页及脚注 1）",
+      "VSCode Marketplace 前 100 名扩展（2026-06-09 采集，分母=100）：仅 7/100 声明了对非内置扩展的 extensionDependencies（§1.2.1，PDF 第 5 页及脚注 1）",
+      "Koishi 生产生态案例（运行跨度 4 年，使用 Cordis v3 而非论文 v4，无受控基线）：>4,000 个社区贡献插件（§5.3，PDF 第 69–70 页及脚注 4–5）",
+      "进展性步数理论界（Theorem 73，无环依赖图、迭代器长度 ≤K、有限 Fiber 集合、纯生命周期规则）：S(n) ≤ (K+3)(V(n)+1)，无死锁且必收敛至静默态（§4.3.4，PDF 第 49 页）",
+      "双向耦合分解理论复杂度：n 个两两交互组件拆为单向集成组件时，最坏集成组件数为 O(n²)（§6.5，PDF 第 74 页）",
+      "无受控性能/延迟/内存对比基准或消融表（§5.3 Threats to validity，PDF 第 70 页明示为未来工作）"
+    ],
+    "open_questions_for_pass2": [
+      "与 DS-01、DS-03、DS-19 交叉核对：DS-16 中哪些 Cordis v4 机制（ctx.effect、响应式 inject、isolate/intercept、HMR、FAILED 不重试）已真实落入 DSH，哪些仍是原型或已被替换？",
+      "与 DS-06/07/08/11/12 原型文档边界对齐：待发动作表/回执、观察模式不自动撤回在办授权、以操作者系统身份运行，如何补足 DS-16 §6.1 边界外发射与安全隔离？",
+      "与 Anth-13/15/16/23、Goog-06（microVM/短期凭据）、OAI-11/14 横向对照：2026 年底业界在同进程细粒度热替换与强隔离进程/microVM 沙盒之间如何分层折中？",
+      "当 microVM/快照恢复成本降至秒级以下，DS-16 所针对的“避免粗粒度重启”动机是否发生变化，细粒度可逆效应与强隔离沙盒各自的不可替代生态位在哪里？"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-16-paper-cordis.md"
+  },
+  {
+    "bytes_written": 52349,
+    "core_thesis": "DeepSeek-V4.1-Flash（arXiv:2609.19969v1，2026-09-17）通过 CED（8B Prefill / 16B Decode）、CSA2 跨层复用与分层稀疏索引器、post-RoPE FP4 主 KV 量化及 SWA 有界重放，将全局 KV 压至 890 bytes/token（约为 V4-Flash 的 1/4、V1 的 1/437）、持久 KV 压至约 1/8；后训练坚持“零算法创新”，以自动化（问题，环境，验证器）三元组与百万并发 DSec 沙盒驱动能力跃升，引入标量可控推理力度 b∈[1,100]；并在两项长程编程基准（ProgramBench 172 黄金题、FrontierSWE v2 no-gpu）的初步限时实验中观察到多 Agent 在所有墙钟时限下领先单 Agent，但尚未完成等成本对照与去 RL 协作奖励消融。",
+    "domains": [
+      "D1-编排与控制流",
+      "D2-循环与上下文工程",
+      "D6-评测与自进化飞轮",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 16,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "完全遗漏报告主线 KV Cache 压缩体系（890 bytes/token、1/4 HBM、1/8 SSD、CED 8B/16B 激活解耦、CSA2 三模式、分层稀疏索引器、post-RoPE FP4 主 KV vs FP8 SWA KV、10% Host DRAM 分钟级池与 SWA Bounded Replay 优雅降级）。",
+        "suggested_section": "第 2 章（Agent 循环底层机制、上下文工程与 Prompt Caching 经济学）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "缺少可控推理力度 b∈[1,100]（low=50/high=75/max=100、指数长度惩罚）以及图 9 前载收益规律与图 11 编码脚手架 Pass@1 非单调响应实证。",
+        "suggested_section": "第 2 章 / 第 4 章（成本与预算控制）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "§4.1（L438）表 4 仅引 DeepSWE v1.1 三列（72.6/70.5/67.6），未并列 Terminal-Bench v2.1（90.6/85.8/85.8）、未覆盖 6 大家族 8 配置全景（mini-SWE 74.2/90.3 最高），也未补附录 B.1 精确工具数（Standard=26、PTC=run_code+24）与表 5 的 Claude Code 四版本波动（68.4–69.8 / 87.3–88.4）。",
+        "suggested_section": "§4.1 工具设计的第一性原理"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "§6.4（L744）漏掉第二项多 Agent 基准 FrontierSWE v2 (no-gpu)（Mean@5，1h 13.50% vs 10.50%、20h 32.90% vs 28.20%）、ProgramBench 计划 516 次 rollout、fresh/fork 与 lead-only interrupt 原语，且 L737 对 §5.1（问题，环境，验证器）三元组与多 Agent 造题审计写得偏浅。",
+        "suggested_section": "§6.4 工业级验证闭环"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "第 7 章未纳入 DS-17 §5.1.3 与 §5.3.1 记录的真实 RL/评测逃逸案例（XFS 权限漏洞、AppArmor 非法内存访问、包镜像泄漏答案、删关键二进制/文件系统、CyberGym 断网去历史后反编译 Ubuntu 核心包）。",
+        "suggested_section": "第 7 章（安全沙盒与授权遏制）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "§9.2（L443）仅一句话提及 DS-17，缺少 low/high/max 推理力度档位的产品文案与默认档设计（防误导“越高越准”）、ProgramBench 8h 见顶 12h 回落 vs FrontierSWE v2 20h 仍上升对超时截断设计的启示，以及 fresh/fork/advisory write scopes/lead-only interrupt 对应的透明协作心智模型。",
+        "suggested_section": "§9.2 并行对用户有什么可见价值（及成本/进度控制小节）"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§4.1（L273）漏掉了多 Agent 训练的 DAG 关键路径 derived-latency 奖励（弱化服务端排队噪声）、FrontierSWE v2 结果，以及 spawn_teammate（fresh/fork）/team_task_*（乐观 revision 检查+advisory scope）/interrupt_agent 的具体契约。",
+        "suggested_section": "§4.1 为什么有人增加子代理，有人把它们收回来"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§5.3（L386）仅引附录 B.1 极简模式差异，漏掉 §5.3.1 评测防作弊清理清单与反编译逃逸反例、§5.1.3 DSec 噪声隔离（sub-NUMA 提密 1,000→>2,500、SCHED_IDLE + core scheduling）、Table 5 同家族跨版本波动（达 1.4pt），以及 SWA Bounded Replay 引入的缓存命中位置依赖非确定性风险。",
+        "suggested_section": "§5.3 先解释环境差异，再解释模型差异（及部署缓存小节）"
+      }
+    ],
+    "id": "DS-17",
+    "key_metrics": [
+      "Global KV cache（HBM）：890 bytes/token，约为 DeepSeek-V4-Flash 的 1/4、DeepSeek-V1 的 1/437（p.1 Fig 1b）",
+      "Persistent KV cache（SSD/DRAM）：约为 DeepSeek-V4-Flash 的 1/8；Global KV ≥72h 留 SSD，SWA KV 迁入 10% Host DRAM 分钟级 TTL 池（p.1, p.19 §3.2.1）",
+      "Decode FLOPs（BF16=1/FP8=0.5/FP4=0.25 加权）：上下文扩 256×（4K→1M），单 Token Decode FLOPs 仅增 1/4（p.5 Fig 2）",
+      "架构参数：552B 骨干 + 196B Engram（FP8），40 层 CED（20 Enc + 20 Dec），Prefill 激活 8B / Decode 激活 16B；Reuse Mode 单层 15 Prefill / 11 Decode kernels（p.7, p.19, p.22）",
+      "DSec 密度：sub-NUMA 绑定 worker VM 将单物理机并发活容器密度从 ~1,000 提至 >2,500（p.28 §5.1.3）",
+      "Table 3（Max 档）：Terminal-Bench 2.1 90.6（vs Opus-5 89.1）、DeepSWE v1.1 74.2（vs Opus-5 74.0）、TB 4.0 31.2（vs Opus-5 51.8）、ProgramBench 20.3（vs Opus-5 37.0）、Automation-Bench 54.8、CyberGym 88.1（p.33）",
+      "推理力度 b=25→100（Fig 9 & 12）：8 项推理基准均值 67.1%→76.3%、DeepSWE v1.1 66.0%→74.2%、TB 2.1 82.4%→90.6%（约 2.5× Token）；60–80 档取回大半增益且预算 <Max 一半，冲 100 拉长 Agent 轨迹 1.6–1.8×（p.34–35, p.48–50）",
+      "Table 4 跨脚手架（Max，1M 窗口，max_steps=500，DeepSWE N=8 / TB 2.1 N=3）：mini-SWE 74.2/90.3、DSH Minimal 72.6/90.6、Standard 70.5/85.8、PTC 67.6/85.8、Claude Code v2.1.251 69.8/88.0、Pi 66.2/86.1、OpenCode 65.5/85.0、Codex 65.6/84.1（p.35, p.48）",
+      "Table 5 Claude Code 四版本波动（v2.1.105–v2.1.259）：DeepSWE v1.1 68.4–69.8（均 68.9）、TB 2.1 87.3–88.4（均 87.8）（p.48）",
+      "Fig 10 多 Agent 限时初步实验：ProgramBench（172 黄金题，计划 516 rollout，Almost@1）1h 多/单 13.59%/12.79%、8h 峰值 30.04%/20.39%（12h 均回落）；FrontierSWE v2 no-gpu（Mean@5）1h 13.50%/10.50%、20h 32.90%/28.20%（p.35–36 §5.3.5）"
+    ],
+    "open_questions_for_pass2": [
+      "DSH 多 Agent 通信从 DS-17（2026-09-17）的 durable peer mailbox + send_message 自动唤醒/恢复，到 DS-19（2026-12）改为普通 Subagent 消息且任务板不自动唤醒空闲队友，具体删改了哪些机制与踩中了哪些工程缺陷？",
+      "横向比较 Anthropic / OpenAI / Google / DeepSeek 四家在“思考预算/effort 旋钮”上的映射、默认档与硬/软惩罚设计差异（结合 DS-17 图 11 脚手架压平效应）。",
+      "把 DS-17 的硬件/推理系统级 KV 压缩（890 B/tok、1/8 SSD、SWA Bounded Replay 命中位置非确定性）与其余三家的 Prompt Caching 计费/架构演进对齐，区分 API 规则红利与底层内存墙突破。",
+      "复核 E4 后续公开的多 Agent 同题协作实验是否补齐了等成本（iso-cost）对照与去 RL 协作奖励消融，并核查 ProgramBench 12h 双双回落的根因。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-17-paper-deepseek-v4.1-flash.md"
+  },
+  {
+    "bytes_written": 52081,
+    "core_thesis": "DSec（DeepSeek Elastic Compute）通过统一 SDK（libdsec）暴露 FnCall、Container、MicroVM 与 Full VM 四类异构沙箱后端，以 3FS 非对称存储按需加载、三层可组合 EROFS 分层、免内核魔改的高密度内存/CPU QoS 优化，以及将 Agent Loop 移出可抢占 GPU 池、配合主动 Pause/Resume 与 AppArmor/eBPF 纵深防护的 RL 协同设计，解决了大规模 Agentic 训练突发创建、高密低利用、低扇出大镜像、执行不可信与训练可抢占七大挑战（单单元 ~160 节点、日均 ~3M 沙箱、峰值并发 ~380K、持续创建 >5,000/s）。",
+    "domains": [
+      "D5-长程框架与运行时",
+      "D7-安全沙盒与授权遏制",
+      "D8-规模并发与无人值守",
+      "D9-效率与注意力经济学"
+    ],
+    "external_links_count": 29,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "5.3 仅用一句话区分“训练作业重连 vs 业务消息送达”，遗漏 V4.1+ Worker Container + Agent Sandbox 移出可抢占 GPU 池（对比早期 command-log replay）及容器/MicroVM 主动 Pause/Resume 机制。",
+        "suggested_section": "5.3 元框架解耦（Meta-Harness）：大脑、双手与会话三元分离"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "整块缺失 4 后端异构矩阵（FnCall+MIG / Container-in-QEMU / Firecracker / Full VM+DXVK）、aether/chronus 代理、三层可组合 EROFS 分层（O(m·N)→O(m)、1.76× 加速、5.5× 写降）、3FS 按需加载（1.71×、−57% 写）与云端 80% 触发选择性卸载，以及单单元 160 节点/3M 日活/380K 并发/5,000+ 创建/s 基准。",
+        "suggested_section": "第 5 章新增小节（或并入 5.3 与第 8 章规模并发）"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "第 7 章（纵深安全遏制与沙盒隔离）完全未引用 DS-18，缺失真实生产越狱/作弊样本（chronus Socket 伪造 RPC、覆写 /bin/bash、XFS_IOC_SWAPEXT 搞崩 XFS、Go proxy/端口扫描、grep /proc/kpagecgroup 内核崩溃、yes 灌爆数十 GB stdout）与 AppArmor 压制容器 root、动态 eBPF 白名单、多级嵌套 IAM 委托。",
+        "suggested_section": "第 7 章（纵深安全遏制、沙盒隔离与真实越狱复盘）"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "正文零直接提及 DS-18/DSec，遗漏不隐瞒后端差异的显式选型策略、人类与 Agent 共享“子不超父”的多级嵌套项目配额授权、空闲自动暂停与透明唤醒体验，以及 pack_diff 模板化打包时强制擦除残留答案。",
+        "suggested_section": "第 3–5 章（运行环境与权限）或 ≈11.2 对照实验章节"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "5.3 仅引用校验文件残留，遗漏 §6.4 非文件信道作弊（Socket 伪造、外部镜像源/Go proxy）与非恶意破坏（/proc 崩溃内核、误炸自身容器、yes 无界 stdout 耗盘），且未提示缓存冷热/DAX/SMT 干扰本身改变延迟与成功率。",
+        "suggested_section": "5.3 先解释环境差异，再解释模型差异"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "7.2 加验项 16（调整审批、策略或沙箱）未引用 DS-18，缺失 AppArmor 拦截容器内 root 访问代理 Socket/日志、动态 eBPF 白名单、stdout 字节硬上限及 pause/resume 后状态回收校验，且全书缺失 dockerd 30 行插层、ublk+256 KiB 二级缓存、virtio-pmem 1/64 元数据税与 CPU 飙升权衡、power-of-k+Edge 否决等实操参数。",
+        "suggested_section": "7.2 十二项验收记录（加验项 16）及高密沙箱工程速查"
+      }
+    ],
+    "id": "DS-18",
+    "key_metrics": [
+      "单生产规模单元（~160 CPU 节点、30K 核、~250 TB DRAM）：日均 ~3M 沙箱、峰值并发 ~380K、持续创建速率 >5,000/s、单机验证运行点 ≥3,200 容器或 ≥800 microVM（Abstract p.1; §2.4 pp.5–6; §4.3 p.11）",
+      "单生产周画像（容器/microVM，寿命采样 30K/10K，扇出统计 >1.5M/390K）：单任务创建 p50/p90/p99 为容器 2,528/7,969/16,388（最大 32K）、microVM 352/1,835/4,044；寿命中位/p99 为容器 17.4/231.5 min、microVM 15.5/213.9 min；扇出 p50/p90 为容器 3/28、microVM 1/3；~90% 沙箱平均 CPU ≤5%（§4.1–§4.4 Fig.2/5/7/8, pp.9–13）",
+      "环境多样性与运行时访问比（单生产周/5 语言采样）：容器 11,266 Base + 102,171 WS（82.8 TB），microVM 2 Base + 53,590 WS + 4,889 快照（50.9 TB），103 toolkits，67.8% 需至少 1 个 WS/toolkit；运行时访问占比仅 4.2%–13.3%（JS 4.2%、Python 6.0%、C++ 8.7%、Java 9.2%、Go 13.3%）（§4.2 Table 2 p.10; §4.4 Table 3 p.13）",
+      "云端选择性卸载（本地利用率 >80% 触发）：30 TB 去重 EROFS 集合覆盖 70% 容器任务访问文件，200 台云 VM 吸收 ~30% 峰值溢出（§3.4 p.9）",
+      "按需镜像加载（10 节点测试集群、8,192 容器突发，vs Docker cold/cached）：EROFS 完成 ~35 min 持平 cached，cold >60 min（慢 1.71×，p.3 约写 1.7×）；单节点累计磁盘写 EROFS ~700 GB vs cold >1,600 GB（降约 57%）vs cached ~600 GB（§8.2 Fig.10 pp.21–22）",
+      "可组合环境层（确定性工具调用回放，EROFS 挂载 vs tar.gz 解压）：端到端完成 45 min vs 79 min（1.76× 加速），Tar 产生约 5.5× 总磁盘写流量与 3.4× 峰值写吞吐；EROFS 峰值 CPU 更高（~80% vs ~50%）因并发工具调用提前（§8.3 Fig.11 pp.22–23）",
+      "Firecracker 内存超卖（真实 Agentic RL 负载，vs baseline 峰值 ~4,000 GB）：virtio-pmem+DAX 降峰值宿主内存 40.2%（代价：冷读瞬时峰值 CPU 26.5%→41.4% 且有 1/64 Guest RAM 元数据税）；DAMON+balloon FPR 单独降时间积分内存 21.2% 且无显著 CPU 开销（§5.2 p.15; §8.4 Fig.12 p.23）",
+      "CPU QoS 超卖隔离（国际象棋 LS 任务 + 50% BE 背景负载，vs 无背景负载 ~0.23 s）：无保护延迟通胀 +45.2%（~0.335 s），仅 SCHED_IDLE 最多改善 3.4%，SCHED_IDLE+core scheduling 将通胀压至 +17.3%（~0.270 s）（§8.5 Fig.13 pp.23–24）"
+    ],
+    "open_questions_for_pass2": [
+      "跨代对比“状态分离”演进：DSec（Worker Container + Agent Sandbox）与 Anthropic Managed Agents（Session/Harness/Sandbox）及 Google/OpenAI 同代托管沙盒在故障恢复语义、状态归属与凭据外移上的本质异同。",
+      "安全模型演进与“沙箱内 root”共识：对照各家在 MicroVM/Wasm/机密计算/分类器审批与沙盒边界上的取舍，评估容器内 root + AppArmor/eBPF 路线的局限与主流收敛方向。",
+      "日期与伴随论文对齐：核对 DS-18 的 PDF 邮戳（2026-09-19）与归档日（2026-10-15）及 arXiv v2 更新，并与 DS-17（V4.1-Flash）、DS-19（DSH 手册）交叉对齐术语口径。",
+      "环境污染/Reward Hacking 的双重视角汇总：将 DS-18 底层设施作弊/破坏案例与各家 Verifier/Grader 可信度及环境资源上限结论合并，形成统一的反作弊防御分层图。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-18-paper-dsec.md"
+  },
+  {
+    "bytes_written": 52283,
+    "core_thesis": "DeepSeek Harness（DSH）把模型适配器、工具注册表、会话日志、审批沙箱乃至 Agent Loop 本身全部拆解为挂载在 Cordis 微内核上的可逆插件与三角色能力 Seam，以仅追加的 SessionEvent 日志为唯一真相源、以类型化 waterfall 事件解耦策略与执行，并通过 Typert 双侧代码生成网关、SHA-256 持久化指纹与 49 条防御性评审规则及 4 篇诚实事故复盘维持百包级仓库的长期可演化性与失败关闭安全性。",
+    "domains": [
+      "D1-编排与控制流",
+      "D2-循环与上下文工程",
+      "D5-长程框架与运行时",
+      "D7-安全沙盒与授权遏制"
+    ],
+    "external_links_count": 10,
+    "gaps_in_existing_books": [
+      {
+        "book": "01-全景全书",
+        "gap": "三书高频引用 postmortem 0003（3081 GUI 验收），但完全遗漏同样具普适价值的 0001（export default 丢弃 inject 与 shadow 祖先遍历陷阱，100% 单测覆盖率仍线上必崩）、0002（!!js 未插值对象当 truthy disabled 且被快照刷新洗白 UNKNOWN_TOOL）与 0004（共享 stderr 前缀导致 Landlock 退出码误归类及 SEARCH_FAILED 吞噬 SANDBOX_UNAVAILABLE）。",
+        "suggested_section": "§5.5 / §6.4 / §7.5（及附录）"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§7.2 加验项 16 仅提出沙箱后端不可用须拒绝执行，未纳入 RunnerFailureRule（退出码门控 + 整行精确排除信息性通知 + 致命签名合取）来区分“沙箱正常工作拒绝命令”与“runner 启动前失败”，也未提示带内 stderr 存在受限子进程伪造致命诊断行的风险。",
+        "suggested_section": "§5.3 / §7.2 加验项 16"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "缺少 DSH 事件溯源与压缩实现的四个硬工程契约：SessionEventEnvelope 默认必选/ignorable?: true 才可跳过、JSONL 不可变 generation（session.vN.jsonl[.zstd]）排他发布、compaction/summary 中 shadowedRange 为位置跨度（start 可能大于 end）须以 shadowedSeqs 为准及未闭合锁边界、以及默认复用最新助手消息路由生成摘要。",
+        "suggested_section": "§1.5 / §2.4"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "只概括 DSH“一切皆插件”，未纳入 Typert API Gateway 的 Host/Client 双 ts.Program 隔离、编译期 codec、ctx.remoteAccess.decide() 先于 lookup 防未授权激活 Agent、热卸载不降级回 SRC，以及 defensive-patterns 提炼的五条规则思想与 49 条评审红线。",
+        "suggested_section": "§4.1 / §5.5 / §8.4"
+      },
+      {
+        "book": "02-产品精要",
+        "gap": "缺少审批四值闭合与“不拷贝参数、靠 callId 绑定已流式呈现卡片”的防漂移 UX、computer-use 不锁桌面且取消不可撤销已发输入、browser-use 启动/附加双模式所有权，以及 claude-code-mods 公开列出 0/4 可运行官方仓库模组的诚实降级策略。",
+        "suggested_section": "§4 / §8 / §10.1"
+      },
+      {
+        "book": "01-全景全书",
+        "gap": "§2.4（L283）将 DSH 机制简写为“动态上下文快照变化或被压缩移除时追加到保留历史之后”，混淆了两条不同路径：系统提示词头节点在压缩摘要后经普通 system/message 清空增量并重建头节点，而运行时上下文快照才以带来源 user/message 追加到保留历史后而不触碰 system/message。",
+        "suggested_section": "§2.4（L283）"
+      },
+      {
+        "book": "03-工程精要",
+        "gap": "§2.2（L127）存在与全景全书 §2.4 同样的口径合并问题（需拆开系统头节点重建与运行时上下文快照追加）；§4.1（L273）还可补充 agent-team 的 setEnabled 仅根 Session 可调（先立即生效再刷盘）及 TEAM_TASK_PERSISTENCE_UNCONFIRMED（持久性未知须先读回）两个边界。",
+        "suggested_section": "§2.2（L127）与 §4.1（L273）"
+      }
+    ],
+    "id": "DS-19",
+    "key_metrics": [
+      "133 份中文手册 Markdown，总计 3,090,014 B（commit 9e7a0955，2026-12-17）",
+      "capability-seams：139 个 ctx.* 入口（67 core / 41 seam / 30 service / 1 bundle）",
+      "persistence-catalog：65 个 event:* 指纹（36 个前缀族）+ 690 个解析持久化类型",
+      "config-catalog：204 个带配置 @deepseek-ai/* 包；tool-catalog：37 个包、86 个工具条目",
+      "defensive-patterns：5 类制品共 49 条强制评审规则（general 16 / client-components 14 / conversation-and-session 9 / package-surface 7 / remote-and-api 3）",
+      "postmortem 0001–0004：ACP 100% 覆盖率仍双根因崩溃、7+1 个文件系统快照场景静默固化 UNKNOWN_TOOL、3081 GUI 三次验收漂移、Landlock 旧 ABI 退出码误归类",
+      "claude-code-mods（基准 2.1.287）：博文示例模组 3/3 可运行（无面板降级横幅），anthropics/claude-code 仓库模组 0/4 可运行"
+    ],
+    "open_questions_for_pass2": [
+      "核对 DS-01 → DS-17 → DS-19 的极简/标准/PTC 三模式工具表、消息箱语义与 v0.3.0-rc.3 移除 workflow/ralph 的迁移口径是否一致。",
+      "与 Anthropic（Managed Agents / Auto Mode / Sandboxing / Mods）横向对照：compaction 位置跨度、无参数副本审批、RunnerFailureRule 与“诚实公开不支持范围”各自的取舍与共性未解难题（带内 stderr 伪造、桌面无锁）。",
+      "核对 DS-02 / DS-05–13（Super-agent 原型）中的双层路由、订阅直通与外部 Watchdog 哪些已沉入 DS-19 主干包、哪些仍停留在原型仓库（尤其 agent-team 弃用独立邮箱）。",
+      "对照 OpenAI / Google / Anthropic 的架构复杂度，评估“一切皆插件 + 139 服务 + 49 条防御规则”的维护成本与在中小团队中的净收益门槛。"
+    ],
+    "output_path": "/Users/danielpan/Documents/AI_Workspace/Agent study/study/articles/deepseek/DS-19-dsh-architecture-handbook.md"
+  }
+]

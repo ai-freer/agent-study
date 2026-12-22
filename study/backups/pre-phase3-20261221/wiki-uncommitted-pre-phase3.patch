@@ -1,0 +1,201 @@
+diff --git a/02-knowledge/syntheses/agent-design-and-engineering-panoramic-treatise-2026.md b/02-knowledge/syntheses/agent-design-and-engineering-panoramic-treatise-2026.md
+index 54b3248c..7bdf92c8 100644
+--- a/02-knowledge/syntheses/agent-design-and-engineering-panoramic-treatise-2026.md
++++ b/02-knowledge/syntheses/agent-design-and-engineering-panoramic-treatise-2026.md
+@@ -4,7 +4,7 @@ id: agent-design-and-engineering-panoramic-treatise-2026
+ type: synthesis
+ domain: eval-reliability
+ created: 2026-12-19
+-updated: 2026-12-20
++updated: 2026-12-21
+ created_by: assistant
+ authorship: agent-derived
+ voice: assistant-derived
+@@ -352,7 +352,7 @@ Transformer 的自注意力机制需要在上下文中每对 Token 之间建立
+ 
+ Anthropic（Anth-21、23）与 OpenAI（OAI-02）有一条相近的建议。**入口文件要让人找得到细节。**
+ - OpenAI 在约百万行、由 Agent 编写代码的项目中，早期曾维护一份包罗万象的 `AGENTS.md`，结果挤占窗口且迅速过期。团队随后将其压缩为**约 100 行的目录入口**，指向结构化的 `docs/` 目录树（`ARCHITECTURE.md`、`design-docs/`、`exec-plans/`、`tech-debt-tracker.md`），由定制 Linter 与后台文档维护 Agent 保持同步。
+-- Anthropic 同样建议将 `CLAUDE.md` 控制在几百行内，删去“写干净代码”“改前先读文件”等通用叮嘱，**保留仅凭阅读代码库无法直接推知的专有事实**，如特殊构建命令、环境陷阱、业务不变量与非默认风格约束。
++- Anthropic 则按信息价值裁剪 `CLAUDE.md`（Anth-23），删去目录导览、旧模型遗留补丁、全大写强调语与可由工具代劳的格式约定，**仅保留单看代码无法推知的专有事实**（如未直接引用的遗留依赖、准确测试命令与环境陷阱）。保留的规则应写明原因以界定适用范围，真正不可突破的硬约束则迁出提示词，交由 Deny 规则、Hook 或 CI 强制执行。
+ 
+ ### 2.4 长程任务的上下文治理与「缓存 vs 动态裁剪」的平衡术
+ 
+@@ -675,6 +675,20 @@ Harness Engineering 天生具有**单调累加惯性**：每遇到一个旧模
+   - 测试、隔离、权限检查与当前预算提供外部事实或执行约束。实现可以换，验收时仍要证明原先保护的行为没有丢。
+ - **把版本升级当作重测机会。** 在实际要采用的检查点上运行消融测试。若平时通过率持平，再补测长尾输入、撤权和中断恢复，避免漏掉只在故障时有用的组件。
+ 
++#### 人退出执行循环后，责任由谁承接（Anth-23）
++
++给提示词与流程做减法之后，长程多会话模式不再依赖人逐条盯守每个工具调用。Anth-23 将原本由人承担的五类工作在**模型、Harness 与执行环境**之间重新分配。
++
++| 原来由人承担的工作 | 现在的接替层 | 关键落地机制 |
++|---|---|---|
++| 指导实现步骤 | 模型 | 精简 `CLAUDE.md`，写明目标、验收标准与规则原因 |
++| 常规动作审批 | Harness 分类器 | Auto Mode 自动放行安全操作、拦截越界动作并设置熔断 |
++| 阻断不可逆风险 | Harness 规则 + 执行环境 | 不可逆操作硬 Deny、OS 沙盒与隔离的云端运行环境 |
++| 验收工作是否真正完成 | 测试 + Hook + CI + 独立评审 | 先审验收测试、`verify` 实跑、Stop Hook 快检、受保护 CI 与独立 Reviewer |
++| 启动与协调多路任务 | 人或主协调会话 | 人工分派单任务云会话，或由 Coordinator 拆派线程并统一经 PR CI 汇合 |
++
++每减少一次人工介入，都要明确原来由人承担的判断、约束与验证现在落到哪一层，并用真实失败演练证明它仍然有效。
++
+ #### 换模型以后，哪些补丁还值得保留
+ 
+ [[02-knowledge/syntheses/minimax-code-harness-efficiency-study-2026|MiniMax Code 深度解读]]（§6.4 表 14，第 34–35 页）在 M3.1-Flash、DeepSeek-V4.1-Flash-1017 与 M4 三款模型上的对照，给了我们两类适合分别复测的例子。
+@@ -876,14 +890,30 @@ Anth-13 用系统原语限制 Claude Code 的命令执行。文件策略决定
+ | 遏制范式 | 代表实现 | 目标用户 / 场景 | 核心隔离机制 | 凭据与关键权衡 |
+ |---|---|---|---|---|
+ | **临时服务端微容器** | claude.ai 代码执行 / 云端轻量分析 | 通用大众用户 | **gVisor + seccomp**，单会话临时文件系统，销毁即清空 | 爆炸半径最小、零本机权限；重点防范云端租户越界与自研代理缺陷 |
+-| **人机协同 OS 沙盒** | Claude Code / Codex CLI | 懂终端与 Git 的软件工程师 | Linux `bubblewrap` / macOS `Seatbelt` + 文件/网络双隔离 + 不可逆硬 Deny 规则 + Auto Mode 分类器 | 兼顾本地工具链生态与安全；需清理旧时代 `Bash(git *)` 宽泛白名单（Anth-23） |
++| **人机协同 OS 沙盒** | Claude Code / Codex CLI | 懂终端与 Git 的软件工程师 | Linux `bubblewrap` / macOS `Seatbelt` + 文件/网络双隔离 + 不可逆硬 Deny 规则 + Auto Mode 分类器 | 兼顾本地工具链生态与安全。Auto Mode 会忽略 `Bash(*)` 等极宽通配规则，看似具体的旧 Allow 规则（如 `Bash(git push *)`）却仍会绕过分类器并连带放行强推，需定期清理（Anth-23） |
+ | **本地虚拟机（Local VM）** | Claude Cowork | 非技术知识工作者（办公文档/邮件/表格） | Apple Virtualization / Windows HCS 独立内核 + 受限工作区挂载 | 不让普通用户审危险命令；Anthropic 演进中把 Agent Loop 与本地 MCP 移回宿主机（由管理员决定启用哪些本地软件），仅把高危代码执行留在 VM 内，兼顾稳定与可审计 |
+ | **企业多租户云沙盒平台** | Google **Agent Compute Engine（ACE）** / OpenAI Hosted Shell + Sidecar Proxy | 企业规模化自动化、长程编码、大规模 RL 与评测集群 | **专用单租户内存安全微虚机（microVM）** + Google Titan/Titanium IPU 硬件信任根 + 不可变只读宿主机（`dm-verity`）；基于 **DAX + Copy-on-Write** 的预热快照内存去重实现容器级快速启动与批量 Fork；**应用感知空闲检测与快速 Checkpoint-and-Restore**（在占生命周期大部分时间的推理与人工等待期挂起状态，零活跃资源占用） | **Google 四重零信任身份 + 离节点 Agent Gateway**：微虚机无标准网卡与直接 VPC 访问，所有出向流量经 `virtio-vsock` 与本地代理转发至离节点网关，校验 **① User ② 缩权 OBO 委派 ③ SPIFFE Workload 加密身份 ④ Agent Workforce 身份** 及细粒度出向/DLP 策略后**飞行中换票注入真凭据**，原始密钥永不入沙盒 |
+ 
++#### 跨执行环境的约束继承差异（Anth-23）
++
++同一套仓库规则在不同执行入口下并不自动等效生效。按 Anth-23 发布时的 Claude Code 行为，本地 OS 沙盒只覆盖 Shell 命令及其子进程，模型自身的文件工具、MCP Server 与 Hooks 仍在宿主机运行。任务转入云端或由主会话派发为后台线程后，仓库配置与本机设置的继承边界也会变化。
++
++| 控制机制 | 本机会话 | 单仓库云会话 | 云端 Project Thread |
++|---|---|---|---|
++| 仓库根目录 `CLAUDE.md` | 生效 | 生效 | 生效 |
++| Auto Mode | 默认开启 | 通常开启（仍需核对模式） | 默认开启 |
++| 仓库内 Deny 规则与 Hooks | 生效 | 生效 | **不加载** |
++| 仓库内 Skills | 生效 | 生效 | 通常生效 |
++| PR 上的受保护 CI | 生效 | 生效 | 生效 |
++
++此外，本机 `~/.claude/settings.json` 不会随会话同步到云端，单仓云会话里的 Deny 规则与 Hooks 也不覆盖内置 GitHub 工具。任务从本机迁移至云端或委派给子线程时，必须按入口分别核验实际权限，在云环境侧通过最小作用域网络凭据（Network Secrets）与出向域名白名单收紧外泄面，并以受保护分支上的 PR CI 作为跨入口统一底线。
++
+ ### 7.4 破解审批疲劳：Auto Mode 防污染两阶段分类器与熔断机制
+ 
+ Anth-14、15 报告约 93% 的权限请求被批准。这是请求的批准比例，不能据此统计有多少人感到疲劳。真正需要验证的是，面对少量危险操作，用户能否在一连串常规提示中及时发现对象、范围和后果发生了变化。
+ 
++Anth-23 引用了一项面向 1,053 名付费测试者的受控对照实验，直接检验了这一场景。测试团队在常规会话中途将某一次权限提示替换为明显的危险命令，人工审批者仅识别出约 **14%**，Auto Mode 分类器拦截了其中 **89%**。作者同时说明，该实验属于人为植入危险命令的受控条件对比，只能反映二者捕捉单次混入危险提示的能力差异，无法据此推算正常会话中的线上事故率，也不能与 93% 的日常请求批准率混用。Auto Mode 只能降低风险，不可逆边界仍须依靠确定性的 Deny 规则与隔离环境兜底。
++
+ Auto Mode 给出的现代工程解法是一套**防污染、低延迟、带熔断的自动策略裁判**：
+ 1. **防污染输入裁剪（Anti-Pollution Transcript Stripping）**：在把上下文喂给安全分类器评审某条待执行工具调用之前，**彻底剥离所有 Assistant 回复文本和所有 Tool Result**，只保留「用户原始指令 + 历史与当前待执行的 Tool Call」。这能减少不可信内容直接影响裁判的机会。工具参数本身仍可能含有来自外界的内容，因此分类结果需要与运行时权限一起使用。
+ 2. **两阶段分级架构兼顾延迟与精度**：
+@@ -971,13 +1001,15 @@ Anthropic 仅用 **7 人团队耗时 5 个月**，就构建并上线了全新服
+ 6. **工作区默认稀疏且按需免 Checkout（Sparse by Design）**：绝大多数 CI 与只读 Agent 直接调 API 读文件树，无需落盘 Checkout；需要修改时仅稀疏挂载相关子目录。
+ 
+ #### 人类工程师的新坐标：风险分级审查与「意图审查（Intent Review）」（Anth-19/20/23）
+-Anth-23 分享了其团队针对可信作者的审查分工。下表是那个团队的例子，人数需要结合本地权限和风险重新评估。更容易迁移的一点，是避免让改动的作者独自决定自己需要几道检查。
++Anth-23 分享了其团队针对可信作者的审查分工。下表是那个团队的例子，人数需要结合本地权限和风险重新评估。更容易迁移的两点原则，一是避免让改动的作者独自决定自己需要几道检查，二是将 PR 拆成三项独立职责，由**独立新会话找问题、原会话按上下文修复、事先设定的分支与策略规则裁决能否合并**，避免写代码的 Agent 自审自批。
+ 
+ | 变更风险等级 | 典型范围 | 示例中的人工审查人数 | 治理防线 |
+ |---|---|---|---|
+-| **低风险变更** | 文档、文案、注释、简单样式 | **0 人**（全自动安全扫描、单测与 AI 独立审查全绿即合并） | 自动化 CI + 路径白名单 |
+-| **常规产品变更** | 普通业务功能、标准重构 | **1 人**（可以是发起 Prompt 的工程师本人，前提是由独立 Agent 执行代码审查） | **写代码、审代码、批合并三责分离**，绝不让写代码的同一个 Agent 自审自批 |
+-| **高风险变更** | 权限、计费、安全边界、核心架构不变量、关键路径 | **2 人** | 用 `CODEOWNERS` 标出风险路径，并在分支规则中落实审批条件 |
++| **低风险变更** | 文档、文案、注释、简单样式 | **0 人**（自动评审与安全检查通过后免人工审查，能否合并仍由预设分支规则裁决） | 自动化 CI + 受保护分支规则 |
++| **常规产品变更** | 普通业务功能、标准重构 | **1 人**（可以是发起 Prompt 的工程师本人，前提是由独立会话先执行代码审查） | 新会话评审、原会话修复、预设规则裁决三责分离 |
++| **高风险变更** | 权限、计费、安全边界、核心架构不变量、关键路径 | **2 人** | 用 `CODEOWNERS` 标出风险路径，并在分支规则中强制要求对应审批 |
++
++引入自动评审与自动修复（Auto-fix）后，还需防备多个自动化回路互相触发。Anth-23 记录了一个真实案例，由于评审持续提出琐碎风格意见且修复 Agent 逐条回写提交，单个 PR 在一夜之间经历了超过 **50 轮自动审查与修复**。治理这类空转循环需同步配置四项约束，在 `REVIEW.md` 中限制琐碎意见（Nit）数量上限、重审时聚焦增量改动、限制自动修复轮次，并定期将反复出现的评审问题固化为测试、Lint 或审查规则。
+ 
+ 拿到一个通过自动校验的改动，审阅者还要问，它改变了哪些本应保持不变的行为？Anth-19 的 Messages API 迁移中，图 6 的抽样匹配率达到 99.6%，仍有变更因为工程取舍被退回。文中报告每请求 CPU 用量下降约 70%、内存下降逾 80%、中位首字延迟下降约 20%。这些是性能变化，不能替代行为核对。
+ 
+@@ -1079,7 +1111,7 @@ Anth-26 的自动简报把每个来源的读取位置、已经报告的内容和
+ - **检索与记忆量化基准**：Contextual Embeddings + Contextual BM25 令 Top-20 检索失败率降 **49%**，叠加 Reranking 降 **67%**（5.7% → 1.9%），语境生成成本约 **$1.02 / 百万文档 Token**（Anth-04）；在条件概率算例中，5 步串联工作流单步 90% 精度复利跌至 **59%**、单步 80% 跌至 **33%**（Goog-04，属模型推演而非跨企业实测）；35 万文件（4.2 亿 Token）库上 128 轮 Dreaming 使纯 Wiki 答题从 **13% → 48%**，Wiki+搜索将得分从 **53% → 61%** 且单题省 **~20,000 Token**；并购测试中涉及综合或推理的子集 Wiki 拿下 **87%** vs 纯搜索 **73%**（Anth-24）。
+ - **工具、MCP 与 Skill 实证**：Tool Search 省 **85%** 定义 Token，大工具库选型准确率 Opus 4 **49% → 74%**、Opus 4.5 **79.5% → 88.1%**；PTC 省 **37%** Token（43,588 → 27,297）并消去 19+ 次往返；`input_examples` 使复杂参数准确率 **72% → 90%**（Anth-06）；MCP 代码执行示例 Token **150,000 → 2,000（-98.7%）**（Anth-07）；Glean 的正确触发率一度下降约 **20%**，补入负例后恢复（OAI-03）。
+ - **Harness 演进与 Unhobbling 实证**：Opus 4.5 复古编辑器 Solo 20 分钟/$9（核心断连）vs 三角色 Harness 6 小时/$200（可用），使用 Opus 4.6 和简化 Harness 做另一项浏览器 DAW 任务，耗时 3h50m、费用 **$124.70**。模型、任务、框架均不同，无法单独归因于移除 Sprint（Anth-10）；Managed Agents 三元解耦使 **p50 TTFT 降 ~60%、p95 降 >90%**（Anth-11）；Ciridae 自述使用 Agents API 后评测从 **0.71 → 0.85**（OAI-12）；Claude Code 迁至 Opus 5/Fable 5 删掉 **80%+** 系统提示词后编码评测未见损失；模拟客服任务的步级 LLM Reviewer 增单工单成本 **~89%** 且零精度收益（Anth-21）。
+-- **安全、噪声与规模化底座实证**：OS 双隔离降权限弹窗 **84%**（Anth-13）；传统弹窗 **93%** 被直接批准，Auto Mode 两阶段分类器将 10,000 条真实流量 FPR 从 **8.5% → 0.4%**（真实过度积极 FNR 17%、合成外泄 FNR 5.7%）（Anth-14）；Opus 4.7 Gray Swan 注入单次 ~0.1%、100 次自适应升至 **5%–6%**，钓鱼「用户直接注入」纯模型防线外泄率 **24/25**（Anth-15）；Google ACE 指出 Agent 大部分生命周期处于等待空闲态，并通过应用感知 Checkpoint-and-Restore 实现零活跃资源挂起（Goog-06）；Terminal-Bench 2.0 严格与无上限容器资源差达 **6 个百分点**（$p < 0.01$，基建错误 5.8% → 0.5%）（Anth-17）；16 并行 Opus 4.6 用 ~2,000 会话 / **~$20,000** 产 ~100,000 行 Rust C 编译器（Anth-18）；Messages API 迁 Rust 降 CPU **~70%**、内存 **>80%**、中位 TTFT **~20%**（Anth-19）；OpenAI 3–7 人零手写代码产 **100 万+ 行 / ~1,500 PR**（OAI-02）；Anthropic 日合并量 **2,500 → 30,000+/天**，7 人 5 个月建成 Scion/Antique，缓存命中 **>99%**、CPU 和内存需求约为原 Git 镜像的 1/200（Anth-20）。
++- **安全、噪声与规模化底座实证**：OS 双隔离降权限弹窗 **84%**（Anth-13）；传统弹窗 **93%** 被直接批准，Auto Mode 两阶段分类器将 10,000 条真实流量 FPR 从 **8.5% → 0.4%**（真实过度积极 FNR 17%、合成外泄 FNR 5.7%）（Anth-14）；1,053 名付费测试者植入危险命令受控实验中人工识别约 **14%**、Auto Mode 拦截 **89%**（Anth-23，不代表线上事故率）；Opus 4.7 Gray Swan 注入单次 ~0.1%、100 次自适应升至 **5%–6%**，钓鱼「用户直接注入」纯模型防线外泄率 **24/25**（Anth-15）；Google ACE 指出 Agent 大部分生命周期处于等待空闲态，并通过应用感知 Checkpoint-and-Restore 实现零活跃资源挂起（Goog-06）；Terminal-Bench 2.0 严格与无上限容器资源差达 **6 个百分点**（$p < 0.01$，基建错误 5.8% → 0.5%）（Anth-17）；16 并行 Opus 4.6 用 ~2,000 会话 / **~$20,000** 产 ~100,000 行 Rust C 编译器（Anth-18）；Messages API 迁 Rust 降 CPU **~70%**、内存 **>80%**、中位 TTFT **~20%**（Anth-19）；OpenAI 3–7 人零手写代码产 **100 万+ 行 / ~1,500 PR**（OAI-02）；Anthropic 日合并量 **2,500 → 30,000+/天**，7 人 5 个月建成 Scion/Antique，缓存命中 **>99%**、CPU 和内存需求约为原 Git 镜像的 1/200（Anth-20）。
+ 
+ - **DeepSeek**　参见第 6.4 节。DS-02 的 15.7 与 29.5 分钟比较合成消息调度的 p95，DS-17 的 30.04% 与 20.39% 比较 8 小时限时解题的 Almost@1，DS-15 的 61.7% 是搜索回答配对胜率。DS-05 至 13 是单仓库研究原型，DS-19 是 DSH 独立版本的实现记录。
+ - **MiniMax Code 补充对照**　[[02-knowledge/syntheses/minimax-code-harness-efficiency-study-2026|MiniMax Code 深度解读]]。111 个任务的模型配对见 §1.4。每任务成本的 0.28 倍与 0.23 倍来自两种协调器配置。冻结前缀和工具检索的跨模型复测见 §5.5。230 个任务的八款 Harness 横评见 §6.3。三组实验的计费、得分和比较对象不同。附录 F.1 的 45 组人因参数用于敏感度分析，不能视作真人计时。
+@@ -1115,7 +1147,7 @@ Anth-26 的自动简报把每个来源的读取位置、已经报告的内容和
+ |---|---|---|
+ | Anth-21 | [[01-raw/web/agent-engineering-calibration-2026/anth-21-unhobbling-agent-harnesses]] | 九大过期 Harness 反模式、删 80%+ 系统提示词、特定客服评测中步级审查成本增加约 89%、未见改善、判断 vs 信息二分测试（导言、第 1–5 章） |
+ | Anth-22 | [[01-raw/web/agent-engineering-calibration-2026/anth-22-fold-subagents-into-main-loop]] | 大组织多 Agent 四大失效、单主循环 + 渐进式披露、四阶段折叠路径与保留 Subagent 的适用条件（第 1、4 章） |
+-| Anth-23 | [[01-raw/web/agent-engineering-calibration-2026/anth-23-rethinking-claude-code-best-practices]] | 精简 `CLAUDE.md`、清理宽泛 Allow 白名单、确定性 Hooks、Git Worktree、三级风险审查与三责分离（导言、第 2、4、5、7、8 章） |
++| Anth-23 | [[01-raw/web/agent-engineering-calibration-2026/anth-23-rethinking-claude-code-best-practices]] | 人退出循环后的责任迁移、精简 `CLAUDE.md`、清理绕过分类器的旧 Allow 规则、1,053 人审批对照实验、跨环境约束继承、Stop Hook 与受保护 CI 验收链、自动评审循环治理与分级审查（导言、第 2、4、5、7、8 章） |
+ | Anth-24 | [[01-raw/web/agent-engineering-calibration-2026/anth-24-components-of-agent-memory]] | Markdown 记忆笔记、Pokémon/CL-Bench 显著性跃迁、Dreaming 纠错与 Wiki 构建、博尔赫斯地图警告（第 3 章） |
+ | Anth-25 | [[01-raw/web/agent-engineering-calibration-2026/anth-25-dynamic-workflows-claude-code]] | 静态 DAG vs 动态工作流（`/goal`）、Classify-and-Act / 独立终验 / 受控并行合并门控（第 1 章） |
+ | Anth-26 | [[01-raw/web/agent-engineering-calibration-2026/anth-26-building-effective-agent-automations]] | 无人值守自动化六条铁律（专属凭据、水位线、读取失败不静音、幂等去重、草稿先行、静默监控）（第 8 章） |
+diff --git a/02-knowledge/syntheses/agent-engineering-and-production-playbook-2026.md b/02-knowledge/syntheses/agent-engineering-and-production-playbook-2026.md
+index 073a17ec..ac432f10 100644
+--- a/02-knowledge/syntheses/agent-engineering-and-production-playbook-2026.md
++++ b/02-knowledge/syntheses/agent-engineering-and-production-playbook-2026.md
+@@ -4,7 +4,7 @@ id: agent-engineering-and-production-playbook-2026
+ type: synthesis
+ domain: eval-reliability
+ created: 2026-12-19
+-updated: 2026-12-20
++updated: 2026-12-21
+ created_by: assistant
+ authorship: agent-derived
+ voice: assistant-derived
+@@ -490,6 +490,8 @@ OAI-10 展示了如何把运行 Trace 与反馈变成 Promptfoo 评测，再由
+ 
+ Anth-13 的开发环境案例将文件访问与网络访问共同纳入沙盒，在其内部使用中，权限提示减少了 84%。这个指标衡量的是交互频度。若实际允许的范围也同时扩大，单看弹窗减少无法判断风险。验收应同时覆盖允许的路径能否正常完成、禁止的目标能否被可靠阻止、被拒时是否能给出可理解的原因。
+ 
++还要逐条核验控制措施会不会随着派发路径变化而失效。按 Anth-23 发布时的描述，本地 Shell 沙盒只约束命令及其子进程，模型自带的文件工具、MCP Server 与 Hooks 仍在宿主机执行。单仓库云会话会加载仓库里的 Deny 规则与 Hooks，却不会带走本机个人配置，也不覆盖内置 GitHub 工具。由主会话派发的云端 Project Thread 则根本不加载仓库的 `.claude/settings.json`。落到生产系统，本机调试、独立云会话、定时任务和主代理派发的子线程都必须各自实测有效权限，在环境侧用最小作用域凭据与外联域名白名单收紧出口，把不能被绕过的检查留在独立执行网关或受保护的合并入口。
++
+ Goog-06 描述了让执行环境持有短期身份、将长期凭据留在外部，并由受控通道代理访问的设计。移植到售后场景，执行环境通常只需要「读取这张工单」和「为这份草稿申请发送」两种能力。应用可以在网关为每次请求重新确定操作者、对象、动作和有效期，在受控一侧对接上游服务。即使模型从来没有看到长期密钥，也仍需限制它通过网关能做什么，否则代理本身就成了无限授权的入口。
+ 
+ Anth-15 讨论了多层隔离及各层信任位置，Anth-16 更进一步讨论可信加载、硬件证明与密钥释放。后者适用于需要验证特定运行环境后才释放敏感材料的场合。它回答「什么环境有资格拿到材料」，不回答「这位客户是否批准发送」。采购更强的计算隔离，不能弥补业务层缺失的动作权限。
+@@ -528,7 +530,11 @@ Anth-26 的自动简报示例把来源读取、发布确认、进度记录和时
+ 
+ ### 6.4 当 Agent 写代码比团队验收还快
+ 
+-Anth-23 提醒团队，能改实现的 Agent 往往也能修改验证实现的测试。可以让 CI 检查在独立受保护的入口运行，配合受保护分支和必需审查规则，让改变验收规则本身的 PR 必须由对应责任人检查。单写一份 `CODEOWNERS` 文件，还需要仓库实际执行相应的批准与合并限制。对发送策略、鉴权、计费和评分器等关键路径，尤其要能看出「行为变正确」与「验收变宽松」的差别。
++在长程无人值守开发里，必须把**「Agent 宣称完成」「会话允许结束」和「代码允许合并」**拆成三道独立判断。Anth-23 给出了一条层层递进的工程验收链。改动代码前，先按真实用户路径编写验收测试（优先端到端、性质测试与新旧差分对比）并由人审阅锁定。实现阶段配合实跑应用的 `verify` 技能检查真实交互，再由 Stop Hook 在会话尝试结束时自动运行快速检查脚本，将失败输出经 stderr 返还给 Agent 续修。由于 `verify` 仍属可被跳过的指令，且 Stop Hook 遇到超时或达到重试上限（如三次失败）后会话仍会结束，每个 PR 都必须在独立 CI 中重跑同一套检查并补齐耗时测试，才能防止未通过检验的改动借会话结束溜进主干。
++
++Anth-23 同时提醒，能改实现的 Agent 往往也能修改验证实现的测试或检查脚本。除了在本地与单仓云会话用 Edit Deny 保护测试和钩子路径，真正负责兜底的是受保护分支上的 CI 与权限规则。团队应将 CI、钩子、检查脚本、验收测试及高风险业务路径写入 `CODEOWNERS`，同时在分支规则中强制要求指定 CI 作业（不加跳过条件、不向 PR 作业暴露部署密钥）、代码所有者审批（同样约束管理员）以及对话全部解决。配置完成后，应故意提交一个含失败用例的 PR，实测合并按钮确实被阻断，才算验收闭环生效。对发送策略、鉴权、计费和评分器等关键路径，尤其要能分辨「行为变正确」与「验收变宽松」。
++
++当团队进一步引入自动代码评审与自动修复（Auto-fix）时，审查系统本身也需要治理。PR 应按[[02-knowledge/syntheses/agent-design-and-engineering-panoramic-treatise-2026|全景全书]]第 8.4 节拆分「独立新会话发现问题、原会话修复、预设规则裁决合并」三项职责，避免生成者自审自批。同时要防范多个自动化回路互触发造成空转，Anth-23 记录了单个 PR 一夜经历超过 50 轮自动审查与修复的案例。建议在 `REVIEW.md` 中写明故障定义、要求结论附文件与行号证据、跳过 CI 已覆盖的检查并限制琐碎意见（Nit）上限，配合增量重审与自动修复轮次封顶，再定期把反复出现的评审评论与回滚原因沉淀为回归测试或 Lint 规则。
+ 
+ 规模进一步扩大时，瓶颈会从模型推理转移到检出代码、排队测试、等待审查和冲突处理。Anth-20 描述的 Scion 面向超大单仓和大量常在线客户端，将历史查询、合并等工作交给服务端，采用增量提交和稀疏工作副本。普通团队可以先测每次变更耗在检出、构建与等待审查上的时间，再决定采用稀疏检出、增量 CI、合并队列还是更深的基础设施改造。如果主要延迟是业务负责人每天只看一次审批，换版本控制系统几乎没有收益。
+ 
+diff --git a/02-knowledge/syntheses/agent-product-and-ux-design-playbook-2026.md b/02-knowledge/syntheses/agent-product-and-ux-design-playbook-2026.md
+index dc7b7ff4..4121d566 100644
+--- a/02-knowledge/syntheses/agent-product-and-ux-design-playbook-2026.md
++++ b/02-knowledge/syntheses/agent-product-and-ux-design-playbook-2026.md
+@@ -4,7 +4,7 @@ id: agent-product-and-ux-design-playbook-2026
+ type: synthesis
+ domain: product-ux
+ created: 2026-12-19
+-updated: 2026-12-20
++updated: 2026-12-21
+ created_by: assistant
+ authorship: agent-derived
+ voice: assistant-derived
+@@ -321,7 +321,7 @@ MiniMax §4.1 用约束台账记录替代关系与失效条件。DS-07 则给出
+ 
+ [[01-raw/web/anthropic-agents-20/15-how-we-contain-claude|Anth-15]] 报告 Claude Code 遥测中约 93% 的权限提示得到批准。**批准比例不能推导出多少人没读、多少动作安全，或者多少弹窗多余。** 同一篇文章讨论了审批疲劳的风险。[[01-raw/web/anthropic-agents-20/13-claude-code-sandboxing|Anth-13]] 的另一项内部观察是，使用沙盒后权限提示减少了 84%。两个数字的对象不同，不能相减，也无法据此承诺自家产品会减少同样比例的风险。
+ 
+-[[01-raw/web/anthropic-agents-20/14-claude-code-auto-mode|Anth-14]] 介绍用分类器在动作执行前进行判断。[[01-raw/web/agent-engineering-calibration-2026/anth-23-rethinking-claude-code-best-practices|Anth-23]] 继续讨论拒绝规则、沙盒，以及如何让高风险变更受到独立检查。产品上的启发是，能用明确边界限制的事情，尽量别依赖用户每次都认真读一段技术文本。保留下来的弹窗要让人确实有能力改变结果。
++[[01-raw/web/anthropic-agents-20/14-claude-code-auto-mode|Anth-14]] 介绍用分类器在动作执行前进行判断。[[01-raw/web/agent-engineering-calibration-2026/anth-23-rethinking-claude-code-best-practices|Anth-23]] 补充了一项面向 1,053 名付费测试者的受控对照实验，团队在会话中途将一次权限提示替换为明显的危险命令，人工审批者仅识别出约 14%，Auto Mode 分类器拦截了 89%。原文同时说明，这是人为植入危险命令的受控测试，不能推算日常会话中的风险发生率，也不能与 93% 的请求批准率混算。分类器同样存在漏判，不可逆边界仍须依靠拒绝规则、沙盒与独立检查。产品上的启发是，能用明确边界限制的事情，尽量别依赖用户每次都认真读一段技术文本。保留下来的弹窗要让人确实有能力改变结果。
+ 
+ 普通办公用户看得懂「这份内部纪要将由你的工作账号发给含两名外部成员的项目群」。开发者可能还想知道将运行的命令、目标环境与文件差异。面向两类用户都可以先展示业务后果，再允许展开技术细节。对所有人都一样的是，权限不足时按钮不能偷偷换一个有更高权限的账号重试。
+ 
+@@ -433,6 +433,8 @@ Anth-24 讨论在会话之外整理笔记、纠正错误和形成新知识结构
+ 
+ 点击「用上周数据预演」后，结果页顶部应固定显示「预演模式 · 使用上周样本数据 · 不外发也不写入正式记录」，避免用户把演练产物误当成最新周报。产品和设计团队走查时，除了跑一周常规工单，还应补测跨月、客服记录断连或临时更换负责人的历史周次，检查用户能否仅凭预览就判断该补查什么、该把哪项转给谁。
+ 
++把任务交给后台定时执行、云端会话或协调器派发的并行子任务时，界面还应显式交代**执行身份与保障边界的变化**。[[01-raw/web/agent-engineering-calibration-2026/anth-23-rethinking-claude-code-best-practices|Anth-23]] 提醒，工作从本机转入云端会话或后台线程后，本机个人偏好与部分仓库级拒绝规则、Hook 并不会自动跟随生效。放到新品试用复盘里，用户本周在自己电脑上生效的「忽略某目录」「外发前先跑脱敏脚本」，切换到后台周期任务后可能不再存在。规则确认卡除了写清时间窗，还应标明后台运行时实际使用的账号身份、可访问的数据源、哪些本地约束不会生效，以及保障失效时的默认降级动作（例如中止外发、仅留草稿并标出未核验项），避免用户误以为后台代理继承了自己电脑上的全部保护。
++
+ ### 2. 「没有新问题」要拿什么证明
+ 
+ [[01-raw/web/agent-engineering-calibration-2026/anth-26-building-effective-agent-automations|Anth-26]] 的简报案例对这个问题给了几条很具体的处理办法。每个来源分别记录上次读到哪里，读取失败要显式报告，发布前检查仍未关闭的事项，收到目标端确认后再更新已报告记录。它还把用户偏好与 Agent 自己维护的运行状态分开。
+diff --git "a/03-index/Anthropic Agent \345\267\245\347\250\213 26 \347\257\207.md" "b/03-index/Anthropic Agent \345\267\245\347\250\213 26 \347\257\207.md"
+index 1ec6114e..a00e62d3 100644
+--- "a/03-index/Anthropic Agent \345\267\245\347\250\213 26 \347\257\207.md"	
++++ "b/03-index/Anthropic Agent \345\267\245\347\250\213 26 \347\257\207.md"	
+@@ -3,7 +3,7 @@ id: anthropic-agents-26
+ type: index
+ title: Anthropic Agent 工程 26 篇
+ created: '2026-12-20'
+-updated: '2026-12-20'
++updated: '2026-12-21'
+ source: https://x.com/mr_mofun/status/2133530353814192356
+ voice: assistant-derived
+ authorship: agent-derived
+@@ -208,7 +208,7 @@ pass@k 看多次尝试中至少成功一次，pass^k 看每次都成功。先确
+ 
+ **23　[[01-raw/web/agent-engineering-calibration-2026/anth-23-rethinking-claude-code-best-practices|2026 年底，Claude Code 的最佳实践哪些已经过时？]]**
+ 
+-系统重审 `CLAUDE.md` 瘦身、清理宽泛权限白名单、确定性 Hooks、Git Worktree 并行、写/审/批三责分离以及 `CODEOWNERS` 三级风险审查。
++系统重审人退出执行循环后的责任迁移，涵盖 `CLAUDE.md` 瘦身、清理绕过分类器的旧 Allow 规则、沙盒与云端线程的约束边界、Stop Hook 与受保护 CI 验收链、自动评审循环治理，以及新会话审、原会话修、规则裁决合并的分级审查。
+ 
+ [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) · 2026-12-16
+ 

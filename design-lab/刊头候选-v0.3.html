@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Study · 首页刊头图候选 v0.3</title>
+<link rel="stylesheet" href="../site/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:40px 24px 64px;font:15px/1.68 var(--font-body);color:var(--body);background:var(--surface)}
+.wrap{max-width:1200px;margin:0 auto}
+h1{font:900 32px/1.25 var(--font-display);color:var(--ink);margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--rule);border-radius:14px;padding:18px;background:var(--surface);display:flex;flex-direction:column;gap:12px}
+.card.rec{border-color:var(--brand)}
+.card h2{font:700 19px/1.35 var(--font-display);color:var(--ink);margin:0;display:flex;align-items:center;gap:8px}
+.tag{font:600 12px/1.4 var(--font-body);color:var(--brand);background:var(--brand-tint);padding:2px 9px;border-radius:99px}
+.tag.cur{color:var(--muted);background:var(--surface-subtle)}
+.plate{background:var(--tone-wash);border:1px solid var(--tone-line);border-radius:12px;padding:10px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+.plate svg,.plate img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px}
+.plate.white{background:var(--surface)}
+.qa{margin:0;padding:12px 14px;background:var(--surface-subtle);border-radius:10px;font-size:13px;line-height:1.65;display:grid;gap:6px}
+.qa b{color:var(--ink)}
+.gray-toggle{margin-bottom:20px;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--surface);font:500 13.5px var(--font-body);cursor:pointer;color:var(--ink)}
+.gray .plate{filter:grayscale(1)}
+</style>
+</head>
+<body>
+<div class="wrap" data-area="map">
+<h1>Agent Study · 首页刊头图候选 v0.3</h1>
+<p class="sub">并排比较当前刊头图与两款新候选（本页仅作评审，不直接替换 <code>site/art.js</code> / <code>site/action-plate.js</code>）。</p>
+<button class="gray-toggle" id="gray-btn" type="button">切换灰度预览（验收 §5.6-3）</button>
+<div class="grid">
+  <div class="card">
+    <h2>当前 · 机械臂与气泡 <span class="tag cur">现用</span></h2>
+    <div class="plate white" id="cur-slot"></div>
+    <div class="qa">
+      <div><b>1. 隐去标题可认出本站？</b> 线描加排线与站内风格接近，但气泡+机械臂属于通用 AI 叙事。</div>
+      <div><b>2. 帮助理解还是装饰？</b> 表达「对话触发操作」，但缺少「反馈回到上下文」的闭环。</div>
+      <div><b>3. 转灰度还成立？</b> 主体对比清楚，机械臂明暗层次完整。</div>
+      <div><b>4. 并排是否抢戏？</b> 机械臂关节黑块略重，视觉重量偏强。</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>候选 1 · 连续纸带三工位 <span class="tag cur">备选</span></h2>
+    <div class="plate white" id="svg-slot"></div>
+    <div class="qa">
+      <div><b>1. 隐去标题可认出本站？</b> 与全集/专题线描排线及 token 色阶完全同源，无机器人意象。</div>
+      <div><b>2. 帮助理解还是装饰？</b> 连续闭合纸带串联上下文卡片、卡尺工具、核对表盘，直观解释闭环。</div>
+      <div><b>3. 转灰度还成立？</b> 纸带走向与三站轮廓清晰，留白充足。</div>
+      <div><b>4. 并排是否抢戏？</b> 线宽克制、哑光淡底，与宋体刊头主次和谐。</div>
+    </div>
+  </div>
+  <div class="card rec">
+    <h2>候选 2 · 墨蓝编辑插画 <span class="tag">已采用</span></h2>
+    <div class="plate" id="gen-slot"><img src="hero-candidate-2.webp" alt="连续闭环阅读上下文、操作工具与核对反馈的编辑插画" onerror="this.parentElement.innerHTML='<span style=&quot;font-size:13px;color:var(--muted)&quot;>生成图待填入</span>'"></div>
+    <div class="qa">
+      <div><b>1. 隐去标题可认出本站？</b> 纸带+索引卡+卡尺+表盘的编辑杂志插画质感极佳，无文字、无机器人套路。</div>
+      <div><b>2. 帮助理解还是装饰？</b> 一眼读出「卡片上下文 → 精密工具 → 核对反馈」的连续循环。</div>
+      <div><b>3. 转灰度还成立？</b> 纸带翻转与器物明暗体积扎实，灰度下主体仍极其突出。</div>
+      <div><b>4. 并排是否抢戏？</b> 细腻低饱和，但偏暖的黄铜/纸色与全集冷蓝刊头略差一点色温（采用前可再轻度调冷）。</div>
+    </div>
+  </div>
+</div>
+</div>
+<script src="../site/action-plate.js"></script>
+<script>
+document.getElementById('cur-slot').innerHTML = actionPlate();
+
+function loopPlate(){
+  const id='loop-v03';
+  const ink='var(--ink)', mid='var(--tone-mid)', wash='var(--tone-wash)', deep='var(--tone-ink)', paper='var(--surface)', line='var(--tone-line)';
+  return `<svg viewBox="0 0 540 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一条连续闭合纸带依次经过上下文卡片、校准器械与反馈核对表盘">
+  <defs>
+    <pattern id="${id}-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M18 0H0V18" fill="none" stroke="${line}" stroke-width=".6" opacity=".6"/>
+    </pattern>
+    <pattern id="${id}-hatch" width="6" height="6" patternTransform="rotate(-38)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" stroke="${mid}" stroke-width=".9" opacity=".48"/>
+    </pattern>
+    <pattern id="${id}-shade" width="5" height="5" patternTransform="rotate(32)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V5" stroke="${ink}" stroke-width=".65" opacity=".18"/>
+    </pattern>
+  </defs>
+  <rect width="540" height="304" fill="${paper}"/>
+  <rect x="20" y="16" width="500" height="272" fill="url(#${id}-grid)"/>
+  <!-- Corner crop marks matching house style -->
+  <path d="M16 32V16h16M524 32V16h-16M16 272v16h16M524 272v16h-16" fill="none" stroke="${line}" stroke-width="1.3"/>
+  <!-- Soft floor shadows -->
+  <ellipse cx="122" cy="222" rx="64" ry="8" fill="url(#${id}-shade)"/>
+  <ellipse cx="274" cy="108" rx="70" ry="9" fill="url(#${id}-shade)"/>
+  <ellipse cx="422" cy="222" rx="60" ry="8" fill="url(#${id}-shade)"/>
+
+  <!-- Continuous closed paper ribbon loop connecting the 3 stations -->
+  <path d="M126 176C126 108 184 72 270 72C356 72 414 108 414 176C414 236 356 260 270 260C184 260 126 236 126 176Z"
+        fill="none" stroke="${wash}" stroke-width="26"/>
+  <path d="M126 176C126 108 184 72 270 72C356 72 414 108 414 176C414 236 356 260 270 260C184 260 126 236 126 176Z"
+        fill="none" stroke="${ink}" stroke-width="1.45"/>
+  <path d="M141 176C141 119 193 88 270 88C347 88 399 119 399 176C399 224 347 244 270 244C193 244 141 224 141 176Z"
+        fill="none" stroke="${mid}" stroke-width="1" stroke-dasharray="4 5"/>
+  <!-- Flow direction chevrons along the ribbon -->
+  <g fill="none" stroke="${deep}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M178 93l8-4-4 8"/>
+    <path d="M352 93l9 4-9 1"/>
+    <path d="M276 260l-9-5 9-5"/>
+  </g>
+
+  <!-- Station 1: Context (stacked index cards / sheets) -->
+  <g transform="translate(64 132)">
+    <path d="M6 12L80 0L116 44L42 58Z" fill="url(#${id}-hatch)" stroke="${ink}" stroke-width="1.25"/>
+    <path d="M4 26L78 14L114 58L40 72Z" fill="${wash}" stroke="${ink}" stroke-width="1.35"/>
+    <rect x="14" y="28" width="90" height="58" rx="4" fill="${paper}" stroke="${ink}" stroke-width="1.55" transform="rotate(-6 59 57)"/>
+    <g transform="rotate(-6 59 57)">
+      <rect x="23" y="38" width="24" height="12" rx="2" fill="${wash}" stroke="${mid}" stroke-width="1"/>
+      <path d="M54 41h40M54 47h28M24 60h70M24 68h58M24 76h42" stroke="${ink}" stroke-width="1.1" stroke-linecap="round"/>
+      <circle cx="94" cy="76" r="3" fill="${mid}"/>
+    </g>
+    <circle cx="62" cy="86" r="5" fill="${paper}" stroke="${deep}" stroke-width="1.4"/>
+    <circle cx="62" cy="86" r="2" fill="${deep}"/>
+  </g>
+
+  <!-- Station 2: Tool (precision caliper / mechanical gauge) -->
+  <g transform="translate(206 34)">
+    <rect x="4" y="18" width="128" height="44" rx="7" fill="${paper}" stroke="${ink}" stroke-width="1.55"/>
+    <rect x="12" y="25" width="112" height="14" rx="3" fill="${wash}" stroke="${line}" stroke-width="1"/>
+    <!-- Caliper scale ticks -->
+    <path d="M20 26v8M28 26v5M36 26v8M44 26v5M52 26v8M60 26v5M68 26v8M76 26v5M84 26v8M92 26v5M100 26v8M108 26v5M116 26v8" stroke="${ink}" stroke-width="1"/>
+    <!-- Sliding jaw carriage -->
+    <rect x="52" y="11" width="32" height="58" rx="4" fill="${paper}" stroke="${ink}" stroke-width="1.55"/>
+    <rect x="58" y="42" width="20" height="18" rx="2" fill="url(#${id}-hatch)" stroke="${deep}" stroke-width="1.15"/>
+    <path d="M68 18v15" stroke="${mid}" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="68" cy="11" r="4.2" fill="${mid}" stroke="${ink}" stroke-width="1.2"/>
+    <path d="M22 49h24M90 49h24" stroke="${mid}" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <path d="M68 69v10" stroke="${ink}" stroke-width="1.5"/>
+    <path d="M61 79h14" stroke="${deep}" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Station 3: Feedback (verification dial & ledger slip) -->
+  <g transform="translate(362 128)">
+    <rect x="20" y="12" width="84" height="86" rx="6" fill="url(#${id}-hatch)" stroke="${ink}" stroke-width="1.2"/>
+    <rect x="10" y="20" width="84" height="78" rx="6" fill="${paper}" stroke="${ink}" stroke-width="1.55"/>
+    <!-- Verification dial -->
+    <circle cx="52" cy="54" r="24" fill="${wash}" stroke="${ink}" stroke-width="1.45"/>
+    <circle cx="52" cy="54" r="18" fill="${paper}" stroke="${mid}" stroke-width="1.1" stroke-dasharray="2.5 3"/>
+    <path d="M41 54l7.5 7.5L64 46" fill="none" stroke="${deep}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Ledger ticks -->
+    <path d="M22 86h28M56 86h26" stroke="${ink}" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="82" cy="30" r="3.2" fill="${mid}"/>
+    <circle cx="22" cy="30" r="2.2" fill="none" stroke="${ink}" stroke-width="1.1"/>
+  </g>
+
+  <!-- Central anchor node (subtle, calm focus) -->
+  <circle cx="270" cy="172" r="28" fill="none" stroke="${line}" stroke-width="1" stroke-dasharray="3 4"/>
+  <circle cx="270" cy="172" r="14" fill="${wash}" stroke="${mid}" stroke-width="1.3"/>
+  <circle cx="270" cy="172" r="4.5" fill="${deep}"/>
+  <path d="M168 172h84M288 172h80" stroke="${line}" stroke-width="1" stroke-dasharray="3 5"/>
+  </svg>`;
+}
+document.getElementById('svg-slot').innerHTML = loopPlate();
+document.getElementById('gray-btn').onclick = () => document.body.classList.toggle('gray');
+</script>
+</body>
+</html>

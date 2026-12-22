@@ -1,0 +1,227 @@
+[
+  "[data-dr-room=\"mail\"] [data-dr=\"vote-desk\"]",
+  "[data-dr-room=\"mail\"] [data-dr=\"expand\"]",
+  "[data-dr-room=\"mail\"] [data-dr=\"collapse\"]",
+  [
+    "[data-dr-room=\"mail\"] [data-dr=\"member\"]",
+    "solo"
+  ],
+  "[data-dr-room=\"mail\"] [data-dr=\"vote-both\"]",
+  "[data-dr-room=\"mail\"] [data-dr=\"expand\"]",
+  [
+    "[data-dr-room=\"mail\"] [data-dr=\"card\"]",
+    "4"
+  ],
+  "[data-dr-room=\"mail\"] [data-dr=\"vote-draw\"]",
+  [
+    "[data-dr-room=\"mail\"] [data-dr=\"card\"]",
+    "5"
+  ],
+  "[data-dr-room=\"mail\"] [data-dr=\"vote-desk\"]",
+  [
+    "[data-dr-room=\"mail\"] [data-dr=\"mode\"]",
+    "off"
+  ],
+  "[data-dr-room=\"mail\"] [data-dr=\"vote-desk\"]",
+  "[data-dr-room=\"mail\"] summary",
+  "[data-dr-room=\"queue\"] [data-dr=\"copy\"]",
+  "[data-dr-room=\"queue\"] [data-dr=\"keep\"]",
+  [
+    "[data-dr-room=\"queue\"] [data-dr=\"pace\"]",
+    "one"
+  ],
+  [
+    "[data-dr-room=\"queue\"] [data-dr=\"view\"]",
+    "7"
+  ],
+  [
+    "[data-dr-room=\"queue\"] [data-dr=\"pace\"]",
+    "bundle"
+  ],
+  [
+    "[data-dr-room=\"queue\"] [data-dr=\"edge\"]",
+    "after"
+  ],
+  [
+    "[data-dr-room=\"queue\"] [data-dr=\"view\"]",
+    "3"
+  ],
+  [
+    "[data-dr-room=\"queue\"] [data-dr=\"view\"]",
+    "5"
+  ],
+  [
+    "[data-dr-room=\"queue\"] [data-dr=\"mode\"]",
+    "on"
+  ],
+  [
+    "[data-dr-room=\"queue\"] [data-dr=\"member\"]",
+    "none"
+  ],
+  [
+    "[data-dr-room=\"queue\"] [data-dr=\"view\"]",
+    "4"
+  ],
+  "[data-dr-room=\"queue\"] [data-dr=\"undo\"]",
+  "[data-dr-room=\"queue\"] [data-dr=\"clear\"]",
+  "[data-dr-room=\"paper\"] [data-dr=\"exchange\"]",
+  [
+    "[data-dr-room=\"paper\"] [data-dr=\"base\"]",
+    "normal"
+  ],
+  [
+    "[data-dr-room=\"paper\"] [data-dr=\"test\"]",
+    "prefer"
+  ],
+  "[data-dr-room=\"paper\"] [data-dr=\"at-35\"]",
+  "[data-dr-room=\"paper\"] [data-dr=\"at-50\"]",
+  [
+    "[data-dr-room=\"paper\"] [data-dr=\"test\"]",
+    "pass"
+  ],
+  "[data-dr-room=\"paper\"] [data-dr=\"exchange\"]",
+  "[data-dr-room=\"paper\"] [data-dr=\"at-10\"]",
+  "[data-dr-room=\"paper\"] [data-dr=\"at-20\"]",
+  "[data-dr-room=\"paper\"] [data-dr=\"at-30\"]",
+  "[data-dr-room=\"paper\"] [data-dr=\"undo\"]",
+  "[data-dr-room=\"paper\"] [data-dr=\"reset\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"post\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"launch\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"msg\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"advance\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"pulse\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"away\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"restart\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"pulse\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"away\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"finish\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"post\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"launch\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"advance\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"pulse\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"pulse\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"finish\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"post\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"undo\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"reset\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"launch\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"msg\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"advance\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"stop\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"launch\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"finish\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"advance\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"post\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"reset\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"launch\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"finish\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"msg\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"advance\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"post\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"reset\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"launch\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"away\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"msg\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"advance\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"pulse\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"away\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"finish\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"post\"]",
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"choice\"]",
+    "stay"
+  ],
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"ground\"]",
+    "r51"
+  ],
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"flip\"]",
+    "joint"
+  ],
+  "[data-dr-room=\"chess\"] [data-dr=\"submit\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"open-s\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"look\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"original\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"submit\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"open-n\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"look\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"original\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"submit\"]",
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"choice\"]",
+    "hold"
+  ],
+  "[data-dr-room=\"chess\"] [data-dr=\"submit\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"next\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"open-s\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"look\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"original\"]",
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"choice\"]",
+    "both"
+  ],
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"ground\"]",
+    "r15"
+  ],
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"flip\"]",
+    "local"
+  ],
+  "[data-dr-room=\"chess\"] [data-dr=\"submit\"]",
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"choice\"]",
+    "desk"
+  ],
+  "[data-dr-room=\"chess\"] [data-dr=\"submit\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"next\"]",
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"choice\"]",
+    "hold"
+  ],
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"ground\"]",
+    "heading"
+  ],
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"flip\"]",
+    "link"
+  ],
+  "[data-dr-room=\"chess\"] [data-dr=\"submit\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"open-n\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"look\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"original\"]",
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"choice\"]",
+    "stay"
+  ],
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"ground\"]",
+    "r51"
+  ],
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"flip\"]",
+    "again"
+  ],
+  "[data-dr-room=\"chess\"] [data-dr=\"submit\"]",
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"choice\"]",
+    "hold"
+  ],
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"ground\"]",
+    "source"
+  ],
+  [
+    "[data-dr-room=\"chess\"] [data-dr=\"flip\"]",
+    "link"
+  ],
+  "[data-dr-room=\"chess\"] [data-dr=\"submit\"]",
+  "[data-dr-room=\"chess\"] summary",
+  "[data-dr-room=\"chess\"] [data-dr=\"undo\"]",
+  "[data-dr-room=\"chess\"] [data-dr=\"reset\"]",
+  "[data-dr-room=\"mail\"] [data-dr=\"reset\"]",
+  "[data-dr-room=\"watch\"] [data-dr=\"reset\"]",
+  "[data-dr-room=\"queue\"] [data-dr=\"reset\"]"
+]

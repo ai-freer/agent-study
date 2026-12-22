@@ -1,0 +1,5058 @@
+[
+  {
+    "url": "https://github.com/openai/codex",
+    "count": 5,
+    "cited_by": [
+      "DS-17",
+      "MiniMax-01",
+      "OAI-01",
+      "OAI-07",
+      "OAI-12"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/harness-engineering/",
+    "count": 5,
+    "cited_by": [
+      "DS-16",
+      "Goog-07",
+      "MiniMax-01",
+      "OAI-02",
+      "OAI-06"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "count": 5,
+    "cited_by": [
+      "Anth-01",
+      "Anth-03",
+      "Anth-06",
+      "Anth-10",
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://claude.com/product/claude-code",
+    "count": 4,
+    "cited_by": [
+      "Anth-08",
+      "Anth-12",
+      "Anth-25",
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://enterprise.gemini.google.com/signup/gemini_team",
+    "count": 4,
+    "cited_by": [
+      "Goog-03",
+      "Goog-04",
+      "Goog-05",
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+    "count": 4,
+    "cited_by": [
+      "OAI-01",
+      "OAI-04",
+      "OAI-05",
+      "OAI-08"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/agent-sdk/overview",
+    "count": 4,
+    "cited_by": [
+      "Anth-01",
+      "Anth-09",
+      "Anth-10",
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+    "count": 4,
+    "cited_by": [
+      "Anth-01",
+      "Anth-11",
+      "Anth-24",
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+    "count": 4,
+    "cited_by": [
+      "Anth-10",
+      "Anth-11",
+      "Anth-12",
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://x.com/mr_mofun/status/2133530353814192356",
+    "count": 4,
+    "cited_by": [
+      "Anth-08",
+      "Anth-14",
+      "Anth-18",
+      "Anth-20"
+    ]
+  },
+  {
+    "url": "http://claude.ai",
+    "count": 3,
+    "cited_by": [
+      "Anth-08",
+      "Anth-09",
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://blog.cloudflare.com/code-mode/",
+    "count": 3,
+    "cited_by": [
+      "Anth-06",
+      "Anth-07",
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/agent-registry/overview",
+    "count": 3,
+    "cited_by": [
+      "Goog-01",
+      "Goog-06",
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview",
+    "count": 3,
+    "cited_by": [
+      "Goog-01",
+      "Goog-06",
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://github.com/anthropic-experimental/sandbox-runtime",
+    "count": 3,
+    "cited_by": [
+      "Anth-13",
+      "Anth-15",
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/deepseek-harness",
+    "count": 3,
+    "cited_by": [
+      "DS-01",
+      "DS-19",
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://modelcontextprotocol.io/",
+    "count": 3,
+    "cited_by": [
+      "Anth-05",
+      "Anth-07",
+      "Anth-08"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+    "count": 3,
+    "cited_by": [
+      "Anth-11",
+      "Anth-21",
+      "DS-16"
+    ]
+  },
+  {
+    "url": "http://anthropic.com/careers",
+    "count": 2,
+    "cited_by": [
+      "Anth-09",
+      "Anth-17"
+    ]
+  },
+  {
+    "url": "https://adk.dev/",
+    "count": 2,
+    "cited_by": [
+      "Goog-01",
+      "Goog-07"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2506.07982",
+    "count": 2,
+    "cited_by": [
+      "Anth-12",
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2512.02556",
+    "count": 2,
+    "cited_by": [
+      "DS-14",
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2608.25512",
+    "count": 2,
+    "cited_by": [
+      "DS-16",
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2609.19969",
+    "count": 2,
+    "cited_by": [
+      "DS-17",
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://assets.anthropic.com/m/64823ba7485345a7/Claude-Opus-4-5-System-Card.pdf",
+    "count": 2,
+    "cited_by": [
+      "Anth-15",
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+    "count": 2,
+    "cited_by": [
+      "Anth-21",
+      "Anth-22"
+    ]
+  },
+  {
+    "url": "https://claude.dev/blog/claude-code-in-the-cloud/",
+    "count": 2,
+    "cited_by": [
+      "Anth-23",
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+    "count": 2,
+    "cited_by": [
+      "Anth-21",
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/",
+    "count": 2,
+    "cited_by": [
+      "Anth-19",
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/",
+    "count": 2,
+    "cited_by": [
+      "Anth-21",
+      "Anth-22"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning",
+    "count": 2,
+    "cited_by": [
+      "Goog-04",
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/code-review",
+    "count": 2,
+    "cited_by": [
+      "Anth-23",
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/goal",
+    "count": 2,
+    "cited_by": [
+      "Anth-21",
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/memory",
+    "count": 2,
+    "cited_by": [
+      "Anth-19",
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/agents-api/multi-agent",
+    "count": 2,
+    "cited_by": [
+      "OAI-12",
+      "OAI-14"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/blog/skills-shell-tips",
+    "count": 2,
+    "cited_by": [
+      "OAI-03",
+      "OAI-04"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/build-skills",
+    "count": 2,
+    "cited_by": [
+      "OAI-05",
+      "OAI-09"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/cli",
+    "count": 2,
+    "cited_by": [
+      "OAI-01",
+      "OAI-07"
+    ]
+  },
+  {
+    "url": "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking#interleaved-thinking",
+    "count": 2,
+    "cited_by": [
+      "Anth-02",
+      "Anth-05"
+    ]
+  },
+  {
+    "url": "https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview",
+    "count": 2,
+    "cited_by": [
+      "Anth-07",
+      "Anth-08"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview",
+    "count": 2,
+    "cited_by": [
+      "Goog-01",
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://github.com/anomalyco/opencode",
+    "count": 2,
+    "cited_by": [
+      "DS-17",
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/DeepGEMM",
+    "count": 2,
+    "cited_by": [
+      "DS-15",
+      "DS-17"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/000-philosophy.md",
+    "count": 2,
+    "cited_by": [
+      "DS-05",
+      "DS-09"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/003-execution.md",
+    "count": 2,
+    "cited_by": [
+      "DS-08",
+      "DS-09"
+    ]
+  },
+  {
+    "url": "https://github.com/earendil-works/pi",
+    "count": 2,
+    "cited_by": [
+      "DS-17",
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+    "count": 2,
+    "cited_by": [
+      "Anth-03",
+      "Anth-05"
+    ]
+  },
+  {
+    "url": "https://modelcontextprotocol.io/docs/sdk",
+    "count": 2,
+    "cited_by": [
+      "Anth-05",
+      "Anth-07"
+    ]
+  },
+  {
+    "url": "https://modelcontextprotocol.io/introduction",
+    "count": 2,
+    "cited_by": [
+      "Anth-02",
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/introducing-swe-bench-verified/",
+    "count": 2,
+    "cited_by": [
+      "DS-14",
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/cookbook/patterns-agents-basic-workflows",
+    "count": 2,
+    "cited_by": [
+      "Anth-01",
+      "Anth-02"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+    "count": 2,
+    "cited_by": [
+      "Anth-06",
+      "Anth-22"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/managed-agents/memory",
+    "count": 2,
+    "cited_by": [
+      "Anth-24",
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code",
+    "count": 2,
+    "cited_by": [
+      "Anth-23",
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/claude-code",
+    "count": 2,
+    "cited_by": [
+      "Anth-03",
+      "Anth-05"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/building-effective-agents",
+    "count": 2,
+    "cited_by": [
+      "Anth-11",
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+    "count": 2,
+    "cited_by": [
+      "Anth-15",
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/code-execution-with-mcp",
+    "count": 2,
+    "cited_by": [
+      "Anth-06",
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+    "count": 2,
+    "cited_by": [
+      "Anth-10",
+      "Anth-11"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/managed-agents",
+    "count": 2,
+    "cited_by": [
+      "Anth-01",
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+    "count": 2,
+    "cited_by": [
+      "Anth-03",
+      "Anth-22"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/components-of-agent-memory",
+    "count": 2,
+    "cited_by": [
+      "Anth-19",
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "http://127.0.0.1:3082/orchestrator/api/settings/executor",
+    "count": 1,
+    "cited_by": [
+      "DS-11"
+    ]
+  },
+  {
+    "url": "http://127.0.0.1:<port",
+    "count": 1,
+    "cited_by": [
+      "DS-11"
+    ]
+  },
+  {
+    "url": "http://169.254.169.254/",
+    "count": 1,
+    "cited_by": [
+      "Goog-06"
+    ]
+  },
+  {
+    "url": "http://adk.dev",
+    "count": 1,
+    "cited_by": [
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "http://arxiv.org/abs/2504.12516",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "http://claude.ai/code",
+    "count": 1,
+    "cited_by": [
+      "Anth-13"
+    ]
+  },
+  {
+    "url": "http://claude.md",
+    "count": 1,
+    "cited_by": [
+      "Anth-03"
+    ]
+  },
+  {
+    "url": "http://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode",
+    "count": 1,
+    "cited_by": [
+      "Anth-14"
+    ]
+  },
+  {
+    "url": "http://joschu.net/blog/kl-approx.html",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "http://localhost:11434/v1/responses",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "http://skill.md",
+    "count": 1,
+    "cited_by": [
+      "OAI-04"
+    ]
+  },
+  {
+    "url": "http://www.catb.org/esr/writings/taoup/html/ch03s01.html",
+    "count": 1,
+    "cited_by": [
+      "Anth-11"
+    ]
+  },
+  {
+    "url": "http://www.incompleteideas.net/IncIdeas/BitterLesson.html",
+    "count": 1,
+    "cited_by": [
+      "Anth-11"
+    ]
+  },
+  {
+    "url": "http://www.usenix.org/conference/atc19/presentation/gao",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "http://zesty.ca/capmyths/usenix.pdf",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2025.acl-long.1126/",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/W02-0405.pdf",
+    "count": 1,
+    "cited_by": [
+      "Anth-04"
+    ]
+  },
+  {
+    "url": "https://adk.dev/workflows/",
+    "count": 1,
+    "cited_by": [
+      "Goog-01"
+    ]
+  },
+  {
+    "url": "https://agents.md/",
+    "count": 1,
+    "cited_by": [
+      "OAI-02"
+    ]
+  },
+  {
+    "url": "https://agentskills.io/",
+    "count": 1,
+    "cited_by": [
+      "Anth-08"
+    ]
+  },
+  {
+    "url": "https://agentskills.io/home",
+    "count": 1,
+    "cited_by": [
+      "OAI-04"
+    ]
+  },
+  {
+    "url": "https://ai.google.dev/gemini-api/docs/embeddings",
+    "count": 1,
+    "cited_by": [
+      "Anth-04"
+    ]
+  },
+  {
+    "url": "https://alignment.anthropic.com/2025/automated-auditing/",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://alpo.ge/remark.pdf",
+    "count": 1,
+    "cited_by": [
+      "Anth-19"
+    ]
+  },
+  {
+    "url": "https://anthropic.skilljar.com/",
+    "count": 1,
+    "cited_by": [
+      "Anth-02"
+    ]
+  },
+  {
+    "url": "https://antigravity.google/",
+    "count": 1,
+    "cited_by": [
+      "Goog-07"
+    ]
+  },
+  {
+    "url": "https://antigravity.google/blog/gemini-3-8-flash-in-google-antigravity",
+    "count": 1,
+    "cited_by": [
+      "Goog-07"
+    ]
+  },
+  {
+    "url": "https://antigravity.google/blog/introducing-google-antigravity-2-0",
+    "count": 1,
+    "cited_by": [
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://antigravity.google/docs/boost/",
+    "count": 1,
+    "cited_by": [
+      "Goog-07"
+    ]
+  },
+  {
+    "url": "https://api-docs.deepseek.com/zh-cn/guides/computer_use.md",
+    "count": 1,
+    "cited_by": [
+      "DS-04"
+    ]
+  },
+  {
+    "url": "https://api-docs.deepseek.com/zh-cn/news/news261214/",
+    "count": 1,
+    "cited_by": [
+      "DS-04"
+    ]
+  },
+  {
+    "url": "https://api.githubcopilot.com/mcp/",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://api.linear.app/graphql",
+    "count": 1,
+    "cited_by": [
+      "OAI-06"
+    ]
+  },
+  {
+    "url": "https://api.openai.com/v1/agents/sessions",
+    "count": 1,
+    "cited_by": [
+      "OAI-14"
+    ]
+  },
+  {
+    "url": "https://api.openai.com/v1/responses",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://api.ourcloud.example/v2/uploads",
+    "count": 1,
+    "cited_by": [
+      "Anth-15"
+    ]
+  },
+  {
+    "url": "https://api.slack.com/apps?new_app=1&manifest_yaml=",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://api.staging.example.com",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://arize.com/",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking#gdpval-aa",
+    "count": 1,
+    "cited_by": [
+      "DS-15"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1606.06565",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1706.03762",
+    "count": 1,
+    "cited_by": [
+      "Anth-03"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2212.10496",
+    "count": 1,
+    "cited_by": [
+      "Anth-04"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2307.13854",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2311.12983",
+    "count": 1,
+    "cited_by": [
+      "Anth-06"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2405.11143",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2406.12045",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2412.19437",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2504.12516",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2504.13171",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2504.19314",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2504.21798",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2508.14704",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2510.25726",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2511.14617",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2512.24880",
+    "count": 1,
+    "cited_by": [
+      "DS-17"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2601.07372",
+    "count": 1,
+    "cited_by": [
+      "DS-17"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2601.11868",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2605.03546",
+    "count": 1,
+    "cited_by": [
+      "DS-17"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2606.19348",
+    "count": 1,
+    "cited_by": [
+      "DS-15"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2607.05147",
+    "count": 1,
+    "cited_by": [
+      "DS-17"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2609.22978",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/pdf/2306.15595",
+    "count": 1,
+    "cited_by": [
+      "Anth-03"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/pdf/2512.24601",
+    "count": 1,
+    "cited_by": [
+      "Anth-11"
+    ]
+  },
+  {
+    "url": "https://assets.anthropic.com/m/1632cded0a125333/original/Contextual-Retrieval-Appendix-2.pdf",
+    "count": 1,
+    "cited_by": [
+      "Anth-04"
+    ]
+  },
+  {
+    "url": "https://assets.anthropic.com/m/c52125297b85a42/original/Confidential_Inference_Paper.pdf",
+    "count": 1,
+    "cited_by": [
+      "Anth-16"
+    ]
+  },
+  {
+    "url": "https://bits.logic.inc/p/ai-is-forcing-us-to-write-good-code",
+    "count": 1,
+    "cited_by": [
+      "OAI-02"
+    ]
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/ai-agents-intensive-recap/",
+    "count": 1,
+    "cited_by": [
+      "Goog-03"
+    ]
+  },
+  {
+    "url": "https://blog.x.com/en/engineering/diffy-testing-services-without-writing-tests",
+    "count": 1,
+    "cited_by": [
+      "Anth-19"
+    ]
+  },
+  {
+    "url": "https://blogs.cisco.com/ai/from-an-idea-to-a-live-app-on-cisco-in-minutes",
+    "count": 1,
+    "cited_by": [
+      "OAI-07"
+    ]
+  },
+  {
+    "url": "https://bolt.new/",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://brandon.dimcheff.com/2018/02/rainbow-deploys-with-kubernetes/",
+    "count": 1,
+    "cited_by": [
+      "Anth-02"
+    ]
+  },
+  {
+    "url": "https://bun.com/",
+    "count": 1,
+    "cited_by": [
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://bun.com/blog/bun-in-rust",
+    "count": 1,
+    "cited_by": [
+      "Anth-19"
+    ]
+  },
+  {
+    "url": "https://chatgpt.com/backend-api/codex/responses",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://claude.ai/code",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://claude.com/blog/ai-code-migration",
+    "count": 1,
+    "cited_by": [
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://claude.com/blog/auto-mode",
+    "count": 1,
+    "cited_by": [
+      "Anth-15"
+    ]
+  },
+  {
+    "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+    "count": 1,
+    "cited_by": [
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://claude.com/blog/harnessing-claudes-intelligence",
+    "count": 1,
+    "cited_by": [
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://claude.com/connectors",
+    "count": 1,
+    "cited_by": [
+      "Anth-15"
+    ]
+  },
+  {
+    "url": "https://claude.com/platform/claude-managed-agents",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://claude.com/product/tag",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/agent-observability-on-the-claude-platform",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/building-agents-with-skills-equipping-agents-for-specialized-work",
+    "count": 1,
+    "cited_by": [
+      "Anth-22"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them",
+    "count": 1,
+    "cited_by": [
+      "Anth-22"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
+    "count": 1,
+    "cited_by": [
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/getting-started-with-loops",
+    "count": 1,
+    "cited_by": [
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/giving-companies-more-control-over-their-ai-agents-with-nvidia",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/how-an-anthropic-japan-business-development-representative-runs-his-day",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/multi-agent-coordination-patterns",
+    "count": 1,
+    "cited_by": [
+      "Anth-22"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/seeing-like-an-agent",
+    "count": 1,
+    "cited_by": [
+      "Anth-22"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/structured-outputs-on-the-claude-developer-platform",
+    "count": 1,
+    "cited_by": [
+      "Anth-22"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/the-anatomy-of-effective-commerce-agents#:~:text=In%20our%20comparisons%20across%20several%20enterprise%20deployments,latency%20per%20task",
+    "count": 1,
+    "cited_by": [
+      "Anth-22"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/whats-new-in-claude-managed-agents",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://claude.dev/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code/",
+    "count": 1,
+    "cited_by": [
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://claude.dev/blog/automating-eval-design-and-hillclimbing/",
+    "count": 1,
+    "cited_by": [
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://claude.dev/blog/building-effective-agent-automations/",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://claude.dev/blog/building-with-claude-sonnet-5-5/",
+    "count": 1,
+    "cited_by": [
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://claude.dev/blog/getting-started-with-claude-code-mods/",
+    "count": 1,
+    "cited_by": [
+      "DS-19"
+    ]
+  },
+  {
+    "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://claude.dev/blog/seeing-like-an-agent/",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://claude.dev/blog/solving-code-review-at-anthropic/",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/bigquery",
+    "count": 1,
+    "cited_by": [
+      "Goog-02"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning/a-devs-guide-to-production-ready-ai-agents",
+    "count": 1,
+    "cited_by": [
+      "Goog-03"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning/innovations-from-google-io-26-on-google-cloud",
+    "count": 1,
+    "cited_by": [
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform?e=48754805",
+    "count": 1,
+    "cited_by": [
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/blog/products/data-analytics",
+    "count": 1,
+    "cited_by": [
+      "Goog-05"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing",
+    "count": 1,
+    "cited_by": [
+      "Goog-05"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/blog/products/data-analytics/knowledge-catalog-self-learning-context-enrichment-for-ai-agents",
+    "count": 1,
+    "cited_by": [
+      "Goog-05"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/blog/products/databases",
+    "count": 1,
+    "cited_by": [
+      "Goog-04"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/blog/products/databases/how-to-get-your-agent-near-100-percent-accurate-data",
+    "count": 1,
+    "cited_by": [
+      "Goog-04"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/blog/topics/ai-infrastructure/agent-compute-engine-deep-dive",
+    "count": 1,
+    "cited_by": [
+      "Goog-06"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/blog/topics/ai-infrastructure/introducing-agent-compute-engine-and-expanded-agent-governance",
+    "count": 1,
+    "cited_by": [
+      "Goog-06"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/blog/topics/developers-practitioners",
+    "count": 1,
+    "cited_by": [
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/blog/topics/developers-practitioners/agent-factory-recap-agent-harnesses-shifting-left-and-autonomous-coding",
+    "count": 1,
+    "cited_by": [
+      "Goog-07"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/blog/topics/developers-practitioners/io26-news-for-agent-developers-on-google-cloud",
+    "count": 1,
+    "cited_by": [
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/discover/agent-harness",
+    "count": 1,
+    "cited_by": [
+      "Goog-02"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/discover/agent-harness?e=48754805",
+    "count": 1,
+    "cited_by": [
+      "Goog-07"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/discover/ai-context-engineering",
+    "count": 1,
+    "cited_by": [
+      "Goog-01"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/discover/what-are-ai-agents",
+    "count": 1,
+    "cited_by": [
+      "Goog-02"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/discover/what-are-ai-agents#what-is-the-difference-between-ai-agents-ai-assistants-and-bots",
+    "count": 1,
+    "cited_by": [
+      "Goog-01"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/discover/what-is-model-context-protocol",
+    "count": 1,
+    "cited_by": [
+      "Goog-02"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/learn/what-is-artificial-intelligence",
+    "count": 1,
+    "cited_by": [
+      "Goog-02"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/logging",
+    "count": 1,
+    "cited_by": [
+      "Goog-02"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/monitoring",
+    "count": 1,
+    "cited_by": [
+      "Goog-02"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/pubsub",
+    "count": 1,
+    "cited_by": [
+      "Goog-02"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/run",
+    "count": 1,
+    "cited_by": [
+      "Goog-02"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/spanner",
+    "count": 1,
+    "cited_by": [
+      "Goog-02"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/storage",
+    "count": 1,
+    "cited_by": [
+      "Goog-02"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/titanium?e=48754805",
+    "count": 1,
+    "cited_by": [
+      "Goog-06"
+    ]
+  },
+  {
+    "url": "https://cloud.google.com/use-cases/ai-chatbot",
+    "count": 1,
+    "cited_by": [
+      "Goog-02"
+    ]
+  },
+  {
+    "url": "https://cloudscaling.com/blog/cloud-computing/the-history-of-pets-vs-cattle/",
+    "count": 1,
+    "cited_by": [
+      "Anth-11"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/agent-teams",
+    "count": 1,
+    "cited_by": [
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/auto-mode-config",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/best-practices",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/checkpointing#limitations",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/claude-code-on-the-web",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/claude-projects",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/claude-ship",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/cloud-environments",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/code-review-customize",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/commands",
+    "count": 1,
+    "cited_by": [
+      "Anth-22"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/devcontainer",
+    "count": 1,
+    "cited_by": [
+      "Anth-15"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/github-actions",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/glossary#agentic-harness",
+    "count": 1,
+    "cited_by": [
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/hooks",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/hooks-guide",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/memory#audit-your-instruction-files",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/model-config#adjust-effort-level",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/overview",
+    "count": 1,
+    "cited_by": [
+      "DS-17"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/permission-modes#what-the-classifier-blocks-by-default",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/permissions",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/permissions#bash-rule-limits",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/permissions#precedence-among-rules-hooks-and-mods",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/plugins/mods/reference",
+    "count": 1,
+    "cited_by": [
+      "DS-19"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/routines",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/sandbox-environments",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/sandbox-setup#set-up-linux-and-wsl2",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/sandbox-troubleshooting",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/sandboxing",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/self-hosted-environments",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/skills#run-and-verify-your-app",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/sub-agents",
+    "count": 1,
+    "cited_by": [
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://code.claude.com/docs/en/workflows",
+    "count": 1,
+    "cited_by": [
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://cohere.com/rerank",
+    "count": 1,
+    "cited_by": [
+      "Anth-04"
+    ]
+  },
+  {
+    "url": "https://console.anthropic.com/",
+    "count": 1,
+    "cited_by": [
+      "Anth-02"
+    ]
+  },
+  {
+    "url": "https://console.anthropic.com/workbench",
+    "count": 1,
+    "cited_by": [
+      "Anth-01"
+    ]
+  },
+  {
+    "url": "https://console.cloud.google.com/dataplex/studio",
+    "count": 1,
+    "cited_by": [
+      "Goog-05"
+    ]
+  },
+  {
+    "url": "https://continual-learning-bench.com/news/cl-bench-1-0/",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://cookbook.openai.com/articles/codex_exec_plans",
+    "count": 1,
+    "cited_by": [
+      "OAI-02"
+    ]
+  },
+  {
+    "url": "https://cursor.com/blog/scaling-agents",
+    "count": 1,
+    "cited_by": [
+      "OAI-05"
+    ]
+  },
+  {
+    "url": "https://deepseek-harness.github.io/deepseek-harness/reference/",
+    "count": 1,
+    "cited_by": [
+      "DS-19"
+    ]
+  },
+  {
+    "url": "https://deepswe.datacurve.ai/",
+    "count": 1,
+    "cited_by": [
+      "DS-17"
+    ]
+  },
+  {
+    "url": "https://developer.nvidia.com/blog/confidential-computing-on-h100-gpus-for-secure-and-trustworthy-ai/",
+    "count": 1,
+    "cited_by": [
+      "Anth-16"
+    ]
+  },
+  {
+    "url": "https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/api-reference/chat/object",
+    "count": 1,
+    "cited_by": [
+      "OAI-08"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/api-reference/responses/object",
+    "count": 1,
+    "cited_by": [
+      "OAI-08"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/agents-api/architecture",
+    "count": 1,
+    "cited_by": [
+      "OAI-14"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted",
+    "count": 1,
+    "cited_by": [
+      "OAI-12"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted",
+    "count": 1,
+    "cited_by": [
+      "OAI-14"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#sandbox-providers",
+    "count": 1,
+    "cited_by": [
+      "OAI-12"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/agents-api/overview",
+    "count": 1,
+    "cited_by": [
+      "OAI-12"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/agents-api/quickstart",
+    "count": 1,
+    "cited_by": [
+      "OAI-12"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/agents-api/sessions#continue-or-steer-the-work",
+    "count": 1,
+    "cited_by": [
+      "OAI-14"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/agents-api/sessions/events",
+    "count": 1,
+    "cited_by": [
+      "OAI-14"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/agents-api/sessions/events#fetch-items-and-turns",
+    "count": 1,
+    "cited_by": [
+      "OAI-14"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/agents-api/tools/functions",
+    "count": 1,
+    "cited_by": [
+      "OAI-14"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/compaction",
+    "count": 1,
+    "cited_by": [
+      "OAI-12"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/context-management",
+    "count": 1,
+    "cited_by": [
+      "OAI-03"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/function-calling/#tool-choice",
+    "count": 1,
+    "cited_by": [
+      "OAI-08"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/migrate-to-responses",
+    "count": 1,
+    "cited_by": [
+      "OAI-04"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "count": 1,
+    "cited_by": [
+      "OAI-08"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/prompt-caching#extended-prompt-cache-retention",
+    "count": 1,
+    "cited_by": [
+      "OAI-08"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/realtime-costs/#truncation",
+    "count": 1,
+    "cited_by": [
+      "OAI-08"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling",
+    "count": 1,
+    "cited_by": [
+      "OAI-12"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/tools-shell",
+    "count": 1,
+    "cited_by": [
+      "OAI-03"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/tools-skills",
+    "count": 1,
+    "cited_by": [
+      "OAI-03"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/tools-tool-search",
+    "count": 1,
+    "cited_by": [
+      "OAI-12"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "count": 1,
+    "cited_by": [
+      "OAI-12"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/pricing?latest-pricing=flex",
+    "count": 1,
+    "cited_by": [
+      "OAI-08"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/reference/resources/containers",
+    "count": 1,
+    "cited_by": [
+      "OAI-04"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/api/reference/resources/skills",
+    "count": 1,
+    "cited_by": [
+      "OAI-04"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/blog/codex-as-a-platform",
+    "count": 1,
+    "cited_by": [
+      "OAI-07"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/blog/eval-skills",
+    "count": 1,
+    "cited_by": [
+      "OAI-09"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/blog/responses-api/",
+    "count": 1,
+    "cited_by": [
+      "OAI-08"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+    "count": 1,
+    "cited_by": [
+      "OAI-05"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/",
+    "count": 1,
+    "cited_by": [
+      "OAI-05"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/app",
+    "count": 1,
+    "cited_by": [
+      "OAI-07"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/app-server",
+    "count": 1,
+    "cited_by": [
+      "OAI-07"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/app-server/",
+    "count": 1,
+    "cited_by": [
+      "OAI-06"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/app-server/#dynamic-tool-calls-experimental",
+    "count": 1,
+    "cited_by": [
+      "OAI-06"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/automations/",
+    "count": 1,
+    "cited_by": [
+      "OAI-05"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/build-skills#create-a-skill",
+    "count": 1,
+    "cited_by": [
+      "OAI-09"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/codex-sdk",
+    "count": 1,
+    "cited_by": [
+      "OAI-07"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/config-advanced#custom-model-providers",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/environments/git-worktrees/",
+    "count": 1,
+    "cited_by": [
+      "OAI-05"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/extend/mcp",
+    "count": 1,
+    "cited_by": [
+      "OAI-07"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/features/",
+    "count": 1,
+    "cited_by": [
+      "OAI-05"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/ide",
+    "count": 1,
+    "cited_by": [
+      "OAI-07"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/models/",
+    "count": 1,
+    "cited_by": [
+      "OAI-05"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/non-interactive-mode",
+    "count": 1,
+    "cited_by": [
+      "OAI-07"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/open-source",
+    "count": 1,
+    "cited_by": [
+      "OAI-07"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/projects",
+    "count": 1,
+    "cited_by": [
+      "OAI-05"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/quickstart/",
+    "count": 1,
+    "cited_by": [
+      "OAI-05"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/codex/skills/",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop",
+    "count": 1,
+    "cited_by": [
+      "OAI-10"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/cookbook/examples/prompt_caching101/",
+    "count": 1,
+    "cited_by": [
+      "OAI-08"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/cookbook/examples/prompt_caching_201",
+    "count": 1,
+    "cited_by": [
+      "OAI-08"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/cookbook/examples/responses_api/reasoning_items#caching",
+    "count": 1,
+    "cited_by": [
+      "OAI-08"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/cookbook/examples/skills_in_api",
+    "count": 1,
+    "cited_by": [
+      "OAI-04"
+    ]
+  },
+  {
+    "url": "https://developers.openai.com/mcp",
+    "count": 1,
+    "cited_by": [
+      "OAI-12"
+    ]
+  },
+  {
+    "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use#best-practices-for-tool-definitions",
+    "count": 1,
+    "cited_by": [
+      "Anth-05"
+    ]
+  },
+  {
+    "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use#tool-use-system-prompt",
+    "count": 1,
+    "cited_by": [
+      "Anth-05"
+    ]
+  },
+  {
+    "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview",
+    "count": 1,
+    "cited_by": [
+      "Anth-05"
+    ]
+  },
+  {
+    "url": "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking",
+    "count": 1,
+    "cited_by": [
+      "Anth-02"
+    ]
+  },
+  {
+    "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+    "count": 1,
+    "cited_by": [
+      "Anth-04"
+    ]
+  },
+  {
+    "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+    "count": 1,
+    "cited_by": [
+      "Anth-03"
+    ]
+  },
+  {
+    "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use#example-api-response-with-a-tool-use-content-block",
+    "count": 1,
+    "cited_by": [
+      "Anth-01"
+    ]
+  },
+  {
+    "url": "https://docs.anthropic.com/llms.txt",
+    "count": 1,
+    "cited_by": [
+      "Anth-05"
+    ]
+  },
+  {
+    "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#multi-context-window-workflows",
+    "count": 1,
+    "cited_by": [
+      "Anth-09"
+    ]
+  },
+  {
+    "url": "https://docs.claude.com/en/docs/claude-code/claude-code-on-the-web",
+    "count": 1,
+    "cited_by": [
+      "Anth-13"
+    ]
+  },
+  {
+    "url": "https://docs.claude.com/en/docs/claude-code/sandboxing",
+    "count": 1,
+    "cited_by": [
+      "Anth-13"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/alloydb/docs/ai/context-sets-overview",
+    "count": 1,
+    "cited_by": [
+      "Goog-04"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/architecture",
+    "count": 1,
+    "cited_by": [
+      "Goog-01"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/architecture/choose-agentic-ai-architecture-components",
+    "count": 1,
+    "cited_by": [
+      "Goog-01"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system",
+    "count": 1,
+    "cited_by": [
+      "Goog-01"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system#loop-pattern",
+    "count": 1,
+    "cited_by": [
+      "Goog-07"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system#sequential-pattern",
+    "count": 1,
+    "cited_by": [
+      "Goog-07"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/architecture/multiagent-ai-system",
+    "count": 1,
+    "cited_by": [
+      "Goog-01"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/glossary#ai-agents",
+    "count": 1,
+    "cited_by": [
+      "Goog-01"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/glossary#retrieval-augmented-generation",
+    "count": 1,
+    "cited_by": [
+      "Goog-01"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/docs/starter-tier",
+    "count": 1,
+    "cited_by": [
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/managed-agents",
+    "count": 1,
+    "cited_by": [
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/quickstart-adk",
+    "count": 1,
+    "cited_by": [
+      "Goog-01"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/skill-registry",
+    "count": 1,
+    "cited_by": [
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking",
+    "count": 1,
+    "cited_by": [
+      "Goog-01"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation",
+    "count": 1,
+    "cited_by": [
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview",
+    "count": 1,
+    "cited_by": [
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/gemini/data-agents",
+    "count": 1,
+    "cited_by": [
+      "Goog-04"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/generative-ai-app-builder/docs",
+    "count": 1,
+    "cited_by": [
+      "Goog-02"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/iam/docs",
+    "count": 1,
+    "cited_by": [
+      "Goog-02"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/iam/docs/agent-identity-overview",
+    "count": 1,
+    "cited_by": [
+      "Goog-06"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/knowledge-catalog/docs/about-enrichment-tasks",
+    "count": 1,
+    "cited_by": [
+      "Goog-05"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/knowledge-catalog/docs/introduction",
+    "count": 1,
+    "cited_by": [
+      "Goog-05"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/knowledge-catalog/docs/knowledge-studio",
+    "count": 1,
+    "cited_by": [
+      "Goog-05"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/run/docs/ai-agents",
+    "count": 1,
+    "cited_by": [
+      "Goog-01"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/spanner/docs/context-sets-overview",
+    "count": 1,
+    "cited_by": [
+      "Goog-04"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/sql/docs/mysql/context-sets-overview",
+    "count": 1,
+    "cited_by": [
+      "Goog-04"
+    ]
+  },
+  {
+    "url": "https://docs.cloud.google.com/sql/docs/postgres/context-sets-overview",
+    "count": 1,
+    "cited_by": [
+      "Goog-04"
+    ]
+  },
+  {
+    "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://docs.google.com/forms/d/17-u6fXLEUpfmid3cl99cTdO-INuEeQYQqzNjmd4WwRg/",
+    "count": 1,
+    "cited_by": [
+      "Goog-06"
+    ]
+  },
+  {
+    "url": "https://docs.kernel.org/admin-guide/hw-vuln/core-scheduling.html",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://docs.langchain.com/langsmith/evaluation",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/index.html#wave-quant",
+    "count": 1,
+    "cited_by": [
+      "DS-15"
+    ]
+  },
+  {
+    "url": "https://docs.osgi.org/specification/osgi.core/8.0.0/",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://docs.python.org/3/howto/descriptor.html",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://docs.voyageai.com/docs/reranker",
+    "count": 1,
+    "cited_by": [
+      "Anth-04"
+    ]
+  },
+  {
+    "url": "https://doi.org/10.1145/3689031.3696075",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://doi.org/10.1145/3694715.3695967",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://doi.org/10.48550/arXiv.2402.03300",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://doi.org/10.48550/arXiv.2405.04434",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://effect.website/",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Eating_your_own_dog_food",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/GVisor",
+    "count": 1,
+    "cited_by": [
+      "Anth-15"
+    ]
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Generative_adversarial_network",
+    "count": 1,
+    "cited_by": [
+      "Anth-10"
+    ]
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Piper_%28source_control_system%29",
+    "count": 1,
+    "cited_by": [
+      "Anth-20"
+    ]
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Poka-yoke",
+    "count": 1,
+    "cited_by": [
+      "Anth-01"
+    ]
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Seccomp",
+    "count": 1,
+    "cited_by": [
+      "Anth-15"
+    ]
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Server-sent_events",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Swiss_cheese_model",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://erlang.org/download/armstrong_thesis_2003.pdf",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://evil.example",
+    "count": 1,
+    "cited_by": [
+      "OAI-11"
+    ]
+  },
+  {
+    "url": "https://example.com",
+    "count": 1,
+    "cited_by": [
+      "Anth-13"
+    ]
+  },
+  {
+    "url": "https://fiction.live/stories/Fiction-liveBench-April-6-2025/oQdzQvKHw8JyXbN87",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://frontierswe.com/blog/v2",
+    "count": 1,
+    "cited_by": [
+      "DS-17"
+    ]
+  },
+  {
+    "url": "https://gcc.gnu.org/",
+    "count": 1,
+    "cited_by": [
+      "Anth-18"
+    ]
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gccint/Torture-Tests.html",
+    "count": 1,
+    "cited_by": [
+      "Anth-18"
+    ]
+  },
+  {
+    "url": "https://ghuntley.com/loop/",
+    "count": 1,
+    "cited_by": [
+      "OAI-02"
+    ]
+  },
+  {
+    "url": "https://ghuntley.com/ralph/",
+    "count": 1,
+    "cited_by": [
+      "Anth-10"
+    ]
+  },
+  {
+    "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://github.blog/2016-02-03-scientist/",
+    "count": 1,
+    "cited_by": [
+      "Anth-19"
+    ]
+  },
+  {
+    "url": "https://github.blog/changelog/2026-07-07-codex-as-agent-provider-and-agentic-enhancements-in-jetbrains-ides/",
+    "count": 1,
+    "cited_by": [
+      "OAI-07"
+    ]
+  },
+  {
+    "url": "https://github.com/$DSH_SUPERAGENT_GITHUB_REPOSITORY.git",
+    "count": 1,
+    "cited_by": [
+      "DS-11"
+    ]
+  },
+  {
+    "url": "https://github.com/9600dev/llmvm",
+    "count": 1,
+    "cited_by": [
+      "Anth-06"
+    ]
+  },
+  {
+    "url": "https://github.com/MiniMax-AI/MiniMax-M2",
+    "count": 1,
+    "cited_by": [
+      "DS-15"
+    ]
+  },
+  {
+    "url": "https://github.com/MiniMax-AI/mcode-stack",
+    "count": 1,
+    "cited_by": [
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://github.com/MiniMax-AI/minimax-code",
+    "count": 1,
+    "cited_by": [
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://github.com/MiniMax-AI/minimax-code/blob/main/docs/MiniMax_Code_Technical_Report_ZH.pdf",
+    "count": 1,
+    "cited_by": [
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "count": 1,
+    "cited_by": [
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://github.com/THUDM/slime",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://github.com/anthropics/anthropic-quickstarts/tree/main/computer-use-demo",
+    "count": 1,
+    "cited_by": [
+      "Anth-01"
+    ]
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code",
+    "count": 1,
+    "cited_by": [
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md",
+    "count": 1,
+    "cited_by": [
+      "Anth-10"
+    ]
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/tree/main/mods/diff",
+    "count": 1,
+    "cited_by": [
+      "DS-19"
+    ]
+  },
+  {
+    "url": "https://github.com/anthropics/claude-cookbooks/blob/main/tool_use/programmatic_tool_calling_ptc.ipynb",
+    "count": 1,
+    "cited_by": [
+      "Anth-06"
+    ]
+  },
+  {
+    "url": "https://github.com/anthropics/claude-cookbooks/blob/main/tool_use/tool_search_with_embeddings.ipynb",
+    "count": 1,
+    "cited_by": [
+      "Anth-06"
+    ]
+  },
+  {
+    "url": "https://github.com/anthropics/claude-cookbooks/tree/main/skills",
+    "count": 1,
+    "cited_by": [
+      "Anth-08"
+    ]
+  },
+  {
+    "url": "https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding",
+    "count": 1,
+    "cited_by": [
+      "Anth-09"
+    ]
+  },
+  {
+    "url": "https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/daily-brief",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://github.com/anthropics/claudes-c-compiler",
+    "count": 1,
+    "cited_by": [
+      "Anth-18"
+    ]
+  },
+  {
+    "url": "https://github.com/anthropics/single-agent-loop-kit",
+    "count": 1,
+    "cited_by": [
+      "Anth-22"
+    ]
+  },
+  {
+    "url": "https://github.com/anthropics/skills/tree/main/document-skills/pdf",
+    "count": 1,
+    "cited_by": [
+      "Anth-08"
+    ]
+  },
+  {
+    "url": "https://github.com/anthropics/skills/tree/main/skills/claude-api",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://github.com/bird-bench/livesqlbench",
+    "count": 1,
+    "cited_by": [
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://github.com/can1357/oh-my-pi",
+    "count": 1,
+    "cited_by": [
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://github.com/containers/bubblewrap",
+    "count": 1,
+    "cited_by": [
+      "Anth-13"
+    ]
+  },
+  {
+    "url": "https://github.com/context-labs/halo",
+    "count": 1,
+    "cited_by": [
+      "OAI-10"
+    ]
+  },
+  {
+    "url": "https://github.com/datacurve-ai/deep-swe",
+    "count": 1,
+    "cited_by": [
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/3FS",
+    "count": 1,
+    "cited_by": [
+      "DS-15"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/3fs",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/DeepGEMM/pull/304",
+    "count": 1,
+    "cited_by": [
+      "DS-15"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/DeepSeek-Math-V2",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/DeepSelect",
+    "count": 1,
+    "cited_by": [
+      "DS-17"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/FlashMLA",
+    "count": 1,
+    "cited_by": [
+      "DS-17"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/TileKernels",
+    "count": 1,
+    "cited_by": [
+      "DS-17"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/deepseek-harness/blob/HEAD/packages/boot/remote-config/README.md#reading-and-subscribing",
+    "count": 1,
+    "cited_by": [
+      "DS-19"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/dsh-libreoffice-kit",
+    "count": 1,
+    "cited_by": [
+      "DS-19"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+    "count": 1,
+    "cited_by": [
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/001-domain.md",
+    "count": 1,
+    "cited_by": [
+      "DS-06"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/002-authorization.md",
+    "count": 1,
+    "cited_by": [
+      "DS-07"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/004-prompts.md",
+    "count": 1,
+    "cited_by": [
+      "DS-09"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/005-panel.md",
+    "count": 1,
+    "cited_by": [
+      "DS-10"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/006-deployment.md",
+    "count": 1,
+    "cited_by": [
+      "DS-11"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/007-architecture.md",
+    "count": 1,
+    "cited_by": [
+      "DS-12"
+    ]
+  },
+  {
+    "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/008-cookbook.md",
+    "count": 1,
+    "cited_by": [
+      "DS-13"
+    ]
+  },
+  {
+    "url": "https://github.com/derrickchoi-openai/design-desk/blob/main/docs/documentation.md",
+    "count": 1,
+    "cited_by": [
+      "OAI-05"
+    ]
+  },
+  {
+    "url": "https://github.com/derrickchoi-openai/design-desk/blob/main/docs/implement.md",
+    "count": 1,
+    "cited_by": [
+      "OAI-05"
+    ]
+  },
+  {
+    "url": "https://github.com/derrickchoi-openai/design-desk/blob/main/docs/plans.md",
+    "count": 1,
+    "cited_by": [
+      "OAI-05"
+    ]
+  },
+  {
+    "url": "https://github.com/derrickchoi-openai/design-desk/blob/main/docs/prompt.md",
+    "count": 1,
+    "cited_by": [
+      "OAI-05"
+    ]
+  },
+  {
+    "url": "https://github.com/doitsujin/dxvk",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://github.com/dragonflyoss/nydus",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://github.com/e2b-dev/E2B",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://github.com/facebook/sapling/blob/79071c2a3ea20c36ed71332608535e5801101bba/eden/mononoke/mononoke_types/serialization/bonsai.thrift#L50",
+    "count": 1,
+    "cited_by": [
+      "Anth-20"
+    ]
+  },
+  {
+    "url": "https://github.com/facebook/sapling/blob/main/eden/mononoke/README.md",
+    "count": 1,
+    "cited_by": [
+      "Anth-20"
+    ]
+  },
+  {
+    "url": "https://github.com/gcanti/fp-ts",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://github.com/google/agents-cli",
+    "count": 1,
+    "cited_by": [
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://github.com/google/skills",
+    "count": 1,
+    "cited_by": [
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://github.com/google/skills/tree/main",
+    "count": 1,
+    "cited_by": [
+      "Goog-07"
+    ]
+  },
+  {
+    "url": "https://github.com/google/skills/tree/main/skills/cloud/gemini-agents-api",
+    "count": 1,
+    "cited_by": [
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://github.com/google/skills/tree/main/skills/cloud/gemini-interactions-api",
+    "count": 1,
+    "cited_by": [
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://github.com/harbor-framework/terminal-bench",
+    "count": 1,
+    "cited_by": [
+      "DS-17"
+    ]
+  },
+  {
+    "url": "https://github.com/harbor-framework/terminal-bench-science",
+    "count": 1,
+    "cited_by": [
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://github.com/harveyai/harvey-labs",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://github.com/kvcache-ai/AgentENV/tree/main/storage/overlaybd",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://github.com/microsoft/litebox",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://github.com/moby/moby",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://github.com/modelcontextprotocol/servers",
+    "count": 1,
+    "cited_by": [
+      "Anth-07"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/1fc72c647fd52e3e73d4309c3b568d4d5fe012b5/codex-rs/protocol/src/prompts/permissions/approval_policy/on_request.md",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/1fc72c647fd52e3e73d4309c3b568d4d5fe012b5/codex-rs/protocol/src/prompts/permissions/sandbox_mode/workspace_write.md",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/2a68b74b9bf16b64e285495c1b149d7d6ac8bdf4/codex-rs/codex-api/src/sse/responses.rs#L334-L342",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/338f2d634b2360ef3c899cac7e61a22c6b49c94f/codex-rs/core/src/codex.rs#L279-L288",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/338f2d634b2360ef3c899cac7e61a22c6b49c94f/codex-rs/core/src/config/mod.rs#L1474-L1483",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/99f47d6e9a3546c14c43af99c7a58fa6bd130548/codex-rs/core/src/codex.rs#L1017-L1035",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/99f47d6e9a3546c14c43af99c7a58fa6bd130548/codex-rs/core/src/codex.rs#L1037-L1057",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/99f47d6e9a3546c14c43af99c7a58fa6bd130548/codex-rs/core/src/codex.rs#L1387-L1415",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/99f47d6e9a3546c14c43af99c7a58fa6bd130548/codex-rs/core/src/codex.rs#L2558-L2560",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/99f47d6e9a3546c14c43af99c7a58fa6bd130548/codex-rs/core/src/environment_context.rs#L51-L71",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/99f47d6e9a3546c14c43af99c7a58fa6bd130548/codex-rs/core/src/project_doc.rs#L37-L42",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/99f47d6e9a3546c14c43af99c7a58fa6bd130548/codex-rs/core/src/skills/model.rs#L6-L13",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/99f47d6e9a3546c14c43af99c7a58fa6bd130548/codex-rs/core/src/skills/render.rs#L20",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/d886a8646cb8d3671c3029d08ae8f13fa6536899/codex-rs/core/src/model_provider_info.rs#L141",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/d886a8646cb8d3671c3029d08ae8f13fa6536899/codex-rs/core/src/model_provider_info.rs#L143",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/e2c994e32a31415e87070bef28ed698968d2e549/SUMMARY.md",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/e2c994e32a31415e87070bef28ed698968d2e549/codex-rs/core/src/codex.rs#L1424",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/blob/e958d0337e98f6398771917867d7de689dab3b7a/codex-rs/core/gpt-5.2-codex_prompt.md",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/pull/1527",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/pull/1641",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/pull/2611",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/pull/642",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/codex/pull/8798",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/skills/tree/main/skills/.system/skill-creator",
+    "count": 1,
+    "cited_by": [
+      "OAI-09"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/symphony",
+    "count": 1,
+    "cited_by": [
+      "OAI-06"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/symphony/blob/main/SPEC.md",
+    "count": 1,
+    "cited_by": [
+      "OAI-06"
+    ]
+  },
+  {
+    "url": "https://github.com/opencontainers/image-spec",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://github.com/settings/personal-access-tokens/new",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://github.com/shigma/schemastery",
+    "count": 1,
+    "cited_by": [
+      "DS-19"
+    ]
+  },
+  {
+    "url": "https://github.com/sierra-research/tau2-bench",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://google.github.io/A2A/",
+    "count": 1,
+    "cited_by": [
+      "Goog-08"
+    ]
+  },
+  {
+    "url": "https://harborframework.com/",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://help.openai.com/en/articles/12574142-chatgpt-atlas-data-controls-and-privacy#h_1976eefb25",
+    "count": 1,
+    "cited_by": [
+      "OAI-13"
+    ]
+  },
+  {
+    "url": "https://homepages.inf.ed.ac.uk/wadler/papers/linear/linear.ps",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://homes.luddy.indiana.edu/sabry/files/yield.pdf",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://huggingface.co/blog/Esmail-AGumaan/attention-is-all-you-need",
+    "count": 1,
+    "cited_by": [
+      "Anth-03"
+    ]
+  },
+  {
+    "url": "https://huggingface.co/collections/deepseek-ai/deepseek-v4",
+    "count": 1,
+    "cited_by": [
+      "DS-15"
+    ]
+  },
+  {
+    "url": "https://huggingface.co/datasets/openai/MMMLU",
+    "count": 1,
+    "cited_by": [
+      "DS-15"
+    ]
+  },
+  {
+    "url": "https://huggingface.co/datasets/openai/mrcr",
+    "count": 1,
+    "cited_by": [
+      "DS-15"
+    ]
+  },
+  {
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp/tree/main/inference",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/tree/main/inference",
+    "count": 1,
+    "cited_by": [
+      "DS-15"
+    ]
+  },
+  {
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+    "count": 1,
+    "cited_by": [
+      "DS-17"
+    ]
+  },
+  {
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "count": 1,
+    "cited_by": [
+      "DS-04"
+    ]
+  },
+  {
+    "url": "https://infoscience.epfl.ch/record/176887",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://journals.sagepub.com/doi/abs/10.1177/0963721409359277",
+    "count": 1,
+    "cited_by": [
+      "Anth-03"
+    ]
+  },
+  {
+    "url": "https://json-schema.org/draft/2020-12/schema",
+    "count": 1,
+    "cited_by": [
+      "DS-19"
+    ]
+  },
+  {
+    "url": "https://katacontainers.io/",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://langfuse.com/",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://learn.chatgpt.com/docs/codex-sdk",
+    "count": 1,
+    "cited_by": [
+      "OAI-07"
+    ]
+  },
+  {
+    "url": "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/",
+    "count": 1,
+    "cited_by": [
+      "OAI-02"
+    ]
+  },
+  {
+    "url": "https://lmstudio.ai/blog/openresponses",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://martinfowler.com/articles/injection.html",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://matharena.ai/apex/",
+    "count": 1,
+    "cited_by": [
+      "DS-17"
+    ]
+  },
+  {
+    "url": "https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html",
+    "count": 1,
+    "cited_by": [
+      "OAI-02"
+    ]
+  },
+  {
+    "url": "https://mcpmark.ai/leaderboard",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://media.defense.gov/2026/Apr/30/2003922823/-1/-1/0/CAREFUL%20ADOPTION%20OF%20AGENTIC%20AI%20SERVICES_FINAL.PDF",
+    "count": 1,
+    "cited_by": [
+      "Anth-15"
+    ]
+  },
+  {
+    "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
+    "count": 1,
+    "cited_by": [
+      "OAI-05"
+    ]
+  },
+  {
+    "url": "https://modelcontextprotocol.io/community/communication",
+    "count": 1,
+    "cited_by": [
+      "Anth-07"
+    ]
+  },
+  {
+    "url": "https://modelcontextprotocol.io/docs/develop/connect-local-servers",
+    "count": 1,
+    "cited_by": [
+      "Anth-05"
+    ]
+  },
+  {
+    "url": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools",
+    "count": 1,
+    "cited_by": [
+      "Anth-05"
+    ]
+  },
+  {
+    "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools#list-changed-notification",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://modelcontextprotocol.io/tutorials/building-a-client#building-mcp-clients",
+    "count": 1,
+    "cited_by": [
+      "Anth-01"
+    ]
+  },
+  {
+    "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "count": 1,
+    "cited_by": [
+      "DS-04"
+    ]
+  },
+  {
+    "url": "https://moonshotai.github.io/Kimi-K2/thinking.html",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://mp.weixin.qq.com/s/mANdGRI4fO_sEbC1ECEoZQ",
+    "count": 1,
+    "cited_by": [
+      "DS-01"
+    ]
+  },
+  {
+    "url": "https://mp.weixin.qq.com/s/xqyrRaiBpIcf0jeJzP7W0g",
+    "count": 1,
+    "cited_by": [
+      "DS-03"
+    ]
+  },
+  {
+    "url": "https://mp.weixin.qq.com/s/zoS7GlReWPhfCjENGxXCdg",
+    "count": 1,
+    "cited_by": [
+      "DS-02"
+    ]
+  },
+  {
+    "url": "https://observability.example.com/mcp",
+    "count": 1,
+    "cited_by": [
+      "OAI-12"
+    ]
+  },
+  {
+    "url": "https://openai.com/codex/",
+    "count": 1,
+    "cited_by": [
+      "OAI-02"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/browsecomp/",
+    "count": 1,
+    "cited_by": [
+      "Anth-02"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/building-self-improving-tax-agents-with-codex/",
+    "count": 1,
+    "cited_by": [
+      "OAI-07"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/equip-responses-api-computer-environment/",
+    "count": 1,
+    "cited_by": [
+      "OAI-04"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/hardening-atlas-against-prompt-injection/",
+    "count": 1,
+    "cited_by": [
+      "OAI-13"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/",
+    "count": 1,
+    "cited_by": [
+      "OAI-07"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+    "count": 1,
+    "cited_by": [
+      "OAI-11"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/introducing-aardvark/",
+    "count": 1,
+    "cited_by": [
+      "OAI-02"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/introducing-gpt-5-3-codex/",
+    "count": 1,
+    "cited_by": [
+      "OAI-05"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/introducing-gpt-5/",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/introducing-gpt-oss/",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/introducing-o3-and-o4-mini/",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/introducing-the-agents-api/",
+    "count": 1,
+    "cited_by": [
+      "OAI-12"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/open-source-codex-orchestration-symphony/",
+    "count": 1,
+    "cited_by": [
+      "OAI-06"
+    ]
+  },
+  {
+    "url": "https://openai.com/index/prompt-injections/",
+    "count": 1,
+    "cited_by": [
+      "OAI-13"
+    ]
+  },
+  {
+    "url": "https://openai.com/news/?tags=2025",
+    "count": 1,
+    "cited_by": [
+      "OAI-13"
+    ]
+  },
+  {
+    "url": "https://openai.com/news/engineering/",
+    "count": 1,
+    "cited_by": [
+      "OAI-06"
+    ]
+  },
+  {
+    "url": "https://openai.com/news/security/",
+    "count": 1,
+    "cited_by": [
+      "OAI-13"
+    ]
+  },
+  {
+    "url": "https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/",
+    "count": 1,
+    "cited_by": [
+      "OAI-11"
+    ]
+  },
+  {
+    "url": "https://opencode.ai/",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://openreview.net/forum?id=94tlGxmqkN",
+    "count": 1,
+    "cited_by": [
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://openreview.net/forum?id=VTF8yNQM66",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://openreview.net/forum?id=qV83K9d5WB",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://opentelemetry.io/docs/specs/otel/protocol/",
+    "count": 1,
+    "cited_by": [
+      "Anth-15"
+    ]
+  },
+  {
+    "url": "https://os-world.github.io/",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide",
+    "count": 1,
+    "cited_by": [
+      "Anth-04"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/cookbook/misc-prompt-caching",
+    "count": 1,
+    "cited_by": [
+      "Anth-04"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/cookbook/tool-evaluation-tool-evaluation",
+    "count": 1,
+    "cited_by": [
+      "Anth-05"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/cookbook/tool-use-memory-cookbook",
+    "count": 1,
+    "cited_by": [
+      "Anth-03"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+    "count": 1,
+    "cited_by": [
+      "Anth-19"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use#providing-tool-use-examples",
+    "count": 1,
+    "cited_by": [
+      "Anth-06"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling",
+    "count": 1,
+    "cited_by": [
+      "Anth-06"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/build-with-claude/compaction",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#add-context-to-improve-performance",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#subagent-orchestration",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#tool-usage",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#controlling-subagent-spawning",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#task-scope-and-over-verification",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#time-signals-for-multi-agent-harnesses",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets",
+    "count": 1,
+    "cited_by": [
+      "Anth-22"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+    "count": 1,
+    "cited_by": [
+      "Anth-19"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/apply",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/managed-agents/agent-setup",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/managed-agents/budgets",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/managed-agents/dreams",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/managed-agents/environments",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/managed-agents/scheduled-deployments",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/managed-agents/sessions",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/managed-agents/vaults",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/managed-agents/workflow-runs",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://platform.openai.com/docs/api-reference/responses",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://platform.openai.com/docs/api-reference/responses-streaming",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://platform.openai.com/docs/api-reference/responses/compacted-object",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://platform.openai.com/docs/api-reference/responses/create",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://platform.openai.com/docs/api-reference/responses/create#responses_create-input",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://platform.openai.com/docs/api-reference/responses/create#responses_create-instructions",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://platform.openai.com/docs/api-reference/responses/create#responses_create-previous_response_id",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://platform.openai.com/docs/api-reference/responses/create#responses_create-tools",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://platform.openai.com/docs/concepts#tokens",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://platform.openai.com/docs/guides/conversation-state#compaction-advanced",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://platform.openai.com/docs/guides/evaluation-best-practices",
+    "count": 1,
+    "cited_by": [
+      "OAI-09"
+    ]
+  },
+  {
+    "url": "https://platform.openai.com/docs/guides/migrate-to-responses#4-decide-when-to-use-statefulness",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://platform.openai.com/docs/guides/prompt-caching#structuring-prompts",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://platform.openai.com/docs/guides/reasoning?api-mode=responses#encrypted-reasoning-items",
+    "count": 1,
+    "cited_by": [
+      "OAI-08"
+    ]
+  },
+  {
+    "url": "https://proceedings.neurips.cc/paper/2019/file/7298332f04ac004a0ca44cc69ecf6f6b-Paper.pdf",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://red.anthropic.com/2026/mythos-preview/",
+    "count": 1,
+    "cited_by": [
+      "Anth-15"
+    ]
+  },
+  {
+    "url": "https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://research.trychroma.com/context-rot",
+    "count": 1,
+    "cited_by": [
+      "Anth-03"
+    ]
+  },
+  {
+    "url": "https://rivet.ironcladapp.com/",
+    "count": 1,
+    "cited_by": [
+      "Anth-01"
+    ]
+  },
+  {
+    "url": "https://sapling-scm.com/",
+    "count": 1,
+    "cited_by": [
+      "Anth-20"
+    ]
+  },
+  {
+    "url": "https://simonwillison.net/2025/Sep/18/agents/",
+    "count": 1,
+    "cited_by": [
+      "Anth-03"
+    ]
+  },
+  {
+    "url": "https://slack.com/api/chat.postMessage",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://standardschema.dev/",
+    "count": 1,
+    "cited_by": [
+      "DS-19"
+    ]
+  },
+  {
+    "url": "https://stanford.edu/~jlmcc/papers/McCMcNaughtonOReilly95.pdf",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://strandsagents.com/latest/",
+    "count": 1,
+    "cited_by": [
+      "Anth-01"
+    ]
+  },
+  {
+    "url": "https://support.claude.com/en/articles/11088861-using-research-on-claude",
+    "count": 1,
+    "cited_by": [
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://thinkingmachines.ai/blog/on-policy-distillation",
+    "count": 1,
+    "cited_by": [
+      "DS-15"
+    ]
+  },
+  {
+    "url": "https://trust.anthropic.com/",
+    "count": 1,
+    "cited_by": [
+      "Anth-16"
+    ]
+  },
+  {
+    "url": "https://vite.dev/guide/api-hmr",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://webpack.js.org/api/hot-module-replacement/",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/claude/mythos",
+    "count": 1,
+    "cited_by": [
+      "Anth-20"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/effective-context-engineering-for-ai-agents",
+    "count": 1,
+    "cited_by": [
+      "Anth-03"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/advanced-tool-use",
+    "count": 1,
+    "cited_by": [
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+    "count": 1,
+    "cited_by": [
+      "Anth-07"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/claude-think-tool",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/desktop-extensions",
+    "count": 1,
+    "cited_by": [
+      "Anth-05"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/eval-awareness-browsecomp",
+    "count": 1,
+    "cited_by": [
+      "Anth-15"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/swe-bench-sonnet",
+    "count": 1,
+    "cited_by": [
+      "Anth-05"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+    "count": 1,
+    "cited_by": [
+      "Anth-03"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/institute/recursive-self-improvement",
+    "count": 1,
+    "cited_by": [
+      "Anth-19"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/jobs",
+    "count": 1,
+    "cited_by": [
+      "Anth-16"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/activating-asl3-protections",
+    "count": 1,
+    "cited_by": [
+      "Anth-16"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/claude-code-on-the-web",
+    "count": 1,
+    "cited_by": [
+      "Anth-13"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/claude-opus-4-5",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/claude-opus-4-6",
+    "count": 1,
+    "cited_by": [
+      "Anth-10"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/claude-opus-4-8",
+    "count": 1,
+    "cited_by": [
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/claude-sonnet-4-5l",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/context-management",
+    "count": 1,
+    "cited_by": [
+      "Anth-03"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/create-files",
+    "count": 1,
+    "cited_by": [
+      "Anth-08"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/introducing-anthropic-labs",
+    "count": 1,
+    "cited_by": [
+      "Anth-10"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/introducing-claude-tag",
+    "count": 1,
+    "cited_by": [
+      "Anth-20"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/measuring-agent-autonomy",
+    "count": 1,
+    "cited_by": [
+      "Anth-15"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/model-context-protocol",
+    "count": 1,
+    "cited_by": [
+      "Anth-01"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/research",
+    "count": 1,
+    "cited_by": [
+      "Anth-02"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/skills",
+    "count": 1,
+    "cited_by": [
+      "Anth-08"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/tool-use-ga",
+    "count": 1,
+    "cited_by": [
+      "Anth-01"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/news/web-search",
+    "count": 1,
+    "cited_by": [
+      "Anth-05"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/advanced-tool-use",
+    "count": 1,
+    "cited_by": [
+      "Anth-06"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/building-c-compiler",
+    "count": 1,
+    "cited_by": [
+      "Anth-18"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/claude-code-auto-mode",
+    "count": 1,
+    "cited_by": [
+      "Anth-14"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/claude-code-sandboxing",
+    "count": 1,
+    "cited_by": [
+      "Anth-13"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/clio",
+    "count": 1,
+    "cited_by": [
+      "Anth-02"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/code-execution-with-mcp",
+    "count": 1,
+    "cited_by": [
+      "Anth-07"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/confidential-inference-trusted-vms",
+    "count": 1,
+    "cited_by": [
+      "Anth-16"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/contextual-retrieval",
+    "count": 1,
+    "cited_by": [
+      "Anth-04"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+    "count": 1,
+    "cited_by": [
+      "Anth-03"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+    "count": 1,
+    "cited_by": [
+      "Anth-09"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+    "count": 1,
+    "cited_by": [
+      "Anth-08"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/formal-verification",
+    "count": 1,
+    "cited_by": [
+      "Anth-19"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
+    "count": 1,
+    "cited_by": [
+      "Anth-21"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+    "count": 1,
+    "cited_by": [
+      "Anth-10"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/how-we-contain-claude",
+    "count": 1,
+    "cited_by": [
+      "Anth-15"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/in-context-learning-and-induction-heads",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/infrastructure-noise",
+    "count": 1,
+    "cited_by": [
+      "Anth-17"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/managed-agents",
+    "count": 1,
+    "cited_by": [
+      "Anth-11"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+    "count": 1,
+    "cited_by": [
+      "Anth-19"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/multi-agent-research-system",
+    "count": 1,
+    "cited_by": [
+      "Anth-02"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/redesigning-source-control",
+    "count": 1,
+    "cited_by": [
+      "Anth-20"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/swe-bench-sonnet",
+    "count": 1,
+    "cited_by": [
+      "Anth-01"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+    "count": 1,
+    "cited_by": [
+      "Anth-05"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+    "count": 1,
+    "cited_by": [
+      "Anth-05"
+    ]
+  },
+  {
+    "url": "https://www.braintrust.dev/",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://www.claude.com/claude-for-excel",
+    "count": 1,
+    "cited_by": [
+      "Anth-06"
+    ]
+  },
+  {
+    "url": "https://www.claude.com/product/claude-code",
+    "count": 1,
+    "cited_by": [
+      "Anth-13"
+    ]
+  },
+  {
+    "url": "https://www.descript.com/",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://www.fortinet.com/resources/cyberglossary/what-is-canary-in-cybersecurity",
+    "count": 1,
+    "cited_by": [
+      "Anth-15"
+    ]
+  },
+  {
+    "url": "https://www.google.com",
+    "count": 1,
+    "cited_by": [
+      "OAI-11"
+    ]
+  },
+  {
+    "url": "https://www.iso.org/standard/42001",
+    "count": 1,
+    "cited_by": [
+      "Anth-15"
+    ]
+  },
+  {
+    "url": "https://www.kaggle.com/whitepaper-agent-quality",
+    "count": 1,
+    "cited_by": [
+      "Goog-03"
+    ]
+  },
+  {
+    "url": "https://www.kaggle.com/whitepaper-agent-tools-and-interoperability-with-mcp",
+    "count": 1,
+    "cited_by": [
+      "Goog-03"
+    ]
+  },
+  {
+    "url": "https://www.kaggle.com/whitepaper-context-engineering-sessions-and-memory",
+    "count": 1,
+    "cited_by": [
+      "Goog-03"
+    ]
+  },
+  {
+    "url": "https://www.kaggle.com/whitepaper-introduction-to-agents",
+    "count": 1,
+    "cited_by": [
+      "Goog-03"
+    ]
+  },
+  {
+    "url": "https://www.kaggle.com/whitepaper-prototype-to-production",
+    "count": 1,
+    "cited_by": [
+      "Goog-03"
+    ]
+  },
+  {
+    "url": "https://www.llamaindex.ai/blog/a-new-document-summary-index-for-llm-powered-qa-systems-9a32ece2f9ec",
+    "count": 1,
+    "cited_by": [
+      "Anth-04"
+    ]
+  },
+  {
+    "url": "https://www.manning.com/books/spring-in-action-sixth-edition",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://www.microsoft.com/en-us/research/publication/algebraic-effect-handlers-resources-deep-finalization/",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://www.minimax.io/news/minimax-m2",
+    "count": 1,
+    "cited_by": [
+      "DS-14"
+    ]
+  },
+  {
+    "url": "https://www.nature.com/articles/385533a0",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://www.nature.com/articles/s41467-018-06213-1",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://www.nature.com/articles/s41593-019-0467-3",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://www.nccoe.nist.gov/projects/software-and-ai-agent-identity-and-authorization",
+    "count": 1,
+    "cited_by": [
+      "Anth-15"
+    ]
+  },
+  {
+    "url": "https://www.ndss-symposium.org/ndss2010/protecting-browsers-extension-vulnerabilities/",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://www.openresponses.org",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://www.patternlabs.co/",
+    "count": 1,
+    "cited_by": [
+      "Anth-16"
+    ]
+  },
+  {
+    "url": "https://www.promptfoo.dev/",
+    "count": 1,
+    "cited_by": [
+      "OAI-10"
+    ]
+  },
+  {
+    "url": "https://www.qemu.org/docs/master/system/devices/virtio/virtio-pmem.html",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://www.qodo.ai/",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://www.rand.org/pubs/research_reports/RRA2849-1.html",
+    "count": 1,
+    "cited_by": [
+      "Anth-16"
+    ]
+  },
+  {
+    "url": "https://www.reddit.com/r/ClaudeAI/comments/1rru8zw/just_picked_up_a_new_keyboard_cant_wait_to_write/",
+    "count": 1,
+    "cited_by": [
+      "Anth-15"
+    ]
+  },
+  {
+    "url": "https://www.reddit.com/r/OpenAI/comments/1hgxcgi/what_is_the_purpose_of_the_new_developer_role_in/",
+    "count": 1,
+    "cited_by": [
+      "OAI-01"
+    ]
+  },
+  {
+    "url": "https://www.science.org/doi/10.1126/science.adk8261?referrer=https%3A%2F%2Fwww.google.com%2F",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://www.swebench.com/SWE-bench/",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://www.tbench.ai/",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://www.tbench.ai/news/terminal-bench-4-0",
+    "count": 1,
+    "cited_by": [
+      "MiniMax-01"
+    ]
+  },
+  {
+    "url": "https://www.twitch.tv/claudeplayspokemon",
+    "count": 1,
+    "cited_by": [
+      "Anth-03"
+    ]
+  },
+  {
+    "url": "https://www.typescriptlang.org/docs/handbook/declaration-merging.html",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://www.usenix.org/conference/atc20/presentation/li-huiba",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://www.usenix.org/conference/atc21/presentation/wang-ao",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://www.usenix.org/conference/atc22/presentation/li-zijun-rund",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://www.usenix.org/conference/fast26/presentation/wang-li",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://www.usenix.org/conference/nsdi20/presentation/agache",
+    "count": 1,
+    "cited_by": [
+      "DS-18"
+    ]
+  },
+  {
+    "url": "https://www.usenix.org/legacy/events/sec10/tech/full_papers/Watson.pdf",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  },
+  {
+    "url": "https://www.vellum.ai/",
+    "count": 1,
+    "cited_by": [
+      "Anth-01"
+    ]
+  },
+  {
+    "url": "https://www.voyageai.com/",
+    "count": 1,
+    "cited_by": [
+      "Anth-04"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/playlist?list=PLIivdWyY5sqLXR1eSkiM5bE6pFlXC-OSs",
+    "count": 1,
+    "cited_by": [
+      "Goog-07"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=CXhYDOvgpuU",
+    "count": 1,
+    "cited_by": [
+      "Anth-24"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=W9BX0jyzd2k",
+    "count": 1,
+    "cited_by": [
+      "Goog-02"
+    ]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=vNeIQS9GsZ8",
+    "count": 1,
+    "cited_by": [
+      "Anth-18"
+    ]
+  },
+  {
+    "url": "https://x.com/jarredsumner/status/2060050578026189172",
+    "count": 1,
+    "cited_by": [
+      "Anth-25"
+    ]
+  },
+  {
+    "url": "https://x.com/karpathy/status/1937902205765607626?lang=en",
+    "count": 1,
+    "cited_by": [
+      "Anth-03"
+    ]
+  },
+  {
+    "url": "https://x.com/karrisaarinen/status/2031773828284919878",
+    "count": 1,
+    "cited_by": [
+      "OAI-06"
+    ]
+  },
+  {
+    "url": "https://x.com/katelyn_lesse/status/2099315903884415400",
+    "count": 1,
+    "cited_by": [
+      "Anth-26"
+    ]
+  },
+  {
+    "url": "https://x.com/metr_evals/status/2001473506442375645?s=46",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://x.com/mr_mofun/status/2133530353814192356，不计入原文正文外链。",
+    "count": 1,
+    "cited_by": [
+      "Anth-06"
+    ]
+  },
+  {
+    "url": "https://x.com/sayashk/status/1996334941832089732?s=46&t=c5pEvnVdVbMkcR_rcCHplg",
+    "count": 1,
+    "cited_by": [
+      "Anth-12"
+    ]
+  },
+  {
+    "url": "https://youtu.be/2MJDdzSXL74",
+    "count": 1,
+    "cited_by": [
+      "Anth-06"
+    ]
+  },
+  {
+    "url": "https://youtu.be/2MJDdzSXL74）",
+    "count": 1,
+    "cited_by": [
+      "Anth-06"
+    ]
+  },
+  {
+    "url": "https://youtu.be/2MJDdzSXL74）、[06-02.webp",
+    "count": 1,
+    "cited_by": [
+      "Anth-06"
+    ]
+  },
+  {
+    "url": "https://youtu.be/F8EZJAm9iO8?si=Uptrs898iW1XIRC6",
+    "count": 1,
+    "cited_by": [
+      "Goog-07"
+    ]
+  },
+  {
+    "url": "https://youtu.be/vlfCjWuv4es",
+    "count": 1,
+    "cited_by": [
+      "Anth-23"
+    ]
+  },
+  {
+    "url": "https://zio.dev/",
+    "count": 1,
+    "cited_by": [
+      "DS-16"
+    ]
+  }
+]
