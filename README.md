@@ -110,3 +110,7 @@ node scripts/check_all_labs.cjs --exhaustive
 用同一环境运行 `node scripts/check_appearance.cjs --all`，验收日夜切换、系统变化、记忆与清除偏好、键盘关闭、跨标签更新和阅读位置。按 97 个入口检查夜间初态、已开放的完整稿与顶栏。对比度检查读取文字和继承的实色背景，复杂背景与插图另看实际效果。
 
 仅复查局部改动时，在 `changeReview` 登记复审日期 `date`、改前验证版本 `from`、范围 `scope`、结论 `decision` 与依据 `report`。`revision` 跟踪当前文件，`scores` 和 `verified` 保留整页内审分数和日期。更新总表后再运行 `node scripts/check_features.cjs`，确认两类结论展示正确。
+
+## 五、许可证
+
+本仓库的学习材料、教学设计与配套网站采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)（署名-非商业性使用-相同方式共享 4.0 国际协议）许可。完整法律文本见 [LICENSE](./LICENSE)。
