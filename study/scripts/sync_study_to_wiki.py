@@ -23,7 +23,8 @@ STUDY = PROJ / "study"
 WIKI = Path("/Users/danielpan/Library/Mobile Documents/iCloud~md~obsidian/Documents/Wiki")
 WIKI_AGENT_STUDY = "02-knowledge/syntheses/agent-study-2026"
 
-MANIFEST_67 = json.loads((PROJ / "raw/MANIFEST_67.json").read_text(encoding="utf-8"))
+MANIFEST_PATH = PROJ / "raw/MANIFEST_67.json"
+MANIFEST_67 = json.loads(MANIFEST_PATH.read_text(encoding="utf-8")) if MANIFEST_PATH.exists() else {"articles": []}
 
 # Authoritative mapping for docs/* -> Wiki paths
 DOCS_TO_WIKI = {
@@ -109,17 +110,32 @@ def parse_frontmatter(text: str):
     fm_lines, body = parts[0].splitlines()[1:], parts[1]
     meta = {}
     cur_list_key = None
+    block = None
     for ln in fm_lines:
+        if block and ln.startswith((" ", "\t")):
+            meta[block] = (meta[block] + " " + ln.strip()).strip()
+            continue
+        if not ln.strip():
+            continue
+        block = None
         if re.match(r"^[a-zA-Z0-9_-]+:", ln):
             cur_list_key = None
             k, v = ln.split(":", 1)
             k = k.strip()
             v = v.strip()
-            if v == "":
+            if k == "summary" and v in (">", ">-", "|", "|-"):
+                meta[k] = ""
+                block = k
+            elif v == "":
                 meta[k] = []
                 cur_list_key = k
             elif v.startswith("[") and v.endswith("]"):
-                meta[k] = [x.strip().strip('"').strip("'") for x in v[1:-1].split(",") if x.strip()]
+                try:
+                    meta[k] = json.loads(v)
+                except ValueError:
+                    meta[k] = [x.strip().strip('"').strip("'") for x in v[1:-1].split(",") if x.strip()]
+            elif k == "summary" and v.startswith('"') and v.endswith('"'):
+                meta[k] = json.loads(v)
             elif v in ("null", "~"):
                 meta[k] = None
             else:
@@ -149,7 +165,43 @@ def yaml_quote(s: str) -> str:
     return json.dumps(str(s), ensure_ascii=False)
 
 
-def build_frontmatter(src_rel: str, dst_rel: str, meta: dict, body: str, study_map: dict) -> str:
+def retrieval_fields(title, meta, body, overrides):
+    """Prefer source fields, then vault-local editorial hints, then a short reading guide."""
+    def strings(key):
+        for source in (meta, overrides):
+            value = source.get(key)
+            items = value if isinstance(value, list) else [value]
+            result = [v.strip() for v in items if isinstance(v, str) and v.strip()]
+            if result:
+                return result
+        return []
+
+    subject = meta.get("title_zh") or title
+    aliases = strings("aliases")
+    for key in ("id", "title_en"):
+        label = meta.get(key)
+        if label and label not in (title, subject) and label not in aliases:
+            aliases.append(label)
+    if not aliases:
+        aliases = [subject if subject != title else f"{subject} 导读"]
+
+    # Never derive navigation from the reader's notes or from an arbitrary URL.
+    body = re.sub(r"^```.*?^```.*?$", "", HUMAN_BLOCK_RE.sub("", body), flags=re.M | re.S)
+    section = re.search(r"^## 1[.、． ]+.*?$", body, re.M)
+    lead = body[section.end():] if section else body
+    first = next((ln.strip() for ln in lead.splitlines() if ln.strip()
+                  and not ln.lstrip().startswith(("#", "|", ">", "<", "---", "[", "!", "~~~", "```"))), "")
+    first = re.sub(r"^[- ]*核心论[点断][^：:]{0,12}[：:]\s*", "", first.replace("**", "").replace("`", ""))
+    sentence = re.split(r"(?<=[。！？])", first, maxsplit=1)[0]
+    if not 12 <= len(sentence) <= 160 or "://" in sentence or "[[" in sentence:
+        sentence = f"梳理「{subject}」的主要问题、依据和适用范围。"
+    summary = next(iter(strings("summary")), sentence)
+    scenarios = strings("use_when") or [f"查阅「{subject}」的案例、结论和适用条件"]
+    return ["retrieval_by: assistant-derived", "aliases: " + json.dumps(aliases, ensure_ascii=False),
+            "summary: " + yaml_quote(summary), "use_when:", *["  - " + yaml_quote(q) for q in scenarios]]
+
+
+def build_frontmatter(src_rel: str, dst_rel: str, meta: dict, body: str, study_map: dict, overrides=None) -> str:
     # Determine title
     title = meta.get("title")
     if not title:
@@ -286,6 +338,8 @@ def build_frontmatter(src_rel: str, dst_rel: str, meta: dict, body: str, study_m
     fm.append("tags:")
     for t in tags:
         fm.append(f"  - {t}")
+    if not is_index:
+        fm.extend(retrieval_fields(title, meta, body, (overrides or {}).get(dst_rel, {})))
     fm.append("---")
     return "\n".join(fm) + "\n"
 
@@ -402,7 +456,11 @@ def check_wiki_file_links(dst_path: Path, text: str, study_map_targets: set):
 
 
 def main():
+    if not MANIFEST_PATH.is_file():
+        sys.exit("Sync requires raw/MANIFEST_67.json in a complete source checkout.")
     check_mode = "--check" in sys.argv
+    hints = WIKI / "03-index/retrieval-overrides.json"
+    overrides = json.loads(hints.read_text(encoding="utf-8")) if hints.is_file() else {}
     study_map = build_study_to_wiki_map()
     all_targets = set(study_map.values())
 
@@ -421,7 +479,7 @@ def main():
         total_rewritten += rw_cnt
         total_local += loc_cnt
 
-        fm = build_frontmatter(src_rel, dst_rel, meta, new_body, study_map)
+        fm = build_frontmatter(src_rel, dst_rel, meta, new_body, study_map, overrides)
         existing = dst_path.read_text(encoding="utf-8") if dst_path.exists() else ""
         if dst_rel.startswith("02-knowledge/"):
             # Strip any accidental existing human block from body before appending preserved one
